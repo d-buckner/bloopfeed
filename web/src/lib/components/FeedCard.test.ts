@@ -24,7 +24,7 @@ describe('FeedCard SSR', () => {
 
     expect(body).toContain('Example Podcast');
     expect(body).toContain('Example Author');
-    expect(body).toContain('2/4 ready');
+    expect(body).toContain('2 to clean');
     expect(body).toContain('2h ago');
     expect(body).toContain('href="/?feed=7"');
     expect(body).toContain('aria-current="page"');

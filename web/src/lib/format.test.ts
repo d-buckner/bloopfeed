@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { formatDate, formatDuration, relativeDate, statusLabel, statusTone } from './format';
+import {
+  episodeDisplayStatus,
+  feedStatusLabel,
+  formatCompactDuration,
+  formatDate,
+  formatDuration,
+  formatShortDate,
+  relativeDate,
+  statusLabel,
+  statusTone
+} from './format';
+import type { EpisodeView, FeedSummary } from './types';
 
 describe('formatDuration', () => {
   it('formats short durations as minutes and seconds', () => {
@@ -18,6 +29,16 @@ describe('formatDuration', () => {
     expect(formatDuration(undefined)).toBe('—');
     expect(formatDuration(-5)).toBe('—');
     expect(formatDuration(Number.NaN)).toBe('—');
+  });
+});
+
+describe('formatCompactDuration', () => {
+  it('formats whole minutes and hours like the mock', () => {
+    expect(formatCompactDuration(0)).toBe('0m');
+    expect(formatCompactDuration(38 * 60)).toBe('38m');
+    expect(formatCompactDuration(3 * 3600 + 12 * 60)).toBe('3h 12m');
+    expect(formatCompactDuration(1 * 3600 + 4 * 60 + 30)).toBe('1h 04m');
+    expect(formatCompactDuration(45)).toBe('0m');
   });
 });
 
@@ -53,6 +74,16 @@ describe('formatDate', () => {
   });
 });
 
+describe('formatShortDate', () => {
+  it('formats a valid date without the year', () => {
+    expect(formatShortDate('2026-12-29T00:00:00Z')).toBe('Dec 29');
+  });
+
+  it('formats missing dates as a dash', () => {
+    expect(formatShortDate(null)).toBe('—');
+  });
+});
+
 describe('status helpers', () => {
   it('maps episode and job statuses to labels', () => {
     expect(statusLabel('idle')).toBe('Idle');
@@ -71,5 +102,86 @@ describe('status helpers', () => {
     expect(statusTone('processing')).toBe('accent');
     expect(statusTone('cancelled')).toBe('warning');
     expect(statusTone('idle')).toBe('neutral');
+  });
+});
+
+const baseEpisode: EpisodeView = {
+  id: 1,
+  uuid: 'ep-uuid',
+  title: 'Episode',
+  description: null,
+  release_date: '2026-12-29T00:00:00Z',
+  duration_secs: 3600,
+  image_url: null,
+  whitelisted: false,
+  status: 'ready',
+  processing_failed: false,
+  ad_count: 2,
+  ad_seconds: 120
+};
+
+describe('episodeDisplayStatus', () => {
+  it('shows cleaned episodes as ads removed', () => {
+    expect(episodeDisplayStatus(baseEpisode)).toEqual({ label: 'Ads removed', tone: 'success' });
+  });
+
+  it('shows whitelisted episodes as ads kept', () => {
+    expect(episodeDisplayStatus({ ...baseEpisode, status: 'idle', whitelisted: true })).toEqual({
+      label: 'Ads kept',
+      tone: 'neutral'
+    });
+  });
+
+  it('maps the other episode states', () => {
+    expect(episodeDisplayStatus({ ...baseEpisode, status: 'failed' })).toEqual({
+      label: 'Failed',
+      tone: 'danger'
+    });
+    expect(episodeDisplayStatus({ ...baseEpisode, status: 'queued' })).toEqual({
+      label: 'Queued',
+      tone: 'warning'
+    });
+    expect(episodeDisplayStatus({ ...baseEpisode, status: 'processing' })).toEqual({
+      label: 'Processing',
+      tone: 'accent'
+    });
+    expect(episodeDisplayStatus({ ...baseEpisode, status: 'idle' })).toEqual({
+      label: 'Not cleaned',
+      tone: 'neutral'
+    });
+  });
+});
+
+const baseFeed: FeedSummary = {
+  id: 1,
+  uuid: 'feed-uuid',
+  title: 'Feed',
+  description: null,
+  author: null,
+  image_url: null,
+  rss_url: 'https://example.com/feed.xml',
+  feed_url: 'http://localhost/feeds/feed-uuid/rss.xml',
+  episode_count: 4,
+  ready_count: 2,
+  last_changed_at: '2026-04-10T10:00:00Z'
+};
+
+describe('feedStatusLabel', () => {
+  it('reports syncing when there are no episodes', () => {
+    expect(feedStatusLabel({ ...baseFeed, episode_count: 0, ready_count: 0 })).toEqual({
+      text: 'Syncing episodes…',
+      tone: 'accent'
+    });
+  });
+
+  it('reports remaining work', () => {
+    expect(feedStatusLabel(baseFeed)).toEqual({ text: '2 to clean', tone: 'accent' });
+  });
+
+  it('reports all caught up when everything is ready', () => {
+    expect(feedStatusLabel({ ...baseFeed, ready_count: 4 })).toEqual({
+      text: 'All caught up',
+      tone: 'neutral'
+    });
   });
 });

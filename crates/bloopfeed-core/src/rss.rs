@@ -201,7 +201,7 @@ pub fn render_feed_xml(base_url: &str, feed: &RenderFeed, episodes: &[RenderEpis
     }
 
     let mut sorted: Vec<&RenderEpisode> = episodes.iter().collect();
-    sorted.sort_by(|a, b| b.release_date.cmp(&a.release_date));
+    sorted.sort_by_key(|episode| std::cmp::Reverse(episode.release_date));
 
     for episode in sorted {
         write_start(&mut writer, "item");

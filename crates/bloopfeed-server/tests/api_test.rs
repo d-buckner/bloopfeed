@@ -10,6 +10,8 @@ use bloopfeed_core::config::Config;
 use bloopfeed_core::feed::EpisodeInput;
 use bloopfeed_core::rss::ParsedFeed;
 use bloopfeed_core::transcript::Transcript;
+use bloopfeed_server::catalog::{CachedCatalog, CatalogPodcast, PodcastCatalog};
+use bloopfeed_server::models::ModelLister;
 use bloopfeed_server::{
     build_router, AppState, Clock, FeedFetcher, FetchedFeed,
 };
@@ -96,6 +98,63 @@ impl FeedFetcher for FakeFetcher {
     }
 }
 
+#[derive(Default)]
+struct FakeCatalog {
+    calls: Mutex<Vec<String>>,
+}
+
+impl FakeCatalog {
+    fn calls(&self) -> Vec<String> {
+        self.calls.lock().unwrap().clone()
+    }
+}
+
+#[async_trait]
+impl PodcastCatalog for FakeCatalog {
+    async fn search(&self, query: &str) -> Result<Vec<CatalogPodcast>, String> {
+        self.calls.lock().unwrap().push(query.to_string());
+        Ok(vec![CatalogPodcast {
+            id: "1528594034".to_string(),
+            title: format!("Search: {query}"),
+            author: "The New York Times".to_string(),
+            category: Some("Technology".to_string()),
+            episode_count: Some(48),
+            image_url: Some("https://img/art.jpg".to_string()),
+            feed_url: "https://feeds.simplecast.com/6HKOhNgS".to_string(),
+        }])
+    }
+}
+
+#[derive(Default)]
+struct FakeModelLister {
+    calls: Mutex<Vec<(String, Option<String>)>>,
+    fail: Mutex<bool>,
+}
+
+impl FakeModelLister {
+    fn calls(&self) -> Vec<(String, Option<String>)> {
+        self.calls.lock().unwrap().clone()
+    }
+}
+
+#[async_trait]
+impl ModelLister for FakeModelLister {
+    async fn list_models(
+        &self,
+        base_url: &str,
+        api_key: Option<&str>,
+    ) -> Result<Vec<String>, String> {
+        self.calls
+            .lock()
+            .unwrap()
+            .push((base_url.to_string(), api_key.map(str::to_string)));
+        if *self.fail.lock().unwrap() {
+            return Err("upstream model list failed".to_string());
+        }
+        Ok(vec!["model-a".to_string(), "model-b".to_string()])
+    }
+}
+
 fn ts(secs: i64) -> DateTime<Utc> {
     Utc.timestamp_opt(1_700_000_000 + secs, 0).unwrap()
 }
@@ -127,25 +186,53 @@ struct Harness {
     app: axum::Router,
     state: AppState,
     fetcher: Arc<FakeFetcher>,
+    catalog: Arc<FakeCatalog>,
+    model_lister: Arc<FakeModelLister>,
     clock: TestClock,
 }
 
 async fn harness_with(config: Config, env: BTreeMap<String, String>) -> Harness {
+    build_harness(config, env, None).await
+}
+
+async fn harness_with_web_dir(dir: std::path::PathBuf) -> Harness {
+    build_harness(Config::default(), BTreeMap::new(), Some(dir)).await
+}
+
+async fn build_harness(
+    config: Config,
+    env: BTreeMap<String, String>,
+    web_dir: Option<std::path::PathBuf>,
+) -> Harness {
     let store = Store::connect_in_memory().await.unwrap();
+    let cache_store = store.clone();
     let fetcher = Arc::new(FakeFetcher::default());
+    let catalog = Arc::new(FakeCatalog::default());
+    let model_lister = Arc::new(FakeModelLister::default());
     let clock = TestClock::new();
+    let clock_arc: Arc<dyn Clock> = Arc::new(clock.clone());
     let state = AppState {
         store,
         config: Arc::new(RwLock::new(config)),
         env,
         feed_fetcher: fetcher.clone(),
-        clock: Arc::new(clock.clone()),
+        catalog: Arc::new(CachedCatalog::new(
+            catalog.clone(),
+            cache_store,
+            clock_arc.clone(),
+            chrono::Duration::hours(1),
+        )),
+        model_lister: model_lister.clone(),
+        web_dir,
+        clock: clock_arc,
     };
     let app = build_router(state.clone());
     Harness {
         app,
         state,
         fetcher,
+        catalog,
+        model_lister,
         clock,
     }
 }
@@ -998,4 +1085,269 @@ async fn feed_tokens_are_shown_once_and_can_be_revoked() {
     )
     .await;
     assert_eq!(again.status(), StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn podcast_search_queries_the_catalog_and_caches_by_normalized_query() {
+    let h = harness().await;
+    let resp = send(
+        &h.app,
+        Request::builder()
+            .uri("/api/podcasts/search?q=hard%20fork")
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(resp.status(), StatusCode::OK);
+    let body = json_body(resp).await;
+    assert_eq!(body["query"], "hard fork");
+    assert_eq!(body["results"][0]["title"], "Search: hard fork");
+    assert_eq!(body["results"][0]["feed_url"], "https://feeds.simplecast.com/6HKOhNgS");
+    assert_eq!(body["results"][0]["episode_count"], 48);
+    assert_eq!(h.catalog.calls(), vec!["hard fork"]);
+
+    let resp = send(
+        &h.app,
+        Request::builder()
+            .uri("/api/podcasts/search?q=%20HARD%20Fork%20")
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(resp.status(), StatusCode::OK);
+    assert_eq!(h.catalog.calls(), vec!["hard fork"]);
+
+    h.clock.set(ts(7200));
+    let resp = send(
+        &h.app,
+        Request::builder()
+            .uri("/api/podcasts/search?q=hard%20fork")
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(resp.status(), StatusCode::OK);
+    assert_eq!(h.catalog.calls(), vec!["hard fork", "hard fork"]);
+}
+
+#[tokio::test]
+async fn podcast_search_without_query_returns_trending_results() {
+    let h = harness().await;
+    let resp = send(
+        &h.app,
+        Request::builder()
+            .uri("/api/podcasts/search")
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(resp.status(), StatusCode::OK);
+    let body = json_body(resp).await;
+    assert_eq!(body["query"], "");
+    assert_eq!(body["results"][0]["title"], "Search: ");
+    assert_eq!(h.catalog.calls(), vec![""]);
+}
+
+#[tokio::test]
+async fn named_endpoints_resolve_urls_redact_keys_and_preserve_keys_on_update() {
+    let h = harness().await;
+    let resp = send(
+        &h.app,
+        json_request(
+            "PUT",
+            "/api/config",
+            serde_json::json!({
+                "endpoints": [{
+                    "id": "local",
+                    "name": "Local server",
+                    "base_url": "http://local:8080/v1",
+                    "api_key": "endpoint-secret"
+                }],
+                "llm": {"endpoint_id": "local", "model": "model-a"},
+                "transcribe": {"endpoint_id": "local", "model": "model-b"}
+            }),
+        ),
+    )
+    .await;
+    assert_eq!(resp.status(), StatusCode::OK);
+    let body = json_body(resp).await;
+    assert_eq!(body["config"]["llm"]["base_url"], "http://local:8080/v1");
+    assert_eq!(body["config"]["llm"]["api_key_set"], true);
+    assert_eq!(body["config"]["transcribe"]["base_url"], "http://local:8080/v1");
+    assert_eq!(body["config"]["endpoints"][0]["api_key"], serde_json::Value::Null);
+    assert_eq!(body["config"]["endpoints"][0]["api_key_set"], true);
+    assert!(!body.to_string().contains("endpoint-secret"));
+    {
+        let config = h.state.config.read().unwrap();
+        assert_eq!(config.llm.api_key.as_deref(), Some("endpoint-secret"));
+        assert_eq!(config.endpoints[0].api_key.as_deref(), Some("endpoint-secret"));
+    }
+
+    let resp = send(
+        &h.app,
+        json_request(
+            "PUT",
+            "/api/config",
+            serde_json::json!({
+                "endpoints": [{
+                    "id": "local",
+                    "name": "Renamed local",
+                    "base_url": "http://local:8080/v1"
+                }]
+            }),
+        ),
+    )
+    .await;
+    assert_eq!(resp.status(), StatusCode::OK);
+    let body = json_body(resp).await;
+    assert_eq!(body["config"]["endpoints"][0]["name"], "Renamed local");
+    assert_eq!(body["config"]["endpoints"][0]["api_key_set"], true);
+    {
+        let config = h.state.config.read().unwrap();
+        assert_eq!(config.endpoints[0].api_key.as_deref(), Some("endpoint-secret"));
+        assert_eq!(config.llm.api_key.as_deref(), Some("endpoint-secret"));
+    }
+
+    let bad = send(
+        &h.app,
+        json_request(
+            "PUT",
+            "/api/config",
+            serde_json::json!({"llm": {"endpoint_id": "missing"}}),
+        ),
+    )
+    .await;
+    assert_eq!(bad.status(), StatusCode::BAD_REQUEST);
+}
+
+#[tokio::test]
+async fn endpoint_models_use_stored_or_explicit_endpoint_details() {
+    let h = harness().await;
+    let resp = send(
+        &h.app,
+        json_request(
+            "PUT",
+            "/api/config",
+            serde_json::json!({
+                "endpoints": [{
+                    "id": "local",
+                    "name": "Local server",
+                    "base_url": "http://local:8080/v1",
+                    "api_key": "endpoint-secret"
+                }],
+                "llm": {"endpoint_id": "local", "model": "model-a"},
+                "transcribe": {"endpoint_id": "local", "model": "model-b"}
+            }),
+        ),
+    )
+    .await;
+    assert_eq!(resp.status(), StatusCode::OK);
+
+    let resp = send(
+        &h.app,
+        json_request("POST", "/api/endpoints/models", serde_json::json!({"endpoint_id": "local"})),
+    )
+    .await;
+    assert_eq!(resp.status(), StatusCode::OK);
+    assert_eq!(json_body(resp).await["models"], serde_json::json!(["model-a", "model-b"]));
+    assert_eq!(
+        h.model_lister.calls(),
+        vec![("http://local:8080/v1".to_string(), Some("endpoint-secret".to_string()))]
+    );
+
+    let resp = send(
+        &h.app,
+        json_request(
+            "POST",
+            "/api/endpoints/models",
+            serde_json::json!({
+                "endpoint_id": "local",
+                "base_url": "http://edited:9000/v1",
+                "api_key": "new-key"
+            }),
+        ),
+    )
+    .await;
+    assert_eq!(resp.status(), StatusCode::OK);
+    assert_eq!(
+        h.model_lister.calls()[1],
+        ("http://edited:9000/v1".to_string(), Some("new-key".to_string()))
+    );
+
+    let resp = send(
+        &h.app,
+        json_request("POST", "/api/endpoints/models", serde_json::json!({"target": "llm"})),
+    )
+    .await;
+    assert_eq!(resp.status(), StatusCode::OK);
+    assert_eq!(
+        h.model_lister.calls()[2],
+        ("http://local:8080/v1".to_string(), Some("endpoint-secret".to_string()))
+    );
+
+    let bad = send(
+        &h.app,
+        json_request("POST", "/api/endpoints/models", serde_json::json!({})),
+    )
+    .await;
+    assert_eq!(bad.status(), StatusCode::BAD_REQUEST);
+
+    *h.model_lister.fail.lock().unwrap() = true;
+    let failed = send(
+        &h.app,
+        json_request("POST", "/api/endpoints/models", serde_json::json!({"endpoint_id": "local"})),
+    )
+    .await;
+    assert_eq!(failed.status(), StatusCode::BAD_GATEWAY);
+    assert!(json_body(failed).await["error"]
+        .as_str()
+        .unwrap()
+        .contains("upstream model list failed"));
+}
+
+#[tokio::test]
+async fn ui_fallback_serves_static_assets_and_spa_routes() {
+    let dir = tempfile::tempdir().unwrap();
+    std::fs::write(dir.path().join("index.html"), "<html>bloopfeed app</html>").unwrap();
+    std::fs::create_dir_all(dir.path().join("_app")).unwrap();
+    std::fs::write(dir.path().join("_app/app.js"), "console.log('app')").unwrap();
+    let h = harness_with_web_dir(dir.path().to_path_buf()).await;
+
+    for path in ["/", "/settings", "/feeds/12", "/login"] {
+        let resp = send(
+            &h.app,
+            Request::builder().uri(path).body(Body::empty()).unwrap(),
+        )
+        .await;
+        assert_eq!(resp.status(), StatusCode::OK, "path {path}");
+        assert!(axum::body::to_bytes(resp.into_body(), usize::MAX)
+            .await
+            .unwrap()
+            .starts_with(b"<html>bloopfeed app"));
+    }
+
+    let resp = send(
+        &h.app,
+        Request::builder().uri("/_app/app.js").body(Body::empty()).unwrap(),
+    )
+    .await;
+    assert_eq!(resp.status(), StatusCode::OK);
+    assert_eq!(
+        axum::body::to_bytes(resp.into_body(), usize::MAX).await.unwrap(),
+        b"console.log('app')".as_slice()
+    );
+
+    let missing_asset = send(
+        &h.app,
+        Request::builder().uri("/_app/missing.js").body(Body::empty()).unwrap(),
+    )
+    .await;
+    assert_eq!(missing_asset.status(), StatusCode::NOT_FOUND);
+
+    let missing_api = send(
+        &h.app,
+        Request::builder().uri("/api/unknown").body(Body::empty()).unwrap(),
+    )
+    .await;
+    assert_eq!(missing_api.status(), StatusCode::NOT_FOUND);
 }

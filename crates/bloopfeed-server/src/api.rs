@@ -23,8 +23,10 @@ use bloopfeed_store::{
 use serde::Deserialize;
 use serde_json::{json, Value};
 use tower::ServiceExt;
-use tower_http::services::ServeFile;
+use tower_http::services::{ServeDir, ServeFile};
 
+use crate::catalog::PodcastCatalog;
+use crate::models::ModelLister;
 use crate::sync::{add_feed, refresh_feed, FeedFetcher, SyncError, DEFAULT_MAX_ATTEMPTS};
 use crate::Clock;
 
@@ -37,6 +39,9 @@ pub struct AppState {
     pub config: Arc<RwLock<Config>>,
     pub env: BTreeMap<String, String>,
     pub feed_fetcher: Arc<dyn FeedFetcher>,
+    pub catalog: Arc<dyn PodcastCatalog>,
+    pub model_lister: Arc<dyn ModelLister>,
+    pub web_dir: Option<std::path::PathBuf>,
     pub clock: Arc<dyn Clock>,
 }
 
@@ -59,8 +64,11 @@ pub fn build_router(state: AppState) -> Router {
         .route("/api/jobs", get(list_jobs))
         .route("/api/jobs/{id}/cancel", post(cancel_job_route))
         .route("/api/config", get(get_config).put(put_config))
+        .route("/api/podcasts/search", get(search_podcasts))
+        .route("/api/endpoints/models", post(endpoint_models))
         .route("/feeds/{uuid}/rss.xml", get(rss_route))
         .route("/audio/{file}", get(audio_route))
+        .fallback(serve_ui)
         .with_state(state)
 }
 
@@ -517,6 +525,144 @@ async fn logout(State(state): State<AppState>, headers: HeaderMap) -> Response {
         .into_response()
 }
 
+
+
+
+async fn serve_ui(State(state): State<AppState>, request: Request) -> Response {
+    let path = request.uri().path().to_string();
+    if path.starts_with("/api") || path.starts_with("/audio") {
+        return ApiError::not_found("not found").into_response();
+    }
+    let Some(dir) = state.web_dir.as_ref() else {
+        return ApiError::not_found("not found").into_response();
+    };
+    let has_extension = std::path::Path::new(&path).extension().is_some();
+    if has_extension {
+        let response = ServeDir::new(dir)
+            .oneshot(request)
+            .await
+            .unwrap_or_else(|never| match never {});
+        return response.map(Body::new);
+    }
+    let response = ServeDir::new(dir)
+        .fallback(ServeFile::new(dir.join("index.html")))
+        .oneshot(request)
+        .await
+        .unwrap_or_else(|never| match never {});
+    response.map(Body::new)
+}
+
+#[derive(Deserialize, Default)]
+struct EndpointModelsRequest {
+    #[serde(default)]
+    target: Option<String>,
+    #[serde(default)]
+    endpoint_id: Option<String>,
+    #[serde(default)]
+    base_url: Option<String>,
+    #[serde(default)]
+    api_key: Option<String>,
+}
+
+fn is_http_url(raw: &str) -> bool {
+    url::Url::parse(raw)
+        .map(|parsed| matches!(parsed.scheme(), "http" | "https") && parsed.host_str().is_some())
+        .unwrap_or(false)
+}
+
+async fn endpoint_models(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<EndpointModelsRequest>,
+) -> Result<Json<Value>, ApiError> {
+    authorize_api(&state, &headers).await?;
+    let config = state.config.read().unwrap().clone();
+    let mut base_url = body.base_url.unwrap_or_default().trim().to_string();
+    let mut api_key = body
+        .api_key
+        .map(|key| key.trim().to_string())
+        .filter(|key| !key.is_empty());
+    if let Some(id) = body
+        .endpoint_id
+        .as_deref()
+        .map(str::trim)
+        .filter(|id| !id.is_empty())
+    {
+        if let Some(endpoint) = config.endpoints.iter().find(|endpoint| endpoint.id == id) {
+            if base_url.is_empty() {
+                base_url = endpoint.base_url.clone();
+            }
+            if api_key.is_none() {
+                api_key = endpoint
+                    .api_key
+                    .clone()
+                    .filter(|key| !key.trim().is_empty());
+            }
+        }
+    }
+    if base_url.is_empty() {
+        match body.target.as_deref() {
+            Some("llm") => {
+                base_url = config.llm.base_url.clone();
+                if api_key.is_none() {
+                    api_key = config
+                        .llm
+                        .api_key
+                        .clone()
+                        .filter(|key| !key.trim().is_empty());
+                }
+            }
+            Some("transcribe") => {
+                base_url = config.transcribe.base_url.clone();
+                if api_key.is_none() {
+                    api_key = config
+                        .transcribe
+                        .api_key
+                        .clone()
+                        .filter(|key| !key.trim().is_empty());
+                }
+            }
+            Some(other) => {
+                return Err(ApiError::bad_request(format!("unknown target: {other}")));
+            }
+            None => {
+                return Err(ApiError::bad_request(
+                    "endpoint_id, base_url, or target is required",
+                ));
+            }
+        }
+    }
+    if !is_http_url(&base_url) {
+        return Err(ApiError::bad_request(
+            "base_url must be an http or https URL",
+        ));
+    }
+    let models = state
+        .model_lister
+        .list_models(&base_url, api_key.as_deref())
+        .await
+        .map_err(|message| ApiError::new(StatusCode::BAD_GATEWAY, message))?;
+    Ok(Json(json!({"models": models})))
+}
+
+async fn search_podcasts(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    RawQuery(query): RawQuery,
+) -> Result<Json<Value>, ApiError> {
+    authorize_api(&state, &headers).await?;
+    let query = query_param(query.as_deref(), "q")
+        .unwrap_or_default()
+        .trim()
+        .to_string();
+    let results = state
+        .catalog
+        .search(&query)
+        .await
+        .map_err(|message| ApiError::new(StatusCode::BAD_GATEWAY, message))?;
+    Ok(Json(json!({"query": query, "results": results})))
+}
+
 async fn list_feeds(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -784,6 +930,38 @@ fn merge_json(base: &mut Value, patch: Value) {
     }
 }
 
+
+fn preserve_endpoint_secrets(previous: &Value, merged: &mut Value) {
+    let Some(incoming) = merged.get_mut("endpoints").and_then(Value::as_array_mut) else {
+        return;
+    };
+    let previous_endpoints = previous.get("endpoints").and_then(Value::as_array);
+    for endpoint in incoming {
+        let Some(object) = endpoint.as_object_mut() else {
+            continue;
+        };
+        let Some(id) = object.get("id").and_then(Value::as_str) else {
+            continue;
+        };
+        let needs_key = matches!(object.get("api_key"), None | Some(Value::Null));
+        if !needs_key {
+            continue;
+        }
+        let Some(existing_key) = previous_endpoints
+            .and_then(|items| {
+                items
+                    .iter()
+                    .find(|item| item.get("id").and_then(Value::as_str) == Some(id))
+            })
+            .and_then(|item| item.get("api_key"))
+            .cloned()
+        else {
+            continue;
+        };
+        object.insert("api_key".to_string(), existing_key);
+    }
+}
+
 async fn put_config(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -794,12 +972,15 @@ async fn put_config(
         return Err(ApiError::bad_request("config patch must be an object"));
     }
     let existing_raw = state.store.get_setting("config").await?;
-    let mut merged: Value = existing_raw
+    let existing_value: Option<Value> = existing_raw
         .as_deref()
         .and_then(|raw| serde_json::from_str(raw).ok())
-        .filter(Value::is_object)
-        .unwrap_or_else(|| json!({}));
+        .filter(Value::is_object);
+    let mut merged: Value = existing_value.clone().unwrap_or_else(|| json!({}));
     merge_json(&mut merged, patch);
+    if let Some(previous) = existing_value.as_ref() {
+        preserve_endpoint_secrets(previous, &mut merged);
+    }
     let merged_str = serde_json::to_string(&merged)
         .map_err(|e| ApiError::bad_request(e.to_string()))?;
     let (config, locked) = Config::load(Some(&merged_str), &state.env)
@@ -921,11 +1102,11 @@ async fn audio_route(
     if let Some(path) = episode.processed_audio_path.as_deref() {
         if tokio::fs::metadata(path).await.is_ok() {
             let service = ServeFile::new(path);
-            let mut response = service
+            let response = service
                 .oneshot(request)
                 .await
-                .map_err(|e| ApiError::internal(e.to_string()))?
-                .map(Body::new);
+                .unwrap_or_else(|never| match never {});
+            let mut response = response.map(Body::new);
             response.headers_mut().insert(
                 header::CONTENT_TYPE,
                 header::HeaderValue::from_static("audio/mpeg"),

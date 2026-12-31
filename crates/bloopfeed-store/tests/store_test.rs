@@ -4,7 +4,7 @@ use bloopfeed_core::jobs::{JobStatus, RetryPolicy};
 use bloopfeed_core::time::TimeRange;
 use bloopfeed_core::transcript::{Transcript, TranscriptSegment};
 use bloopfeed_store::{
-    NewFeed, NewFeedToken, NewSession, Store,
+    CatalogPodcast, NewFeed, NewFeedToken, NewSession, Store,
 };
 use tempfile::TempDir;
 
@@ -470,4 +470,69 @@ async fn oidc_flow_is_single_use_and_expires() {
     db.store.create_oidc_flow(&expired).await.unwrap();
     assert!(db.store.take_oidc_flow("state-expired", ts(10)).await.unwrap().is_none());
     assert!(db.store.take_oidc_flow("state-expired", ts(5)).await.unwrap().is_none());
+}
+
+fn catalog_podcast(id: &str, title: &str, author: &str, category: &str) -> CatalogPodcast {
+    CatalogPodcast {
+        id: id.to_string(),
+        title: title.to_string(),
+        author: author.to_string(),
+        category: Some(category.to_string()),
+        episode_count: Some(10),
+        image_url: Some(format!("https://img/{id}.jpg")),
+        feed_url: format!("https://feeds/{id}"),
+    }
+}
+
+#[tokio::test]
+async fn catalog_cache_records_searches_and_text_searches_cached_podcasts() {
+    let db = db().await;
+    let shows = vec![
+        catalog_podcast("1", "Hard Fork", "The New York Times", "Technology"),
+        catalog_podcast("2", "The Daily", "The New York Times", "News"),
+        catalog_podcast("3", "Planet Money", "NPR", "Economics"),
+    ];
+    db.store
+        .record_catalog_search("hard fork", &shows, ts(100))
+        .await
+        .unwrap();
+    assert_eq!(
+        db.store.catalog_search_fetched_at("hard fork").await.unwrap(),
+        Some(ts(100))
+    );
+
+    let ordered = db
+        .store
+        .list_cached_catalog_search("hard fork", 10)
+        .await
+        .unwrap();
+    assert_eq!(ordered.iter().map(|p| p.id.as_str()).collect::<Vec<_>>(), vec!["1", "2", "3"]);
+
+    let title_match = db.store.search_cached_catalog("hard", 10).await.unwrap();
+    assert_eq!(title_match.iter().map(|p| p.id.as_str()).collect::<Vec<_>>(), vec!["1"]);
+
+    let author_match = db.store.search_cached_catalog("new york", 10).await.unwrap();
+    assert_eq!(author_match.len(), 2);
+    assert!(author_match.iter().all(|p| p.author == "The New York Times"));
+
+    let category_match = db.store.search_cached_catalog("econ", 10).await.unwrap();
+    assert_eq!(category_match.iter().map(|p| p.id.as_str()).collect::<Vec<_>>(), vec!["3"]);
+
+    assert!(db.store.search_cached_catalog("   ", 10).await.unwrap().is_empty());
+
+    // Re-recording replaces the stored order and refreshes the timestamp.
+    db.store
+        .record_catalog_search("hard fork", &shows[..1], ts(200))
+        .await
+        .unwrap();
+    let refreshed = db
+        .store
+        .list_cached_catalog_search("hard fork", 10)
+        .await
+        .unwrap();
+    assert_eq!(refreshed.iter().map(|p| p.id.as_str()).collect::<Vec<_>>(), vec!["1"]);
+    assert_eq!(
+        db.store.catalog_search_fetched_at("hard fork").await.unwrap(),
+        Some(ts(200))
+    );
 }

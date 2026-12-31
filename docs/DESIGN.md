@@ -74,10 +74,10 @@ product and replaces the Python stack with Rust, SQLite, and a SvelteKit SSR UI.
    keeps the current episodes and does not touch timestamps. Feed output has a
    strong ETag based on `last_changed_at`.
 
-9. **Server-rendered UI.**
-   SvelteKit renders the feed list and feed detail on the server. The page is
-   useful on first byte. Client JavaScript only runs for interactions such as
-   adding a feed, toggling episodes, and job updates.
+9. **One port for UI and API.**
+   SvelteKit builds a static single-page app. The Rust service serves the UI,
+   API, RSS output, and audio on one port. Client code loads data from the
+   same-origin API.
 
 10. **Native SSO.**
     bloopfeed speaks OpenID Connect directly. It discovers the provider, uses the
@@ -109,10 +109,10 @@ Rust service (internal port 8080)
         +--> episode audio storage (DATA_DIR/audio)
 ```
 
-In development, SvelteKit runs on 5173 and proxies to Rust on 8080. In
-production, the SvelteKit adapter-node server is the only public port. The
-proxy in `web/src/hooks.server.ts` streams API, feed, and audio requests to
-Rust. Server-side loads call the Rust internal URL directly.
+In development, SvelteKit runs on 5173 and proxies API, feed, and audio
+requests to Rust on 8080 through `web/src/hooks.server.ts`. In production, the
+Rust service serves the static UI build from `web/build` together with the API
+on one port.
 
 ## Crates
 
@@ -276,18 +276,21 @@ bloopfeed supports two native login methods:
 
 ## UI
 
-SvelteKit 2 with Svelte 5 and adapter-node.
+SvelteKit 2 with Svelte 5 and adapter-static. The Rust service hosts the built
+single-page app from `web/build`.
 
 Routes:
 
-- `/login`: login form, SSR shell.
+- `/login`: login form.
 - `/`: feed list and selected feed episode list. Two-pane layout above 1024px.
-  Server load fetches feeds and the selected feed's episodes with the request
-  cookie.
+  The load fetches feeds and the selected feed's episodes from the API.
 - `/feeds/[id]`: same detail view for deep links.
 - `/jobs`: active and recent jobs, auto-refreshed with a small client interval.
-- `/settings`: configuration form grouped by LLM, transcription, processing,
-  and server. Environment-locked fields are disabled and labeled.
+- `/settings`: configuration form grouped by named endpoints, ad detection,
+  transcription, and processing. LLM and transcription model pickers load
+  models from the selected endpoint. Environment-locked fields are disabled
+  and labeled. The discover modal searches the catalog through the API.
+  Server-level settings stay in the config patch and environment variables.
 
 The visual system follows the original Podly design direction, renamed for
 bloopfeed: quiet neutral surfaces, one signal accent, status chips with tints,

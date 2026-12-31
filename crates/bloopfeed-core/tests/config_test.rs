@@ -235,3 +235,74 @@ fn redacted_json_hides_sso_client_secret() {
     let empty = Config::default().redacted_json();
     assert_eq!(empty["auth"]["sso"]["client_secret_set"], false);
 }
+
+#[test]
+fn named_endpoints_resolve_llm_and_transcribe_urls_and_keys() {
+    let patch = r#"{
+        "endpoints": [
+            {"id": "local", "name": "Local", "base_url": "http://local:8080/v1", "api_key": "local-key"},
+            {"id": "cloud", "name": "Cloud", "base_url": "https://api.example.com/v1"}
+        ],
+        "llm": {"endpoint_id": "local", "model": "qwen4-35b-a3b"},
+        "transcribe": {"endpoint_id": "local", "model": "whisper-large-v3-turbo"}
+    }"#;
+    let (cfg, _) = Config::load(Some(patch), &BTreeMap::new()).unwrap();
+    assert_eq!(cfg.llm.endpoint_id.as_deref(), Some("local"));
+    assert_eq!(cfg.llm.base_url, "http://local:8080/v1");
+    assert_eq!(cfg.llm.api_key.as_deref(), Some("local-key"));
+    assert_eq!(cfg.llm.model, "qwen4-35b-a3b");
+    assert_eq!(cfg.transcribe.endpoint_id.as_deref(), Some("local"));
+    assert_eq!(cfg.transcribe.base_url, "http://local:8080/v1");
+    assert_eq!(cfg.transcribe.api_key.as_deref(), Some("local-key"));
+}
+
+#[test]
+fn env_overrides_selected_endpoint_url_and_key() {
+    let patch = r#"{
+        "endpoints": [{"id": "local", "name": "Local", "base_url": "http://local/v1", "api_key": "local-key"}],
+        "llm": {"endpoint_id": "local"}
+    }"#;
+    let (cfg, locked) = Config::load(
+        Some(patch),
+        &env(&[
+            ("BLOOPFEED_LLM_BASE_URL", "https://env.example.com/v1"),
+            ("BLOOPFEED_LLM_API_KEY", "env-key"),
+        ]),
+    )
+    .unwrap();
+    assert_eq!(cfg.llm.base_url, "https://env.example.com/v1");
+    assert_eq!(cfg.llm.api_key.as_deref(), Some("env-key"));
+    assert!(locked.contains(&"llm.base_url".to_string()));
+    assert!(locked.contains(&"llm.api_key".to_string()));
+}
+
+#[test]
+fn validation_reports_endpoint_errors() {
+    let patch = r#"{
+        "endpoints": [
+            {"id": "a", "name": "A", "base_url": "ftp://bad"},
+            {"id": "a", "name": "", "base_url": "http://ok/v1"}
+        ],
+        "llm": {"endpoint_id": "missing"},
+        "transcribe": {"endpoint_id": "also-missing"}
+    }"#;
+    let err = Config::load(Some(patch), &BTreeMap::new()).unwrap_err();
+    let text = err.to_string();
+    assert!(text.contains("endpoints[0].base_url"));
+    assert!(text.contains("endpoints[1].id"));
+    assert!(text.contains("endpoints[1].name"));
+    assert!(text.contains("llm.endpoint_id"));
+    assert!(text.contains("transcribe.endpoint_id"));
+}
+
+#[test]
+fn redacted_json_hides_endpoint_api_keys() {
+    let patch = r#"{
+        "endpoints": [{"id": "local", "name": "Local", "base_url": "http://local/v1", "api_key": "endpoint-secret"}]
+    }"#;
+    let (cfg, _) = Config::load(Some(patch), &BTreeMap::new()).unwrap();
+    let value = cfg.redacted_json();
+    assert!(!value.to_string().contains("endpoint-secret"));
+    assert_eq!(value["endpoints"][0]["api_key"], serde_json::Value::Null);
+    assert_eq!(value["endpoints"][0]["api_key_set"], true);
+}

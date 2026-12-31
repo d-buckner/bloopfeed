@@ -40,6 +40,7 @@ fn capture(headers: &HeaderMap, body: &Bytes) -> Captured {
 
 fn config(base_url: String) -> TranscribeConfig {
     TranscribeConfig {
+        endpoint_id: None,
         base_url,
         api_key: Some("test-key".to_string()),
         model: "whisper-test".to_string(),

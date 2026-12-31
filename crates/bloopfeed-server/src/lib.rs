@@ -1,4 +1,6 @@
 pub mod api;
+pub mod catalog;
+pub mod models;
 pub mod oidc;
 pub mod runtime;
 pub mod sync;

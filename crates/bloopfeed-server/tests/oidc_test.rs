@@ -10,6 +10,8 @@ use axum::routing::{get, post};
 use axum::Router;
 use chrono::{DateTime, Duration, TimeZone, Utc};
 use bloopfeed_core::config::Config;
+use bloopfeed_server::catalog::{CatalogPodcast, PodcastCatalog};
+use bloopfeed_server::models::ModelLister;
 use bloopfeed_server::{build_router, AppState, Clock, FeedFetcher, FetchedFeed};
 use bloopfeed_store::Store;
 use openidconnect::core::{
@@ -80,6 +82,28 @@ impl Clock for TestClock {
 }
 
 struct NoopFetcher;
+
+struct EmptyCatalog;
+
+struct NoopModelLister;
+
+#[async_trait]
+impl ModelLister for NoopModelLister {
+    async fn list_models(
+        &self,
+        _base_url: &str,
+        _api_key: Option<&str>,
+    ) -> Result<Vec<String>, String> {
+        Ok(Vec::new())
+    }
+}
+
+#[async_trait]
+impl PodcastCatalog for EmptyCatalog {
+    async fn search(&self, _query: &str) -> Result<Vec<CatalogPodcast>, String> {
+        Ok(Vec::new())
+    }
+}
 
 #[async_trait]
 impl FeedFetcher for NoopFetcher {
@@ -280,6 +304,9 @@ async fn harness_with(adjust: impl FnOnce(&mut Config)) -> (OidcHarness, MockPro
         config: Arc::new(RwLock::new(config)),
         env: BTreeMap::new(),
         feed_fetcher: Arc::new(NoopFetcher),
+        catalog: Arc::new(EmptyCatalog),
+        model_lister: Arc::new(NoopModelLister),
+        web_dir: None,
         clock: Arc::new(clock.clone()),
     };
     let app = build_router(state.clone());

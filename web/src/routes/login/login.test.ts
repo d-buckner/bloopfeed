@@ -1,7 +1,7 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { render } from 'svelte/server';
 import type { MeResponse } from '$lib/types';
-import { load } from './+page.server';
+import { load } from './+page';
 import LoginPage from './+page.svelte';
 
 function jsonResponse(body: unknown, status = 200): Response {
@@ -11,14 +11,16 @@ function jsonResponse(body: unknown, status = 200): Response {
   });
 }
 
-function loadEvent(url: string, cookie = 'bloopfeed_session=token') {
+function loadEvent(url: string, fetchFn: typeof fetch) {
   return {
     url: new URL(url),
-    request: new Request(url, { headers: { cookie } }),
+    fetch: fetchFn,
     params: {},
     route: { id: null },
     locals: {},
-    fetch
+    depends: () => {},
+    parent: async () => ({}),
+    untrack: <T>(fn: () => T) => fn()
   } as unknown as Parameters<typeof load>[0];
 }
 
@@ -47,36 +49,24 @@ const localMe: MeResponse = {
 };
 
 describe('login page load', () => {
-  beforeEach(() => {
-    process.env.BLOOPFEED_API_URL = 'http://api.test:8080';
-  });
-
-  afterEach(() => {
-    vi.unstubAllGlobals();
-    delete process.env.BLOOPFEED_API_URL;
-  });
-
   it('loads auth settings from /api/me and reads sso_error', async () => {
     const fetchMock = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) =>
       jsonResponse(ssoMe)
     );
-    vi.stubGlobal('fetch', fetchMock);
 
-    const result = (await load(loadEvent('http://localhost/login?sso_error=1'))) as {
+    const result = (await load(loadEvent('http://localhost/login?sso_error=1', fetchMock))) as {
       me: MeResponse;
       ssoError: boolean;
     };
 
     expect(result.me).toEqual(ssoMe);
     expect(result.ssoError).toBe(true);
-    const [target, init] = fetchMock.mock.calls[0]!;
-    expect(String(target)).toBe('http://api.test:8080/api/me');
-    expect(new Headers(init?.headers).get('cookie')).toBe('bloopfeed_session=token');
+    expect(String(fetchMock.mock.calls[0]![0])).toBe('/api/me');
   });
 
   it('reports no sso error without the query flag', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => jsonResponse(localMe)));
-    const result = (await load(loadEvent('http://localhost/login'))) as {
+    const fetchMock = vi.fn(async () => jsonResponse(localMe));
+    const result = (await load(loadEvent('http://localhost/login', fetchMock))) as {
       me: MeResponse;
       ssoError: boolean;
     };
@@ -88,7 +78,7 @@ describe('login page load', () => {
 describe('login page SSR', () => {
   it('renders the SSO button and hides the password form when local login is disabled', () => {
     const { body } = render(LoginPage, {
-      props: { data: { me: ssoMe, ssoError: true } }
+      props: { data: { username: null, workerOnline: false, activeJobs: 0, me: ssoMe, ssoError: true } }
     });
     expect(body).toContain('href="/api/auth/oidc/login"');
     expect(body).toContain('Sign in with SSO');
@@ -98,7 +88,7 @@ describe('login page SSR', () => {
 
   it('renders the password form and hides the SSO button when SSO is disabled', () => {
     const { body } = render(LoginPage, {
-      props: { data: { me: localMe, ssoError: false } }
+      props: { data: { username: null, workerOnline: false, activeJobs: 0, me: localMe, ssoError: false } }
     });
     expect(body).toContain('name="password"');
     expect(body).not.toContain('/api/auth/oidc/login');
