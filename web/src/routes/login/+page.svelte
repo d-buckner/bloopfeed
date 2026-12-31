@@ -51,7 +51,7 @@
       <p class="alert alert-error" role="alert">Single sign-on failed. Try again.</p>
     {/if}
     {#if data.me.sso.enabled}
-      <a class="btn btn-primary" href={data.me.sso.login_url}>{data.me.sso.button_label}</a>
+      <a class="btn btn-primary" href={data.me.sso.login_url} data-sveltekit-reload>{data.me.sso.button_label}</a>
     {/if}
     {#if data.me.local_login_enabled}
       <form method="post" action="/api/login" onsubmit={submit}>

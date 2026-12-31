@@ -772,6 +772,20 @@ async fn put_config(
     Ok(Json(state.service().set_config(patch).await?))
 }
 
+// enclosure_url is the episode's audio URL. A podcast player that reads the
+// feed with a feed token has no session cookie, so the audio URL carries the
+// same token; without it the player gets 401 on every episode.
+fn enclosure_url(base_url: &str, episode_uuid: &str, token: Option<&str>) -> String {
+    let base = base_url.trim_end_matches('/');
+    match token.filter(|value| !value.is_empty()) {
+        Some(token) => {
+            let encoded: String = url::form_urlencoded::byte_serialize(token.as_bytes()).collect();
+            format!("{base}/audio/{episode_uuid}.mp3?token={encoded}")
+        }
+        None => format!("{base}/audio/{episode_uuid}.mp3"),
+    }
+}
+
 async fn rss_route(
     State(state): State<AppState>,
     Path(uuid): Path<String>,
@@ -784,6 +798,7 @@ async fn rss_route(
         .await?
         .ok_or_else(|| ApiError::not_found("feed not found"))?;
     authorize_feed(&state, &headers, query.as_deref(), feed.id).await?;
+    let token = query_param(query.as_deref(), "token");
     let config = state.config.read().unwrap().clone();
     let episodes = state.store.list_episodes(feed.id).await?;
     let excludes = feed.title_exclude.clone().unwrap_or_default();
@@ -814,11 +829,7 @@ async fn rss_route(
                 .processed_duration_secs
                 .or(episode.duration_secs),
             image_url: episode.image_url.clone().or_else(|| feed.image_url.clone()),
-            enclosure_url: format!(
-                "{}/audio/{}.mp3",
-                config.base_url.trim_end_matches('/'),
-                episode.uuid
-            ),
+            enclosure_url: enclosure_url(&config.base_url, &episode.uuid, token.as_deref()),
             enclosure_length,
         });
     }
