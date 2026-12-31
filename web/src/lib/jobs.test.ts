@@ -12,7 +12,6 @@ const job: JobView = {
   progress: 68,
   stage_progress: 50,
   step: 'detect',
-  skipped_stages: [],
   error: null,
   created_at: '2026-04-10T10:00:00Z',
   updated_at: '2026-04-10T10:05:00Z'
@@ -54,12 +53,12 @@ describe('jobStages', () => {
     ]);
   });
 
-  it('marks skipped stages and fills them', () => {
-    const stages = jobStages({ ...job, skipped_stages: ['transcribe'], step: 'detect' });
+  it('treats a cached transcript as a completed step', () => {
+    const stages = jobStages({ ...job, step: 'detect' });
     expect(stages[1]).toEqual({
       key: 'transcribe',
       label: 'Make transcript',
-      state: 'skipped',
+      state: 'done',
       fill: 100
     });
   });
