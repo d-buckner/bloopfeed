@@ -1,56 +1,70 @@
 use std::collections::BTreeMap;
-use std::path::PathBuf;
 use std::sync::{Arc, RwLock};
 use std::time::Duration;
 
 use bloopfeed_core::auth::hash_password;
 use bloopfeed_core::config::Config;
 use bloopfeed_server::runtime::{RuntimeFeedFetcher, RuntimeIoFactory};
-use bloopfeed_server::sync::refresh_feed;
 use bloopfeed_server::catalog::{CachedCatalog, ItunesCatalog, CATALOG_CACHE_TTL_SECS};
 use bloopfeed_server::models::OpenAiModelLister;
-use bloopfeed_server::{build_router, AppState, Clock, SystemClock, Worker};
+use bloopfeed_server::{build_router, cli, mcp, service, AppState, Clock, SystemClock, Worker};
 use bloopfeed_store::Store;
 use tokio::net::TcpListener;
 use tracing::{error, info, warn};
 
 #[tokio::main]
 async fn main() {
-    tracing_subscriber::fmt()
-        .with_env_filter(
-            tracing_subscriber::EnvFilter::try_from_default_env()
-                .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("info")),
-        )
-        .init();
-
-    let mut args = std::env::args().skip(1);
-    let command = args.next().unwrap_or_else(|| "serve".to_string());
-    if let Err(err) = run(&command).await {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let command = args.first().map(String::as_str).unwrap_or("serve");
+    let filter = tracing_subscriber::EnvFilter::try_from_default_env()
+        .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("info"));
+    if command == "serve" {
+        tracing_subscriber::fmt().with_env_filter(filter).init();
+    } else {
+        // MCP stdio and CLI commands write protocol data or JSON to stdout;
+        // logs must not mix with it.
+        tracing_subscriber::fmt()
+            .with_env_filter(filter)
+            .with_writer(std::io::stderr)
+            .init();
+    }
+    if let Err(err) = dispatch(args).await {
         error!("fatal: {err}");
         std::process::exit(1);
     }
 }
 
-async fn run(command: &str) -> Result<(), Box<dyn std::error::Error>> {
-    let env: BTreeMap<String, String> = std::env::vars()
-        .filter(|(key, _)| key.starts_with("BLOOPFEED_"))
-        .collect();
-    let data_dir = PathBuf::from(
-        env.get("BLOOPFEED_DATA_DIR")
-            .cloned()
-            .unwrap_or_else(|| "./data".to_string()),
-    );
+async fn dispatch(args: Vec<String>) -> Result<(), Box<dyn std::error::Error>> {
+    let command = args.first().map(String::as_str).unwrap_or("serve");
+    let rest: &[String] = args.get(1..).unwrap_or(&[]);
+    match command {
+        "serve" => run_serve().await,
+        "migrate" => {
+            let data_dir = cli::resolve_data_dir(None);
+            tokio::fs::create_dir_all(&data_dir).await?;
+            let _store = Store::connect(&data_dir.join("bloopfeed.db")).await?;
+            info!("database migrations applied at {}", data_dir.display());
+            Ok(())
+        }
+        "mcp" => mcp::run(rest).await,
+        "help" => match rest.first() {
+            Some(name) => cli::print_method(name)
+                .map_err(|e| -> Box<dyn std::error::Error> { e.into() }),
+            None => {
+                cli::print_help();
+                Ok(())
+            }
+        },
+        name if service::find_method(name).is_some() => cli::run_method(name, rest).await,
+        other => Err(format!("unknown command: {other}").into()),
+    }
+}
+
+async fn run_serve() -> Result<(), Box<dyn std::error::Error>> {
+    let env = cli::env_vars();
+    let data_dir = cli::resolve_data_dir(None);
     tokio::fs::create_dir_all(&data_dir).await?;
     let store = Store::connect(&data_dir.join("bloopfeed.db")).await?;
-
-    match command {
-        "migrate" => {
-            info!("database migrations applied at {}", data_dir.display());
-            return Ok(());
-        }
-        "serve" => {}
-        other => return Err(format!("unknown command: {other}").into()),
-    }
 
     let stored_patch = store.get_setting("config").await?;
     let (config, locked) = Config::load(stored_patch.as_deref(), &env)?;
@@ -176,7 +190,7 @@ async fn refresh_all_feeds(state: &AppState) {
         }
     };
     for feed in feeds {
-        if let Err(err) = refresh_feed(state, feed.id).await {
+        if let Err(err) = state.service().refresh_feed(feed.id).await {
             warn!("feed {} refresh failed: {err}", feed.id);
         }
     }

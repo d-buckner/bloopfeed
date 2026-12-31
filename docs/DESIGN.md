@@ -164,17 +164,27 @@ Adapters with real I/O:
 
 ### `bloopfeed-server`
 
-- `api`: Axum routes for feeds, episodes, jobs, config, auth, OIDC, RSS, and
-  audio.
-- `sync`: feed add and refresh service, including conditional GET state and
-  job enqueue rules.
+- `service`: one service layer with all business operations: feeds, episodes,
+  jobs, feed tokens, and config. `method_registry` lists every method with a
+  name, description, JSON schema, and dispatcher.
+- `api`: Axum routes. Handlers authenticate, call the service layer, and map
+  results to status codes.
+- `cli`: registry-driven commands. `bloopfeed <method> --key value` dispatches
+  through the same registry, so a new service method becomes a CLI command
+  with no extra code.
+- `mcp`: an MCP stdio server. Tools are generated from the same registry.
+- `sync`: the `FeedFetcher` port and conditional GET types.
 - `worker`: claims jobs, runs the pipeline, writes results, handles retries.
 - `oidc`: OpenID Connect discovery, authorization URL, code exchange, ID token
   verification, and claim checks.
 - `runtime`: adapters that connect the worker to FFmpeg, HTTP, Whisper, and LLM
   clients in `bloopfeed-media`.
-- `main`: subcommands `serve` (API, worker, and scheduled feed refresh) and
-  `migrate`.
+- `main`: subcommands `serve` (API, worker, and scheduled feed refresh),
+  `migrate`, `mcp`, `help`, and one command per service method.
+
+The HTTP API, the CLI, and the MCP server are thin wrappers over the service
+layer. The CLI and the MCP server run against the local database and do not
+need the server process.
 
 ## Processing pipeline
 
