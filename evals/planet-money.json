@@ -1,0 +1,3490 @@
+{
+  "name": "planet-money",
+  "podcast_title": "Planet Money",
+  "title": "The Rest of the Story, 2026",
+  "duration_secs": 2219.938,
+  "expected_ad_ranges": [
+    {
+      "start": 0.1,
+      "end": 11.6
+    },
+    {
+      "start": 326.5,
+      "end": 390.1
+    },
+    {
+      "start": 1058.6,
+      "end": 1118.1
+    },
+    {
+      "start": 2179.2,
+      "end": 2219.4
+    }
+  ],
+  "notes": "Opening Midi Health spot is an ad; the following NPR pledge drive is self-promotion and excluded. Mid breaks are Shopify+Babson. Outro is Emma.",
+  "transcript": {
+    "language": "english",
+    "segments": [
+      {
+        "start": 0.14,
+        "end": 11.64,
+        "text": " This message comes from Midi Health. Prioritize your health this holiday season with virtual women's health care from Midi. Book your visit at joinmidi.com. Insurance coverage varies. Check with your plan for coverage."
+      },
+      {
+        "start": 12.72,
+        "end": 26.94,
+        "text": " Hey, it's Kenny Malone. Real quick before we get to the show, there's still time to make a year-end gift to support Planet Money and the NPR network. It matters more than ever because 2026 was our first full year without federal funding."
+      },
+      {
+        "start": 26.94,
+        "end": 34.4,
+        "text": " So if Planet Money's made you smarter, surprised you with a story, or even just given you something fun to bring up at dinner, help us keep going."
+      },
+      {
+        "start": 34.82,
+        "end": 38.78,
+        "text": " Head to donate.npr.org. And thank you."
+      },
+      {
+        "start": 43.78,
+        "end": 46.160000000000004,
+        "text": " This is Planet Money from NPR."
+      },
+      {
+        "start": 48.84,
+        "end": 60.18,
+        "text": " So Rob, all I know is that you did something shocking, possibly a crime, a crime against the integrity of Planet Money."
+      },
+      {
+        "start": 60.6,
+        "end": 61.660000000000004,
+        "text": " Is that true?"
+      },
+      {
+        "start": 62.72,
+        "end": 64.34,
+        "text": " Yes. Yes, that's true."
+      },
+      {
+        "start": 65.38,
+        "end": 69.88,
+        "text": " Wow. Okay, so let's start from the beginning. Let's go back to 2010."
+      },
+      {
+        "start": 70.4,
+        "end": 76.76,
+        "text": " We are coming out of the great financial crisis. Tell me just like a little bit like what was Rob Myers like in 2010?"
+      },
+      {
+        "start": 78.0,
+        "end": 85.66,
+        "text": " What was Rob Myers like? The job I had at the time was somewhat of a tech support job that didn't take a whole lot of brain cells."
+      },
+      {
+        "start": 86.0,
+        "end": 89.46000000000001,
+        "text": " And listening to podcasts was a way to help get through the day."
+      },
+      {
+        "start": 90.3,
+        "end": 93.96000000000001,
+        "text": " So basically, Rob, you were saying that idle hands are the devil's workshop."
+      },
+      {
+        "start": 94.38,
+        "end": 97.7,
+        "text": " Sure. Yeah, well, I mean, sure."
+      },
+      {
+        "start": 98.14,
+        "end": 100.48,
+        "text": " Okay, so you were listening to a lot of podcasts."
+      },
+      {
+        "start": 100.64,
+        "end": 107.60000000000001,
+        "text": " And at the time, 2010, Planet Money is running a series about buying a toxic asset."
+      },
+      {
+        "start": 108.4,
+        "end": 110.86,
+        "text": " Here is reporter Hana Jaffe-Walt from 2010."
+      },
+      {
+        "start": 110.86,
+        "end": 119.72,
+        "text": " We here at Planet Money have pooled our cash, totaling $1,000, and gone in on a dubious investment opportunity."
+      },
+      {
+        "start": 120.3,
+        "end": 122.74000000000001,
+        "text": " We wanted to buy our own toxic asset."
+      },
+      {
+        "start": 123.04,
+        "end": 126.06,
+        "text": " But there was no name for the toxic asset."
+      },
+      {
+        "start": 126.66,
+        "end": 134.88,
+        "text": " Now, sometimes the brokers in the story who traded these labeled their toxic assets by song, like The Gambler or Danger Zone."
+      },
+      {
+        "start": 134.88,
+        "end": 140.94,
+        "text": " You know, we turned to listeners, our reliable, trustworthy, wonderful listeners for help."
+      },
+      {
+        "start": 141.34,
+        "end": 142.20000000000002,
+        "text": " We need a name."
+      },
+      {
+        "start": 142.42000000000002,
+        "end": 147.66,
+        "text": " Hana has been calling our toxic asset Dizzy, like DZ, for the whole Danger Zone thing."
+      },
+      {
+        "start": 147.98,
+        "end": 149.32,
+        "text": " Dave, you know, I wanted to call her Toxie."
+      },
+      {
+        "start": 149.6,
+        "end": 150.54,
+        "text": " Totally suits her personality."
+      },
+      {
+        "start": 150.74,
+        "end": 152.22,
+        "text": " So please send us your suggestions."
+      },
+      {
+        "start": 152.6,
+        "end": 154.3,
+        "text": " We're going to put them to a vote and pick the winner."
+      },
+      {
+        "start": 154.78,
+        "end": 160.22,
+        "text": " There was Dizzy, Toxie, Kenny, after Kenny Loggins, Maverick from Top Gun, Old Yeller."
+      },
+      {
+        "start": 161.1,
+        "end": 164.18,
+        "text": " Rob, do you remember that call out, the call out for a name?"
+      },
+      {
+        "start": 164.52,
+        "end": 166.22,
+        "text": " Absolutely, yes."
+      },
+      {
+        "start": 166.56,
+        "end": 171.78,
+        "text": " I remember going to the website and thinking, man, one of these is a good name and the others are not."
+      },
+      {
+        "start": 172.20000000000002,
+        "end": 173.64000000000001,
+        "text": " Toxie, it's got to be Toxie."
+      },
+      {
+        "start": 174.20000000000002,
+        "end": 178.22,
+        "text": " And so it was losing by not a little."
+      },
+      {
+        "start": 179.16,
+        "end": 182.70000000000002,
+        "text": " And so I voted, you know, for Toxie."
+      },
+      {
+        "start": 183.20000000000002,
+        "end": 190.14000000000001,
+        "text": " And I just played around with the site for a few minutes and realized with a few keystrokes, I can vote multiple times."
+      },
+      {
+        "start": 190.8,
+        "end": 192.18,
+        "text": " Rob, no."
+      },
+      {
+        "start": 192.8,
+        "end": 195.5,
+        "text": " How many times did you vote for Toxie?"
+      },
+      {
+        "start": 195.8,
+        "end": 197.58,
+        "text": " I think it was around 500."
+      },
+      {
+        "start": 197.92000000000002,
+        "end": 199.64000000000001,
+        "text": " And how long did that take you?"
+      },
+      {
+        "start": 199.64000000000001,
+        "end": 208.08,
+        "text": " It would just be between tickets, between calls, between whatever, a few minutes here, a few minutes there, and the votes add up pretty quickly."
+      },
+      {
+        "start": 208.44,
+        "end": 214.70000000000002,
+        "text": " What I remember is thinking if I can put it on top, people tend to vote for things that are on top."
+      },
+      {
+        "start": 214.70000000000002,
+        "end": 219.82,
+        "text": " And so all I need to do is kind of tip it in that direction and people will continue to vote."
+      },
+      {
+        "start": 219.96,
+        "end": 224.4,
+        "text": " I don't have to babysit this and just, you know, probably didn't come back to it until it won."
+      },
+      {
+        "start": 224.56,
+        "end": 227.14000000000001,
+        "text": " And then hearing it won on the next episode."
+      },
+      {
+        "start": 227.48000000000002,
+        "end": 227.98000000000002,
+        "text": " Toxie."
+      },
+      {
+        "start": 228.14000000000001,
+        "end": 231.84,
+        "text": " So our brand new toxic asset pet is named Toxie."
+      },
+      {
+        "start": 231.84,
+        "end": 233.20000000000002,
+        "text": " Thinking, oh, I did that."
+      },
+      {
+        "start": 234.12,
+        "end": 235.72,
+        "text": " You did do that."
+      },
+      {
+        "start": 236.4,
+        "end": 238.8,
+        "text": " And 16 years later, you came clean."
+      },
+      {
+        "start": 239.18,
+        "end": 239.6,
+        "text": " I did."
+      },
+      {
+        "start": 239.98000000000002,
+        "end": 242.04,
+        "text": " I hope everyone can forgive me."
+      },
+      {
+        "start": 242.28,
+        "end": 244.38,
+        "text": " You changed the course of Planet Money history."
+      },
+      {
+        "start": 246.88,
+        "end": 247.88,
+        "text": " Significantly, yes."
+      },
+      {
+        "start": 248.12,
+        "end": 249.74,
+        "text": " I influenced all of these stories."
+      },
+      {
+        "start": 249.86,
+        "end": 253.82,
+        "text": " Instead of hearing about Dizzy, the toxic asset, everyone heard about Toxie."
+      },
+      {
+        "start": 253.96,
+        "end": 258.5,
+        "text": " I pushed the needle in one direction and had this influence, and I feel bad."
+      },
+      {
+        "start": 259.44,
+        "end": 262.06,
+        "text": " Rob, would it make you feel better if I said, we forgive you?"
+      },
+      {
+        "start": 264.48,
+        "end": 265.22,
+        "text": " A little bit."
+      },
+      {
+        "start": 265.22,
+        "end": 268.84000000000003,
+        "text": " To prove that we have forgiven you, I would love it if you could introduce the show."
+      },
+      {
+        "start": 269.06,
+        "end": 270.02,
+        "text": " I would love to do that."
+      },
+      {
+        "start": 271.36,
+        "end": 272.98,
+        "text": " Hello, and welcome to Planet Money."
+      },
+      {
+        "start": 273.56,
+        "end": 278.64,
+        "text": " That was listener and vote saboteur Rob Myers, and I'm Amanda Aronchik."
+      },
+      {
+        "start": 278.90000000000003,
+        "end": 283.42,
+        "text": " It's the new year, and some people ask, should old acquaintance be forgot?"
+      },
+      {
+        "start": 283.96,
+        "end": 285.2,
+        "text": " And we say, no."
+      },
+      {
+        "start": 285.64,
+        "end": 289.34000000000003,
+        "text": " Let us call up those old acquaintances and remember them."
+      },
+      {
+        "start": 289.5,
+        "end": 294.22,
+        "text": " In a show we named in honor of the radio great Paul Harvey called..."
+      },
+      {
+        "start": 294.22,
+        "end": 295.7,
+        "text": " The Rest of the Story."
+      },
+      {
+        "start": 296.14,
+        "end": 302.48,
+        "text": " Today on the show, The Rest of the Story, we revisit our old stories and tell you what happened."
+      },
+      {
+        "start": 302.48,
+        "end": 310.1,
+        "text": " We've got updates on true crime in academia, a critical material shortage, our games, Black Friday moment,"
+      },
+      {
+        "start": 310.58,
+        "end": 315.74,
+        "text": " and what one Supreme Court justice called the most dangerous six-pack in history."
+      },
+      {
+        "start": 326.52,
+        "end": 330.06,
+        "text": " Stay tuned for the following announcements and messages from our sponsors."
+      },
+      {
+        "start": 330.6,
+        "end": 333.2,
+        "text": " This message comes from NPR sponsor, Shopify."
+      },
+      {
+        "start": 333.58,
+        "end": 334.8,
+        "text": " No idea where to sell?"
+      },
+      {
+        "start": 335.02,
+        "end": 337.44,
+        "text": " Shopify puts you in control of every sales channel."
+      },
+      {
+        "start": 337.72,
+        "end": 341.1,
+        "text": " It is the commerce platform revolutionizing millions of businesses worldwide."
+      },
+      {
+        "start": 341.46,
+        "end": 344.28000000000003,
+        "text": " Whether you're a garage entrepreneur or IPO ready,"
+      },
+      {
+        "start": 344.62,
+        "end": 348.90000000000003,
+        "text": " Shopify is the only tool you need to start, run, and grow your business without the struggle."
+      },
+      {
+        "start": 349.2,
+        "end": 352.84000000000003,
+        "text": " Once you've reached your audience, Shopify has the internet's best converting checkout"
+      },
+      {
+        "start": 352.84000000000003,
+        "end": 355.02,
+        "text": " to help you turn them from browsers to buyers."
+      },
+      {
+        "start": 355.26,
+        "end": 359.3,
+        "text": " Go to Shopify.com slash NPR to take your business to the next level today."
+      },
+      {
+        "start": 359.84000000000003,
+        "end": 361.92,
+        "text": " This message comes from Babson College."
+      },
+      {
+        "start": 362.76,
+        "end": 364.38,
+        "text": " Entrepreneurial leaders stand out."
+      },
+      {
+        "start": 364.72,
+        "end": 369.52,
+        "text": " They think creatively, adapt to change, face challenges with confidence, and make an impact."
+      },
+      {
+        "start": 369.90000000000003,
+        "end": 374.62,
+        "text": " At Babson College, you can gain the skill set and mindset of an entrepreneurial leader"
+      },
+      {
+        "start": 374.62,
+        "end": 376.40000000000003,
+        "text": " through the one or two-year MBA."
+      },
+      {
+        "start": 376.66,
+        "end": 382.54,
+        "text": " Ranked the number one MBA in entrepreneurship for over 30 consecutive years by U.S. News & World Report,"
+      },
+      {
+        "start": 382.86,
+        "end": 386.04,
+        "text": " and the number two best college in the United States by The Wall Street Journal."
+      },
+      {
+        "start": 386.52,
+        "end": 390.06,
+        "text": " Learn more at babson.edu slash full-time MBA."
+      },
+      {
+        "start": 391.12,
+        "end": 395.64,
+        "text": " So we here at Planet Money, we love a little bit of drama."
+      },
+      {
+        "start": 395.88,
+        "end": 396.96000000000004,
+        "text": " Who doesn't love a little drama?"
+      },
+      {
+        "start": 397.1,
+        "end": 402.92,
+        "text": " We also, of course, we love economics, and we love to sleuth into the data."
+      },
+      {
+        "start": 402.92,
+        "end": 408.56,
+        "text": " And there is no single story that is better at tying those three things together"
+      },
+      {
+        "start": 408.56,
+        "end": 411.82,
+        "text": " than a story that Nick Fountain did back in 2023."
+      },
+      {
+        "start": 412.48,
+        "end": 414.06,
+        "text": " Nick, welcome to the studio."
+      },
+      {
+        "start": 415.02,
+        "end": 416.46000000000004,
+        "text": " Hey, it's Amanda!"
+      },
+      {
+        "start": 417.46000000000004,
+        "end": 419.2,
+        "text": " Welcome to the rest of the story."
+      },
+      {
+        "start": 419.84000000000003,
+        "end": 420.54,
+        "text": " Great to see you, Nick."
+      },
+      {
+        "start": 420.54,
+        "end": 421.08,
+        "text": " I love it."
+      },
+      {
+        "start": 421.68,
+        "end": 422.44,
+        "text": " So, okay."
+      },
+      {
+        "start": 422.56,
+        "end": 425.84000000000003,
+        "text": " The story that you were giving us an update about, this was done in 2023."
+      },
+      {
+        "start": 426.46000000000004,
+        "end": 430.0,
+        "text": " This episode was about the field of behavioral economics"
+      },
+      {
+        "start": 430.0,
+        "end": 434.88,
+        "text": " and how it's been going through a credibility crisis for many years."
+      },
+      {
+        "start": 435.26,
+        "end": 442.18,
+        "text": " You focused on two superstar behavioral economists, Dan Ariely and Francesca Gino,"
+      },
+      {
+        "start": 442.18,
+        "end": 446.62,
+        "text": " who you, as well as other journalists and data sleuths,"
+      },
+      {
+        "start": 446.62,
+        "end": 451.24,
+        "text": " basically outed as having used fabricated data in their research."
+      },
+      {
+        "start": 451.24,
+        "end": 452.08,
+        "text": " Yes."
+      },
+      {
+        "start": 452.08,
+        "end": 457.24,
+        "text": " And it was dripping with irony because they were researching honesty."
+      },
+      {
+        "start": 457.76,
+        "end": 460.90000000000003,
+        "text": " You might remember that we focused on this research they published that said,"
+      },
+      {
+        "start": 461.02,
+        "end": 466.06,
+        "text": " if you get people to pledge their honesty by signing on the top of a form before they filled"
+      },
+      {
+        "start": 466.06,
+        "end": 470.04,
+        "text": " it out, rather than on the bottom of a form, they would be more honest."
+      },
+      {
+        "start": 470.22,
+        "end": 474.98,
+        "text": " And like that, for an example of that, that's like a tax form or something where you need to be honest"
+      },
+      {
+        "start": 474.98,
+        "end": 476.06,
+        "text": " in the thing that you're writing."
+      },
+      {
+        "start": 476.38,
+        "end": 476.74,
+        "text": " Exactly."
+      },
+      {
+        "start": 477.04,
+        "end": 481.64,
+        "text": " But two studies supposedly proving this, done by Ariely and Gino,"
+      },
+      {
+        "start": 482.08,
+        "end": 483.90000000000003,
+        "text": " separately had fraudulent data."
+      },
+      {
+        "start": 483.98,
+        "end": 484.40000000000003,
+        "text": " It was bad."
+      },
+      {
+        "start": 484.68,
+        "end": 488.28000000000003,
+        "text": " And if I remember correctly, you also had like a little scoop at the time."
+      },
+      {
+        "start": 488.34000000000003,
+        "end": 489.38,
+        "text": " Can you tell us a little bit about that?"
+      },
+      {
+        "start": 490.42,
+        "end": 490.82,
+        "text": " Yeah."
+      },
+      {
+        "start": 490.86,
+        "end": 494.6,
+        "text": " So Dan Ariely had one of those studies about how to make people more honest."
+      },
+      {
+        "start": 494.6,
+        "end": 497.7,
+        "text": " And it involved data from a car insurance company."
+      },
+      {
+        "start": 498.56,
+        "end": 502.24,
+        "text": " And we, and by we, I mean Jeff Guo, Keith Romer, Emma Peasley, and I,"
+      },
+      {
+        "start": 502.56,
+        "end": 506.24,
+        "text": " we convinced this insurance company to give us a statement that said, basically,"
+      },
+      {
+        "start": 506.68,
+        "end": 512.74,
+        "text": " that data that Dan Ariely claimed to have gotten from them was very different from the data they gave him."
+      },
+      {
+        "start": 513.26,
+        "end": 514.84,
+        "text": " In other words, it had been altered."
+      },
+      {
+        "start": 515.36,
+        "end": 515.46,
+        "text": " Right."
+      },
+      {
+        "start": 515.6,
+        "end": 520.14,
+        "text": " And where we left things off, Francesca Gino had been placed on leave by Harvard."
+      },
+      {
+        "start": 520.6800000000001,
+        "end": 522.6,
+        "text": " Dan Ariely, he was still riding high."
+      },
+      {
+        "start": 522.6,
+        "end": 526.8,
+        "text": " NBC was actually going to make a TV show based on him."
+      },
+      {
+        "start": 526.94,
+        "end": 527.5,
+        "text": " That's right."
+      },
+      {
+        "start": 527.62,
+        "end": 528.4,
+        "text": " I remember that."
+      },
+      {
+        "start": 528.46,
+        "end": 529.58,
+        "text": " That was a few years ago."
+      },
+      {
+        "start": 530.3,
+        "end": 531.38,
+        "text": " What has happened since?"
+      },
+      {
+        "start": 532.1800000000001,
+        "end": 533.26,
+        "text": " So much has happened since."
+      },
+      {
+        "start": 533.5600000000001,
+        "end": 535.4,
+        "text": " We're going to start with Francesca Gino."
+      },
+      {
+        "start": 535.72,
+        "end": 540.26,
+        "text": " She was fired from her job at Harvard Business School, stripped of tenure."
+      },
+      {
+        "start": 540.64,
+        "end": 545.6800000000001,
+        "text": " She sued the school and the data sleuths that we profiled in the piece for defamation."
+      },
+      {
+        "start": 546.04,
+        "end": 551.0600000000001,
+        "text": " And Harvard alone for a bunch of different things, including breach of contract."
+      },
+      {
+        "start": 551.2,
+        "end": 557.96,
+        "text": " But last month, she pretty much completely lost the case in what's called summary judgment, meaning the judge was like, this is so clear."
+      },
+      {
+        "start": 558.26,
+        "end": 559.84,
+        "text": " It does not need to go to jury trial."
+      },
+      {
+        "start": 560.38,
+        "end": 563.1,
+        "text": " I asked Gino if she wanted to comment on any of this."
+      },
+      {
+        "start": 563.1,
+        "end": 570.08,
+        "text": " And she told us that she is still fighting this in court and that the judge, quote, never decided whether I committed research misconduct."
+      },
+      {
+        "start": 570.42,
+        "end": 572.58,
+        "text": " That sounds super messy."
+      },
+      {
+        "start": 572.6800000000001,
+        "end": 574.88,
+        "text": " But the point is she lost her job over this."
+      },
+      {
+        "start": 575.22,
+        "end": 578.76,
+        "text": " So what about the other researcher you talked about, Dan Ariely?"
+      },
+      {
+        "start": 579.16,
+        "end": 587.46,
+        "text": " Well, most importantly for connoisseurs of pop culture, that NBC crime series based on him, it ran for two seasons."
+      },
+      {
+        "start": 587.54,
+        "end": 588.0,
+        "text": " No."
+      },
+      {
+        "start": 588.66,
+        "end": 589.58,
+        "text": " You're the science guy."
+      },
+      {
+        "start": 590.12,
+        "end": 590.7,
+        "text": " That's Bill Nye."
+      },
+      {
+        "start": 590.76,
+        "end": 592.44,
+        "text": " I'm actually the behavioral science guy."
+      },
+      {
+        "start": 593.28,
+        "end": 593.64,
+        "text": " Oh!"
+      },
+      {
+        "start": 595.12,
+        "end": 599.26,
+        "text": " I did not know that television had a celebrity behavioral scientist."
+      },
+      {
+        "start": 599.82,
+        "end": 601.02,
+        "text": " It did for two seasons."
+      },
+      {
+        "start": 601.04,
+        "end": 601.6800000000001,
+        "text": " Prime time, two seasons."
+      },
+      {
+        "start": 601.6800000000001,
+        "end": 602.98,
+        "text": " I have not watched this, to be clear."
+      },
+      {
+        "start": 603.26,
+        "end": 606.24,
+        "text": " They couldn't nudge people into watching the show more?"
+      },
+      {
+        "start": 608.24,
+        "end": 609.08,
+        "text": " Uh-uh."
+      },
+      {
+        "start": 609.2,
+        "end": 609.76,
+        "text": " Deep cut."
+      },
+      {
+        "start": 609.96,
+        "end": 610.36,
+        "text": " Deep cut."
+      },
+      {
+        "start": 610.36,
+        "end": 611.58,
+        "text": " Yeah, yeah, yeah, yeah, yeah."
+      },
+      {
+        "start": 612.9,
+        "end": 618.36,
+        "text": " Ariely technically still has his job at Duke, but he has not taught a course there for a while."
+      },
+      {
+        "start": 619.0600000000001,
+        "end": 623.46,
+        "text": " And the university shut down his rather large research institute."
+      },
+      {
+        "start": 623.86,
+        "end": 632.74,
+        "text": " And it is unclear if shutting that down has to do more with the allegations of research misconduct or to do with this."
+      },
+      {
+        "start": 633.48,
+        "end": 636.1800000000001,
+        "text": " Ariely is all over the Epstein files."
+      },
+      {
+        "start": 636.32,
+        "end": 636.6800000000001,
+        "text": " No."
+      },
+      {
+        "start": 636.6800000000001,
+        "end": 641.2,
+        "text": " According to the emails, it looks like he met Epstein like seven times."
+      },
+      {
+        "start": 641.32,
+        "end": 641.7,
+        "text": " Oh, no."
+      },
+      {
+        "start": 641.7,
+        "end": 643.16,
+        "text": " Though Ariely claims it was less."
+      },
+      {
+        "start": 643.94,
+        "end": 652.2,
+        "text": " Also in the emails, he's seen asking for contact info for, quote, the redhead that presumably Epstein introduced him to."
+      },
+      {
+        "start": 652.28,
+        "end": 652.6800000000001,
+        "text": " Oh, no."
+      },
+      {
+        "start": 653.0600000000001,
+        "end": 653.54,
+        "text": " Okay."
+      },
+      {
+        "start": 653.78,
+        "end": 654.16,
+        "text": " Wow."
+      },
+      {
+        "start": 655.62,
+        "end": 656.1,
+        "text": " Okay."
+      },
+      {
+        "start": 656.54,
+        "end": 661.66,
+        "text": " We should say we reached out to Ariely asking if there's any context he wanted to add to these emails."
+      },
+      {
+        "start": 662.22,
+        "end": 663.36,
+        "text": " He did not respond."
+      },
+      {
+        "start": 663.86,
+        "end": 664.12,
+        "text": " Okay."
+      },
+      {
+        "start": 664.44,
+        "end": 666.98,
+        "text": " So, Nick, what do you make of all this?"
+      },
+      {
+        "start": 667.4,
+        "end": 676.4,
+        "text": " I think I have walked away from this very skeptical of academic research, which is kind of sad."
+      },
+      {
+        "start": 676.4,
+        "end": 678.88,
+        "text": " Like, I used to sort of believe it on face value."
+      },
+      {
+        "start": 679.52,
+        "end": 684.62,
+        "text": " But now I'm very skeptical, especially things that have sort of like a gee whiz element to them."
+      },
+      {
+        "start": 684.62,
+        "end": 684.62,
+        "text": " Right."
+      },
+      {
+        "start": 684.7,
+        "end": 685.78,
+        "text": " Like, you won't believe."
+      },
+      {
+        "start": 685.88,
+        "end": 686.64,
+        "text": " It's so surprising."
+      },
+      {
+        "start": 686.86,
+        "end": 686.96,
+        "text": " Yes."
+      },
+      {
+        "start": 686.96,
+        "end": 688.58,
+        "text": " You think one thing, but it's actually the opposite."
+      },
+      {
+        "start": 688.82,
+        "end": 689.02,
+        "text": " Yes."
+      },
+      {
+        "start": 689.24,
+        "end": 695.54,
+        "text": " I will say, like, I definitely have interviewed behavioral economists over the last couple of years who are like, this is a legitimate field."
+      },
+      {
+        "start": 695.54,
+        "end": 703.1,
+        "text": " Like, just because there are these hucksters, there are obviously legit researchers and legit papers and, you know, real findings."
+      },
+      {
+        "start": 703.7,
+        "end": 704.02,
+        "text": " No doubt."
+      },
+      {
+        "start": 704.28,
+        "end": 705.42,
+        "text": " That is true."
+      },
+      {
+        "start": 705.5600000000001,
+        "end": 724.16,
+        "text": " But also we have to be skeptical because we know that there's probably more papers that these two individuals worked on that are likely tainted and that there's a bunch that other researchers, not just in this field, but in many, many other fields that have used fabricated data."
+      },
+      {
+        "start": 724.58,
+        "end": 727.24,
+        "text": " And so I will be watching to see what happens."
+      },
+      {
+        "start": 728.44,
+        "end": 728.8000000000001,
+        "text": " Okay."
+      },
+      {
+        "start": 729.5600000000001,
+        "end": 731.12,
+        "text": " Nick, thank you so much."
+      },
+      {
+        "start": 731.38,
+        "end": 732.86,
+        "text": " We really appreciate this update."
+      },
+      {
+        "start": 733.26,
+        "end": 733.8000000000001,
+        "text": " You bet, Amanda."
+      },
+      {
+        "start": 735.5600000000001,
+        "end": 741.66,
+        "text": " Welcome to the rest of the story, Jeff Gwo."
+      },
+      {
+        "start": 741.76,
+        "end": 742.02,
+        "text": " Hello."
+      },
+      {
+        "start": 742.14,
+        "end": 742.5600000000001,
+        "text": " How are you?"
+      },
+      {
+        "start": 742.96,
+        "end": 745.6,
+        "text": " Welcome to us all to the future of the story."
+      },
+      {
+        "start": 745.8000000000001,
+        "end": 746.6,
+        "text": " The rest of the story."
+      },
+      {
+        "start": 746.6,
+        "end": 747.5,
+        "text": " How does this work again?"
+      },
+      {
+        "start": 747.66,
+        "end": 748.0600000000001,
+        "text": " Oh, boy."
+      },
+      {
+        "start": 748.12,
+        "end": 748.28,
+        "text": " Yeah."
+      },
+      {
+        "start": 748.3000000000001,
+        "end": 748.6800000000001,
+        "text": " No, no, no."
+      },
+      {
+        "start": 748.6800000000001,
+        "end": 749.04,
+        "text": " I've been here for too many years."
+      },
+      {
+        "start": 752.3000000000001,
+        "end": 753.94,
+        "text": " You have been very, very busy."
+      },
+      {
+        "start": 754.02,
+        "end": 759.1,
+        "text": " And one of the things that you have been busy doing is updating a legal drama story."
+      },
+      {
+        "start": 759.62,
+        "end": 759.92,
+        "text": " Yes."
+      },
+      {
+        "start": 759.94,
+        "end": 762.16,
+        "text": " And you know how much I love a legal drama."
+      },
+      {
+        "start": 762.58,
+        "end": 763.0,
+        "text": " I do."
+      },
+      {
+        "start": 763.38,
+        "end": 766.76,
+        "text": " So this one is about this guy named Ken Jopi."
+      },
+      {
+        "start": 767.0,
+        "end": 769.84,
+        "text": " He's this grizzled dude in his 80s."
+      },
+      {
+        "start": 769.94,
+        "end": 771.6,
+        "text": " He used to be a bush pilot in Alaska."
+      },
+      {
+        "start": 772.12,
+        "end": 778.0600000000001,
+        "text": " And if you know anything about rural Alaska, pretty much everything has to be flown in on these tiny propeller planes."
+      },
+      {
+        "start": 778.0600000000001,
+        "end": 785.46,
+        "text": " And your story involves the bush pilot, his Cessna skyplane, and some contraband that he was carrying?"
+      },
+      {
+        "start": 785.74,
+        "end": 788.26,
+        "text": " It was a six-pack of Budweiser."
+      },
+      {
+        "start": 788.66,
+        "end": 794.58,
+        "text": " So to catch you all up, back in 2012, Ken gets hired to fly to this tiny village called Beaver, Alaska."
+      },
+      {
+        "start": 795.16,
+        "end": 797.3000000000001,
+        "text": " His passenger is flying to see her husband."
+      },
+      {
+        "start": 797.62,
+        "end": 803.28,
+        "text": " And she's got a bunch of groceries with her, including a lot of beer, which is a big problem."
+      },
+      {
+        "start": 803.28,
+        "end": 806.14,
+        "text": " Because Beaver is officially a dry town."
+      },
+      {
+        "start": 806.44,
+        "end": 808.7,
+        "text": " It is a town that has totally banned alcohol."
+      },
+      {
+        "start": 808.96,
+        "end": 814.74,
+        "text": " Which is not uncommon to see in Alaska, because a lot of small towns there have really struggled with alcohol abuse."
+      },
+      {
+        "start": 815.1800000000001,
+        "end": 817.5,
+        "text": " So Ken and his passenger, they get busted."
+      },
+      {
+        "start": 818.04,
+        "end": 827.58,
+        "text": " And at Ken's trial, the jury's like, there is at least one six-pack of Budweiser that was just out in the open that Ken should have known was on his plane."
+      },
+      {
+        "start": 827.9,
+        "end": 829.36,
+        "text": " So Ken is found guilty."
+      },
+      {
+        "start": 829.72,
+        "end": 831.12,
+        "text": " He serves three days in jail."
+      },
+      {
+        "start": 831.52,
+        "end": 841.04,
+        "text": " But OK, also as part of his punishment, the government confiscates his plane, his entire $95,000 Cessna Skywagon."
+      },
+      {
+        "start": 841.8000000000001,
+        "end": 843.5600000000001,
+        "text": " Right. And this is pretty wild."
+      },
+      {
+        "start": 843.72,
+        "end": 849.72,
+        "text": " I think almost anyone hearing this would be like, that seems like a pretty egregious punishment for a six-pack."
+      },
+      {
+        "start": 849.84,
+        "end": 853.08,
+        "text": " For transporting a six-pack, he loses his airplane."
+      },
+      {
+        "start": 853.9,
+        "end": 858.14,
+        "text": " Yeah. And that is exactly the argument that Ken's lawyers have been making."
+      },
+      {
+        "start": 858.14,
+        "end": 862.8000000000001,
+        "text": " They're saying that this punishment is so excessive that it violates the Constitution."
+      },
+      {
+        "start": 863.24,
+        "end": 865.0,
+        "text": " So that was what last year's episode was about."
+      },
+      {
+        "start": 865.46,
+        "end": 871.46,
+        "text": " And when we left the story last fall, Ken and his lawyers were trying to get the Supreme Court to weigh in on this case."
+      },
+      {
+        "start": 871.8000000000001,
+        "end": 873.86,
+        "text": " What happened? Did they take Ken's case?"
+      },
+      {
+        "start": 874.52,
+        "end": 875.76,
+        "text": " They took the case."
+      },
+      {
+        "start": 876.1,
+        "end": 881.04,
+        "text": " We'll hear argument this morning in case 25-246, Juppie versus Alaska."
+      },
+      {
+        "start": 881.5,
+        "end": 884.26,
+        "text": " That is very cool. Jeff, you listened to the arguments."
+      },
+      {
+        "start": 885.16,
+        "end": 886.04,
+        "text": " What did you learn?"
+      },
+      {
+        "start": 886.04,
+        "end": 888.76,
+        "text": " Yeah, actually, they were very long by Supreme Court standards."
+      },
+      {
+        "start": 888.9200000000001,
+        "end": 890.6,
+        "text": " They went on for two hours."
+      },
+      {
+        "start": 891.32,
+        "end": 894.98,
+        "text": " And there were moments where the justices were getting a little sassy."
+      },
+      {
+        "start": 895.36,
+        "end": 896.86,
+        "text": " Like, here's Clarence Thomas."
+      },
+      {
+        "start": 897.22,
+        "end": 899.84,
+        "text": " He had this sarcastic comment that got some laughs."
+      },
+      {
+        "start": 899.84,
+        "end": 910.12,
+        "text": " I think all we have in this case is the six-pack, the most dangerous six-pack in history, is in the plane."
+      },
+      {
+        "start": 910.24,
+        "end": 911.12,
+        "text": " That's all we have."
+      },
+      {
+        "start": 911.52,
+        "end": 912.74,
+        "text": " Oh, I love SCOTUS humor."
+      },
+      {
+        "start": 913.02,
+        "end": 913.34,
+        "text": " Wow."
+      },
+      {
+        "start": 913.7,
+        "end": 915.48,
+        "text": " It's not that funny."
+      },
+      {
+        "start": 915.7,
+        "end": 919.02,
+        "text": " But I guess in a long two-hour session, maybe that's what you can get."
+      },
+      {
+        "start": 919.02,
+        "end": 919.94,
+        "text": " That's the best you can get."
+      },
+      {
+        "start": 920.44,
+        "end": 920.66,
+        "text": " Okay."
+      },
+      {
+        "start": 921.04,
+        "end": 927.1,
+        "text": " So the mood was one of, I don't know, could you tell how they were going to vote based on the mood in the room and the oral arguments?"
+      },
+      {
+        "start": 928.5600000000001,
+        "end": 936.5,
+        "text": " I think this will be one of those cases that has a really fractured opinion where you might not even have quite a majority."
+      },
+      {
+        "start": 936.82,
+        "end": 938.52,
+        "text": " You might have, like, several different opinions."
+      },
+      {
+        "start": 939.22,
+        "end": 941.46,
+        "text": " We should talk about the real issue in this case, right?"
+      },
+      {
+        "start": 941.52,
+        "end": 943.88,
+        "text": " Why did the court take this case in the first place?"
+      },
+      {
+        "start": 944.0,
+        "end": 955.4,
+        "text": " I think the court is thinking about all of these situations where you have all of these towns and cities and states that are confiscating people's property."
+      },
+      {
+        "start": 955.4,
+        "end": 965.76,
+        "text": " Like, these days, it's really common to have your car or your boat or your house even taken away if you've been convicted of a crime or if it's involved in criminal activity in some way."
+      },
+      {
+        "start": 966.1,
+        "end": 966.3000000000001,
+        "text": " Yeah, right."
+      },
+      {
+        "start": 966.34,
+        "end": 967.78,
+        "text": " This goes back to the war on drugs."
+      },
+      {
+        "start": 968.02,
+        "end": 971.12,
+        "text": " And part of the punishment might be we take away your thing."
+      },
+      {
+        "start": 971.2,
+        "end": 972.64,
+        "text": " It was called asset forfeiture."
+      },
+      {
+        "start": 973.2,
+        "end": 976.66,
+        "text": " And then the police departments or the federal government would absorb what they had taken."
+      },
+      {
+        "start": 977.12,
+        "end": 978.96,
+        "text": " Yeah, it's like a eat what you kill situation."
+      },
+      {
+        "start": 978.96,
+        "end": 986.9200000000001,
+        "text": " And some of the justices, like Justice Thomas, he seemed to be really bothered by the idea that governments were profiting from these forfeitures."
+      },
+      {
+        "start": 987.34,
+        "end": 995.2,
+        "text": " You know, there are these examples where a guy's truck was taken away because the cops found some cocaine residue and 1.2 grams of marijuana."
+      },
+      {
+        "start": 995.7,
+        "end": 1000.9200000000001,
+        "text": " And the Constitution does put limits on these economic forms of punishment."
+      },
+      {
+        "start": 1001.28,
+        "end": 1004.98,
+        "text": " Specifically, it says you cannot have what are called excessive fines."
+      },
+      {
+        "start": 1005.6,
+        "end": 1008.88,
+        "text": " And so this whole case is about what even is excessive?"
+      },
+      {
+        "start": 1009.1,
+        "end": 1010.48,
+        "text": " Where do you draw that line?"
+      },
+      {
+        "start": 1012.26,
+        "end": 1014.36,
+        "text": " Jeff, what will happen next?"
+      },
+      {
+        "start": 1014.9200000000001,
+        "end": 1017.78,
+        "text": " Well, the Supreme Court's going to come out with their opinion sometime next year."
+      },
+      {
+        "start": 1018.08,
+        "end": 1019.64,
+        "text": " I think it's going to be a weird one."
+      },
+      {
+        "start": 1019.72,
+        "end": 1021.02,
+        "text": " I think it's going to be fractured."
+      },
+      {
+        "start": 1021.46,
+        "end": 1022.88,
+        "text": " So be ready to be surprised."
+      },
+      {
+        "start": 1024.02,
+        "end": 1025.92,
+        "text": " The Supreme Court's motto for 2027."
+      },
+      {
+        "start": 1027.08,
+        "end": 1028.66,
+        "text": " Jeff, thank you so much."
+      },
+      {
+        "start": 1029.38,
+        "end": 1029.98,
+        "text": " Thanks, Amanda."
+      },
+      {
+        "start": 1034.16,
+        "end": 1037.42,
+        "text": " Coming up after the break, we have party balloons."
+      },
+      {
+        "start": 1037.42,
+        "end": 1038.0,
+        "text": " Woo-hoo!"
+      },
+      {
+        "start": 1038.64,
+        "end": 1041.18,
+        "text": " And the government ruining a market."
+      },
+      {
+        "start": 1041.4,
+        "end": 1041.8,
+        "text": " Wah-wah."
+      },
+      {
+        "start": 1042.24,
+        "end": 1046.2,
+        "text": " And the updates that we know you have been wanting and waiting for"
+      },
+      {
+        "start": 1046.2,
+        "end": 1049.9,
+        "text": " on all of the recent Planet Money projects,"
+      },
+      {
+        "start": 1050.22,
+        "end": 1052.2,
+        "text": " the game, the book, and the flavor."
+      },
+      {
+        "start": 1054.54,
+        "end": 1058.16,
+        "text": " Stay tuned for the following announcements and messages from our sponsors."
+      },
+      {
+        "start": 1058.6,
+        "end": 1061.26,
+        "text": " This message comes from NPR sponsor, Shopify."
+      },
+      {
+        "start": 1061.66,
+        "end": 1062.88,
+        "text": " No idea where to sell?"
+      },
+      {
+        "start": 1063.1,
+        "end": 1065.52,
+        "text": " Shopify puts you in control of every sales channel."
+      },
+      {
+        "start": 1065.52,
+        "end": 1069.34,
+        "text": " It is the commerce platform revolutionizing millions of businesses worldwide."
+      },
+      {
+        "start": 1069.56,
+        "end": 1072.38,
+        "text": " Whether you're a garage entrepreneur or IPO ready,"
+      },
+      {
+        "start": 1072.7,
+        "end": 1076.08,
+        "text": " Shopify is the only tool you need to start, run, and grow your business"
+      },
+      {
+        "start": 1076.08,
+        "end": 1077.0,
+        "text": " without the struggle."
+      },
+      {
+        "start": 1077.3,
+        "end": 1080.54,
+        "text": " Once you've reached your audience, Shopify has the internet's best converting"
+      },
+      {
+        "start": 1080.54,
+        "end": 1083.1200000000001,
+        "text": " checkout to help you turn them from browsers to buyers."
+      },
+      {
+        "start": 1083.38,
+        "end": 1087.4,
+        "text": " Go to shopify.com slash NPR to take your business to the next level today."
+      },
+      {
+        "start": 1087.94,
+        "end": 1090.0,
+        "text": " This message comes from Babson College."
+      },
+      {
+        "start": 1090.82,
+        "end": 1092.46,
+        "text": " Entrepreneurial leaders stand out."
+      },
+      {
+        "start": 1092.8600000000001,
+        "end": 1096.44,
+        "text": " They think creatively, adapt to change, face challenges with confidence,"
+      },
+      {
+        "start": 1096.66,
+        "end": 1097.6000000000001,
+        "text": " and make an impact."
+      },
+      {
+        "start": 1098.06,
+        "end": 1102.72,
+        "text": " At Babson College, you can gain the skill set and mindset of an entrepreneurial leader"
+      },
+      {
+        "start": 1102.72,
+        "end": 1104.56,
+        "text": " through the one- or two-year MBA."
+      },
+      {
+        "start": 1105.06,
+        "end": 1109.92,
+        "text": " Ranked the number one MBA in entrepreneurship for over 30 consecutive years by U.S. News"
+      },
+      {
+        "start": 1109.995102,
+        "end": 1114.115102,
+        "text": " World Report, and the number two best college in the United States by The Wall Street Journal."
+      },
+      {
+        "start": 1114.615102,
+        "end": 1118.1351020000002,
+        "text": " Learn more at babson.edu slash full-time MBA."
+      },
+      {
+        "start": 1119.2151020000001,
+        "end": 1125.295102,
+        "text": " All right, we are back from the break. You're listening to Rest of the Story, and now we are"
+      },
+      {
+        "start": 1125.295102,
+        "end": 1128.9351020000001,
+        "text": " joined by the one and only Sarah Gonzalez. Welcome to the studio."
+      },
+      {
+        "start": 1129.555102,
+        "end": 1130.115102,
+        "text": " Hey, Amanda."
+      },
+      {
+        "start": 1130.515102,
+        "end": 1136.8951020000002,
+        "text": " Hello. So my understanding is you have an update on a story that we did way, way back in 2019."
+      },
+      {
+        "start": 1137.515102,
+        "end": 1139.055102,
+        "text": " When we were all babies, yeah."
+      },
+      {
+        "start": 1139.055102,
+        "end": 1144.1351020000002,
+        "text": " We were all babies. We were literal babies walking around. And the story is about the"
+      },
+      {
+        "start": 1144.1351020000002,
+        "end": 1148.555102,
+        "text": " government mucking up the market for helium. And Sarah, I think one of my favorite things"
+      },
+      {
+        "start": 1148.555102,
+        "end": 1154.575102,
+        "text": " that I learned from the episode was that helium is a total escape artist. Like, it can't really"
+      },
+      {
+        "start": 1154.575102,
+        "end": 1159.815102,
+        "text": " be contained. And I assume that this is why party balloons eventually, like, droop and collapse."
+      },
+      {
+        "start": 1160.095102,
+        "end": 1164.2151020000001,
+        "text": " Cannot contain helium. Yeah, it is one of the lightest things in the universe. If you put"
+      },
+      {
+        "start": 1164.2151020000001,
+        "end": 1169.035102,
+        "text": " it in a container, it will escape eventually. Helium is actually so light that it is a"
+      },
+      {
+        "start": 1169.035102,
+        "end": 1175.6151020000002,
+        "text": " one of the only things that can escape Earth's gravitational pull. It will just float up, up,"
+      },
+      {
+        "start": 1175.6151020000002,
+        "end": 1179.1551020000002,
+        "text": " up and out into the universe. And then it is, like, gone forever."
+      },
+      {
+        "start": 1179.4151020000002,
+        "end": 1179.6951020000001,
+        "text": " Unreal."
+      },
+      {
+        "start": 1180.235102,
+        "end": 1200.815102,
+        "text": " And there are no viable substitutes for helium. And we need it for so many critical things. Doctors need it for MRI machines. We need helium for wind and solar production. The electronic chips for our cell phones and our computers are made using helium. You need helium to send a rocket to outer space. Like, just don't do the party balloon thing anymore."
+      },
+      {
+        "start": 1200.815102,
+        "end": 1211.8951020000002,
+        "text": " Right. Wow. Party wrecker. But okay. I mean, I guess the reason that you feel that way is because when you originally did that episode back in 2019, we were in the middle of a helium shortage."
+      },
+      {
+        "start": 1212.3951020000002,
+        "end": 1221.815102,
+        "text": " Yeah. And there have been a couple of helium shortages since then. For that episode, I was in your neck of the woods, Amanda. I was in Saskatchewan, Canada."
+      },
+      {
+        "start": 1222.055102,
+        "end": 1223.4351020000001,
+        "text": " Oh, gotta mention Canada."
+      },
+      {
+        "start": 1223.975102,
+        "end": 1233.795102,
+        "text": " I was with a company called North American Helium that was looking for new sources of helium. I was up on the helium rig with them."
+      },
+      {
+        "start": 1233.9551020000001,
+        "end": 1238.875102,
+        "text": " This thing can drill holes into the rock? It's not even sharp."
+      },
+      {
+        "start": 1239.1151020000002,
+        "end": 1242.235102,
+        "text": " It'll drill a mile. Very, very old rock."
+      },
+      {
+        "start": 1242.535102,
+        "end": 1246.235102,
+        "text": " You think there's, like, dinosaur fossils mixed into this? Yes?"
+      },
+      {
+        "start": 1246.4551020000001,
+        "end": 1246.815102,
+        "text": " Oh, yeah."
+      },
+      {
+        "start": 1247.475102,
+        "end": 1249.575102,
+        "text": " I'm sorry. Helium comes from rocks?"
+      },
+      {
+        "start": 1250.295102,
+        "end": 1258.8951020000002,
+        "text": " Yeah. It's deep underground. Usually it's mixed in with natural gas. And so we have to, like, punch a bunch of holes in the ground and try to find where this stuff is."
+      },
+      {
+        "start": 1259.1751020000002,
+        "end": 1260.355102,
+        "text": " Hmm. Okay."
+      },
+      {
+        "start": 1260.355102,
+        "end": 1270.1951020000001,
+        "text": " Yeah. And so the point of this episode was to figure out, like, why there even was a helium shortage. Like, why hadn't a bunch of people already gone looking for helium and produced it, right?"
+      },
+      {
+        "start": 1270.255102,
+        "end": 1282.1351020000002,
+        "text": " And here's the sort of abridged version of the shortages. In the 1960s, the U.S. government started borrowing money to buy as much helium as it possibly could for national security reasons."
+      },
+      {
+        "start": 1282.1351020000002,
+        "end": 1287.475102,
+        "text": " It was, like, very critical to the military for, like, blimps to spy on people and things like that."
+      },
+      {
+        "start": 1287.815102,
+        "end": 1295.335102,
+        "text": " We were stockpiling helium and storing it underground in Amarillo, Texas, like, kind of, like, in the rock that it came from."
+      },
+      {
+        "start": 1295.555102,
+        "end": 1295.735102,
+        "text": " What?"
+      },
+      {
+        "start": 1295.735102,
+        "end": 1307.855102,
+        "text": " Because that's apparently the best place to contain helium. And we got into a bunch of debt over this. And later, Congress was like, wait, why are we in the helium business at all? Like, shouldn't we let the private industry take over?"
+      },
+      {
+        "start": 1308.1151020000002,
+        "end": 1317.255102,
+        "text": " And Nick Snyder, who I was with in Canada looking for new sources of helium, says helium had back then, and I think so kind of does, a little bit of a PR problem."
+      },
+      {
+        "start": 1317.9551020000001,
+        "end": 1321.6351020000002,
+        "text": " Because no one knows what it's used for, but everyone's seen a party balloon."
+      },
+      {
+        "start": 1321.6351020000002,
+        "end": 1328.1551020000002,
+        "text": " And, you know, at the time, people literally described it as saying, did you know the government has $1.4 billion of party balloon debt?"
+      },
+      {
+        "start": 1328.535102,
+        "end": 1336.9351020000001,
+        "text": " You know, that sounds like government waste to me. If they said it was unobtainium or uranium or, you know, something like that, we might say, oh, well, let's hold on to that."
+      },
+      {
+        "start": 1337.035102,
+        "end": 1340.3951020000002,
+        "text": " Let's, there was probably a good reason that we built that stockpile."
+      },
+      {
+        "start": 1341.335102,
+        "end": 1346.515102,
+        "text": " But I remember from your story, back in the 1990s, Congress voted to sell off the stockpile."
+      },
+      {
+        "start": 1346.735102,
+        "end": 1352.355102,
+        "text": " Yeah, slowly, but yes. And the way they did it, it was just not very thought out."
+      },
+      {
+        "start": 1352.835102,
+        "end": 1360.035102,
+        "text": " We sold our helium at a fixed price just to cover our helium debt, and it was an artificially low price."
+      },
+      {
+        "start": 1360.1351020000002,
+        "end": 1367.6351020000002,
+        "text": " The U.S. government flooded the market with so much cheap helium that it killed the private helium industry well into the 2000s."
+      },
+      {
+        "start": 1367.6351020000002,
+        "end": 1373.475102,
+        "text": " So there was just like no incentive to go looking for new sources of helium when the price of helium was artificially low."
+      },
+      {
+        "start": 1373.735102,
+        "end": 1373.995102,
+        "text": " Oops."
+      },
+      {
+        "start": 1374.295102,
+        "end": 1375.9351020000001,
+        "text": " By 2013, big, big oops."
+      },
+      {
+        "start": 1376.355102,
+        "end": 1383.9151020000002,
+        "text": " By 2013, Congress realizes that it actually disincentivized a private industry, and it voted to change how they were selling helium."
+      },
+      {
+        "start": 1383.9151020000002,
+        "end": 1393.8951020000002,
+        "text": " And now it was more like more of a economist approved auction model where they sold the helium to the highest bidder, which is better, right?"
+      },
+      {
+        "start": 1393.9351020000001,
+        "end": 1395.1551020000002,
+        "text": " But it was just kind of like too late."
+      },
+      {
+        "start": 1395.735102,
+        "end": 1402.735102,
+        "text": " In 2024, the U.S. government finally sold off the full helium stockpile and everything connected to it."
+      },
+      {
+        "start": 1403.0951020000002,
+        "end": 1406.9551020000001,
+        "text": " So all the nuts and bolts and pipes and rock?"
+      },
+      {
+        "start": 1407.475102,
+        "end": 1409.7151020000001,
+        "text": " Computers, desks, all that stuff."
+      },
+      {
+        "start": 1410.1951020000001,
+        "end": 1414.4151020000002,
+        "text": " Okay, so there is no stockpile anymore and no stockpile staff, it sounds like."
+      },
+      {
+        "start": 1414.6151020000002,
+        "end": 1417.1351020000002,
+        "text": " Yeah, there is no helium reserve anymore."
+      },
+      {
+        "start": 1417.555102,
+        "end": 1426.375102,
+        "text": " And then just a short two years later, a couple months ago in October, the U.S. Department of Energy designated helium as a critical material,"
+      },
+      {
+        "start": 1426.375102,
+        "end": 1434.1151020000002,
+        "text": " saying that helium is essential to producing the semiconductors and advanced technologies that power our economy,"
+      },
+      {
+        "start": 1434.295102,
+        "end": 1437.515102,
+        "text": " and that global demand for helium is growing faster than production."
+      },
+      {
+        "start": 1437.815102,
+        "end": 1440.495102,
+        "text": " At that point, it was too late to go on eBay and like buy it all back?"
+      },
+      {
+        "start": 1441.035102,
+        "end": 1442.255102,
+        "text": " Yeah, it was gone."
+      },
+      {
+        "start": 1442.535102,
+        "end": 1443.035102,
+        "text": " Right, okay."
+      },
+      {
+        "start": 1443.1151020000002,
+        "end": 1449.235102,
+        "text": " And that label of being a critical material, that's kind of just like a temporary designation, right?"
+      },
+      {
+        "start": 1449.375102,
+        "end": 1450.555102,
+        "text": " Well, it means a couple of things."
+      },
+      {
+        "start": 1450.6351020000002,
+        "end": 1457.975102,
+        "text": " First, it means that the federal government officially put it on a list of materials that have a high risk of supply chain disruption,"
+      },
+      {
+        "start": 1458.235102,
+        "end": 1463.9551020000001,
+        "text": " and that this material is essential for some really important things like energy production or manufacturing."
+      },
+      {
+        "start": 1464.4551020000001,
+        "end": 1470.1751020000002,
+        "text": " And then being on this list could make helium projects eligible for like some tax credits or federal financing."
+      },
+      {
+        "start": 1470.9151020000002,
+        "end": 1475.4551020000001,
+        "text": " Nick thinks the U.S. should like go all in and like subsidize a lot of helium exploration."
+      },
+      {
+        "start": 1475.9551020000001,
+        "end": 1480.475102,
+        "text": " And China has been doing this, and China has been doing this specifically with helium for quite some time,"
+      },
+      {
+        "start": 1480.555102,
+        "end": 1483.515102,
+        "text": " where they've been saying, all right, everyone go out and look for helium."
+      },
+      {
+        "start": 1483.7151020000001,
+        "end": 1488.1151020000002,
+        "text": " Everyone try and recover helium, because this is a real Achilles heel for China."
+      },
+      {
+        "start": 1488.5951020000002,
+        "end": 1494.1751020000002,
+        "text": " But is the moral here that the government being in the market for this kind of thing is the problem,"
+      },
+      {
+        "start": 1494.1751020000002,
+        "end": 1496.235102,
+        "text": " and that is what messed up the market in the first place?"
+      },
+      {
+        "start": 1496.6751020000002,
+        "end": 1504.6951020000001,
+        "text": " I mean, the reason it was a problem the last time the government intervened is because they didn't sell helium for what the market was willing to pay."
+      },
+      {
+        "start": 1504.795102,
+        "end": 1507.055102,
+        "text": " They basically said, how much helium do we have?"
+      },
+      {
+        "start": 1507.235102,
+        "end": 1508.3951020000002,
+        "text": " How much debt do we have?"
+      },
+      {
+        "start": 1508.475102,
+        "end": 1510.035102,
+        "text": " Divide it by that and sell it off."
+      },
+      {
+        "start": 1510.1351020000002,
+        "end": 1512.835102,
+        "text": " So the lesson is, don't do that."
+      },
+      {
+        "start": 1513.015102,
+        "end": 1515.035102,
+        "text": " Let the market determine the price."
+      },
+      {
+        "start": 1515.735102,
+        "end": 1517.575102,
+        "text": " Okay, Sarah, thank you so much."
+      },
+      {
+        "start": 1517.975102,
+        "end": 1521.255102,
+        "text": " You are our critical mineral here at Planet Money."
+      },
+      {
+        "start": 1521.6151020000002,
+        "end": 1524.1951020000001,
+        "text": " And you are essential as well, Amanda."
+      },
+      {
+        "start": 1524.1951020000001,
+        "end": 1526.815102,
+        "text": " We are essential oils and critical minerals."
+      },
+      {
+        "start": 1527.835102,
+        "end": 1528.475102,
+        "text": " Thanks, Sarah."
+      },
+      {
+        "start": 1528.555102,
+        "end": 1529.075102,
+        "text": " Happy New Year."
+      },
+      {
+        "start": 1529.495102,
+        "end": 1530.315102,
+        "text": " Happy New Year, Amanda."
+      },
+      {
+        "start": 1534.995102,
+        "end": 1540.875102,
+        "text": " Okay, for our next rest of the story, I am bringing in host extraordinaire, Kenny Malone."
+      },
+      {
+        "start": 1541.355102,
+        "end": 1542.275102,
+        "text": " Hello, Amanda."
+      },
+      {
+        "start": 1542.6151020000002,
+        "end": 1542.975102,
+        "text": " Are you ready?"
+      },
+      {
+        "start": 1543.1351020000002,
+        "end": 1545.315102,
+        "text": " We're going to go on a wintry journey, if we shall."
+      },
+      {
+        "start": 1545.6351020000002,
+        "end": 1546.975102,
+        "text": " Wait, am I ready for a wintry journey?"
+      },
+      {
+        "start": 1547.6151020000002,
+        "end": 1547.975102,
+        "text": " Yeah."
+      },
+      {
+        "start": 1548.295102,
+        "end": 1549.315102,
+        "text": " I guess, if I have to be."
+      },
+      {
+        "start": 1549.4151020000002,
+        "end": 1549.6951020000001,
+        "text": " Whatever."
+      },
+      {
+        "start": 1549.835102,
+        "end": 1550.795102,
+        "text": " Regardless, we're doing it."
+      },
+      {
+        "start": 1550.795102,
+        "end": 1550.975102,
+        "text": " Okay."
+      },
+      {
+        "start": 1551.055102,
+        "end": 1551.315102,
+        "text": " Okay."
+      },
+      {
+        "start": 1551.315102,
+        "end": 1554.6551020000002,
+        "text": " So, what I need you to do, Amanda, is picture this."
+      },
+      {
+        "start": 1555.015102,
+        "end": 1556.875102,
+        "text": " It's a freezing cold day in November."
+      },
+      {
+        "start": 1557.055102,
+        "end": 1559.035102,
+        "text": " I am with my six-year-old."
+      },
+      {
+        "start": 1559.475102,
+        "end": 1559.755102,
+        "text": " Oh."
+      },
+      {
+        "start": 1560.5951020000002,
+        "end": 1561.4151020000002,
+        "text": " Where are we going?"
+      },
+      {
+        "start": 1561.835102,
+        "end": 1562.4351020000001,
+        "text": " Uh, Target."
+      },
+      {
+        "start": 1562.7151020000001,
+        "end": 1562.975102,
+        "text": " Why?"
+      },
+      {
+        "start": 1564.035102,
+        "end": 1567.8951020000002,
+        "text": " Because Dad wants to get another game."
+      },
+      {
+        "start": 1568.0951020000002,
+        "end": 1569.4351020000001,
+        "text": " Because it's Black Friday, baby."
+      },
+      {
+        "start": 1569.855102,
+        "end": 1573.6151020000002,
+        "text": " And Amanda on that Black Friday, inside of Target."
+      },
+      {
+        "start": 1573.775102,
+        "end": 1574.835102,
+        "text": " Toys, toys, toys."
+      },
+      {
+        "start": 1575.875102,
+        "end": 1576.755102,
+        "text": " Oh, there they are."
+      },
+      {
+        "start": 1576.835102,
+        "end": 1576.975102,
+        "text": " I see."
+      },
+      {
+        "start": 1577.1751020000002,
+        "end": 1577.4351020000001,
+        "text": " Oh!"
+      },
+      {
+        "start": 1577.8951020000002,
+        "end": 1578.375102,
+        "text": " No!"
+      },
+      {
+        "start": 1579.515102,
+        "end": 1580.6951020000001,
+        "text": " Is that us?"
+      },
+      {
+        "start": 1581.995102,
+        "end": 1583.4151020000002,
+        "text": " Do you know what I'm looking at, Amanda?"
+      },
+      {
+        "start": 1583.755102,
+        "end": 1584.755102,
+        "text": " Do you have a sense?"
+      },
+      {
+        "start": 1584.8951020000002,
+        "end": 1588.6551020000002,
+        "text": " I am guessing that you are looking at the Planet Money game."
+      },
+      {
+        "start": 1589.1151020000002,
+        "end": 1589.995102,
+        "text": " It was!"
+      },
+      {
+        "start": 1590.1151020000002,
+        "end": 1591.855102,
+        "text": " It was Sell Me a Sasquatch."
+      },
+      {
+        "start": 1592.355102,
+        "end": 1595.795102,
+        "text": " And it had a special placement at the end of an aisle."
+      },
+      {
+        "start": 1595.995102,
+        "end": 1597.015102,
+        "text": " It was half off."
+      },
+      {
+        "start": 1597.075102,
+        "end": 1598.255102,
+        "text": " This was a huge deal for us."
+      },
+      {
+        "start": 1598.575102,
+        "end": 1598.815102,
+        "text": " Yes."
+      },
+      {
+        "start": 1598.9551020000001,
+        "end": 1603.6551020000002,
+        "text": " Now, in case our listeners have somehow missed this, we have spent about two years at this"
+      },
+      {
+        "start": 1603.6551020000002,
+        "end": 1605.3951020000002,
+        "text": " point making this game."
+      },
+      {
+        "start": 1605.555102,
+        "end": 1607.1351020000002,
+        "text": " The game is called Sell Me a Sasquatch."
+      },
+      {
+        "start": 1607.515102,
+        "end": 1611.235102,
+        "text": " And we've been reporting on the process of making a game."
+      },
+      {
+        "start": 1611.295102,
+        "end": 1617.1751020000002,
+        "text": " And in part because we were hoping that having a game could kind of Trojan horse us into big"
+      },
+      {
+        "start": 1617.1751020000002,
+        "end": 1622.0551020000003,
+        "text": " box retail, which really is this, like, still quite enormous corner of our economic world"
+      },
+      {
+        "start": 1622.0551020000003,
+        "end": 1623.9351020000001,
+        "text": " that we haven't, like, explored a ton."
+      },
+      {
+        "start": 1624.2151020000001,
+        "end": 1627.855102,
+        "text": " And we were curious to learn how Black Friday actually works and how these sales come to be."
+      },
+      {
+        "start": 1628.1951020000001,
+        "end": 1633.1551020000002,
+        "text": " And one of the things we learned is just how much planning goes into each and every one"
+      },
+      {
+        "start": 1633.1551020000002,
+        "end": 1635.475102,
+        "text": " of these products that, like, gets discounted."
+      },
+      {
+        "start": 1635.515102,
+        "end": 1642.015102,
+        "text": " And so in our case, for example, the proposition to be part of this started almost a full year"
+      },
+      {
+        "start": 1642.015102,
+        "end": 1642.375102,
+        "text": " earlier."
+      },
+      {
+        "start": 1642.375102,
+        "end": 1646.475102,
+        "text": " I mean, we probably pitched it earlier this year, like January or February."
+      },
+      {
+        "start": 1646.9551020000001,
+        "end": 1648.4351020000001,
+        "text": " That is Martin Marichal."
+      },
+      {
+        "start": 1648.515102,
+        "end": 1651.4551020000001,
+        "text": " He's a VP with our game partners, Exploding Kittens."
+      },
+      {
+        "start": 1651.895102,
+        "end": 1657.1751020000002,
+        "text": " And he told us that his pitch to big box retail to be part of Black Friday was, you know, you"
+      },
+      {
+        "start": 1657.1751020000002,
+        "end": 1662.6351020000002,
+        "text": " should think of Exploding Kittens games for the end of the aisle because the company makes"
+      },
+      {
+        "start": 1662.6351020000002,
+        "end": 1664.5551020000003,
+        "text": " different games for different age groups."
+      },
+      {
+        "start": 1664.6151020000002,
+        "end": 1666.1351020000002,
+        "text": " And so, like, that would look good together."
+      },
+      {
+        "start": 1666.415102,
+        "end": 1670.815102,
+        "text": " Plus, their games very often start from the same price point."
+      },
+      {
+        "start": 1671.1351020000002,
+        "end": 1672.1551020000002,
+        "text": " They like to have a story."
+      },
+      {
+        "start": 1672.475102,
+        "end": 1674.7151020000001,
+        "text": " Sometimes price is a story, especially for Black Friday."
+      },
+      {
+        "start": 1674.975102,
+        "end": 1676.735102,
+        "text": " The story is all the same price?"
+      },
+      {
+        "start": 1676.735102,
+        "end": 1678.395102,
+        "text": " Game into 20, you know."
+      },
+      {
+        "start": 1678.5951020000002,
+        "end": 1679.315102,
+        "text": " Used to be 20."
+      },
+      {
+        "start": 1679.475102,
+        "end": 1680.0551020000003,
+        "text": " Now isn't."
+      },
+      {
+        "start": 1680.1351020000002,
+        "end": 1680.795102,
+        "text": " That's the story."
+      },
+      {
+        "start": 1681.0551020000003,
+        "end": 1681.1551020000002,
+        "text": " Yeah."
+      },
+      {
+        "start": 1681.1551020000002,
+        "end": 1681.6551020000002,
+        "text": " Yeah, yeah, yeah."
+      },
+      {
+        "start": 1681.915102,
+        "end": 1684.6151020000002,
+        "text": " Now, that last voice you heard there is Daisy Ritz."
+      },
+      {
+        "start": 1685.0751020000002,
+        "end": 1686.915102,
+        "text": " She's Exploding Kittens VP of brand."
+      },
+      {
+        "start": 1687.4551020000001,
+        "end": 1692.7151020000001,
+        "text": " And yeah, so we agreed to be part of this to sell our game at half price."
+      },
+      {
+        "start": 1692.795102,
+        "end": 1695.975102,
+        "text": " And I'll step back for a second and just say there's any number of reasons that a company"
+      },
+      {
+        "start": 1695.975102,
+        "end": 1700.6551020000002,
+        "text": " might agree to heavily discount their product as part of a Black Friday sale."
+      },
+      {
+        "start": 1700.735102,
+        "end": 1702.335102,
+        "text": " So maybe they have too much stock."
+      },
+      {
+        "start": 1702.375102,
+        "end": 1703.275102,
+        "text": " That's a pretty easy one."
+      },
+      {
+        "start": 1703.475102,
+        "end": 1704.855102,
+        "text": " Maybe they're playing a longer game."
+      },
+      {
+        "start": 1704.855102,
+        "end": 1707.5951020000002,
+        "text": " Like, maybe they're trying to break into our lives for the first time."
+      },
+      {
+        "start": 1707.6551020000002,
+        "end": 1711.775102,
+        "text": " I always think about, like, how suddenly the air fryer was always discounted on Black Friday"
+      },
+      {
+        "start": 1711.775102,
+        "end": 1713.5951020000002,
+        "text": " because no one knew they needed an air fryer."
+      },
+      {
+        "start": 1713.6951020000001,
+        "end": 1714.515102,
+        "text": " So they had to teach us that."
+      },
+      {
+        "start": 1714.6551020000002,
+        "end": 1716.1751020000002,
+        "text": " I love my air fryer so much."
+      },
+      {
+        "start": 1716.235102,
+        "end": 1716.835102,
+        "text": " Do you have one?"
+      },
+      {
+        "start": 1717.0551020000003,
+        "end": 1717.375102,
+        "text": " I do."
+      },
+      {
+        "start": 1717.375102,
+        "end": 1721.1551020000002,
+        "text": " Have you done an Uncrustable in the air fryer with just a little bit of butter on top?"
+      },
+      {
+        "start": 1721.1551020000002,
+        "end": 1721.255102,
+        "text": " No."
+      },
+      {
+        "start": 1721.6951020000001,
+        "end": 1722.495102,
+        "text": " 10 out of 10 recommend."
+      },
+      {
+        "start": 1722.5751020000002,
+        "end": 1722.9351020000001,
+        "text": " It's extraordinary."
+      },
+      {
+        "start": 1722.9351020000001,
+        "end": 1723.2151020000001,
+        "text": " Okay."
+      },
+      {
+        "start": 1723.355102,
+        "end": 1723.5751020000002,
+        "text": " All right."
+      },
+      {
+        "start": 1723.5951020000002,
+        "end": 1723.9351020000001,
+        "text": " Thank you."
+      },
+      {
+        "start": 1724.6751020000002,
+        "end": 1726.375102,
+        "text": " So board games, though."
+      },
+      {
+        "start": 1726.515102,
+        "end": 1732.395102,
+        "text": " We sort of have a different strategy here because what Daisy Ritz told us is that we were doing"
+      },
+      {
+        "start": 1732.395102,
+        "end": 1738.1551020000002,
+        "text": " a Black Friday discount because we were going to try to harness the possibility of exponential growth."
+      },
+      {
+        "start": 1738.1551020000002,
+        "end": 1744.0751020000002,
+        "text": " There is this webbing effect that can happen with a great game where it just starts to spread."
+      },
+      {
+        "start": 1744.275102,
+        "end": 1747.315102,
+        "text": " We just need to ignite that to start spreading."
+      },
+      {
+        "start": 1747.9551020000001,
+        "end": 1748.235102,
+        "text": " I see."
+      },
+      {
+        "start": 1748.315102,
+        "end": 1749.815102,
+        "text": " So a deep, deep discount."
+      },
+      {
+        "start": 1750.0951020000002,
+        "end": 1753.4551020000001,
+        "text": " So lots of people will buy it, tell their friends about the game."
+      },
+      {
+        "start": 1753.6551020000002,
+        "end": 1756.015102,
+        "text": " Play it with their friends who then buy it as a gift."
+      },
+      {
+        "start": 1756.335102,
+        "end": 1756.6351020000002,
+        "text": " Boom."
+      },
+      {
+        "start": 1756.875102,
+        "end": 1757.515102,
+        "text": " And we're everywhere."
+      },
+      {
+        "start": 1757.6151020000002,
+        "end": 1758.4551020000001,
+        "text": " We're the next Monopoly."
+      },
+      {
+        "start": 1759.535102,
+        "end": 1761.6151020000002,
+        "text": " If it goes perfectly, I suppose."
+      },
+      {
+        "start": 1761.755102,
+        "end": 1764.1951020000001,
+        "text": " But I will say we do have numbers for Black Friday."
+      },
+      {
+        "start": 1764.4351020000001,
+        "end": 1765.735102,
+        "text": " Would you like to know how Black Friday went for us?"
+      },
+      {
+        "start": 1765.775102,
+        "end": 1766.1951020000001,
+        "text": " Yes, yes, yes."
+      },
+      {
+        "start": 1766.235102,
+        "end": 1767.035102,
+        "text": " How did it go for us?"
+      },
+      {
+        "start": 1767.035102,
+        "end": 1767.335102,
+        "text": " Okay."
+      },
+      {
+        "start": 1767.535102,
+        "end": 1776.6351020000002,
+        "text": " So the bad news is that we were about 30% shy of what apparently Exploding Kittens wanted us to sell."
+      },
+      {
+        "start": 1776.9551020000001,
+        "end": 1779.5751020000002,
+        "text": " So we didn't sell quite as many as we had hoped."
+      },
+      {
+        "start": 1780.4351020000001,
+        "end": 1780.775102,
+        "text": " Okay."
+      },
+      {
+        "start": 1781.1551020000002,
+        "end": 1782.415102,
+        "text": " That's disappointing."
+      },
+      {
+        "start": 1783.6551020000002,
+        "end": 1784.1751020000002,
+        "text": " Agree."
+      },
+      {
+        "start": 1784.275102,
+        "end": 1785.375102,
+        "text": " That's why it's the bad news."
+      },
+      {
+        "start": 1785.475102,
+        "end": 1785.6951020000001,
+        "text": " Yes."
+      },
+      {
+        "start": 1785.895102,
+        "end": 1786.1151020000002,
+        "text": " Okay."
+      },
+      {
+        "start": 1787.735102,
+        "end": 1789.5751020000002,
+        "text": " Are they upset with us?"
+      },
+      {
+        "start": 1790.035102,
+        "end": 1791.0751020000002,
+        "text": " No, they're not upset with us."
+      },
+      {
+        "start": 1791.0751020000002,
+        "end": 1796.735102,
+        "text": " Because the good news is we still did see across retail like a huge jump in sales."
+      },
+      {
+        "start": 1797.035102,
+        "end": 1804.6951020000001,
+        "text": " Uh, we saw about a 14x increase in sales across retail, uh, over the Black Friday week."
+      },
+      {
+        "start": 1804.835102,
+        "end": 1805.1951020000001,
+        "text": " Okay."
+      },
+      {
+        "start": 1805.5951020000002,
+        "end": 1806.035102,
+        "text": " Okay."
+      },
+      {
+        "start": 1806.235102,
+        "end": 1810.6751020000002,
+        "text": " Um, so listen, uh, were we a little shy perhaps of expectations?"
+      },
+      {
+        "start": 1811.375102,
+        "end": 1818.9551020000001,
+        "text": " But 14x means that there are that many more people who now have Sell Me a Sasquatch in their hands, can share it, can give it as a gift."
+      },
+      {
+        "start": 1819.1551020000002,
+        "end": 1820.355102,
+        "text": " It's a great holiday gift."
+      },
+      {
+        "start": 1820.415102,
+        "end": 1821.9351020000001,
+        "text": " And we're recording this a little bit before Christmas."
+      },
+      {
+        "start": 1821.9351020000001,
+        "end": 1822.4551020000001,
+        "text": " So who knows?"
+      },
+      {
+        "start": 1822.495102,
+        "end": 1827.6951020000001,
+        "text": " Like maybe there will be an even bigger bump and maybe more people will buy it and share it and it'll take off."
+      },
+      {
+        "start": 1828.1751020000002,
+        "end": 1829.875102,
+        "text": " Um, that's the hope at least."
+      },
+      {
+        "start": 1829.875102,
+        "end": 1834.0951020000002,
+        "text": " Think about your New Year's resolution where you're like, I need more downtime."
+      },
+      {
+        "start": 1834.495102,
+        "end": 1836.5551020000003,
+        "text": " I need, uh, a little more economic learning."
+      },
+      {
+        "start": 1836.5551020000003,
+        "end": 1836.875102,
+        "text": " Unplug."
+      },
+      {
+        "start": 1837.535102,
+        "end": 1839.6551020000002,
+        "text": " Unplug, but plug in to the economy."
+      },
+      {
+        "start": 1840.855102,
+        "end": 1841.255102,
+        "text": " Fantastic."
+      },
+      {
+        "start": 1841.735102,
+        "end": 1842.835102,
+        "text": " I think you've written the ad campaign."
+      },
+      {
+        "start": 1843.0551020000003,
+        "end": 1843.515102,
+        "text": " Thank you, Amanda."
+      },
+      {
+        "start": 1844.0751020000002,
+        "end": 1848.015102,
+        "text": " That is the rest of the story for Sell Me a Sasquatch, our game."
+      },
+      {
+        "start": 1848.415102,
+        "end": 1849.495102,
+        "text": " So, Kenny, thank you so much."
+      },
+      {
+        "start": 1849.5551020000003,
+        "end": 1850.295102,
+        "text": " This is super fun."
+      },
+      {
+        "start": 1850.495102,
+        "end": 1852.6951020000001,
+        "text": " Glad to hear the good news, the bad news, all of it."
+      },
+      {
+        "start": 1852.9351020000001,
+        "end": 1854.255102,
+        "text": " Listen, that's why we do the projects."
+      },
+      {
+        "start": 1854.415102,
+        "end": 1855.495102,
+        "text": " We want, we want all the news."
+      },
+      {
+        "start": 1855.775102,
+        "end": 1856.855102,
+        "text": " But don't leave."
+      },
+      {
+        "start": 1857.035102,
+        "end": 1857.375102,
+        "text": " Don't."
+      },
+      {
+        "start": 1857.5951020000002,
+        "end": 1858.0551020000003,
+        "text": " Oh, okay."
+      },
+      {
+        "start": 1858.1151020000002,
+        "end": 1859.895102,
+        "text": " No, please stay, stay in your seat there."
+      },
+      {
+        "start": 1860.0951020000002,
+        "end": 1867.6151020000002,
+        "text": " I want you to stick around because I am going to give you the update on our other giant project of this year, Planet Money book."
+      },
+      {
+        "start": 1867.795102,
+        "end": 1870.6151020000002,
+        "text": " Planet Money, A Guide to the Economic Forces That Shape Your Life."
+      },
+      {
+        "start": 1870.795102,
+        "end": 1871.855102,
+        "text": " How could any of us forget?"
+      },
+      {
+        "start": 1872.015102,
+        "end": 1872.235102,
+        "text": " Yes."
+      },
+      {
+        "start": 1872.355102,
+        "end": 1875.795102,
+        "text": " None of us can forget because we, we've really told you about it a lot."
+      },
+      {
+        "start": 1875.9351020000001,
+        "end": 1888.835102,
+        "text": " We also did a series on the book, on the publishing industry, how book auctions work, how bookstore owners think about what they're going to stock on the shelf, and ways to hack the New York Times bestseller list."
+      },
+      {
+        "start": 1889.495102,
+        "end": 1894.1151020000002,
+        "text": " So, where we left the series was that we had just published the book."
+      },
+      {
+        "start": 1894.295102,
+        "end": 1900.535102,
+        "text": " We hit the New York Times nonfiction bestseller list at number three, which is huge."
+      },
+      {
+        "start": 1901.6351020000002,
+        "end": 1902.1751020000002,
+        "text": " Officially bestseller."
+      },
+      {
+        "start": 1902.1751020000002,
+        "end": 1904.895102,
+        "text": " And we were off on a 12-city tour."
+      },
+      {
+        "start": 1905.335102,
+        "end": 1905.5751020000002,
+        "text": " Yes."
+      },
+      {
+        "start": 1905.6551020000002,
+        "end": 1908.6151020000002,
+        "text": " I was in Seattle, Portland, San Francisco."
+      },
+      {
+        "start": 1908.9351020000001,
+        "end": 1909.475102,
+        "text": " We were everywhere."
+      },
+      {
+        "start": 1909.6751020000002,
+        "end": 1912.9551020000001,
+        "text": " Okay, so I'm going to give you and the listeners an update on what has happened since."
+      },
+      {
+        "start": 1913.4151020000002,
+        "end": 1914.0951020000002,
+        "text": " Two parts."
+      },
+      {
+        "start": 1914.535102,
+        "end": 1916.775102,
+        "text": " This is straight from our publisher, W.W. Norton."
+      },
+      {
+        "start": 1917.015102,
+        "end": 1921.0951020000002,
+        "text": " And our grand, grand boss, Alex Goldmark, he gave me these numbers."
+      },
+      {
+        "start": 1921.295102,
+        "end": 1925.835102,
+        "text": " So, we stayed on the bestseller list for one week."
+      },
+      {
+        "start": 1926.1551020000002,
+        "end": 1926.6951020000001,
+        "text": " Oh, one week."
+      },
+      {
+        "start": 1928.5551020000003,
+        "end": 1931.6151020000002,
+        "text": " It's possible we were bumped off by a celebrity."
+      },
+      {
+        "start": 1931.835102,
+        "end": 1934.535102,
+        "text": " I don't want to name names, but it's Lena Dunham."
+      },
+      {
+        "start": 1934.755102,
+        "end": 1935.255102,
+        "text": " Oh, yeah."
+      },
+      {
+        "start": 1935.335102,
+        "end": 1936.1951020000001,
+        "text": " Which isn't fair."
+      },
+      {
+        "start": 1936.4351020000001,
+        "end": 1936.6351020000002,
+        "text": " You know, you get pushed off by a lot of books."
+      },
+      {
+        "start": 1936.6351020000002,
+        "end": 1938.515102,
+        "text": " I heard that memoir was quite good, honestly."
+      },
+      {
+        "start": 1938.775102,
+        "end": 1939.1151020000002,
+        "text": " But yeah."
+      },
+      {
+        "start": 1939.1551020000002,
+        "end": 1939.6351020000002,
+        "text": " Oh, really?"
+      },
+      {
+        "start": 1939.9151020000002,
+        "end": 1940.375102,
+        "text": " It did."
+      },
+      {
+        "start": 1940.4551020000001,
+        "end": 1940.775102,
+        "text": " Fine."
+      },
+      {
+        "start": 1941.1751020000002,
+        "end": 1941.815102,
+        "text": " Anyway, whatever."
+      },
+      {
+        "start": 1942.1951020000001,
+        "end": 1943.515102,
+        "text": " We had one glorious week."
+      },
+      {
+        "start": 1943.9351020000001,
+        "end": 1947.6551020000002,
+        "text": " We did also stay on the business bestseller list for a month."
+      },
+      {
+        "start": 1947.755102,
+        "end": 1948.0951020000002,
+        "text": " All right."
+      },
+      {
+        "start": 1948.1951020000001,
+        "end": 1948.735102,
+        "text": " That's a pretty good run."
+      },
+      {
+        "start": 1949.0751020000002,
+        "end": 1952.015102,
+        "text": " Lena Dunham doesn't have any business over on the business bestseller list."
+      },
+      {
+        "start": 1952.1751020000002,
+        "end": 1952.5551020000003,
+        "text": " Great."
+      },
+      {
+        "start": 1952.855102,
+        "end": 1953.2151020000001,
+        "text": " No."
+      },
+      {
+        "start": 1953.515102,
+        "end": 1954.375102,
+        "text": " I hope not."
+      },
+      {
+        "start": 1954.975102,
+        "end": 1955.975102,
+        "text": " So, that was pretty good."
+      },
+      {
+        "start": 1956.1351020000002,
+        "end": 1959.795102,
+        "text": " And here are the numbers of books sold, if you are keeping track at home."
+      },
+      {
+        "start": 1960.275102,
+        "end": 1964.315102,
+        "text": " Norton tells us they shipped 50,000 copies of the hardcover book."
+      },
+      {
+        "start": 1964.535102,
+        "end": 1964.835102,
+        "text": " Okay."
+      },
+      {
+        "start": 1964.835102,
+        "end": 1965.315102,
+        "text": " Sure."
+      },
+      {
+        "start": 1965.995102,
+        "end": 1967.815102,
+        "text": " Some of those are still sitting on shelves."
+      },
+      {
+        "start": 1968.4551020000001,
+        "end": 1970.4351020000001,
+        "text": " So, we didn't sell 50,000 yet."
+      },
+      {
+        "start": 1971.015102,
+        "end": 1973.1751020000002,
+        "text": " But we sold a bunch of those."
+      },
+      {
+        "start": 1973.475102,
+        "end": 1975.6951020000001,
+        "text": " And about 7,000 people have listened to the audiobook."
+      },
+      {
+        "start": 1976.1151020000002,
+        "end": 1978.2151020000001,
+        "text": " And 4,000 people have read the e-book."
+      },
+      {
+        "start": 1978.535102,
+        "end": 1978.735102,
+        "text": " Yeah."
+      },
+      {
+        "start": 1979.535102,
+        "end": 1979.9351020000001,
+        "text": " Great."
+      },
+      {
+        "start": 1980.1551020000002,
+        "end": 1980.5751020000002,
+        "text": " Pretty good."
+      },
+      {
+        "start": 1980.6351020000002,
+        "end": 1981.1951020000001,
+        "text": " That's fantastic."
+      },
+      {
+        "start": 1981.5551020000003,
+        "end": 1982.755102,
+        "text": " So, second part of the update."
+      },
+      {
+        "start": 1982.855102,
+        "end": 1985.535102,
+        "text": " We are really, really excited about this next thing."
+      },
+      {
+        "start": 1985.855102,
+        "end": 1987.335102,
+        "text": " We've been talking about it for years."
+      },
+      {
+        "start": 1987.335102,
+        "end": 1993.335102,
+        "text": " The Planet Money book is coming soon to a classroom near you."
+      },
+      {
+        "start": 1993.6351020000002,
+        "end": 1994.795102,
+        "text": " Near me, personally?"
+      },
+      {
+        "start": 1995.1951020000001,
+        "end": 1995.755102,
+        "text": " Or the listeners?"
+      },
+      {
+        "start": 1995.9351020000001,
+        "end": 1997.5751020000002,
+        "text": " Probably the listener, everybody."
+      },
+      {
+        "start": 1998.015102,
+        "end": 1998.235102,
+        "text": " Okay."
+      },
+      {
+        "start": 1998.475102,
+        "end": 2003.6951020000001,
+        "text": " The book is being adapted for, like, college-level econ 101-type classes."
+      },
+      {
+        "start": 2004.035102,
+        "end": 2007.295102,
+        "text": " And high schoolers might enjoy it as well."
+      },
+      {
+        "start": 2007.6951020000001,
+        "end": 2008.1351020000002,
+        "text": " They will."
+      },
+      {
+        "start": 2008.355102,
+        "end": 2009.1951020000001,
+        "text": " I guarantee."
+      },
+      {
+        "start": 2009.515102,
+        "end": 2011.4551020000001,
+        "text": " You have my Planet Money guarantee, high schoolers."
+      },
+      {
+        "start": 2011.515102,
+        "end": 2016.1551020000002,
+        "text": " A lot of students have been using Planet Money for learning for many, many years."
+      },
+      {
+        "start": 2016.1551020000002,
+        "end": 2017.795102,
+        "text": " But now this is a much more formalized."
+      },
+      {
+        "start": 2018.1951020000001,
+        "end": 2021.795102,
+        "text": " There's, like, a learning guide for educators that's going to be available."
+      },
+      {
+        "start": 2021.975102,
+        "end": 2026.775102,
+        "text": " There's courseware, which is basically software that uses parts of the book, you know, parts"
+      },
+      {
+        "start": 2026.775102,
+        "end": 2027.4151020000002,
+        "text": " of our episodes."
+      },
+      {
+        "start": 2027.5551020000003,
+        "end": 2028.1751020000002,
+        "text": " There's some video."
+      },
+      {
+        "start": 2028.9151020000002,
+        "end": 2034.815102,
+        "text": " And this is going into schools along with Norton's econ textbooks or our own book."
+      },
+      {
+        "start": 2034.9551020000001,
+        "end": 2036.6751020000002,
+        "text": " And this is kicking off in 2027."
+      },
+      {
+        "start": 2037.0951020000002,
+        "end": 2037.6151020000002,
+        "text": " This is great."
+      },
+      {
+        "start": 2037.9351020000001,
+        "end": 2041.275102,
+        "text": " I'm going to go back to school just so I can take the Planet Money course."
+      },
+      {
+        "start": 2042.0951020000002,
+        "end": 2046.4351020000001,
+        "text": " So I have one last little tiny, tiny lightning round of updates."
+      },
+      {
+        "start": 2046.6551020000002,
+        "end": 2046.995102,
+        "text": " Oh, great."
+      },
+      {
+        "start": 2047.0951020000002,
+        "end": 2047.4551020000001,
+        "text": " Let's go."
+      },
+      {
+        "start": 2048.235102,
+        "end": 2048.455102,
+        "text": " Okay."
+      },
+      {
+        "start": 2048.495102,
+        "end": 2048.855102,
+        "text": " Here we go."
+      },
+      {
+        "start": 2048.995102,
+        "end": 2055.335102,
+        "text": " If you have been interested in trying the Planet Money beverage, Planet Money flavor, we heard"
+      },
+      {
+        "start": 2055.335102,
+        "end": 2056.4751020000003,
+        "text": " you loud and clear."
+      },
+      {
+        "start": 2056.5751020000002,
+        "end": 2057.4751020000003,
+        "text": " You have been emailing us."
+      },
+      {
+        "start": 2057.5551020000003,
+        "end": 2061.875102,
+        "text": " We've been trying to put together an event so that you can try it yourself."
+      },
+      {
+        "start": 2062.315102,
+        "end": 2067.315102,
+        "text": " Turns out it's not that easy to get a small batch run of the Planet Money flavor."
+      },
+      {
+        "start": 2067.315102,
+        "end": 2068.0751020000002,
+        "text": " Come on."
+      },
+      {
+        "start": 2068.175102,
+        "end": 2068.875102,
+        "text": " We'll do it."
+      },
+      {
+        "start": 2069.0751020000002,
+        "end": 2069.635102,
+        "text": " We're going to do it."
+      },
+      {
+        "start": 2069.635102,
+        "end": 2070.695102,
+        "text": " At a reasonable price."
+      },
+      {
+        "start": 2070.775102,
+        "end": 2071.415102,
+        "text": " We're going to do it."
+      },
+      {
+        "start": 2071.4351020000004,
+        "end": 2071.9751020000003,
+        "text": " I think we're trying."
+      },
+      {
+        "start": 2072.215102,
+        "end": 2073.695102,
+        "text": " We are trying, fingers crossed."
+      },
+      {
+        "start": 2073.955102,
+        "end": 2074.4751020000003,
+        "text": " Do or do not."
+      },
+      {
+        "start": 2074.535102,
+        "end": 2074.9351020000004,
+        "text": " There is no try."
+      },
+      {
+        "start": 2075.035102,
+        "end": 2075.115102,
+        "text": " Go."
+      },
+      {
+        "start": 2075.215102,
+        "end": 2075.375102,
+        "text": " All right."
+      },
+      {
+        "start": 2075.4351020000004,
+        "end": 2075.895102,
+        "text": " Next update."
+      },
+      {
+        "start": 2075.9751020000003,
+        "end": 2076.355102,
+        "text": " Love this."
+      },
+      {
+        "start": 2077.095102,
+        "end": 2077.895102,
+        "text": " Last update."
+      },
+      {
+        "start": 2078.315102,
+        "end": 2078.815102,
+        "text": " Oh, last update."
+      },
+      {
+        "start": 2078.815102,
+        "end": 2079.5151020000003,
+        "text": " This is a safety one."
+      },
+      {
+        "start": 2079.9351020000004,
+        "end": 2081.635102,
+        "text": " A double lightning of two."
+      },
+      {
+        "start": 2081.775102,
+        "end": 2081.915102,
+        "text": " Okay."
+      },
+      {
+        "start": 2082.735102,
+        "end": 2085.755102,
+        "text": " Last update for people who remember the squishy dumpling episode."
+      },
+      {
+        "start": 2086.4751020000003,
+        "end": 2087.835102,
+        "text": " This update is a safety one."
+      },
+      {
+        "start": 2087.955102,
+        "end": 2089.5151020000003,
+        "text": " Comes from the U.S. Product Safety Commission."
+      },
+      {
+        "start": 2090.335102,
+        "end": 2093.635102,
+        "text": " But don't put your squishy dumpling in the microwave."
+      },
+      {
+        "start": 2095.255102,
+        "end": 2096.335102,
+        "text": " Don't put it in there."
+      },
+      {
+        "start": 2096.635102,
+        "end": 2097.755102,
+        "text": " Doesn't belong in the microwave."
+      },
+      {
+        "start": 2098.155102,
+        "end": 2099.155102,
+        "text": " Doesn't belong in the oven."
+      },
+      {
+        "start": 2099.655102,
+        "end": 2100.635102,
+        "text": " Belongs in your hand."
+      },
+      {
+        "start": 2100.995102,
+        "end": 2104.5151020000003,
+        "text": " Squish that squishy dumpling in your hand, not in the microwave or in the oven."
+      },
+      {
+        "start": 2105.0351020000003,
+        "end": 2106.095102,
+        "text": " Was this endemic?"
+      },
+      {
+        "start": 2106.375102,
+        "end": 2107.355102,
+        "text": " Was this like quite common?"
+      },
+      {
+        "start": 2107.695102,
+        "end": 2108.275102,
+        "text": " I don't know."
+      },
+      {
+        "start": 2108.5351020000003,
+        "end": 2109.235102,
+        "text": " I just thought we should tell people."
+      },
+      {
+        "start": 2109.235102,
+        "end": 2109.9351020000004,
+        "text": " Don't do it, everybody."
+      },
+      {
+        "start": 2110.215102,
+        "end": 2112.5151020000003,
+        "text": " It feels pretty obvious to me, but there you go."
+      },
+      {
+        "start": 2112.635102,
+        "end": 2113.4751020000003,
+        "text": " There's official word."
+      },
+      {
+        "start": 2114.155102,
+        "end": 2114.4351020000004,
+        "text": " Great."
+      },
+      {
+        "start": 2114.755102,
+        "end": 2117.735102,
+        "text": " That is the rest of the show."
+      },
+      {
+        "start": 2118.0351020000003,
+        "end": 2118.775102,
+        "text": " What's the name of this episode?"
+      },
+      {
+        "start": 2119.095102,
+        "end": 2119.915102,
+        "text": " It's the rest of the story."
+      },
+      {
+        "start": 2120.655102,
+        "end": 2123.135102,
+        "text": " That is the rest of the story."
+      },
+      {
+        "start": 2123.495102,
+        "end": 2125.4751020000003,
+        "text": " Kenny, thank you so much."
+      },
+      {
+        "start": 2125.735102,
+        "end": 2126.9751020000003,
+        "text": " Oh, you're so welcome."
+      },
+      {
+        "start": 2127.0751020000002,
+        "end": 2128.0751020000002,
+        "text": " Some of you are Sasquatch available to you."
+      },
+      {
+        "start": 2128.595102,
+        "end": 2129.335102,
+        "text": " Yep, no problem."
+      },
+      {
+        "start": 2132.095102,
+        "end": 2135.695102,
+        "text": " We are so excited for what we've got planned in 2027."
+      },
+      {
+        "start": 2135.695102,
+        "end": 2138.455102,
+        "text": " We will continue to be your economic podcast."
+      },
+      {
+        "start": 2138.535102,
+        "end": 2139.535102,
+        "text": " We will do stories."
+      },
+      {
+        "start": 2139.535102,
+        "end": 2141.815102,
+        "text": " We will do stories."
+      },
+      {
+        "start": 2141.815102,
+        "end": 2142.315102,
+        "text": " We will do stories."
+      },
+      {
+        "start": 2142.315102,
+        "end": 2142.815102,
+        "text": " We will do stories."
+      },
+      {
+        "start": 2142.815102,
+        "end": 2142.815102,
+        "text": " We will do stories."
+      },
+      {
+        "start": 2142.815102,
+        "end": 2146.035102,
+        "text": " We will do stories."
+      },
+      {
+        "start": 2146.155102,
+        "end": 2152.795102,
+        "text": " From AI to food to healthcare to the latest research and, frankly, to anything you want to email"
+      },
+      {
+        "start": 2152.795102,
+        "end": 2153.275102,
+        "text": " us about."
+      },
+      {
+        "start": 2153.3951020000004,
+        "end": 2154.955102,
+        "text": " We will do stories."
+      },
+      {
+        "start": 2155.535102,
+        "end": 2160.615102,
+        "text": " And please check the show notes for links to our newsletter, to our daily show, The Indicator,"
+      },
+      {
+        "start": 2160.955102,
+        "end": 2162.215102,
+        "text": " to merch, and more."
+      },
+      {
+        "start": 2163.0151020000003,
+        "end": 2166.575102,
+        "text": " This episode of Planet Money was produced by Sam Yellowhorse Kessler."
+      },
+      {
+        "start": 2166.735102,
+        "end": 2170.075102,
+        "text": " It was edited by Planet Money's executive producer, Alex Goldmark."
+      },
+      {
+        "start": 2170.315102,
+        "end": 2174.5151020000003,
+        "text": " It was fact-checked by Sierra Juarez and engineered by Travis Hagan."
+      },
+      {
+        "start": 2175.155102,
+        "end": 2176.175102,
+        "text": " I'm Amanda Ronchick."
+      },
+      {
+        "start": 2176.5551020000003,
+        "end": 2177.755102,
+        "text": " This is NPR."
+      },
+      {
+        "start": 2178.335102,
+        "end": 2179.155102,
+        "text": " Happy New Year."
+      },
+      {
+        "start": 2179.155102,
+        "end": 2192.135102,
+        "text": " Stay tuned for the following announcements and messages from our sponsors."
+      },
+      {
+        "start": 2192.3951020000004,
+        "end": 2193.995102,
+        "text": " This message comes from Emma."
+      },
+      {
+        "start": 2194.235102,
+        "end": 2196.815102,
+        "text": " You would never hire anyone on a promise alone."
+      },
+      {
+        "start": 2197.095102,
+        "end": 2198.3951020000004,
+        "text": " You'd check what they've done."
+      },
+      {
+        "start": 2198.795102,
+        "end": 2201.495102,
+        "text": " Emma's AI employees come with references."
+      },
+      {
+        "start": 2202.035102,
+        "end": 2202.5151020000003,
+        "text": " Here's one."
+      },
+      {
+        "start": 2202.755102,
+        "end": 2210.035102,
+        "text": " At Wipro, a 240,000 employee company, Emma actions more than 2.9 million employee requests"
+      },
+      {
+        "start": 2210.035102,
+        "end": 2210.575102,
+        "text": " a year."
+      },
+      {
+        "start": 2210.9351020000004,
+        "end": 2213.9351020000004,
+        "text": " Try it today at Emma.ai.hr."
+      },
+      {
+        "start": 2214.375102,
+        "end": 2217.715102,
+        "text": " That's E-M-A dot A-I slash H-R."
+      },
+      {
+        "start": 2217.9751020000003,
+        "end": 2218.235102,
+        "text": " Emma."
+      },
+      {
+        "start": 2218.495102,
+        "end": 2219.4351020000004,
+        "text": " Work done."
+      }
+    ]
+  }
+}

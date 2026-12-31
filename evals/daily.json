@@ -1,0 +1,1910 @@
+{
+  "name": "daily",
+  "podcast_title": "The New York Times: The Daily",
+  "title": "The U.S. Attack on Cuba",
+  "duration_secs": 1780.741,
+  "expected_ad_ranges": [
+    {
+      "start": 0.0,
+      "end": 35.2
+    },
+    {
+      "start": 780.9,
+      "end": 881.6
+    },
+    {
+      "start": 1609.7,
+      "end": 1698.6
+    },
+    {
+      "start": 1744.6,
+      "end": 1780.3
+    }
+  ],
+  "notes": "Opening MSK spot. Mid breaks: Schwab + Electronic Payments Coalition + BetterHelp, then Schwab + Planned Parenthood + Sattva. Outro: Vanta.",
+  "transcript": {
+    "language": "english",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 3.64,
+        "text": " This podcast is supported by Memorial Sloan Kettering Cancer Center."
+      },
+      {
+        "start": 4.0600000000000005,
+        "end": 7.78,
+        "text": " A lot of what's happening today at MSK was once unimaginable,"
+      },
+      {
+        "start": 8.24,
+        "end": 11.88,
+        "text": " like a cancer vaccine designed to keep tumors from coming back,"
+      },
+      {
+        "start": 12.18,
+        "end": 17.82,
+        "text": " or an immunotherapy clinical trial in which every participant saw their cancer disappear without surgery,"
+      },
+      {
+        "start": 18.16,
+        "end": 19.56,
+        "text": " chemotherapy, or radiation."
+      },
+      {
+        "start": 20.06,
+        "end": 26.54,
+        "text": " And just this year, a new FDA-approved drug that targets a cancer mutation once called undruggable."
+      },
+      {
+        "start": 26.54,
+        "end": 31.76,
+        "text": " Your gift today will be triple-matched to help power tomorrow's treatments and cures."
+      },
+      {
+        "start": 32.14,
+        "end": 35.160000000000004,
+        "text": " Donate at msk.org slash thedaily."
+      },
+      {
+        "start": 39.56,
+        "end": 46.68,
+        "text": " From The New York Times, I'm Natalie Kittreweff."
+      },
+      {
+        "start": 47.0,
+        "end": 49.26,
+        "text": " This is a special episode of The Daily."
+      },
+      {
+        "start": 49.620000000000005,
+        "end": 52.14,
+        "text": " We are following breaking news at this hour."
+      },
+      {
+        "start": 52.14,
+        "end": 57.22,
+        "text": " President Trump announcing the U.S. military has launched a precision strike against Cuba."
+      },
+      {
+        "start": 57.9,
+        "end": 64.72,
+        "text": " On Monday, President Trump announced that overnight, American forces had launched a strike on Cuba."
+      },
+      {
+        "start": 64.8,
+        "end": 68.84,
+        "text": " Concern is swirling around the idea of Cuba and a possible retaliation."
+      },
+      {
+        "start": 69.12,
+        "end": 72.28,
+        "text": " And what a bigger war between the two countries could look like."
+      },
+      {
+        "start": 72.54,
+        "end": 77.66,
+        "text": " It was a dramatic escalation of Trump's pressure campaign to bring down the Cuban government."
+      },
+      {
+        "start": 77.72,
+        "end": 78.16,
+        "text": " Cuba!"
+      },
+      {
+        "start": 78.76,
+        "end": 79.42,
+        "text": " Free Cuba!"
+      },
+      {
+        "start": 80.62,
+        "end": 84.7,
+        "text": " And it prompted celebrations among the Cuban community in Miami."
+      },
+      {
+        "start": 84.7,
+        "end": 89.02,
+        "text": " This is the most important news that will happen in this year."
+      },
+      {
+        "start": 89.5,
+        "end": 91.14,
+        "text": " Cuba's going to be free soon."
+      },
+      {
+        "start": 91.36,
+        "end": 92.24,
+        "text": " It's going to be free soon."
+      },
+      {
+        "start": 92.56,
+        "end": 94.08,
+        "text": " Thank you, President Trump."
+      },
+      {
+        "start": 94.3,
+        "end": 95.24,
+        "text": " Thank you, sir."
+      },
+      {
+        "start": 95.52,
+        "end": 96.58,
+        "text": " God bless you."
+      },
+      {
+        "start": 96.58,
+        "end": 97.2,
+        "text": " Thank you."
+      },
+      {
+        "start": 97.2,
+        "end": 105.9,
+        "text": " In Havana, protesters gathered outside the U.S. embassy."
+      },
+      {
+        "start": 105.9,
+        "end": 108.3,
+        "text": " Compa\u00f1eras y compa\u00f1eros."
+      },
+      {
+        "start": 109.22,
+        "end": 111.5,
+        "text": " Heroico y querido pueblo cubano."
+      },
+      {
+        "start": 112.54,
+        "end": 114.60000000000001,
+        "text": " Aqu\u00ed no se arruin a nadie, cojones."
+      },
+      {
+        "start": 114.92,
+        "end": 120.44,
+        "text": " Where President Miguel Diaz-Canel told them that the U.S. was trying to exterminate the country"
+      },
+      {
+        "start": 120.44,
+        "end": 123.06,
+        "text": " and that Cuba would never surrender."
+      },
+      {
+        "start": 123.06,
+        "end": 136.52,
+        "text": " Today, my colleague Eric Schmidt explains why the U.S. suddenly attacked Cuba and what might come next."
+      },
+      {
+        "start": 138.4,
+        "end": 141.66,
+        "text": " It's Tuesday, December 29th."
+      },
+      {
+        "start": 145.92000000000002,
+        "end": 148.20000000000002,
+        "text": " Eric Schmidt, welcome back to The Daily."
+      },
+      {
+        "start": 148.84,
+        "end": 149.76,
+        "text": " Thank you very much, Natalie."
+      },
+      {
+        "start": 149.76,
+        "end": 154.1,
+        "text": " So, we are breaking our holiday hiatus here at The Daily."
+      },
+      {
+        "start": 154.20000000000002,
+        "end": 159.76,
+        "text": " We were supposed to be playing encore episodes of our Sunday show all week, but we are here with you."
+      },
+      {
+        "start": 159.9,
+        "end": 170.0,
+        "text": " And it's a bit of deja vu because last year, around the same time, you and I also interrupted our holidays to make a special episode."
+      },
+      {
+        "start": 170.20000000000002,
+        "end": 173.92000000000002,
+        "text": " That time, it was the capture of Venezuelan leader, Nicolas Maduro."
+      },
+      {
+        "start": 174.48,
+        "end": 175.38,
+        "text": " You remember that?"
+      },
+      {
+        "start": 175.54,
+        "end": 176.26,
+        "text": " I do indeed."
+      },
+      {
+        "start": 176.26,
+        "end": 182.82,
+        "text": " And here we are again with another extraordinary intervention in Latin America."
+      },
+      {
+        "start": 183.08,
+        "end": 189.70000000000002,
+        "text": " So, tell us what happened overnight, Sunday to Monday, and just how you learned about it."
+      },
+      {
+        "start": 190.02,
+        "end": 192.68,
+        "text": " So, I learned about it the hard way."
+      },
+      {
+        "start": 193.18,
+        "end": 196.58,
+        "text": " At 2.56 a.m., my wife had shook me and said,"
+      },
+      {
+        "start": 196.70000000000002,
+        "end": 199.98000000000002,
+        "text": " your phone's ringing, and I knew immediately what had happened."
+      },
+      {
+        "start": 200.4,
+        "end": 214.74,
+        "text": " We have been, over the last several days, kind of bracing for this and kind of watching the signs and listening to Trump muse about doing just this, kind of carrying out some kind of possible military strikes against Cuba."
+      },
+      {
+        "start": 215.26,
+        "end": 217.08,
+        "text": " Right. I mean, this didn't come out of nowhere."
+      },
+      {
+        "start": 217.34,
+        "end": 221.6,
+        "text": " Obviously, for the past year, there's been this escalating pressure on Cuba."
+      },
+      {
+        "start": 222.0,
+        "end": 228.48000000000002,
+        "text": " We had been reporting at the Times that the administration was trying to get the leaders of Cuba to go into exile in Turkey."
+      },
+      {
+        "start": 228.74,
+        "end": 231.02,
+        "text": " They had been saber-rattling for a while."
+      },
+      {
+        "start": 231.12,
+        "end": 234.56,
+        "text": " The question was, what was the administration going to choose to do?"
+      },
+      {
+        "start": 235.16,
+        "end": 237.56,
+        "text": " And then, over the last few days, we found out."
+      },
+      {
+        "start": 237.56,
+        "end": 240.66,
+        "text": " So, just walk us through what actually occurred."
+      },
+      {
+        "start": 241.26,
+        "end": 251.68,
+        "text": " So, at about 1.30 in the morning on Monday, Trump directed the general who controls the military southern command to go ahead and carry out these strikes."
+      },
+      {
+        "start": 252.32,
+        "end": 261.46,
+        "text": " And so, moments later, four Air Force F-35 fighter jets left their base in the Florida panhandle and flew toward Cuba."
+      },
+      {
+        "start": 261.46,
+        "end": 271.62,
+        "text": " And just as they approached Cuban airspace but staying out of it, they launched their bombs, these 250-pound bombs, toward the targets in the port of Havana."
+      },
+      {
+        "start": 272.08,
+        "end": 276.3,
+        "text": " And suddenly, explosions are erupting throughout this area around the port."
+      },
+      {
+        "start": 276.94,
+        "end": 278.90000000000003,
+        "text": " And what were the targets that they hit?"
+      },
+      {
+        "start": 278.90000000000003,
+        "end": 288.90000000000003,
+        "text": " The targets were four warehouses that were basically containing, according to the administration, armed drones."
+      },
+      {
+        "start": 289.64,
+        "end": 300.62,
+        "text": " These are offensive drones that the administration said Cuba had either manufactured or had acquired from foreign powers over the last few months."
+      },
+      {
+        "start": 301.02,
+        "end": 309.96,
+        "text": " And that these drones and missiles and torpedoes, they posed a direct threat to American national security."
+      },
+      {
+        "start": 310.42,
+        "end": 312.24,
+        "text": " All right, let's get into that."
+      },
+      {
+        "start": 312.32,
+        "end": 318.0,
+        "text": " Because I think the biggest question that everyone has is, why did the U.S. do this right now?"
+      },
+      {
+        "start": 318.62,
+        "end": 319.62,
+        "text": " Thank you very much."
+      },
+      {
+        "start": 320.06,
+        "end": 321.04,
+        "text": " We've got a busy evening."
+      },
+      {
+        "start": 321.74,
+        "end": 323.04,
+        "text": " And thank you for being here."
+      },
+      {
+        "start": 323.18,
+        "end": 333.24,
+        "text": " President Trump gave this news conference this morning, which I watched, I know you watched, where he addressed that question of the threat that he says Cuba posed to the United States."
+      },
+      {
+        "start": 333.8,
+        "end": 335.54,
+        "text": " Walk us through the rationale he gave."
+      },
+      {
+        "start": 335.54,
+        "end": 345.2,
+        "text": " At my direction last night, the United States military and Southern Command carried out precision strikes against the communist regime in Cuba."
+      },
+      {
+        "start": 345.92,
+        "end": 346.46,
+        "text": " To eliminate..."
+      },
+      {
+        "start": 346.46,
+        "end": 350.06,
+        "text": " So remember, this is the president at Mar-a-Lago, his estate down in Florida."
+      },
+      {
+        "start": 350.3,
+        "end": 353.32,
+        "text": " And he's flanked by top national security aides."
+      },
+      {
+        "start": 353.32,
+        "end": 374.40000000000003,
+        "text": " Cuba has been covertly building, developing and testing a weapons program that involved aerial drones, menacing missiles and unmanned underwater attack systems, including systems that were unbelievably sophisticated, we were surprised to learn."
+      },
+      {
+        "start": 374.40000000000003,
+        "end": 381.32,
+        "text": " And what the president says is that he ordered these strikes on these targets in these warehouses."
+      },
+      {
+        "start": 381.58,
+        "end": 390.42,
+        "text": " And it's completely intolerable that a hostile regime would develop and position these weapons within immediate striking distance of American soil."
+      },
+      {
+        "start": 391.28000000000003,
+        "end": 393.32,
+        "text": " And I think probably would try to use them."
+      },
+      {
+        "start": 394.0,
+        "end": 399.04,
+        "text": " Because he said these drones actually presented a direct threat to the United States."
+      },
+      {
+        "start": 399.04,
+        "end": 403.26,
+        "text": " The United States weaponized drones in Cuba could reach our shores in a matter of minutes."
+      },
+      {
+        "start": 403.42,
+        "end": 405.22,
+        "text": " They could hit the coast of Florida."
+      },
+      {
+        "start": 405.22,
+        "end": 410.3,
+        "text": " As well as our ships, shipping lanes, and vital interests in the region."
+      },
+      {
+        "start": 410.40000000000003,
+        "end": 412.5,
+        "text": " They could hit American ships."
+      },
+      {
+        "start": 412.5,
+        "end": 414.52,
+        "text": " The shipping lanes is a big deal."
+      },
+      {
+        "start": 415.18,
+        "end": 417.44,
+        "text": " That's an absolute powerful shipping lane."
+      },
+      {
+        "start": 417.58,
+        "end": 418.5,
+        "text": " Go right by Cuba."
+      },
+      {
+        "start": 419.04,
+        "end": 423.54,
+        "text": " They could cripple shipping lanes, just like Iranian drones are doing in the Strait of Hormuz."
+      },
+      {
+        "start": 423.74,
+        "end": 430.64,
+        "text": " As president, I'll not allow our people, our cities, or our homeland to be put in danger or to be used in such a manner."
+      },
+      {
+        "start": 431.0,
+        "end": 435.1,
+        "text": " All these threats suddenly, he said, needed to be dealt with."
+      },
+      {
+        "start": 435.34000000000003,
+        "end": 438.72,
+        "text": " And he said it was his responsibility to take care of this threat."
+      },
+      {
+        "start": 438.72,
+        "end": 443.36,
+        "text": " And do these weapons pose a direct threat?"
+      },
+      {
+        "start": 443.64,
+        "end": 449.40000000000003,
+        "text": " I mean, was there any intel offered that suggested that Cuba was preparing to use these weapons?"
+      },
+      {
+        "start": 449.78000000000003,
+        "end": 462.42,
+        "text": " So the only evidence, if you call it that, that Secretary Hegseth and the president provided on their social media accounts were some photographs of what they said these drones were and these missiles were."
+      },
+      {
+        "start": 462.8,
+        "end": 469.1,
+        "text": " But my colleagues and I, we interviewed several independent experts who deal with drones and missiles."
+      },
+      {
+        "start": 469.18,
+        "end": 477.82,
+        "text": " And we talked to former Pentagon officials who follow this stuff and Democratic lawmakers who were briefed on the most sensitive intelligence."
+      },
+      {
+        "start": 477.90000000000003,
+        "end": 485.52,
+        "text": " And most of them, many of them at least, raised serious questions about just how capable these drones were."
+      },
+      {
+        "start": 486.02,
+        "end": 489.92,
+        "text": " Some of the analysts said they were crudely built, particularly the Cuban ones."
+      },
+      {
+        "start": 490.26,
+        "end": 497.16,
+        "text": " Others said there was no way that these drones could fly all the way to Florida, you know, much less carry some serious payload."
+      },
+      {
+        "start": 497.46000000000004,
+        "end": 509.28000000000003,
+        "text": " And the idea that the United States wouldn't be able to detect and shoot down or otherwise thwart these drones also seemed to be really questionable, according to these analysts."
+      },
+      {
+        "start": 509.38,
+        "end": 522.38,
+        "text": " So right away, there's a real serious divide between what the administration is saying as the main rationale for carrying out this late night strike and what independent analysts are seeing, at least from the evidence."
+      },
+      {
+        "start": 522.54,
+        "end": 522.64,
+        "text": " Right."
+      },
+      {
+        "start": 522.88,
+        "end": 528.04,
+        "text": " And they're saying the evidence just really doesn't match up here with what the president says the threat is."
+      },
+      {
+        "start": 528.04,
+        "end": 541.2,
+        "text": " And beyond the weapons themselves, I wonder how you and the experts that you've spoken to view the broader claim that Cuba would have been capable of carrying out such strikes."
+      },
+      {
+        "start": 541.42,
+        "end": 548.2,
+        "text": " I mean, I covered this region for a very long time, and I think it's fair to say that at one point in history, decades ago even,"
+      },
+      {
+        "start": 548.94,
+        "end": 553.48,
+        "text": " Cuba could have been credibly cast as a potentially menacing adversary."
+      },
+      {
+        "start": 553.9,
+        "end": 556.7,
+        "text": " But Cuba's incredibly weak now, right?"
+      },
+      {
+        "start": 556.78,
+        "end": 559.26,
+        "text": " I mean, they don't have a functioning electrical grid."
+      },
+      {
+        "start": 559.6800000000001,
+        "end": 563.74,
+        "text": " They've been withering under U.S. sanctions, particularly under the Trump administration."
+      },
+      {
+        "start": 564.54,
+        "end": 571.02,
+        "text": " Do experts actually believe that Cuba could have done something like this in the state that they're in right now?"
+      },
+      {
+        "start": 572.1,
+        "end": 585.76,
+        "text": " Well, this is exactly the point that many of these critics told us, Natalie, was that here's this country of 9 million people that can barely feed its population, much less mount some offensive attack against the United States."
+      },
+      {
+        "start": 585.9,
+        "end": 592.6,
+        "text": " And remember, this is a country that's been in strong opposition to the United States for almost 70 years."
+      },
+      {
+        "start": 593.12,
+        "end": 597.36,
+        "text": " And there's no history of Cuba wanting to take on the United States."
+      },
+      {
+        "start": 597.42,
+        "end": 599.0600000000001,
+        "text": " I mean, why would they do that?"
+      },
+      {
+        "start": 599.12,
+        "end": 602.86,
+        "text": " I mean, this is this behemoth of a military just to your north."
+      },
+      {
+        "start": 603.42,
+        "end": 607.2,
+        "text": " You'd be an inviting disaster to attack the United States."
+      },
+      {
+        "start": 607.2,
+        "end": 614.02,
+        "text": " In fact, their whole kind of military and national security rationale is to prepare for an invasion of Cuba."
+      },
+      {
+        "start": 614.22,
+        "end": 615.38,
+        "text": " By the United States, potentially."
+      },
+      {
+        "start": 615.84,
+        "end": 616.92,
+        "text": " Yeah, by the United States."
+      },
+      {
+        "start": 617.02,
+        "end": 619.1,
+        "text": " And so it just didn't pass the kind of the sniff test."
+      },
+      {
+        "start": 619.2,
+        "end": 622.36,
+        "text": " It's like, wait a minute, Cuba is in a real humanitarian crisis."
+      },
+      {
+        "start": 622.36,
+        "end": 628.78,
+        "text": " And this is the same country that's somehow going to launch a preemptive attack on the United States?"
+      },
+      {
+        "start": 629.7,
+        "end": 633.62,
+        "text": " It raised a lot of serious questions among people we talked to today."
+      },
+      {
+        "start": 633.62,
+        "end": 642.82,
+        "text": " And one of those questions, I have to imagine, is whether that actually is the real reason why this happened."
+      },
+      {
+        "start": 642.88,
+        "end": 653.38,
+        "text": " Because we also heard at this press conference the administration conflating a bunch of things, saying, yes, this threat was real."
+      },
+      {
+        "start": 653.62,
+        "end": 657.36,
+        "text": " But also, this regime is just really bad."
+      },
+      {
+        "start": 657.6,
+        "end": 659.7,
+        "text": " And we had to take action because of that."
+      },
+      {
+        "start": 659.92,
+        "end": 665.32,
+        "text": " So I'm wondering, how much of this is actually about regime change?"
+      },
+      {
+        "start": 666.32,
+        "end": 670.46,
+        "text": " Well, I think a lot of it is about that, or at least the potential for that."
+      },
+      {
+        "start": 670.54,
+        "end": 680.22,
+        "text": " Because if you go back to where we talked about where we were a year ago and removing Maduro from Venezuela, that was all about regime change to get a more pliable government in Venezuela."
+      },
+      {
+        "start": 680.72,
+        "end": 688.22,
+        "text": " Well, right after that mission, the administration talked about trying to do the same kind of thing in Cuba."
+      },
+      {
+        "start": 688.82,
+        "end": 691.2,
+        "text": " So we saw a series of steps."
+      },
+      {
+        "start": 691.38,
+        "end": 695.78,
+        "text": " We saw economic sanctions to squeeze the already battered economy."
+      },
+      {
+        "start": 696.0,
+        "end": 700.82,
+        "text": " We saw a blockade on oil going into the country that, you know, just brought it to its knees."
+      },
+      {
+        "start": 700.92,
+        "end": 707.34,
+        "text": " We saw the CIA director make a rare visit to Cuba, basically to warn them they got to do more or else."
+      },
+      {
+        "start": 707.96,
+        "end": 710.7,
+        "text": " And then, of course, you start hearing about the military."
+      },
+      {
+        "start": 711.1,
+        "end": 714.94,
+        "text": " Saber rattling is kind of the final possible escalation in all this."
+      },
+      {
+        "start": 715.2,
+        "end": 717.22,
+        "text": " We want Cuba to be free for its people."
+      },
+      {
+        "start": 717.74,
+        "end": 726.2,
+        "text": " And we heard tastes of that today when the president himself started talking about an even larger thought that Cuba will be free."
+      },
+      {
+        "start": 726.6800000000001,
+        "end": 727.48,
+        "text": " These are great people."
+      },
+      {
+        "start": 727.58,
+        "end": 729.48,
+        "text": " I got to know so many of them from Miami."
+      },
+      {
+        "start": 730.44,
+        "end": 732.0,
+        "text": " They love Cuba."
+      },
+      {
+        "start": 732.1,
+        "end": 733.1800000000001,
+        "text": " They want to go back to Cuba."
+      },
+      {
+        "start": 733.88,
+        "end": 734.86,
+        "text": " They want to fix Cuba."
+      },
+      {
+        "start": 734.96,
+        "end": 737.8000000000001,
+        "text": " Hopefully they'll stay here and go back and fix it."
+      },
+      {
+        "start": 737.8000000000001,
+        "end": 742.3000000000001,
+        "text": " And how many presidents have we heard that come from, particularly Republican presidents?"
+      },
+      {
+        "start": 742.98,
+        "end": 751.34,
+        "text": " But if that's the goal, these very limited strikes on warehouses in the port of Havana, they just aren't going to cut it."
+      },
+      {
+        "start": 751.72,
+        "end": 755.44,
+        "text": " Because regime change is much more complex."
+      },
+      {
+        "start": 757.58,
+        "end": 764.0600000000001,
+        "text": " It's a much more complicated and difficult task to do."
+      },
+      {
+        "start": 764.0600000000001,
+        "end": 774.02,
+        "text": " And if the administration thinks this is all it's going to take to achieve that, I think they're in for a very long road ahead."
+      },
+      {
+        "start": 779.58,
+        "end": 780.86,
+        "text": " We'll be right back."
+      },
+      {
+        "start": 780.86,
+        "end": 789.9200000000001,
+        "text": " Wouldn't it be great if life's little upgrades didn't feel like a splurge?"
+      },
+      {
+        "start": 790.24,
+        "end": 802.6800000000001,
+        "text": " Like getting the aisle seat with extra leg room for a one-hour flight, ordering extra guac with zero hesitation, or paying for assembly on that swing set because you'd rather spend your Saturday doing literally anything else."
+      },
+      {
+        "start": 802.9,
+        "end": 805.44,
+        "text": " It's called living filthy comfortable."
+      },
+      {
+        "start": 805.44,
+        "end": 814.2,
+        "text": " And whatever filthy comfortable looks like to you, Schwab can help you find it with investing, trading, education, and human help all in one place."
+      },
+      {
+        "start": 814.46,
+        "end": 816.4,
+        "text": " Learn more at schwab.com."
+      },
+      {
+        "start": 816.6,
+        "end": 818.72,
+        "text": " Investing involves risk, including loss of principle."
+      },
+      {
+        "start": 819.16,
+        "end": 821.66,
+        "text": " This podcast is supported by Electronic Payments Coalition."
+      },
+      {
+        "start": 822.22,
+        "end": 827.9200000000001,
+        "text": " As a new Congress takes shape, corporate megastore lobbyists continue to push the Durbin Marshall credit card bill."
+      },
+      {
+        "start": 828.26,
+        "end": 834.44,
+        "text": " This bill would limit access to credit, increase fraud risk, and threaten rewards, all to pad megastore profits."
+      },
+      {
+        "start": 834.82,
+        "end": 840.0,
+        "text": " Community banks, credit unions, military lenders, airports, and airline unions all oppose it."
+      },
+      {
+        "start": 840.26,
+        "end": 842.86,
+        "text": " Tell Congress to guard your card and reject the bill."
+      },
+      {
+        "start": 843.22,
+        "end": 845.0,
+        "text": " Visit Guard Your Card to take action."
+      },
+      {
+        "start": 845.28,
+        "end": 846.9200000000001,
+        "text": " Paid for by the Electronic Payments Coalition."
+      },
+      {
+        "start": 848.14,
+        "end": 850.46,
+        "text": " This podcast is supported by BetterHelp."
+      },
+      {
+        "start": 850.78,
+        "end": 852.2,
+        "text": " What's on your holiday checklist?"
+      },
+      {
+        "start": 852.7,
+        "end": 853.2,
+        "text": " Shopping?"
+      },
+      {
+        "start": 853.48,
+        "end": 854.0,
+        "text": " Decorating?"
+      },
+      {
+        "start": 854.4200000000001,
+        "end": 855.34,
+        "text": " Making everyone happy?"
+      },
+      {
+        "start": 855.88,
+        "end": 857.52,
+        "text": " What if you added something for yourself?"
+      },
+      {
+        "start": 857.98,
+        "end": 859.0600000000001,
+        "text": " More time to recharge?"
+      },
+      {
+        "start": 859.74,
+        "end": 860.3000000000001,
+        "text": " Less pressure?"
+      },
+      {
+        "start": 860.84,
+        "end": 862.02,
+        "text": " Permission to say no?"
+      },
+      {
+        "start": 862.54,
+        "end": 866.96,
+        "text": " BetterHelp is online therapy that helps you rethink expectations and reclaim the holidays."
+      },
+      {
+        "start": 867.44,
+        "end": 870.28,
+        "text": " With insurance, many members have co-pays as low as $15."
+      },
+      {
+        "start": 871.0600000000001,
+        "end": 873.8000000000001,
+        "text": " FSA or HSA funds may cover co-pays too."
+      },
+      {
+        "start": 874.24,
+        "end": 874.86,
+        "text": " No insurance?"
+      },
+      {
+        "start": 874.86,
+        "end": 878.62,
+        "text": " Get 10% off your first month at BetterHelp.com slash The Daily."
+      },
+      {
+        "start": 879.08,
+        "end": 880.0600000000001,
+        "text": " Cost and coverage may vary."
+      },
+      {
+        "start": 880.24,
+        "end": 881.62,
+        "text": " Discount cannot be combined with insurance."
+      },
+      {
+        "start": 883.88,
+        "end": 886.98,
+        "text": " Let's talk about that road ahead, Eric."
+      },
+      {
+        "start": 887.72,
+        "end": 890.38,
+        "text": " Regime change has been the goal of the..."
+      },
+      {
+        "start": 890.383673,
+        "end": 897.1036730000001,
+        "text": " American government in Cuba for the past six-plus decades, since basically Fidel Castro launched"
+      },
+      {
+        "start": 897.1036730000001,
+        "end": 902.4636730000001,
+        "text": " this revolution that installed a communist government on the island. That has obviously"
+      },
+      {
+        "start": 902.4636730000001,
+        "end": 912.2236730000001,
+        "text": " proven very elusive. So what is the plan? Is there a day two, three, four, five plan that we know of?"
+      },
+      {
+        "start": 913.3436730000001,
+        "end": 918.2436730000001,
+        "text": " Well, that was one of the biggest questions at this news conference at Mar-a-Lago today was,"
+      },
+      {
+        "start": 918.2436730000001,
+        "end": 925.1036730000001,
+        "text": " what is the way ahead here? And even Marco Rubio, who's one of the biggest advocates for changing"
+      },
+      {
+        "start": 925.1036730000001,
+        "end": 931.803673,
+        "text": " government in Cuba, has said Cuba is different from Venezuela. So one of the problems they've had is"
+      },
+      {
+        "start": 931.803673,
+        "end": 937.8636730000001,
+        "text": " trying to find the Delcy Rodriguez of Cuba. Delcy Rodriguez, of course, was the vice president who"
+      },
+      {
+        "start": 937.8636730000001,
+        "end": 944.1036730000001,
+        "text": " later moved up to become the president of Venezuela and has been a favorite of the administration now."
+      },
+      {
+        "start": 944.1036730000001,
+        "end": 951.043673,
+        "text": " But as the administration kind of combs through the possibilities and the possible candidates"
+      },
+      {
+        "start": 951.043673,
+        "end": 957.803673,
+        "text": " who could both take over, you know, be favorable to the administration, but still have control over"
+      },
+      {
+        "start": 957.803673,
+        "end": 963.643673,
+        "text": " the country, that's the tricky situation here is to get both like they have in Venezuela right now."
+      },
+      {
+        "start": 963.8436730000001,
+        "end": 968.943673,
+        "text": " We understand that after 68 years, the process of change in Cuba will require time and patience,"
+      },
+      {
+        "start": 968.943673,
+        "end": 974.763673,
+        "text": " but that process must begin. And you've heard that in Secretary Rubio's comments today, where again,"
+      },
+      {
+        "start": 974.763673,
+        "end": 980.2236730000001,
+        "text": " and he's talked about this before, about a transition. Which of the current officials"
+      },
+      {
+        "start": 980.2236730000001,
+        "end": 985.7036730000001,
+        "text": " could help guide this transition? I'm not going to tell you who they are, but there are people in"
+      },
+      {
+        "start": 985.7036730000001,
+        "end": 990.123673,
+        "text": " that system that understand that what they have in place now is a failed state and a failed system"
+      },
+      {
+        "start": 990.123673,
+        "end": 994.8636730000001,
+        "text": " that understand that the only place in the world where Cubans have not been allowed to be successful"
+      },
+      {
+        "start": 994.8636730000001,
+        "end": 998.763673,
+        "text": " is in Cuba. And they didn't really shed much light on it."
+      },
+      {
+        "start": 998.943673,
+        "end": 1001.9636730000001,
+        "text": " Other than the president saying, oh, we're talking to people."
+      },
+      {
+        "start": 1002.8636730000001,
+        "end": 1006.683673,
+        "text": " We have a lot of interesting people that we're talking to, right? What can you say?"
+      },
+      {
+        "start": 1007.283673,
+        "end": 1010.183673,
+        "text": " But not specifying who exactly they're talking to."
+      },
+      {
+        "start": 1010.263673,
+        "end": 1016.683673,
+        "text": " Yeah, yeah. And so is diplomacy possible, you know, with some interlocutors in Cuba?"
+      },
+      {
+        "start": 1016.683673,
+        "end": 1022.543673,
+        "text": " It's still to see. Because the president said, well, you know, Marco over here, Marco's got major,"
+      },
+      {
+        "start": 1023.3036730000001,
+        "end": 1027.8036730000001,
+        "text": " maybe meetings, but at least phone conversations scheduled today and tomorrow."
+      },
+      {
+        "start": 1028.423673,
+        "end": 1033.323673,
+        "text": " And with the top people in Cuba, we'll see what happens. He's going to be having some conversations"
+      },
+      {
+        "start": 1033.323673,
+        "end": 1035.603673,
+        "text": " over the next few days."
+      },
+      {
+        "start": 1035.603673,
+        "end": 1039.843673,
+        "text": " What is the ask from you and Secretary Rubio?"
+      },
+      {
+        "start": 1039.843673,
+        "end": 1043.463673,
+        "text": " Well, we have a lot of asks and we'll let you know and you'll be following it down."
+      },
+      {
+        "start": 1043.983673,
+        "end": 1048.823673,
+        "text": " But the bottom line is they'll do as we say and I think things will work out."
+      },
+      {
+        "start": 1049.5236730000001,
+        "end": 1054.3036730000001,
+        "text": " But the implication was that because of these strikes and the threat of more to come,"
+      },
+      {
+        "start": 1054.723673,
+        "end": 1060.7836730000001,
+        "text": " if people didn't line up and do as we say, as the president said, that some people might come"
+      },
+      {
+        "start": 1060.7836730000001,
+        "end": 1066.5436730000001,
+        "text": " around, people with influence over at least parts of this government, people that the administration"
+      },
+      {
+        "start": 1066.5436730000001,
+        "end": 1067.863673,
+        "text": " feel they could work with."
+      },
+      {
+        "start": 1068.123673,
+        "end": 1071.8036730000001,
+        "text": " Meanwhile, you have the Cuban government denying that talks are happening."
+      },
+      {
+        "start": 1072.183673,
+        "end": 1075.5436730000001,
+        "text": " Yeah, the Cubans are pushing back very strongly against this line."
+      },
+      {
+        "start": 1076.223673,
+        "end": 1080.183673,
+        "text": " First of all, they say they are not a threat to the United States or anyone else in the region,"
+      },
+      {
+        "start": 1080.3036730000001,
+        "end": 1080.943673,
+        "text": " for that matter."
+      },
+      {
+        "start": 1081.743673,
+        "end": 1085.0236730000001,
+        "text": " And the Cuban government says there are no negotiations."
+      },
+      {
+        "start": 1085.8036730000001,
+        "end": 1091.563673,
+        "text": " And to kind of put a very fine point on that, they cut off what diplomatic relations there are"
+      },
+      {
+        "start": 1091.563673,
+        "end": 1096.343673,
+        "text": " with the United States, leaving open the question, well, wait a minute, if they've done that,"
+      },
+      {
+        "start": 1096.463673,
+        "end": 1101.5236730000001,
+        "text": " who is Secretary Rubio or anyone else going to speak with inside of Cuba?"
+      },
+      {
+        "start": 1102.183673,
+        "end": 1108.723673,
+        "text": " So right away, we seem to have, you know, a standoff here, at least in the public narrative"
+      },
+      {
+        "start": 1108.723673,
+        "end": 1110.163673,
+        "text": " of this whole aftermath."
+      },
+      {
+        "start": 1111.323673,
+        "end": 1114.743673,
+        "text": " Eric, let's talk about the reaction to this attack."
+      },
+      {
+        "start": 1115.083673,
+        "end": 1122.703673,
+        "text": " There's obviously been a ton of celebration in Miami where there's this big exiled Cuban community."
+      },
+      {
+        "start": 1123.0236730000001,
+        "end": 1128.983673,
+        "text": " But the rest of the world and the world's leaders came out very critical."
+      },
+      {
+        "start": 1129.643673,
+        "end": 1138.083673,
+        "text": " And in the United States, we have seen a real backlash to the foreign interventions of the"
+      },
+      {
+        "start": 1138.083673,
+        "end": 1138.7836730000001,
+        "text": " Trump administration."
+      },
+      {
+        "start": 1138.7836730000001,
+        "end": 1140.623673,
+        "text": " We saw that in the midterms."
+      },
+      {
+        "start": 1141.243673,
+        "end": 1147.8036730000001,
+        "text": " Why would Trump take this political risk when voters have been so clear on this?"
+      },
+      {
+        "start": 1148.183673,
+        "end": 1153.743673,
+        "text": " Well, it's obviously hard to get into the head of Donald Trump, as my colleagues Maggie Haberman"
+      },
+      {
+        "start": 1153.743673,
+        "end": 1155.363673,
+        "text": " and Jonathan Swan say."
+      },
+      {
+        "start": 1155.883673,
+        "end": 1162.183673,
+        "text": " But I think, you know, he has really taken some tough losses here in the last couple of months."
+      },
+      {
+        "start": 1162.283673,
+        "end": 1164.7836730000001,
+        "text": " You know, the most notable one, of course, in the midterms."
+      },
+      {
+        "start": 1164.863673,
+        "end": 1170.683673,
+        "text": " And so one explanation is he is just going to show everyone that he still can follow through"
+      },
+      {
+        "start": 1170.683673,
+        "end": 1174.3036730000001,
+        "text": " on, you know, the big foreign policy objectives that he wants."
+      },
+      {
+        "start": 1174.8036730000001,
+        "end": 1178.363673,
+        "text": " The other thing is the timing of this next Sunday."
+      },
+      {
+        "start": 1179.0436730000001,
+        "end": 1184.123673,
+        "text": " The Democrats take over both the House and the Senate, and it's going to make his life"
+      },
+      {
+        "start": 1184.123673,
+        "end": 1184.663673,
+        "text": " miserable."
+      },
+      {
+        "start": 1184.943673,
+        "end": 1185.323673,
+        "text": " Right."
+      },
+      {
+        "start": 1185.443673,
+        "end": 1190.3036730000001,
+        "text": " And they're going to start investigating his family and other deals and everything else."
+      },
+      {
+        "start": 1190.5036730000002,
+        "end": 1198.4836730000002,
+        "text": " And this just may be a way of keeping the conversation, even as we move into a new Congress, on the"
+      },
+      {
+        "start": 1198.4836730000002,
+        "end": 1202.243673,
+        "text": " foreign policy issues that the president feels, you know, are most important."
+      },
+      {
+        "start": 1202.5036730000002,
+        "end": 1206.423673,
+        "text": " It's a big distraction to what the Democrats want to say and do."
+      },
+      {
+        "start": 1206.423673,
+        "end": 1207.0236730000001,
+        "text": " Right."
+      },
+      {
+        "start": 1207.3036730000001,
+        "end": 1213.623673,
+        "text": " Just to get at this question of the role of the legislative branch in this, Trump said Congress"
+      },
+      {
+        "start": 1213.623673,
+        "end": 1215.843673,
+        "text": " was informed that this attack was coming."
+      },
+      {
+        "start": 1216.0236730000001,
+        "end": 1219.883673,
+        "text": " Incoming Senate Majority Leader Chuck Schumer said that didn't happen."
+      },
+      {
+        "start": 1220.443673,
+        "end": 1225.623673,
+        "text": " There have been many instances where Congress has said it was not informed about attacks like"
+      },
+      {
+        "start": 1225.623673,
+        "end": 1227.0436730000001,
+        "text": " these abroad by the administration."
+      },
+      {
+        "start": 1227.7836730000001,
+        "end": 1230.643673,
+        "text": " What do you make of that dispute?"
+      },
+      {
+        "start": 1231.343673,
+        "end": 1236.063673,
+        "text": " Well, I think this has been a pattern, certainly, where I think the administration has informed"
+      },
+      {
+        "start": 1236.063673,
+        "end": 1237.163673,
+        "text": " certain Republicans."
+      },
+      {
+        "start": 1237.603673,
+        "end": 1242.723673,
+        "text": " I mean, the Senate Majority Leader John Thune said he got a call from Marco Rubio before the"
+      },
+      {
+        "start": 1242.723673,
+        "end": 1243.403673,
+        "text": " strikes happened."
+      },
+      {
+        "start": 1243.943673,
+        "end": 1245.563673,
+        "text": " But as you said, Schumer did not."
+      },
+      {
+        "start": 1246.0436730000001,
+        "end": 1250.463673,
+        "text": " Other Democrats, Democratic leaders said they did not get any kind of heads up or even a call"
+      },
+      {
+        "start": 1250.463673,
+        "end": 1250.963673,
+        "text": " afterward."
+      },
+      {
+        "start": 1251.163673,
+        "end": 1252.683673,
+        "text": " And they read about it in the media."
+      },
+      {
+        "start": 1252.7836730000001,
+        "end": 1258.5236730000001,
+        "text": " So I think, again, this is whether it's the president or some of his top aides, you know,"
+      },
+      {
+        "start": 1258.603673,
+        "end": 1265.863673,
+        "text": " wanting to fend off the Democrats as long as they can, realizing come next week they are going"
+      },
+      {
+        "start": 1265.863673,
+        "end": 1272.223673,
+        "text": " to be facing the prospect of not only investigations, but a large majority, particularly in the House,"
+      },
+      {
+        "start": 1272.723673,
+        "end": 1277.5236730000001,
+        "text": " that's going to be able to start pushing back on the administration's priorities and policies."
+      },
+      {
+        "start": 1278.243673,
+        "end": 1281.163673,
+        "text": " Including, do we think, on its ability to carry out foreign wars?"
+      },
+      {
+        "start": 1281.163673,
+        "end": 1286.563673,
+        "text": " Well, this is the hard one because the president still maintains that ability to call the shots"
+      },
+      {
+        "start": 1286.563673,
+        "end": 1288.123673,
+        "text": " on foreign policies."
+      },
+      {
+        "start": 1288.123673,
+        "end": 1289.743673,
+        "text": " That includes, you know, the war."
+      },
+      {
+        "start": 1289.823673,
+        "end": 1294.8036730000001,
+        "text": " But as we've seen, certainly with the discussion about the Iran war, the Democratic-controlled"
+      },
+      {
+        "start": 1294.8036730000001,
+        "end": 1300.443673,
+        "text": " Congress is already talking about trying to come back and cut off funding for the Iran war."
+      },
+      {
+        "start": 1300.603673,
+        "end": 1303.863673,
+        "text": " They're going to investigate decisions that were made in that conflict."
+      },
+      {
+        "start": 1303.863673,
+        "end": 1310.343673,
+        "text": " And they're now demanding briefings on what was so serious a threat that warranted this"
+      },
+      {
+        "start": 1310.343673,
+        "end": 1312.103673,
+        "text": " kind of military action now."
+      },
+      {
+        "start": 1312.5036730000002,
+        "end": 1318.463673,
+        "text": " So I think the Democrats are, this is just one more thing for them to kind of whet their"
+      },
+      {
+        "start": 1318.463673,
+        "end": 1323.883673,
+        "text": " appetite for as we head into a very different political climate here in Washington that'll"
+      },
+      {
+        "start": 1323.883673,
+        "end": 1325.183673,
+        "text": " start next week."
+      },
+      {
+        "start": 1326.383673,
+        "end": 1331.343673,
+        "text": " We've been talking about this a little bit, but just lay out for me the role of the Secretary"
+      },
+      {
+        "start": 1331.343673,
+        "end": 1333.823673,
+        "text": " of State, Marco Rubio, in all of this."
+      },
+      {
+        "start": 1333.963673,
+        "end": 1338.663673,
+        "text": " I mean, Trump has positioned Rubio as really taking the lead on Cuba policy."
+      },
+      {
+        "start": 1338.663673,
+        "end": 1345.083673,
+        "text": " He's obviously the son of Cuban immigrants, and this issue is deeply personal for him."
+      },
+      {
+        "start": 1345.243673,
+        "end": 1348.563673,
+        "text": " There's lots of speculation about Rubio's own presidential ambitions."
+      },
+      {
+        "start": 1348.923673,
+        "end": 1352.463673,
+        "text": " Do we know to what extent he was driving this decision?"
+      },
+      {
+        "start": 1353.343673,
+        "end": 1357.4836730000002,
+        "text": " Well, in terms of the actual decision to carry out military strikes, he certainly was among"
+      },
+      {
+        "start": 1357.4836730000002,
+        "end": 1362.903673,
+        "text": " the very, very small number of people to go over this with the president and decide,"
+      },
+      {
+        "start": 1363.0236730000001,
+        "end": 1364.083673,
+        "text": " is this the next step?"
+      },
+      {
+        "start": 1364.383673,
+        "end": 1369.0436730000001,
+        "text": " But as you said, this is very, very personal for Marco Rubio, the future of Cuba, as he"
+      },
+      {
+        "start": 1369.0436730000001,
+        "end": 1373.403673,
+        "text": " weighs whether or not to leave the administration and run for the presidency."
+      },
+      {
+        "start": 1373.623673,
+        "end": 1377.443673,
+        "text": " This, you know, he feels maybe the next few months, if he stays, that is the time when"
+      },
+      {
+        "start": 1377.443673,
+        "end": 1380.883673,
+        "text": " he can have the most influence over a policy like this."
+      },
+      {
+        "start": 1381.063673,
+        "end": 1385.143673,
+        "text": " And remember, he's not just the secretary, he's the national security advisor."
+      },
+      {
+        "start": 1385.4836730000002,
+        "end": 1387.643673,
+        "text": " He's the president's top advisor in the White House."
+      },
+      {
+        "start": 1387.763673,
+        "end": 1391.263673,
+        "text": " It's the first time anyone's held that role since Henry Kissinger."
+      },
+      {
+        "start": 1391.823673,
+        "end": 1396.663673,
+        "text": " And so that gives him extra authority in this, not only from where he sits and where he's"
+      },
+      {
+        "start": 1396.663673,
+        "end": 1401.9836730000002,
+        "text": " grown up in South Florida, but where he sits every day, that is in the West Wing, in the"
+      },
+      {
+        "start": 1401.9836730000002,
+        "end": 1405.9436730000002,
+        "text": " White House, not down the street in the Secretary of State's office."
+      },
+      {
+        "start": 1405.9436730000002,
+        "end": 1411.103673,
+        "text": " And so he has the president's ear and the president's trust, particularly on this issue."
+      },
+      {
+        "start": 1411.103673,
+        "end": 1414.903673,
+        "text": " And it'll be very important to watch as he moves forward on this."
+      },
+      {
+        "start": 1415.423673,
+        "end": 1420.643673,
+        "text": " On the other side of the coin, you know, in contrast to this outsized presence of Marco"
+      },
+      {
+        "start": 1420.643673,
+        "end": 1424.743673,
+        "text": " Rubio was the notable absence of J.D."
+      },
+      {
+        "start": 1424.803673,
+        "end": 1425.9636730000002,
+        "text": " Vance in all of this."
+      },
+      {
+        "start": 1426.0436730000001,
+        "end": 1428.223673,
+        "text": " I mean, he wasn't even at the press conference."
+      },
+      {
+        "start": 1429.183673,
+        "end": 1432.283673,
+        "text": " Where does he stand on these new strikes on Cuba?"
+      },
+      {
+        "start": 1432.9436730000002,
+        "end": 1435.703673,
+        "text": " Yeah, as we speak, we don't know yet."
+      },
+      {
+        "start": 1436.083673,
+        "end": 1440.9836730000002,
+        "text": " But certainly he took a drubbing for his anti-war remarks, certainly after the midterm elections"
+      },
+      {
+        "start": 1440.9836730000002,
+        "end": 1445.903673,
+        "text": " when he pointed to the Iran wars, perhaps the biggest reason that the Republicans did so poorly."
+      },
+      {
+        "start": 1446.203673,
+        "end": 1453.283673,
+        "text": " And so his absence kind of underscores, once again, the divisions that may exist in the administration"
+      },
+      {
+        "start": 1453.283673,
+        "end": 1457.123673,
+        "text": " over foreign interventions like this and how to proceed."
+      },
+      {
+        "start": 1458.123673,
+        "end": 1462.5036730000002,
+        "text": " Eric, you've been covering the Pentagon for something like 40 years."
+      },
+      {
+        "start": 1462.903673,
+        "end": 1471.403673,
+        "text": " And so I just want to end by asking you how significant you think what we just saw in Cuba really is."
+      },
+      {
+        "start": 1471.823673,
+        "end": 1478.083673,
+        "text": " Because when we talked around this time last year, the story in Venezuela we were discussing was just astonishing."
+      },
+      {
+        "start": 1478.403673,
+        "end": 1485.103673,
+        "text": " Like, the U.S. had gone into this country, extracted a foreign leader, brought him back to the U.S. to face charges."
+      },
+      {
+        "start": 1486.103673,
+        "end": 1488.623673,
+        "text": " This doesn't look like that."
+      },
+      {
+        "start": 1489.4436730000002,
+        "end": 1492.783673,
+        "text": " And so I'm wondering, how should we view this?"
+      },
+      {
+        "start": 1492.923673,
+        "end": 1501.723673,
+        "text": " Is it just a provocation potentially designed to distract us from all of the political fights consuming Washington right now?"
+      },
+      {
+        "start": 1502.123673,
+        "end": 1504.163673,
+        "text": " Or is it something much bigger?"
+      },
+      {
+        "start": 1504.623673,
+        "end": 1511.263673,
+        "text": " Like, the first of many steps toward a much longer and deeper entanglement in Cuba?"
+      },
+      {
+        "start": 1512.203673,
+        "end": 1520.923673,
+        "text": " It's hard to tell, Natalie, whether this is a one-off, really satisfies the president's desire to show he's still in charge."
+      },
+      {
+        "start": 1521.303673,
+        "end": 1523.343673,
+        "text": " He's still a forceful commander-in-chief."
+      },
+      {
+        "start": 1523.5236730000001,
+        "end": 1524.4836730000002,
+        "text": " It's going to play out."
+      },
+      {
+        "start": 1524.843673,
+        "end": 1526.723673,
+        "text": " And I think it'll play out fairly quickly."
+      },
+      {
+        "start": 1526.9836730000002,
+        "end": 1529.9436730000002,
+        "text": " And that this will all kind of play out over time in Cuba."
+      },
+      {
+        "start": 1530.423673,
+        "end": 1537.803673,
+        "text": " But with this president, it's so hard to tell because he makes these promises with these very broad strokes."
+      },
+      {
+        "start": 1538.223673,
+        "end": 1539.223673,
+        "text": " Well, we'll see what happens."
+      },
+      {
+        "start": 1539.323673,
+        "end": 1541.203673,
+        "text": " I mean, we're not finished."
+      },
+      {
+        "start": 1541.4436730000002,
+        "end": 1541.643673,
+        "text": " Right."
+      },
+      {
+        "start": 1541.683673,
+        "end": 1543.0236730000001,
+        "text": " He said, we're not finished."
+      },
+      {
+        "start": 1543.4436730000002,
+        "end": 1544.383673,
+        "text": " I'll leave you with that."
+      },
+      {
+        "start": 1544.5436730000001,
+        "end": 1545.343673,
+        "text": " We're not finished."
+      },
+      {
+        "start": 1546.0436730000001,
+        "end": 1547.183673,
+        "text": " What does that mean?"
+      },
+      {
+        "start": 1547.9636730000002,
+        "end": 1556.363673,
+        "text": " When I saw the weapons and the accumulation of weapons, the big accumulation of weapons, I said, well, phase one, we start right now."
+      },
+      {
+        "start": 1556.363673,
+        "end": 1557.823673,
+        "text": " But phase one is not the end."
+      },
+      {
+        "start": 1558.123673,
+        "end": 1559.363673,
+        "text": " Thank you very much, everybody."
+      },
+      {
+        "start": 1559.723673,
+        "end": 1560.803673,
+        "text": " Do you have one or something, Maggie?"
+      },
+      {
+        "start": 1561.283673,
+        "end": 1562.583673,
+        "text": " We don't know."
+      },
+      {
+        "start": 1562.783673,
+        "end": 1565.4836730000002,
+        "text": " And I think he probably doesn't know either."
+      },
+      {
+        "start": 1566.4636730000002,
+        "end": 1576.743673,
+        "text": " But these kind of statements and these kind of actions have unintended consequences when you're not thinking things through all the way, as we've seen in the Iran war."
+      },
+      {
+        "start": 1576.743673,
+        "end": 1596.663673,
+        "text": " And so we could either be looking back on this as kind of a blip or we could look back on this and say this was the beginning of something much larger and much more complicated that once again drew the United States into a conflict it didn't really want and hadn't really planned for."
+      },
+      {
+        "start": 1599.4636730000002,
+        "end": 1602.723673,
+        "text": " Well, Eric, as always, thank you so much."
+      },
+      {
+        "start": 1603.143673,
+        "end": 1604.183673,
+        "text": " Thank you very much."
+      },
+      {
+        "start": 1609.743673,
+        "end": 1614.4636730000002,
+        "text": " Wouldn't it be great if life's little upgrades didn't feel like a splurge?"
+      },
+      {
+        "start": 1614.783673,
+        "end": 1627.203673,
+        "text": " Like getting the aisle seat with extra leg room for a one-hour flight, ordering extra guac with zero hesitation, or paying for assembly on that swing set because you'd rather spend your Saturday doing literally anything else."
+      },
+      {
+        "start": 1627.623673,
+        "end": 1629.9636730000002,
+        "text": " It's called living filthy comfortable."
+      },
+      {
+        "start": 1630.0236730000001,
+        "end": 1638.723673,
+        "text": " And whatever filthy comfortable looks like to you, Schwab can help you find it with investing, trading, education, and human help all in one place."
+      },
+      {
+        "start": 1638.9836730000002,
+        "end": 1640.923673,
+        "text": " Learn more at schwab.com."
+      },
+      {
+        "start": 1641.103673,
+        "end": 1643.243673,
+        "text": " Investing involves risk, including loss of principle."
+      },
+      {
+        "start": 1643.243673,
+        "end": 1647.183673,
+        "text": " This podcast is supported by Planned Parenthood Federation of America."
+      },
+      {
+        "start": 1647.863673,
+        "end": 1650.903673,
+        "text": " Every day you press play and try to make sense of the news."
+      },
+      {
+        "start": 1651.323673,
+        "end": 1656.0036730000002,
+        "text": " For years, that news has included lawmakers' attacks on reproductive health care."
+      },
+      {
+        "start": 1656.4636730000002,
+        "end": 1665.0436730000001,
+        "text": " Yet at Planned Parenthood health centers, the providers, staff, and volunteers never stop showing up, despite the obstacles, no matter what."
+      },
+      {
+        "start": 1665.603673,
+        "end": 1667.823673,
+        "text": " They need supporters like you to show up, too."
+      },
+      {
+        "start": 1667.823673,
+        "end": 1671.5036730000002,
+        "text": " Give today at PlannedParenthood.org slash defend."
+      },
+      {
+        "start": 1671.9436730000002,
+        "end": 1673.723673,
+        "text": " Any size, any amount."
+      },
+      {
+        "start": 1674.163673,
+        "end": 1675.143673,
+        "text": " It all helps."
+      },
+      {
+        "start": 1675.723673,
+        "end": 1677.563673,
+        "text": " This podcast is supported by Sattva."
+      },
+      {
+        "start": 1677.923673,
+        "end": 1679.283673,
+        "text": " Have a big day coming up?"
+      },
+      {
+        "start": 1679.5436730000001,
+        "end": 1681.343673,
+        "text": " Remember, tomorrow starts tonight."
+      },
+      {
+        "start": 1681.823673,
+        "end": 1684.683673,
+        "text": " With the restorative sleep you need to perform at your best."
+      },
+      {
+        "start": 1685.263673,
+        "end": 1687.403673,
+        "text": " The kind every Sattva mattress is designed for."
+      },
+      {
+        "start": 1687.863673,
+        "end": 1694.063673,
+        "text": " So whether it's a new job, a marathon, or an important presentation, Sattva helps you be the best version of you."
+      },
+      {
+        "start": 1694.063673,
+        "end": 1695.8036730000001,
+        "text": " Visit Sattva.com."
+      },
+      {
+        "start": 1696.083673,
+        "end": 1698.563673,
+        "text": " That's S-A-A-T-V-A dot com."
+      },
+      {
+        "start": 1701.863673,
+        "end": 1709.123673,
+        "text": " Today's episode was produced by Lexi Diao and Rochelle Banja, with help from Diana Wynn and Lindsay Garrison."
+      },
+      {
+        "start": 1709.883673,
+        "end": 1713.563673,
+        "text": " It was edited by Maria Byrne, with help from Paige Cowett."
+      },
+      {
+        "start": 1714.183673,
+        "end": 1717.9436730000002,
+        "text": " Contains music by Marion Lozano and Sophia Landman."
+      },
+      {
+        "start": 1718.283673,
+        "end": 1720.723673,
+        "text": " And was engineered by Alyssa Moxley."
+      },
+      {
+        "start": 1721.103673,
+        "end": 1723.623673,
+        "text": " Our theme music is by Wonderly."
+      },
+      {
+        "start": 1724.063673,
+        "end": 1735.883673,
+        "text": " That's it for The Daily."
+      },
+      {
+        "start": 1736.183673,
+        "end": 1737.623673,
+        "text": " I'm Natalie Kittrowath."
+      },
+      {
+        "start": 1737.923673,
+        "end": 1738.563673,
+        "text": " See you tomorrow."
+      },
+      {
+        "start": 1744.563673,
+        "end": 1750.9436730000002,
+        "text": " As AI adoption grows, so do your company's security risks and requirements."
+      },
+      {
+        "start": 1751.4636730000002,
+        "end": 1756.0036730000002,
+        "text": " New frameworks, audits, and vendors keep piling on, but your team isn't getting any bigger."
+      },
+      {
+        "start": 1756.5436730000001,
+        "end": 1757.783673,
+        "text": " Vanta works differently."
+      },
+      {
+        "start": 1758.363673,
+        "end": 1762.8036730000001,
+        "text": " Their agentic trust platform is built to scale with you, not slow you down."
+      },
+      {
+        "start": 1762.8036730000001,
+        "end": 1772.8036730000001,
+        "text": " With over 1,400 automated tests across 400 plus integrations, Vanta collects evidence and monitors your controls year-round, cutting your audit prep by 82%."
+      },
+      {
+        "start": 1773.783673,
+        "end": 1776.663673,
+        "text": " Learn more at Vanta.com slash daily."
+      },
+      {
+        "start": 1777.083673,
+        "end": 1780.323673,
+        "text": " That's V-A-N-T-A dot com slash daily."
+      }
+    ]
+  }
+}
