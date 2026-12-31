@@ -127,6 +127,17 @@ pub struct JobRecord {
     pub updated_at: DateTime<Utc>,
 }
 
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct CatalogPodcast {
+    pub id: String,
+    pub title: String,
+    pub author: String,
+    pub category: Option<String>,
+    pub episode_count: Option<u32>,
+    pub image_url: Option<String>,
+    pub feed_url: String,
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct AdminAccount {
     pub username: String,
@@ -215,6 +226,126 @@ impl Store {
             .await?;
         sqlx::migrate!("./migrations").run(&pool).await?;
         Ok(Self { pool })
+    }
+
+
+    // ---- podcast catalog cache ----
+
+    pub async fn record_catalog_search(
+        &self,
+        query: &str,
+        podcasts: &[CatalogPodcast],
+        now: DateTime<Utc>,
+    ) -> Result<(), StoreError> {
+        let mut tx = self.pool.begin().await?;
+        for podcast in podcasts {
+            sqlx::query(
+                "INSERT INTO podcast_cache \
+                 (id, title, author, category, episode_count, image_url, feed_url, updated_at) \
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?) \
+                 ON CONFLICT(id) DO UPDATE SET title = excluded.title, author = excluded.author, \
+                 category = excluded.category, episode_count = excluded.episode_count, \
+                 image_url = excluded.image_url, feed_url = excluded.feed_url, \
+                 updated_at = excluded.updated_at",
+            )
+            .bind(&podcast.id)
+            .bind(&podcast.title)
+            .bind(&podcast.author)
+            .bind(&podcast.category)
+            .bind(podcast.episode_count.map(i64::from))
+            .bind(&podcast.image_url)
+            .bind(&podcast.feed_url)
+            .bind(fmt_ts(now))
+            .execute(&mut *tx)
+            .await?;
+            sqlx::query("DELETE FROM podcast_cache_fts WHERE id = ?")
+                .bind(&podcast.id)
+                .execute(&mut *tx)
+                .await?;
+            sqlx::query(
+                "INSERT INTO podcast_cache_fts (id, title, author, category) VALUES (?, ?, ?, ?)",
+            )
+            .bind(&podcast.id)
+            .bind(&podcast.title)
+            .bind(&podcast.author)
+            .bind(podcast.category.as_deref().unwrap_or(""))
+            .execute(&mut *tx)
+            .await?;
+        }
+        sqlx::query(
+            "INSERT INTO podcast_searches (query, fetched_at) VALUES (?, ?) \
+             ON CONFLICT(query) DO UPDATE SET fetched_at = excluded.fetched_at",
+        )
+        .bind(query)
+        .bind(fmt_ts(now))
+        .execute(&mut *tx)
+        .await?;
+        sqlx::query("DELETE FROM podcast_search_items WHERE query = ?")
+            .bind(query)
+            .execute(&mut *tx)
+            .await?;
+        for (position, podcast) in podcasts.iter().enumerate() {
+            sqlx::query(
+                "INSERT OR REPLACE INTO podcast_search_items (query, podcast_id, position) \
+                 VALUES (?, ?, ?)",
+            )
+            .bind(query)
+            .bind(&podcast.id)
+            .bind(position as i64)
+            .execute(&mut *tx)
+            .await?;
+        }
+        tx.commit().await?;
+        Ok(())
+    }
+
+    pub async fn catalog_search_fetched_at(
+        &self,
+        query: &str,
+    ) -> Result<Option<DateTime<Utc>>, StoreError> {
+        let row = sqlx::query("SELECT fetched_at FROM podcast_searches WHERE query = ?")
+            .bind(query)
+            .fetch_optional(&self.pool)
+            .await?;
+        row.map(|row| parse_ts(&row.get::<String, _>("fetched_at")))
+            .transpose()
+    }
+
+    pub async fn search_cached_catalog(
+        &self,
+        query: &str,
+        limit: u32,
+    ) -> Result<Vec<CatalogPodcast>, StoreError> {
+        let Some(matched) = fts_query(query) else {
+            return Ok(Vec::new());
+        };
+        let rows = sqlx::query(
+            "SELECT p.id, p.title, p.author, p.category, p.episode_count, p.image_url, p.feed_url \
+             FROM podcast_cache_fts f JOIN podcast_cache p ON p.id = f.id \
+             WHERE podcast_cache_fts MATCH ? ORDER BY rank LIMIT ?",
+        )
+        .bind(matched)
+        .bind(limit as i64)
+        .fetch_all(&self.pool)
+        .await?;
+        rows.iter().map(catalog_podcast_from_row).collect()
+    }
+
+    pub async fn list_cached_catalog_search(
+        &self,
+        query: &str,
+        limit: u32,
+    ) -> Result<Vec<CatalogPodcast>, StoreError> {
+        let rows = sqlx::query(
+            "SELECT p.id, p.title, p.author, p.category, p.episode_count, p.image_url, p.feed_url \
+             FROM podcast_search_items i JOIN podcast_cache p ON p.id = i.podcast_id \
+             WHERE i.query = ? ORDER BY i.position LIMIT ?",
+        )
+        .bind(query)
+        .bind(limit as i64)
+        .fetch_all(&self.pool)
+        .await?;
+        rows.iter().map(catalog_podcast_from_row).collect()
     }
 
     // ---- settings ----
@@ -944,6 +1075,31 @@ impl Store {
         .await?;
         Ok(result.rows_affected() > 0)
     }
+}
+
+fn fts_query(raw: &str) -> Option<String> {
+    let tokens: Vec<String> = raw
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|token| !token.is_empty())
+        .map(|token| format!("\"{}\"*", token.to_lowercase()))
+        .collect();
+    if tokens.is_empty() {
+        None
+    } else {
+        Some(tokens.join(" AND "))
+    }
+}
+
+fn catalog_podcast_from_row(row: &sqlx::sqlite::SqliteRow) -> Result<CatalogPodcast, StoreError> {
+    Ok(CatalogPodcast {
+        id: row.get("id"),
+        title: row.get("title"),
+        author: row.get("author"),
+        category: row.get("category"),
+        episode_count: row.get::<Option<i64>, _>("episode_count").map(|count| count.max(0) as u32),
+        image_url: row.get("image_url"),
+        feed_url: row.get("feed_url"),
+    })
 }
 
 fn fmt_ts(ts: DateTime<Utc>) -> String {

@@ -79,3 +79,18 @@ export interface ConfigResponse {
 export interface HealthResponse {
   status: string;
 }
+
+export interface PodcastSearchResult {
+  id: string;
+  title: string;
+  author: string;
+  category: string | null;
+  episode_count: number | null;
+  image_url: string | null;
+  feed_url: string;
+}
+
+export interface PodcastSearchResponse {
+  query: string;
+  results: PodcastSearchResult[];
+}

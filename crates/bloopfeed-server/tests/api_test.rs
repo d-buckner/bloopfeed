@@ -10,6 +10,7 @@ use bloopfeed_core::config::Config;
 use bloopfeed_core::feed::EpisodeInput;
 use bloopfeed_core::rss::ParsedFeed;
 use bloopfeed_core::transcript::Transcript;
+use bloopfeed_server::catalog::{CachedCatalog, CatalogPodcast, PodcastCatalog};
 use bloopfeed_server::{
     build_router, AppState, Clock, FeedFetcher, FetchedFeed,
 };
@@ -96,6 +97,33 @@ impl FeedFetcher for FakeFetcher {
     }
 }
 
+#[derive(Default)]
+struct FakeCatalog {
+    calls: Mutex<Vec<String>>,
+}
+
+impl FakeCatalog {
+    fn calls(&self) -> Vec<String> {
+        self.calls.lock().unwrap().clone()
+    }
+}
+
+#[async_trait]
+impl PodcastCatalog for FakeCatalog {
+    async fn search(&self, query: &str) -> Result<Vec<CatalogPodcast>, String> {
+        self.calls.lock().unwrap().push(query.to_string());
+        Ok(vec![CatalogPodcast {
+            id: "1528594034".to_string(),
+            title: format!("Search: {query}"),
+            author: "The New York Times".to_string(),
+            category: Some("Technology".to_string()),
+            episode_count: Some(48),
+            image_url: Some("https://img/art.jpg".to_string()),
+            feed_url: "https://feeds.simplecast.com/6HKOhNgS".to_string(),
+        }])
+    }
+}
+
 fn ts(secs: i64) -> DateTime<Utc> {
     Utc.timestamp_opt(1_700_000_000 + secs, 0).unwrap()
 }
@@ -127,25 +155,36 @@ struct Harness {
     app: axum::Router,
     state: AppState,
     fetcher: Arc<FakeFetcher>,
+    catalog: Arc<FakeCatalog>,
     clock: TestClock,
 }
 
 async fn harness_with(config: Config, env: BTreeMap<String, String>) -> Harness {
     let store = Store::connect_in_memory().await.unwrap();
+    let cache_store = store.clone();
     let fetcher = Arc::new(FakeFetcher::default());
+    let catalog = Arc::new(FakeCatalog::default());
     let clock = TestClock::new();
+    let clock_arc: Arc<dyn Clock> = Arc::new(clock.clone());
     let state = AppState {
         store,
         config: Arc::new(RwLock::new(config)),
         env,
         feed_fetcher: fetcher.clone(),
-        clock: Arc::new(clock.clone()),
+        catalog: Arc::new(CachedCatalog::new(
+            catalog.clone(),
+            cache_store,
+            clock_arc.clone(),
+            chrono::Duration::hours(1),
+        )),
+        clock: clock_arc,
     };
     let app = build_router(state.clone());
     Harness {
         app,
         state,
         fetcher,
+        catalog,
         clock,
     }
 }
@@ -998,4 +1037,65 @@ async fn feed_tokens_are_shown_once_and_can_be_revoked() {
     )
     .await;
     assert_eq!(again.status(), StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn podcast_search_queries_the_catalog_and_caches_by_normalized_query() {
+    let h = harness().await;
+    let resp = send(
+        &h.app,
+        Request::builder()
+            .uri("/api/podcasts/search?q=hard%20fork")
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(resp.status(), StatusCode::OK);
+    let body = json_body(resp).await;
+    assert_eq!(body["query"], "hard fork");
+    assert_eq!(body["results"][0]["title"], "Search: hard fork");
+    assert_eq!(body["results"][0]["feed_url"], "https://feeds.simplecast.com/6HKOhNgS");
+    assert_eq!(body["results"][0]["episode_count"], 48);
+    assert_eq!(h.catalog.calls(), vec!["hard fork"]);
+
+    let resp = send(
+        &h.app,
+        Request::builder()
+            .uri("/api/podcasts/search?q=%20HARD%20Fork%20")
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(resp.status(), StatusCode::OK);
+    assert_eq!(h.catalog.calls(), vec!["hard fork"]);
+
+    h.clock.set(ts(7200));
+    let resp = send(
+        &h.app,
+        Request::builder()
+            .uri("/api/podcasts/search?q=hard%20fork")
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(resp.status(), StatusCode::OK);
+    assert_eq!(h.catalog.calls(), vec!["hard fork", "hard fork"]);
+}
+
+#[tokio::test]
+async fn podcast_search_without_query_returns_trending_results() {
+    let h = harness().await;
+    let resp = send(
+        &h.app,
+        Request::builder()
+            .uri("/api/podcasts/search")
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(resp.status(), StatusCode::OK);
+    let body = json_body(resp).await;
+    assert_eq!(body["query"], "");
+    assert_eq!(body["results"][0]["title"], "Search: ");
+    assert_eq!(h.catalog.calls(), vec![""]);
 }

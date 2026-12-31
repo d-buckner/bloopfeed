@@ -7,7 +7,8 @@ use bloopfeed_core::auth::hash_password;
 use bloopfeed_core::config::Config;
 use bloopfeed_server::runtime::{RuntimeFeedFetcher, RuntimeIoFactory};
 use bloopfeed_server::sync::refresh_feed;
-use bloopfeed_server::{build_router, AppState, SystemClock, Worker};
+use bloopfeed_server::catalog::{CachedCatalog, ItunesCatalog, CATALOG_CACHE_TTL_SECS};
+use bloopfeed_server::{build_router, AppState, Clock, SystemClock, Worker};
 use bloopfeed_store::Store;
 use tokio::net::TcpListener;
 use tracing::{error, info, warn};
@@ -62,12 +63,22 @@ async fn run(command: &str) -> Result<(), Box<dyn std::error::Error>> {
 
     let fetch_timeout = config.read().unwrap().llm.timeout_secs.clamp(10, 120);
     let feed_fetcher = Arc::new(RuntimeFeedFetcher::new(fetch_timeout)?);
+    let clock: Arc<dyn Clock> = Arc::new(SystemClock);
+    let catalog = Arc::new(CachedCatalog::new(
+        Arc::new(
+            ItunesCatalog::new(10).map_err(|e| format!("catalog client: {e}"))?,
+        ),
+        store.clone(),
+        clock.clone(),
+        chrono::Duration::seconds(CATALOG_CACHE_TTL_SECS),
+    ));
     let state = AppState {
         store: store.clone(),
         config: config.clone(),
         env,
         feed_fetcher,
-        clock: Arc::new(SystemClock),
+        catalog,
+        clock,
     };
 
     let io_factory = Arc::new(RuntimeIoFactory {

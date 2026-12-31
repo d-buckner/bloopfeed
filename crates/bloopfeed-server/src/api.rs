@@ -25,6 +25,7 @@ use serde_json::{json, Value};
 use tower::ServiceExt;
 use tower_http::services::ServeFile;
 
+use crate::catalog::PodcastCatalog;
 use crate::sync::{add_feed, refresh_feed, FeedFetcher, SyncError, DEFAULT_MAX_ATTEMPTS};
 use crate::Clock;
 
@@ -37,6 +38,7 @@ pub struct AppState {
     pub config: Arc<RwLock<Config>>,
     pub env: BTreeMap<String, String>,
     pub feed_fetcher: Arc<dyn FeedFetcher>,
+    pub catalog: Arc<dyn PodcastCatalog>,
     pub clock: Arc<dyn Clock>,
 }
 
@@ -59,6 +61,7 @@ pub fn build_router(state: AppState) -> Router {
         .route("/api/jobs", get(list_jobs))
         .route("/api/jobs/{id}/cancel", post(cancel_job_route))
         .route("/api/config", get(get_config).put(put_config))
+        .route("/api/podcasts/search", get(search_podcasts))
         .route("/feeds/{uuid}/rss.xml", get(rss_route))
         .route("/audio/{file}", get(audio_route))
         .with_state(state)
@@ -517,6 +520,25 @@ async fn logout(State(state): State<AppState>, headers: HeaderMap) -> Response {
         .into_response()
 }
 
+
+async fn search_podcasts(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    RawQuery(query): RawQuery,
+) -> Result<Json<Value>, ApiError> {
+    authorize_api(&state, &headers).await?;
+    let query = query_param(query.as_deref(), "q")
+        .unwrap_or_default()
+        .trim()
+        .to_string();
+    let results = state
+        .catalog
+        .search(&query)
+        .await
+        .map_err(|message| ApiError::new(StatusCode::BAD_GATEWAY, message))?;
+    Ok(Json(json!({"query": query, "results": results})))
+}
+
 async fn list_feeds(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -921,11 +943,11 @@ async fn audio_route(
     if let Some(path) = episode.processed_audio_path.as_deref() {
         if tokio::fs::metadata(path).await.is_ok() {
             let service = ServeFile::new(path);
-            let mut response = service
+            let response = service
                 .oneshot(request)
                 .await
-                .map_err(|e| ApiError::internal(e.to_string()))?
-                .map(Body::new);
+                .unwrap_or_else(|never| match never {});
+            let mut response = response.map(Body::new);
             response.headers_mut().insert(
                 header::CONTENT_TYPE,
                 header::HeaderValue::from_static("audio/mpeg"),

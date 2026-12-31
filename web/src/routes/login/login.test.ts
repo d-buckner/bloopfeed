@@ -88,7 +88,7 @@ describe('login page load', () => {
 describe('login page SSR', () => {
   it('renders the SSO button and hides the password form when local login is disabled', () => {
     const { body } = render(LoginPage, {
-      props: { data: { me: ssoMe, ssoError: true } }
+      props: { data: { username: null, workerOnline: false, activeJobs: 0, me: ssoMe, ssoError: true } }
     });
     expect(body).toContain('href="/api/auth/oidc/login"');
     expect(body).toContain('Sign in with SSO');
@@ -98,7 +98,7 @@ describe('login page SSR', () => {
 
   it('renders the password form and hides the SSO button when SSO is disabled', () => {
     const { body } = render(LoginPage, {
-      props: { data: { me: localMe, ssoError: false } }
+      props: { data: { username: null, workerOnline: false, activeJobs: 0, me: localMe, ssoError: false } }
     });
     expect(body).toContain('name="password"');
     expect(body).not.toContain('/api/auth/oidc/login');

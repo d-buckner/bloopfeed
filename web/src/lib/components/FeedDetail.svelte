@@ -1,9 +1,27 @@
 <script lang="ts">
-  import { onDestroy } from 'svelte';
   import { goto, invalidateAll } from '$app/navigation';
-  import { formatDate, formatDuration, relativeDate } from '$lib/format';
+  import {
+    createPrivateLink,
+    deleteFeed,
+    processEpisode,
+    refreshFeed,
+    setEpisodeWhitelisted
+  } from '$lib/apiClient';
+  import {
+    episodeFilterCounts,
+    episodeRows,
+    filterEpisodes,
+    playlistFor,
+    type EpisodeFilter
+  } from '$lib/episodes';
+  import { formatDuration, formatShortDate, relativeDate } from '$lib/format';
+  import { feedStats, shortFeedUrl } from '$lib/feeds';
+  import { feedPalette } from '$lib/palette';
+  import { player } from '$lib/player.svelte';
+  import { toast } from '$lib/toast.svelte';
   import type { EpisodeView, FeedSummary } from '$lib/types';
-  import StatusChip from './StatusChip.svelte';
+  import FeedArt from './FeedArt.svelte';
+  import Icon from './Icon.svelte';
 
   let {
     feed,
@@ -11,52 +29,62 @@
     now
   }: { feed: FeedSummary; episodes: EpisodeView[]; now: number } = $props();
 
-  let busyAction = $state<string | null>(null);
-  let updatingEpisodeId = $state<number | null>(null);
-  let error = $state<string | null>(null);
-  let copied = $state(false);
-  let copiedTimer: ReturnType<typeof setTimeout> | undefined;
-  let privateUrl = $state<string | null>(null);
-  let privateCopied = $state(false);
-  let privateCopiedTimer: ReturnType<typeof setTimeout> | undefined;
+  type FeedAction = 'refresh' | 'token' | 'delete';
+  type Pending =
+    | { kind: 'idle' }
+    | { kind: 'feed'; action: FeedAction }
+    | { kind: 'episode'; episodeId: number };
 
-  onDestroy(() => {
-    if (copiedTimer) clearTimeout(copiedTimer);
-    if (privateCopiedTimer) clearTimeout(privateCopiedTimer);
-  });
+  let pending = $state<Pending>({ kind: 'idle' });
+  let error = $state<string | null>(null);
+  let privateUrl = $state<string | null>(null);
+  let filter = $state<EpisodeFilter>('all');
+
+  let palette = $derived(feedPalette(feed.uuid));
+  let stats = $derived(feedStats(feed, episodes));
+  let counts = $derived(episodeFilterCounts(episodes));
+  let rows = $derived(episodeRows(filterEpisodes(episodes, filter)));
+  let tracks = $derived(playlistFor(feed, episodes));
+  let shortUrl = $derived(shortFeedUrl(feed.feed_url));
+
+  let feedAction = $derived(pending.kind === 'feed' ? pending.action : null);
+  let feedBusy = $derived(pending.kind !== 'idle');
+
+  function episodeBusy(episodeId: number): boolean {
+    return pending.kind === 'episode' && pending.episodeId === episodeId;
+  }
+
+  async function runFeedAction(action: FeedAction, task: () => Promise<void>) {
+    pending = { kind: 'feed', action };
+    error = null;
+    try {
+      await task();
+    } catch (cause) {
+      error = cause instanceof Error ? cause.message : 'Could not reach the server.';
+    } finally {
+      pending = { kind: 'idle' };
+    }
+  }
+
+  async function runEpisodeAction(episodeId: number, task: () => Promise<void>) {
+    pending = { kind: 'episode', episodeId };
+    error = null;
+    try {
+      await task();
+      await invalidateAll();
+    } catch (cause) {
+      error = cause instanceof Error ? cause.message : 'Could not reach the server.';
+    } finally {
+      pending = { kind: 'idle' };
+    }
+  }
 
   async function copyFeedUrl() {
     try {
       await navigator.clipboard.writeText(feed.feed_url);
-      copied = true;
-      if (copiedTimer) clearTimeout(copiedTimer);
-      copiedTimer = setTimeout(() => (copied = false), 2000);
+      toast('Ad-free RSS URL copied — paste it into your podcast app');
     } catch {
       error = 'Could not copy the RSS URL.';
-    }
-  }
-
-  async function createPrivateLink() {
-    busyAction = 'token';
-    error = null;
-    try {
-      const response = await fetch(`/api/feeds/${feed.id}/tokens`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: '{}'
-      });
-      if (!response.ok) {
-        const data = await response.json().catch(() => ({}));
-        error = data.error ?? 'Could not create a private feed link.';
-        return;
-      }
-      const data = await response.json();
-      privateUrl = data.feed_url;
-      privateCopied = false;
-    } catch {
-      error = 'Could not reach the server.';
-    } finally {
-      busyAction = null;
     }
   }
 
@@ -64,274 +92,456 @@
     if (!privateUrl) return;
     try {
       await navigator.clipboard.writeText(privateUrl);
-      privateCopied = true;
-      if (privateCopiedTimer) clearTimeout(privateCopiedTimer);
-      privateCopiedTimer = setTimeout(() => (privateCopied = false), 2000);
+      toast('Private RSS URL copied');
     } catch {
       error = 'Could not copy the private feed URL.';
     }
   }
 
-  async function refreshFeed() {
-    busyAction = 'refresh';
-    error = null;
-    try {
-      const response = await fetch(`/api/feeds/${feed.id}/refresh`, { method: 'POST' });
-      if (!response.ok) {
-        const data = await response.json().catch(() => ({}));
-        error = data.error ?? 'Could not refresh the feed.';
-        return;
-      }
+  function onRefresh() {
+    void runFeedAction('refresh', async () => {
+      await refreshFeed(feed.id);
+      toast('Feed refreshed');
       await invalidateAll();
-    } catch {
-      error = 'Could not reach the server.';
-    } finally {
-      busyAction = null;
-    }
+    });
   }
 
-  async function deleteFeed() {
+  function onPrivateLink() {
+    void runFeedAction('token', async () => {
+      privateUrl = await createPrivateLink(feed.id);
+      toast('Private feed link created');
+    });
+  }
+
+  function onDelete() {
     if (!confirm(`Delete "${feed.title}" and its episodes?`)) return;
-    busyAction = 'delete';
-    error = null;
-    try {
-      const response = await fetch(`/api/feeds/${feed.id}`, { method: 'DELETE' });
-      if (!response.ok && response.status !== 204) {
-        const data = await response.json().catch(() => ({}));
-        error = data.error ?? 'Could not delete the feed.';
-        return;
-      }
+    void runFeedAction('delete', async () => {
+      await deleteFeed(feed.id);
       await goto('/');
-    } catch {
-      error = 'Could not reach the server.';
-    } finally {
-      busyAction = null;
-    }
+    });
   }
 
-  async function toggleWhitelist(episode: EpisodeView, input: HTMLInputElement) {
-    updatingEpisodeId = episode.id;
-    error = null;
-    try {
-      const response = await fetch(`/api/episodes/${episode.id}`, {
-        method: 'PATCH',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ whitelisted: !episode.whitelisted })
-      });
-      if (!response.ok) {
-        const data = await response.json().catch(() => ({}));
-        throw new Error(data.error ?? 'Could not update the episode.');
-      }
-      await invalidateAll();
-    } catch (cause) {
-      input.checked = episode.whitelisted;
-      error = cause instanceof Error ? cause.message : 'Could not update the episode.';
-    } finally {
-      updatingEpisodeId = null;
-    }
+  function onToggleWhitelist(episode: EpisodeView) {
+    void runEpisodeAction(episode.id, async () => {
+      await setEpisodeWhitelisted(episode.id, !episode.whitelisted);
+      toast(episode.whitelisted ? 'Episode will be cleaned again' : 'Ads will be kept in this episode');
+    });
   }
 
-  async function processEpisode(episode: EpisodeView) {
-    updatingEpisodeId = episode.id;
-    error = null;
-    try {
-      const response = await fetch(`/api/episodes/${episode.id}/process`, { method: 'POST' });
-      if (!response.ok) {
-        const data = await response.json().catch(() => ({}));
-        error = data.error ?? 'Could not start processing.';
-        return;
-      }
-      await invalidateAll();
-    } catch {
-      error = 'Could not reach the server.';
-    } finally {
-      updatingEpisodeId = null;
-    }
+  function onProcess(episode: EpisodeView) {
+    void runEpisodeAction(episode.id, async () => {
+      await processEpisode(episode.id);
+      toast('Episode queued for cleaning');
+    });
+  }
+
+  function playEpisode(episodeId: number) {
+    const index = tracks.findIndex((track) => track.episodeId === episodeId);
+    if (index >= 0) player.play(tracks, index);
   }
 </script>
 
-<div class="feed-detail">
-  <header class="detail-header">
-    <div class="detail-title-row">
-      {#if feed.image_url}
-        <img class="detail-art" src={feed.image_url} alt="" width="56" height="56" loading="lazy" />
-      {/if}
-      <div class="detail-title">
-        <h1>{feed.title}</h1>
-        <p class="muted detail-meta">
-          {feed.author ?? 'Unknown author'} · <span class="mono">{feed.ready_count}/{feed.episode_count} ready</span>
-          · updated {relativeDate(feed.last_changed_at, new Date(now))}
-        </p>
-      </div>
-    </div>
-
-    <div class="rss-row">
-      <div class="rss-url">
-        <span class="label muted">RSS URL</span>
-        <span class="mono rss-url-value">{feed.feed_url}</span>
-      </div>
-      <button class="btn btn-compact" type="button" onclick={copyFeedUrl}>
-        {copied ? 'Copied' : 'Copy RSS URL'}
-      </button>
-    </div>
-
-    <div class="detail-actions">
-      <button
-        class="btn btn-compact"
-        type="button"
-        onclick={refreshFeed}
-        disabled={busyAction !== null}
-      >
-        {busyAction === 'refresh' ? 'Refreshing…' : 'Refresh'}
-      </button>
-      <button
-        class="btn btn-compact"
-        type="button"
-        onclick={createPrivateLink}
-        disabled={busyAction !== null}
-      >
-        {busyAction === 'token' ? 'Creating…' : 'Create private feed link'}
-      </button>
-      <button
-        class="btn btn-compact btn-danger"
-        type="button"
-        onclick={deleteFeed}
-        disabled={busyAction !== null}
-      >
-        {busyAction === 'delete' ? 'Deleting…' : 'Delete feed'}
-      </button>
-    </div>
-    {#if privateUrl}
-      <div class="rss-row">
-        <div class="rss-url">
-          <span class="label muted">Private RSS URL (shown once)</span>
-          <span class="mono rss-url-value">{privateUrl}</span>
-        </div>
-        <button class="btn btn-compact" type="button" onclick={copyPrivateUrl}>
-          {privateCopied ? 'Copied' : 'Copy private URL'}
-        </button>
-      </div>
-    {/if}
-  </header>
+<div class="detail-inner">
+  <div class="detail-topbar">
+    <a class="btn btn-ghost btn-compact back-btn" href="/">
+      <Icon name="back" /> Library
+    </a>
+    <span class="crumb">Library / <strong>{feed.title}</strong></span>
+    <button
+      class="feed-pill"
+      type="button"
+      onclick={copyFeedUrl}
+      title={`Copy ad-free RSS feed: ${feed.feed_url}`}
+      aria-label="Copy ad-free RSS feed"
+    >
+      <Icon name="rss" />
+      <code class="feed-pill-url mono">{shortUrl}</code>
+      <Icon name="copy" />
+    </button>
+    <span class="sync-note" title={`Last changed ${new Date(feed.last_changed_at).toLocaleString()}`}>
+      <span class="live-dot"></span> Synced {relativeDate(feed.last_changed_at, new Date(now))}
+    </span>
+  </div>
 
   {#if error}
     <p class="alert alert-error" role="alert">{error}</p>
   {/if}
 
-  <section class="episodes" aria-label="Episodes">
-    <div class="episodes-head">
-      <h2>Episodes</h2>
-      <span class="muted label">{episodes.length} total</span>
+  <section
+    class="hero card"
+    style={`--a:${palette.a};--b:${palette.b};--c:${palette.c}`}
+    aria-label="Podcast"
+  >
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-main">
+      <FeedArt seed={feed.uuid} imageUrl={feed.image_url} size="xl" />
+      <div class="hero-copy">
+        <div class="eyebrow">
+          Podcast · {feed.episode_count
+            ? `${feed.episode_count} episodes`
+            : 'Syncing episodes'}
+        </div>
+        <h1>{feed.title}</h1>
+        <div class="hero-author">{feed.author ?? feed.rss_url}</div>
+        {#if feed.description}
+          <p class="hero-desc">{feed.description}</p>
+        {/if}
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" onclick={copyFeedUrl}>
+            <Icon name="copy" /> Copy RSS feed
+          </button>
+          <button class="btn" type="button" onclick={onRefresh} disabled={feedBusy}>
+            <Icon name="refresh" /> {feedAction === 'refresh' ? 'Refreshing…' : 'Refresh'}
+          </button>
+          <button class="btn btn-ghost" type="button" onclick={onPrivateLink} disabled={feedBusy}>
+            <Icon name="shield" /> {feedAction === 'token' ? 'Creating…' : 'Private feed link'}
+          </button>
+          <button
+            class="btn btn-ghost delete-btn"
+            type="button"
+            onclick={onDelete}
+            disabled={feedBusy}
+          >
+            {feedAction === 'delete' ? 'Deleting…' : 'Delete feed'}
+          </button>
+        </div>
+        <p class="hero-hint">
+          <Icon name="rss" /> Copy the feed URL, then paste it into your podcast app to listen ad-free.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {#if privateUrl}
+    <div class="rss-row card">
+      <div class="rss-url">
+        <span class="eyebrow">Private RSS URL (shown once)</span>
+        <span class="mono rss-url-value">{privateUrl}</span>
+      </div>
+      <button class="btn btn-compact" type="button" onclick={copyPrivateUrl}>
+        Copy private URL
+      </button>
+    </div>
+  {/if}
+
+  <section class="stats" aria-label="Stats">
+    <div class="stat card">
+      <div class="stat-label">Episodes cleaned</div>
+      <div class="stat-value mono">
+        {stats.readyLabel}<span class="stat-sub">{stats.readySubLabel}</span>
+      </div>
+      <div class="stat-foot"><Icon name="check" /> {stats.readyFootnote}</div>
+    </div>
+    <div class="stat card">
+      <div class="stat-label">Ads removed</div>
+      <div class="stat-value mono">{stats.adsRemoved}</div>
+      <div class="stat-foot"><Icon name="scissors" /> {stats.adsFootnote}</div>
+    </div>
+    <div class="stat card">
+      <div class="stat-label">Time saved</div>
+      <div class="stat-value mono">{stats.timeSaved}</div>
+      <div class="stat-foot"><Icon name="clock" /> {stats.timeSavedFootnote}</div>
+    </div>
+  </section>
+
+  <section class="episodes card" aria-label="Episodes">
+    <div class="ep-head">
+      <div>
+        <h2>Episodes</h2>
+        <p class="muted">
+          Preview clean audio here. New episodes are transcribed and cleaned automatically.
+        </p>
+      </div>
+      <div class="segmented" role="tablist" aria-label="Filter episodes">
+        <button
+          class={filter === 'all' ? 'active' : ''}
+          type="button"
+          role="tab"
+          aria-selected={filter === 'all'}
+          onclick={() => (filter = 'all')}
+        >
+          All<span class="seg-count">{counts.all}</span>
+        </button>
+        <button
+          class={filter === 'cleaned' ? 'active' : ''}
+          type="button"
+          role="tab"
+          aria-selected={filter === 'cleaned'}
+          onclick={() => (filter = 'cleaned')}
+        >
+          Cleaned<span class="seg-count">{counts.cleaned}</span>
+        </button>
+        <button
+          class={filter === 'attention' ? 'active' : ''}
+          type="button"
+          role="tab"
+          aria-selected={filter === 'attention'}
+          onclick={() => (filter = 'attention')}
+        >
+          Needs attention<span class="seg-count">{counts.attention}</span>
+        </button>
+      </div>
     </div>
 
-    {#if episodes.length === 0}
-      <div class="card empty-card">
-        <p class="muted">No episodes found for this feed.</p>
+    {#if rows.length === 0}
+      <div class="ep-empty">
+        <strong>{episodes.length ? 'Nothing in this view' : 'Syncing episodes…'}</strong>
+        {episodes.length
+          ? 'Try another filter.'
+          : 'The worker will transcribe and clean new episodes automatically.'}
       </div>
     {:else}
-      <ul class="episode-list">
-        {#each episodes as episode (episode.id)}
-          <li class="card episode-row">
-            <div class="episode-main">
-              <div class="episode-title-row">
-                <span class="episode-title">{episode.title}</span>
-                <StatusChip status={episode.status} />
-                {#if episode.whitelisted}
-                  <span class="chip" data-tone="neutral">Whitelisted</span>
-                {/if}
+      <div class="ep-list">
+        {#each rows as row (row.episode.id)}
+          <article class="episode">
+            <button
+              class="ep-play"
+              type="button"
+              aria-label={`Preview clean audio: ${row.episode.title}`}
+              title={row.playable ? 'Preview clean audio' : 'Audio is not ready yet'}
+              onclick={() => playEpisode(row.episode.id)}
+              disabled={!row.playable}
+            >
+              <Icon name="play" />
+            </button>
+            <div class="ep-body">
+              <div class="ep-title-row">
+                <h3 class="ep-title">{row.episode.title}</h3>
+                <span class="chip" data-tone={row.status.tone}>{row.status.label}</span>
               </div>
-              <div class="episode-meta muted">
-                <span>{formatDate(episode.release_date)}</span>
-                <span aria-hidden="true">·</span>
-                <span class="mono">{formatDuration(episode.duration_secs)}</span>
-                {#if episode.status === 'ready' && episode.ad_count > 0}
-                  <span aria-hidden="true">·</span>
-                  <span class="result-summary mono">
-                    {episode.ad_count} ad{episode.ad_count === 1 ? '' : 's'} removed · {formatDuration(
-                      episode.ad_seconds
-                    )}
-                  </span>
-                {/if}
+              <div class="ep-meta">
+                <span class="mono">{formatShortDate(row.episode.release_date)}</span>
+                <span class="sep">·</span>
+                <span class="mono">{formatDuration(row.episode.duration_secs)}</span>
+              </div>
+              <div class="ep-summary tone-{row.summary.tone}">
+                <Icon name={row.summary.icon} /> {row.summary.text}
               </div>
             </div>
-
-            <div class="episode-actions">
-              <label class="whitelist-toggle label">
-                <input
-                  type="checkbox"
-                  checked={episode.whitelisted}
-                  disabled={updatingEpisodeId === episode.id}
-                  onchange={(event) => toggleWhitelist(episode, event.currentTarget)}
-                />
-                Whitelist
-              </label>
+            <div class="ep-actions">
               <button
-                class="btn btn-compact"
+                class="btn btn-ghost btn-compact keep-btn {row.episode.whitelisted ? 'active' : ''}"
                 type="button"
-                onclick={() => processEpisode(episode)}
-                disabled={
-                  updatingEpisodeId === episode.id ||
-                  episode.status === 'queued' ||
-                  episode.status === 'processing'
-                }
+                title="Keep the ads in this episode"
+                aria-pressed={row.episode.whitelisted}
+                onclick={() => onToggleWhitelist(row.episode)}
+                disabled={episodeBusy(row.episode.id)}
               >
-                {episode.status === 'ready'
-                  ? 'Reprocess'
-                  : episode.status === 'failed'
-                    ? 'Retry'
-                    : 'Process'}
+                <Icon name="shield" /> Keep ads
+              </button>
+              <button
+                class="btn {row.action.primary ? 'btn-primary' : ''} btn-compact"
+                type="button"
+                onclick={() => onProcess(row.episode)}
+                disabled={row.action.disabled || episodeBusy(row.episode.id)}
+              >
+                {row.action.label}
               </button>
             </div>
-          </li>
+          </article>
         {/each}
-      </ul>
+      </div>
     {/if}
   </section>
 </div>
 
 <style>
-  .feed-detail {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .detail-header {
+  .detail-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 30px 40px;
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
 
-  .detail-title-row {
+  .detail-topbar {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+    min-height: 30px;
   }
 
-  .detail-art {
-    width: 56px;
-    height: 56px;
-    border-radius: var(--radius-card);
-    object-fit: cover;
+  .crumb {
+    font-size: 12.5px;
+    color: var(--faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .crumb strong {
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .back-btn {
+    display: none;
+  }
+
+  .feed-pill {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    max-width: min(48vw, 380px);
+    padding: 0 8px;
+    border-radius: 6px;
+    border: 1px solid var(--hairline-strong);
     background: var(--surface-muted);
+    color: var(--muted);
+    cursor: pointer;
+    transition:
+      border-color 120ms ease,
+      color 120ms ease,
+      background-color 120ms ease;
   }
 
-  .detail-title {
+  .feed-pill:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+
+  .feed-pill:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-ring);
+  }
+
+  .feed-pill :global(.icon) {
+    width: 13px;
+    height: 13px;
+  }
+
+  .feed-pill :global(.icon:first-child) {
+    color: var(--accent-bright);
+  }
+
+  .feed-pill-url {
+    font-size: 11px;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sync-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--faint);
+    white-space: nowrap;
+  }
+
+  .sync-note .live-dot {
+    width: 6px;
+    height: 6px;
+    box-shadow: none;
+  }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 460px;
+    height: 460px;
+    right: -110px;
+    top: -230px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--a), transparent 66%);
+    opacity: 0.24;
+    filter: blur(18px);
+    pointer-events: none;
+  }
+
+  .hero-glow::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    left: -460px;
+    top: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--b), transparent 66%);
+    opacity: 0.5;
+  }
+
+  .hero-main {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .hero-copy {
     min-width: 0;
+    flex: 1;
   }
 
-  .detail-meta {
-    margin: 2px 0 0;
+  .hero h1 {
+    font-size: 28px;
+    line-height: 34px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    margin-top: 4px;
+  }
+
+  .hero-author {
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--accent-bright);
+    font-weight: 500;
+  }
+
+  .hero-desc {
+    margin-top: 8px;
+    max-width: 64ch;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 20px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 13px;
+  }
+
+  .delete-btn {
+    color: var(--danger);
+  }
+
+  .hero-hint {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--faint);
+  }
+
+  .hero-hint :global(.icon) {
+    width: 13px;
+    height: 13px;
+    color: var(--accent-bright);
+    flex: none;
   }
 
   .rss-row {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 10px;
-    background: var(--surface);
-    border: 1px solid var(--hairline);
-    border-radius: var(--radius-card);
+    padding: 10px 12px;
   }
 
   .rss-url {
@@ -346,112 +556,356 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: 13px;
-  }
-
-  .detail-actions {
-    display: flex;
-    gap: 8px;
-  }
-
-  .episodes {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .episodes-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-  }
-
-  .episode-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .episode-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 10px 12px;
-  }
-
-  .episode-main {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .episode-title-row {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .episode-title {
-    font-weight: 500;
-  }
-
-  .episode-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
     font-size: 12px;
-    line-height: 16px;
   }
 
-  .result-summary {
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat {
+    padding: 10px 14px;
+    animation-delay: 40ms;
+  }
+
+  .stat-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  .stat-value {
+    margin-top: 3px;
+    font-size: 19px;
+    line-height: 24px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .stat-sub {
+    font-size: 12px;
+    color: var(--faint);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .stat-foot {
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .stat-foot :global(.icon) {
+    width: 13px;
+    height: 13px;
     color: var(--success-ink);
   }
 
-  .episode-actions {
-    flex: 0 0 auto;
+  .episodes {
+    padding: 4px 18px 8px;
+    animation-delay: 80ms;
+  }
+
+  .ep-head {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 16px 4px 12px 2px;
+  }
+
+  .ep-head h2 {
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .ep-head p {
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  .segmented {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 8px;
+    background: var(--surface-muted);
+    border: 1px solid var(--hairline);
+  }
+
+  .segmented button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      color 120ms ease;
+  }
+
+  .segmented button:hover {
+    color: var(--ink);
+  }
+
+  .segmented button.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.22),
+      inset 0 0 0 1px var(--hairline);
+  }
+
+  .seg-count {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--faint);
+    margin-left: 3px;
+  }
+
+  .ep-empty {
+    padding: 26px 8px 22px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12.5px;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .ep-empty strong {
+    display: block;
+    color: var(--ink);
+    font-size: 13.5px;
+    margin-bottom: 3px;
+  }
+
+  .episode {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 15px 4px 15px 2px;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .ep-play {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    margin-top: 1px;
+    border-radius: 50%;
+    border: 1px solid var(--hairline-strong);
+    background: var(--surface-muted);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease,
+      transform 140ms ease;
+  }
+
+  .ep-play :global(.icon) {
+    width: 14px;
+    height: 14px;
+    margin-left: 1px;
+  }
+
+  .ep-play:hover:not(:disabled) {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    transform: scale(1.06);
+  }
+
+  .ep-play:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-ring);
+  }
+
+  .ep-play:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .ep-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ep-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
     gap: 12px;
   }
 
-  .whitelist-toggle {
-    display: inline-flex;
+  .ep-title {
+    font-size: 14.5px;
+    line-height: 21px;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+  }
+
+  .episode:hover .ep-title {
+    color: var(--accent-bright);
+  }
+
+  .ep-meta {
+    display: flex;
     align-items: center;
     gap: 6px;
+    margin-top: 3px;
+    font-size: 11.5px;
+    color: var(--faint);
+  }
+
+  .ep-summary {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 7px;
+    font-size: 12px;
+    line-height: 17px;
+  }
+
+  .ep-summary :global(.icon) {
+    width: 13px;
+    height: 13px;
+  }
+
+  .ep-summary.tone-success {
+    color: var(--success-ink);
+  }
+
+  .ep-summary.tone-accent {
+    color: var(--sky-ink);
+  }
+
+  .ep-summary.tone-danger {
+    color: var(--danger);
+  }
+
+  .ep-summary.tone-neutral {
     color: var(--muted);
-    cursor: pointer;
-    white-space: nowrap;
   }
 
-  .whitelist-toggle input {
-    accent-color: var(--accent);
-    width: 16px;
-    height: 16px;
+  .ep-summary.tone-warning {
+    color: var(--warning-ink);
   }
 
-  .empty-card {
-    padding: 20px;
-    text-align: center;
+  .ep-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    padding-top: 1px;
   }
 
-  .empty-card p {
-    margin: 0;
+  .keep-btn {
+    color: var(--muted);
   }
 
-  @media (max-width: 640px) {
-    .episode-row {
-      flex-direction: column;
-      align-items: stretch;
+  .keep-btn.active {
+    color: var(--accent-bright);
+    background: var(--accent-soft);
+    border-color: rgba(37, 99, 235, 0.35);
+  }
+
+  @media (max-width: 1023px) {
+    .back-btn {
+      display: inline-flex;
     }
 
-    .episode-actions {
-      justify-content: space-between;
+    .detail-inner {
+      padding: 14px 16px 32px;
+    }
+
+    .hero {
+      padding: 18px;
+    }
+
+    .hero-main {
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero h1 {
+      font-size: 26px;
+      line-height: 32px;
+    }
+
+    .stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .stat {
+      padding: 12px;
+    }
+
+    .episodes {
+      padding: 4px 12px 6px;
+    }
+
+    .episode {
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .ep-actions {
+      margin-left: 50px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .sync-note {
+      display: none;
+    }
+
+    .feed-pill-url {
+      display: none;
+    }
+
+    .feed-pill {
+      max-width: none;
+    }
+
+    .stats {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-actions .btn {
+      flex: 1 1 auto;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .ep-play {
+      width: 44px;
+      height: 44px;
+      flex-basis: 44px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ep-play:hover:not(:disabled) {
+      transform: none;
     }
   }
 </style>
