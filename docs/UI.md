@@ -44,13 +44,15 @@ overrides. Role classes flip with the theme.
   label.
 - Feed card: 48px artwork, title, author, episode count, status summary.
   Selected card has an accent border and inset ring.
-- Episode row: title, release date, duration, status chip, whitelist toggle,
-  process action, and a small result summary when ads were removed.
+- Episode row: title, release date, duration, status chip, process action
+  (Clean now, Retry, or Re-clean), and a small result summary when ads were removed.
 
 ## Pages
 
 - Feeds home: add feed form, feed cards, selected feed episodes, RSS URL copy
   button, refresh button, feed settings.
+- Add podcast: search the catalog or paste an RSS URL, then pick a backfill:
+  new episodes only, the latest 10 episodes, or all episodes.
 - Jobs: active jobs with step and progress, recent jobs with status and error.
   Numbers update with tabular digits.
 - Settings: sections for LLM, transcription, processing, and server. Fields

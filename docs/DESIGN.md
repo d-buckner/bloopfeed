@@ -125,7 +125,7 @@ Pure domain. No I/O. Modules:
 - `detection`: LLM JSON parsing, repair, validation, prediction to time ranges.
 - `prompt`: system prompt and user prompt building.
 - `config`: defaults, persisted patch, environment overrides, validation.
-- `feed`: title filters, feed sync planning, whitelist policy.
+- `feed`: title filters, feed sync planning, and backfill selection.
 - `rss`: upstream feed parsing model and rewritten RSS 2.0 rendering.
 - `jobs`: job states, transition rules, retry backoff.
 - `auth`: password hashing, opaque token creation and verification.
@@ -219,6 +219,16 @@ A recovered episode uses the same stored transcript. Ad ranges are persisted
 only after the full classification succeeds, so a retry never cuts with partial
 results. If the audio is missing, the worker downloads it again.
 
+## Feed sync
+
+- Adding a feed inserts its episodes. `backfill` picks past episodes to clean
+  now: none (default), a count, or `all`. Selection is newest first and skips
+  title-excluded episodes, episodes with processed audio, and episodes with an
+  active job.
+- A refresh inserts new episodes and queues jobs for those at or after the
+  newest known release date when `auto_clean_new_episodes` is on (default).
+- Any episode can be queued with the process action.
+
 ## RSS behavior
 
 - Channel title: `[bloopfeed] <feed title>`.
@@ -227,13 +237,12 @@ results. If the audio is missing, the worker downloads it again.
   when the user switches from the upstream feed to bloopfeed.
 - Items include `itunes:duration`, `itunes:image`, `content:encoded`, and the
   enclosure length in bytes.
-- The feed includes whitelisted episodes and episodes with processed audio.
-  When `include_unprocessed` is true, it also includes non-excluded episodes.
-  The audio route serves the processed
-  file when it exists. When `include_unprocessed` is true and an episode is
-  not whitelisted and not processed, the audio route redirects to the upstream
-  audio URL. A whitelisted episode that is still processing returns 404 until
-  the worker writes the result.
+- The feed includes episodes with processed audio. When `include_unprocessed`
+  is true, it also includes non-excluded episodes. The audio route serves the
+  processed file when it exists. When `include_unprocessed` is true and an
+  episode has no processed audio, the audio route redirects to the upstream
+  audio URL. An episode that is still processing returns 404 until the worker
+  writes the result.
 - `Last-Modified` uses `last_changed_at`. `ETag` uses a hash of feed metadata
   and item fields. Conditional GET returns 304.
 

@@ -5,12 +5,12 @@ use axum::body::Body;
 use axum::extract::{Path, RawQuery, Request, State};
 use axum::http::{header, HeaderMap, StatusCode};
 use axum::response::{IntoResponse, Redirect, Response};
-use axum::routing::{delete, get, patch, post};
+use axum::routing::{delete, get, post};
 use axum::{Json, Router};
 use chrono::Duration;
 use bloopfeed_core::auth::{generate_token, hash_token, verify_password};
 use bloopfeed_core::config::Config;
-use bloopfeed_core::feed::is_title_excluded;
+use bloopfeed_core::feed::{is_title_excluded, Backfill};
 use bloopfeed_core::rss::{
     render_feed_etag, render_feed_xml, RenderEpisode, RenderFeed,
 };
@@ -25,7 +25,7 @@ use tower_http::services::{ServeDir, ServeFile};
 use crate::catalog::PodcastCatalog;
 use crate::models::ModelLister;
 use crate::service::{
-    self, ConfigView, EpisodeView, FeedSummary, JobView, Service, ServiceError,
+    self, ConfigView, FeedSummary, JobView, Service, ServiceError,
 };
 use crate::sync::FeedFetcher;
 use crate::Clock;
@@ -73,7 +73,6 @@ pub fn build_router(state: AppState) -> Router {
         .route("/api/feeds/{id}/episodes", get(list_episodes))
         .route("/api/feeds/{id}/tokens", post(create_feed_token))
         .route("/api/feed-tokens/{id}", delete(revoke_feed_token))
-        .route("/api/episodes/{id}", patch(patch_episode))
         .route("/api/episodes/{id}/process", post(process_episode))
         .route("/api/jobs", get(list_jobs))
         .route("/api/jobs/{id}/cancel", post(cancel_job_route))
@@ -593,6 +592,8 @@ async fn list_feeds(
 #[derive(Deserialize)]
 struct CreateFeedRequest {
     rss_url: String,
+    #[serde(default)]
+    backfill: Backfill,
 }
 
 async fn create_feed(
@@ -602,7 +603,7 @@ async fn create_feed(
 ) -> Result<Response, ApiError> {
     authorize_api(&state, &headers).await?;
     let service = state.service();
-    let (feed, created) = service.add_feed(&body.rss_url).await?;
+    let (feed, created) = service.add_feed(&body.rss_url, body.backfill).await?;
     let summary = service.feed_summary(&feed).await?;
     let status = if created {
         StatusCode::CREATED
@@ -679,25 +680,6 @@ async fn revoke_feed_token(
     }
 }
 
-#[derive(Deserialize)]
-struct PatchEpisodeRequest {
-    whitelisted: bool,
-}
-
-async fn patch_episode(
-    State(state): State<AppState>,
-    headers: HeaderMap,
-    Path(id): Path<i64>,
-    Json(body): Json<PatchEpisodeRequest>,
-) -> Result<Json<EpisodeView>, ApiError> {
-    authorize_api(&state, &headers).await?;
-    let episode = state
-        .service()
-        .set_episode_whitelisted(id, body.whitelisted)
-        .await?;
-    Ok(Json(episode))
-}
-
 async fn process_episode(
     State(state): State<AppState>,
     headers: HeaderMap,
@@ -759,9 +741,7 @@ async fn rss_route(
     let excludes = feed.title_exclude.clone().unwrap_or_default();
     let mut render_episodes = Vec::new();
     for episode in &episodes {
-        // Processed episodes belong in the feed even when not whitelisted.
-        let include = episode.whitelisted
-            || episode.processed_audio_path.is_some()
+        let include = episode.processed_audio_path.is_some()
             || (config.processing.include_unprocessed && !is_title_excluded(&excludes, &episode.title));
         if !include {
             continue;
@@ -860,7 +840,7 @@ async fn audio_route(
         }
     }
 
-    if !episode.whitelisted && config.processing.include_unprocessed {
+    if config.processing.include_unprocessed {
         return Ok(Redirect::temporary(&episode.download_url).into_response());
     }
     Err(ApiError::not_found("audio not ready"))

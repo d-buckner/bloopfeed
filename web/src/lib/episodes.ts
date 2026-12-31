@@ -29,13 +29,10 @@ export interface EpisodeRow {
 }
 
 export function isPlayable(episode: EpisodeView): boolean {
-  return !episode.whitelisted && episode.status === 'ready';
+  return episode.status === 'ready';
 }
 
 export function episodeSummary(episode: EpisodeView): EpisodeSummaryView {
-  if (episode.whitelisted) {
-    return { text: 'Keeping ads · excluded from cleaning', tone: 'neutral', icon: 'shield' };
-  }
   switch (episode.status) {
     case 'ready':
       return {
@@ -72,17 +69,17 @@ export function episodeProcessAction(episode: EpisodeView): EpisodeActionView {
 export function episodeFilterCounts(episodes: EpisodeView[]): Record<EpisodeFilter, number> {
   return {
     all: episodes.length,
-    cleaned: episodes.filter((episode) => !episode.whitelisted && episode.status === 'ready').length,
-    attention: episodes.filter((episode) => !episode.whitelisted && episode.status !== 'ready').length
+    cleaned: episodes.filter((episode) => episode.status === 'ready').length,
+    attention: episodes.filter((episode) => episode.status !== 'ready').length
   };
 }
 
 export function filterEpisodes(episodes: EpisodeView[], filter: EpisodeFilter): EpisodeView[] {
   if (filter === 'cleaned') {
-    return episodes.filter((episode) => !episode.whitelisted && episode.status === 'ready');
+    return episodes.filter((episode) => episode.status === 'ready');
   }
   if (filter === 'attention') {
-    return episodes.filter((episode) => !episode.whitelisted && episode.status !== 'ready');
+    return episodes.filter((episode) => episode.status !== 'ready');
   }
   return episodes;
 }

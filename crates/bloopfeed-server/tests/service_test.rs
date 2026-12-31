@@ -4,7 +4,7 @@ use std::sync::{Arc, Mutex, RwLock};
 use async_trait::async_trait;
 use chrono::{DateTime, TimeZone, Utc};
 use bloopfeed_core::config::Config;
-use bloopfeed_core::feed::EpisodeInput;
+use bloopfeed_core::feed::{Backfill, EpisodeInput};
 use bloopfeed_core::rss::ParsedFeed;
 use bloopfeed_server::service::{self, Service, ServiceError};
 use bloopfeed_server::{Clock, FeedFetcher, FetchedFeed};
@@ -102,7 +102,7 @@ async fn add_feed_syncs_episodes_and_creates_summary() {
     let (svc, fetcher) = harness().await;
     fetcher.push_ok(parsed_feed("Test Show", vec![ep("g1", "One", 1)]));
 
-    let (feed, created) = svc.add_feed("https://up/rss").await.unwrap();
+    let (feed, created) = svc.add_feed("https://up/rss", Backfill::None).await.unwrap();
     assert!(created);
     assert_eq!(feed.title, "Test Show");
 
@@ -116,16 +116,16 @@ async fn add_feed_syncs_episodes_and_creates_summary() {
 #[tokio::test]
 async fn add_feed_rejects_bad_url_and_duplicate_refreshes() {
     let (svc, fetcher) = harness().await;
-    let err = svc.add_feed("not a url").await.unwrap_err();
+    let err = svc.add_feed("not a url", Backfill::None).await.unwrap_err();
     assert!(matches!(err, ServiceError::BadRequest(_)));
 
     fetcher.push_ok(parsed_feed("Show", vec![ep("g1", "One", 1)]));
-    let (_, created) = svc.add_feed("https://up/rss").await.unwrap();
+    let (_, created) = svc.add_feed("https://up/rss", Backfill::None).await.unwrap();
     assert!(created);
 
     // Same URL again: refreshes instead of creating a second feed.
     fetcher.push_ok(parsed_feed("Show", vec![ep("g1", "One", 1), ep("g2", "Two", 2)]));
-    let (feed, created) = svc.add_feed(" https://up/rss ").await.unwrap();
+    let (feed, created) = svc.add_feed(" https://up/rss ", Backfill::None).await.unwrap();
     assert!(!created);
     assert_eq!(feed.id, 1);
     assert_eq!(svc.list_episodes(1).await.unwrap().len(), 2);
@@ -135,7 +135,7 @@ async fn add_feed_rejects_bad_url_and_duplicate_refreshes() {
 async fn delete_feed_reports_existence() {
     let (svc, fetcher) = harness().await;
     fetcher.push_ok(parsed_feed("Show", vec![]));
-    svc.add_feed("https://up/rss").await.unwrap();
+    svc.add_feed("https://up/rss", Backfill::None).await.unwrap();
     assert!(svc.delete_feed(1).await.unwrap());
     assert!(!svc.delete_feed(1).await.unwrap());
     assert!(!svc.delete_feed(99).await.unwrap());
@@ -145,7 +145,7 @@ async fn delete_feed_reports_existence() {
 async fn refresh_feed_picks_up_new_episodes() {
     let (svc, fetcher) = harness().await;
     fetcher.push_ok(parsed_feed("Show", vec![ep("g1", "One", 1)]));
-    svc.add_feed("https://up/rss").await.unwrap();
+    svc.add_feed("https://up/rss", Backfill::None).await.unwrap();
 
     fetcher.push_ok(parsed_feed("Show", vec![ep("g1", "One", 1), ep("g2", "Two", 2)]));
     let feed = svc.refresh_feed(1).await.unwrap();
@@ -160,7 +160,7 @@ async fn refresh_feed_picks_up_new_episodes() {
 async fn feed_token_lifecycle() {
     let (svc, fetcher) = harness().await;
     fetcher.push_ok(parsed_feed("Show", vec![]));
-    svc.add_feed("https://up/rss").await.unwrap();
+    svc.add_feed("https://up/rss", Backfill::None).await.unwrap();
 
     let token = svc
         .create_feed_token(1, Some("lab".to_string()))
@@ -175,27 +175,69 @@ async fn feed_token_lifecycle() {
 }
 
 #[tokio::test]
-async fn whitelist_toggle_controls_jobs() {
+async fn add_feed_cleans_backfill_selection_newest_first() {
     let (svc, fetcher) = harness().await;
-    fetcher.push_ok(parsed_feed("Show", vec![ep("g1", "One", 1)]));
-    svc.add_feed("https://up/rss").await.unwrap();
+    fetcher.push_ok(parsed_feed(
+        "Show",
+        vec![ep("g1", "One", 1), ep("g3", "Three", 3), ep("g2", "Two", 2)],
+    ));
+    svc.add_feed("https://up/rss", Backfill::Latest(2))
+        .await
+        .unwrap();
 
-    let view = svc.set_episode_whitelisted(1, true).await.unwrap();
-    assert!(view.whitelisted);
-    assert_eq!(svc.list_jobs(10).await.unwrap().len(), 1);
+    let jobs = svc.list_jobs(10).await.unwrap();
+    let mut titles = Vec::new();
+    for job in jobs {
+        let episode = svc
+            .store
+            .get_episode(job.episode_id)
+            .await
+            .unwrap()
+            .unwrap();
+        titles.push(episode.title);
+    }
+    assert_eq!(titles.len(), 2);
+    assert!(titles.contains(&"Three".to_string()));
+    assert!(titles.contains(&"Two".to_string()));
 
-    let view = svc.set_episode_whitelisted(1, false).await.unwrap();
-    assert!(!view.whitelisted);
+    let episodes = svc.list_episodes(1).await.unwrap();
+    let one = episodes.iter().find(|episode| episode.title == "One").unwrap();
+    assert_eq!(one.status, "idle");
+}
+
+#[tokio::test]
+async fn refresh_auto_cleans_new_episodes_only() {
+    let (svc, fetcher) = harness().await;
+    fetcher.push_ok(parsed_feed("Show", vec![ep("g1", "One", 5)]));
+    svc.add_feed("https://up/rss", Backfill::None).await.unwrap();
+    assert!(svc.list_jobs(10).await.unwrap().is_empty());
+
+    fetcher.push_ok(parsed_feed(
+        "Show",
+        vec![
+            ep("g1", "One", 5),
+            ep("g2", "New", 6),
+            ep("g0", "Back catalog", 4),
+        ],
+    ));
+    svc.refresh_feed(1).await.unwrap();
+
     let jobs = svc.list_jobs(10).await.unwrap();
     assert_eq!(jobs.len(), 1);
-    assert_eq!(jobs[0].status.as_str(), "cancelled");
+    let target = svc
+        .store
+        .get_episode(jobs[0].episode_id)
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(target.title, "New");
 }
 
 #[tokio::test]
 async fn process_episode_enqueues_job_and_cancel_works() {
     let (svc, fetcher) = harness().await;
     fetcher.push_ok(parsed_feed("Show", vec![ep("g1", "One", 1)]));
-    svc.add_feed("https://up/rss").await.unwrap();
+    svc.add_feed("https://up/rss", Backfill::None).await.unwrap();
 
     let job = svc.process_episode(1).await.unwrap();
     assert_eq!(job.episode_id, 1);
@@ -250,7 +292,6 @@ async fn registry_covers_every_method_and_dispatches() {
         "list_episodes",
         "create_feed_token",
         "revoke_feed_token",
-        "set_episode_whitelisted",
         "process_episode",
         "list_jobs",
         "cancel_job",
@@ -266,11 +307,12 @@ async fn registry_covers_every_method_and_dispatches() {
     }
 
     fetcher.push_ok(parsed_feed("Show", vec![ep("g1", "One", 1)]));
-    let added = service::call_method(&svc, "add_feed", serde_json::json!({"rss_url": "https://up/rss"}))
+    let added = service::call_method(&svc, "add_feed", serde_json::json!({"rss_url": "https://up/rss", "backfill": "all"}))
         .await
         .unwrap();
     assert_eq!(added["created"], true);
     assert_eq!(added["feed"]["title"], "Show");
+    assert_eq!(svc.list_jobs(10).await.unwrap().len(), 1);
 
     let listed = service::call_method(&svc, "list_feeds", serde_json::json!({}))
         .await

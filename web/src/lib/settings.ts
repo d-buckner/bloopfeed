@@ -165,16 +165,10 @@ export const GROUPS: GroupDef[] = [
         env: 'BLOOPFEED_INCLUDE_UNPROCESSED'
       },
       {
-        path: 'processing.auto_whitelist_new_episodes',
-        label: 'Auto-whitelist new episodes',
+        path: 'processing.auto_clean_new_episodes',
+        label: 'Clean new episodes automatically',
         kind: 'bool',
-        env: 'BLOOPFEED_AUTO_WHITELIST_NEW_EPISODES'
-      },
-      {
-        path: 'processing.archive_episodes_to_whitelist',
-        label: 'Archive episodes to whitelist',
-        kind: 'number',
-        env: 'BLOOPFEED_ARCHIVE_EPISODES'
+        env: 'BLOOPFEED_AUTO_CLEAN_NEW_EPISODES'
       },
       {
         path: 'processing.feed_refresh_minutes',

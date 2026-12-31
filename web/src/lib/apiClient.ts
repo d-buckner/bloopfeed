@@ -45,8 +45,10 @@ function jsonInit(method: string, body?: unknown): RequestInit {
   };
 }
 
-export function addFeed(rssUrl: string): Promise<FeedSummary> {
-  return request<FeedSummary>('/api/feeds', jsonInit('POST', { rss_url: rssUrl }), 'Could not add the feed.');
+export function addFeed(rssUrl: string, backfill?: number | 'all'): Promise<FeedSummary> {
+  const body: Record<string, unknown> = { rss_url: rssUrl };
+  if (backfill !== undefined && backfill !== 0) body.backfill = backfill;
+  return request<FeedSummary>('/api/feeds', jsonInit('POST', body), 'Could not add the feed.');
 }
 
 export function refreshFeed(feedId: number): Promise<void> {
@@ -68,14 +70,6 @@ export async function createPrivateLink(feedId: number): Promise<string> {
     'Could not create a private feed link.'
   );
   return data.feed_url;
-}
-
-export function setEpisodeWhitelisted(episodeId: number, whitelisted: boolean): Promise<void> {
-  return request<void>(
-    `/api/episodes/${episodeId}`,
-    jsonInit('PATCH', { whitelisted }),
-    'Could not update the episode.'
-  );
 }
 
 export function processEpisode(episodeId: number): Promise<void> {

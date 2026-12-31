@@ -29,6 +29,8 @@
     <path d="m5 12.5 4.5 4.5L19 7" />
   {:else if name === 'alert'}
     <circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5M12 16.4v.2" />
+  {:else if name === 'info'}
+    <circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 7.6v.2" />
   {:else if name === 'play'}
     <path
       d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.6-6.8a1 1 0 0 0 0-1.7L9.6 4.3A1 1 0 0 0 8 5.2Z"

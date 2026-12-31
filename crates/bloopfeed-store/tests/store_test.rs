@@ -33,7 +33,7 @@ fn new_feed(url: &str) -> NewFeed {
         image_url: Some("https://img/logo.png".to_string()),
         language: Some("en".to_string()),
         title_exclude: None,
-        auto_whitelist_new_episodes: None,
+        auto_clean_new_episodes: None,
     }
 }
 
@@ -100,17 +100,14 @@ async fn episodes_insert_list_and_update() {
     let feed = db.store.insert_feed(&new_feed("https://a/rss"), ts(0)).await.unwrap();
     let old = db
         .store
-        .insert_episode(feed.id, "uuid-old", &episode("g1", 1), true)
+        .insert_episode(feed.id, "uuid-old", &episode("g1", 1))
         .await
         .unwrap();
-    let new = db
-        .store
-        .insert_episode(feed.id, "uuid-new", &episode("g2", 2), false)
+    db.store
+        .insert_episode(feed.id, "uuid-new", &episode("g2", 2))
         .await
         .unwrap();
     assert_eq!(old.status, bloopfeed_core::feed::EpisodeStatus::Idle);
-    assert!(old.whitelisted);
-    assert!(!new.whitelisted);
 
     let list = db.store.list_episodes(feed.id).await.unwrap();
     assert_eq!(list.iter().map(|e| e.guid.as_str()).collect::<Vec<_>>(), vec!["g2", "g1"]);
@@ -119,9 +116,6 @@ async fn episodes_insert_list_and_update() {
         old.id
     );
     assert!(db.store.get_episode(999).await.unwrap().is_none());
-
-    db.store.set_whitelisted(new.id, true).await.unwrap();
-    assert!(db.store.get_episode(new.id).await.unwrap().unwrap().whitelisted);
 
     let mut changed = episode("g1", 1);
     changed.title = "New title".to_string();
@@ -144,7 +138,7 @@ async fn episode_result_round_trips_transcript_and_ads() {
     let feed = db.store.insert_feed(&new_feed("https://a/rss"), ts(0)).await.unwrap();
     let ep = db
         .store
-        .insert_episode(feed.id, "uuid-1", &episode("g1", 1), true)
+        .insert_episode(feed.id, "uuid-1", &episode("g1", 1))
         .await
         .unwrap();
 
@@ -179,7 +173,7 @@ async fn enqueue_job_is_idempotent_for_active_episode() {
     let feed = db.store.insert_feed(&new_feed("https://a/rss"), ts(0)).await.unwrap();
     let ep = db
         .store
-        .insert_episode(feed.id, "uuid-1", &episode("g1", 1), true)
+        .insert_episode(feed.id, "uuid-1", &episode("g1", 1))
         .await
         .unwrap();
 
@@ -206,7 +200,7 @@ async fn claim_job_and_reclaim_expired_lease() {
     let feed = db.store.insert_feed(&new_feed("https://a/rss"), ts(0)).await.unwrap();
     let ep = db
         .store
-        .insert_episode(feed.id, "uuid-1", &episode("g1", 1), true)
+        .insert_episode(feed.id, "uuid-1", &episode("g1", 1))
         .await
         .unwrap();
     let job = db.store.enqueue_job(ep.id, 3, ts(0)).await.unwrap();
@@ -234,7 +228,7 @@ async fn fail_job_retries_with_backoff_then_fails() {
     let feed = db.store.insert_feed(&new_feed("https://a/rss"), ts(0)).await.unwrap();
     let ep = db
         .store
-        .insert_episode(feed.id, "uuid-1", &episode("g1", 1), true)
+        .insert_episode(feed.id, "uuid-1", &episode("g1", 1))
         .await
         .unwrap();
     let job = db.store.enqueue_job(ep.id, 2, ts(0)).await.unwrap();
@@ -274,7 +268,7 @@ async fn complete_job_marks_job_and_episode_ready() {
     let feed = db.store.insert_feed(&new_feed("https://a/rss"), ts(0)).await.unwrap();
     let ep = db
         .store
-        .insert_episode(feed.id, "uuid-1", &episode("g1", 1), true)
+        .insert_episode(feed.id, "uuid-1", &episode("g1", 1))
         .await
         .unwrap();
     let job = db.store.enqueue_job(ep.id, 3, ts(0)).await.unwrap();
@@ -305,7 +299,7 @@ async fn cancel_job_stops_work_and_returns_episode_to_idle() {
     let feed = db.store.insert_feed(&new_feed("https://a/rss"), ts(0)).await.unwrap();
     let ep = db
         .store
-        .insert_episode(feed.id, "uuid-1", &episode("g1", 1), true)
+        .insert_episode(feed.id, "uuid-1", &episode("g1", 1))
         .await
         .unwrap();
     let job = db.store.enqueue_job(ep.id, 3, ts(0)).await.unwrap();
@@ -324,26 +318,11 @@ async fn cancel_job_stops_work_and_returns_episode_to_idle() {
 }
 
 #[tokio::test]
-async fn cancel_active_job_for_episode_returns_job_id() {
-    let db = db().await;
-    let feed = db.store.insert_feed(&new_feed("https://a/rss"), ts(0)).await.unwrap();
-    let ep = db
-        .store
-        .insert_episode(feed.id, "uuid-1", &episode("g1", 1), true)
-        .await
-        .unwrap();
-    let job = db.store.enqueue_job(ep.id, 3, ts(0)).await.unwrap();
-    let cancelled = db.store.cancel_active_job_for_episode(ep.id, ts(1)).await.unwrap();
-    assert_eq!(cancelled.as_deref(), Some(job.id.as_str()));
-    assert!(db.store.cancel_active_job_for_episode(ep.id, ts(2)).await.unwrap().is_none());
-}
-
-#[tokio::test]
 async fn jobs_can_be_claimed_after_failure_requeue_order() {
     let db = db().await;
     let feed = db.store.insert_feed(&new_feed("https://a/rss"), ts(0)).await.unwrap();
-    let ep1 = db.store.insert_episode(feed.id, "u1", &episode("g1", 1), true).await.unwrap();
-    let ep2 = db.store.insert_episode(feed.id, "u2", &episode("g2", 2), true).await.unwrap();
+    let ep1 = db.store.insert_episode(feed.id, "u1", &episode("g1", 1)).await.unwrap();
+    let ep2 = db.store.insert_episode(feed.id, "u2", &episode("g2", 2)).await.unwrap();
     let job1 = db.store.enqueue_job(ep1.id, 3, ts(0)).await.unwrap();
     let job2 = db.store.enqueue_job(ep2.id, 3, ts(0)).await.unwrap();
     db.store.claim_next_job(ts(0), 600).await.unwrap().unwrap();
@@ -406,7 +385,7 @@ async fn settings_admin_sessions_and_feed_tokens() {
 async fn stale_running_job_past_lease_is_reclaimed() {
     let db = db().await;
     let feed = db.store.insert_feed(&new_feed("https://a/rss"), ts(0)).await.unwrap();
-    let ep = db.store.insert_episode(feed.id, "u1", &episode("g1", 1), true).await.unwrap();
+    let ep = db.store.insert_episode(feed.id, "u1", &episode("g1", 1)).await.unwrap();
     let job = db.store.enqueue_job(ep.id, 3, ts(0)).await.unwrap();
     let first = db.store.claim_next_job(ts(0), 10).await.unwrap().unwrap();
     assert_eq!(first.id, job.id);
@@ -417,7 +396,7 @@ async fn stale_running_job_past_lease_is_reclaimed() {
 async fn deleting_feed_cascades_to_episodes_and_jobs() {
     let db = db().await;
     let feed = db.store.insert_feed(&new_feed("https://a/rss"), ts(0)).await.unwrap();
-    let ep = db.store.insert_episode(feed.id, "u1", &episode("g1", 1), true).await.unwrap();
+    let ep = db.store.insert_episode(feed.id, "u1", &episode("g1", 1)).await.unwrap();
     let job = db.store.enqueue_job(ep.id, 3, ts(0)).await.unwrap();
     db.store.delete_feed(feed.id).await.unwrap();
     assert!(db.store.get_episode(ep.id).await.unwrap().is_none());
@@ -541,7 +520,7 @@ async fn catalog_cache_records_searches_and_text_searches_cached_podcasts() {
 async fn job_stage_progress_and_skipped_stages_round_trip() {
     let db = db().await;
     let feed = db.store.insert_feed(&new_feed("https://stage/rss"), ts(0)).await.unwrap();
-    let ep = db.store.insert_episode(feed.id, "stage-ep", &episode("stage-g", 1), false).await.unwrap();
+    let ep = db.store.insert_episode(feed.id, "stage-ep", &episode("stage-g", 1)).await.unwrap();
     let job = db.store.enqueue_job(ep.id, 3, ts(0)).await.unwrap();
     db.store
         .update_job_stage(&job.id, 68.0, "detect", 50.0, &["transcribe".to_string()], ts(5))

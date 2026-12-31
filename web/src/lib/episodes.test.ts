@@ -18,7 +18,6 @@ const base: EpisodeView = {
   release_date: '2026-12-29T00:00:00Z',
   duration_secs: 3600,
   image_url: null,
-  whitelisted: false,
   status: 'ready',
   processing_failed: false,
   ad_count: 2,
@@ -50,11 +49,6 @@ describe('episodeSummary', () => {
   });
 
   it('describes the other episode states', () => {
-    expect(episodeSummary({ ...base, whitelisted: true })).toEqual({
-      text: 'Keeping ads · excluded from cleaning',
-      tone: 'neutral',
-      icon: 'shield'
-    });
     expect(episodeSummary({ ...base, status: 'failed' }).tone).toBe('danger');
     expect(episodeSummary({ ...base, status: 'queued' }).tone).toBe('warning');
     expect(episodeSummary({ ...base, status: 'processing' }).tone).toBe('accent');
@@ -96,25 +90,25 @@ describe('filters', () => {
   const episodes: EpisodeView[] = [
     base,
     { ...base, id: 2, status: 'failed' },
-    { ...base, id: 3, status: 'idle', whitelisted: true },
+    { ...base, id: 3, status: 'idle' },
     { ...base, id: 4, status: 'queued' }
   ];
 
   it('counts cleaned and attention episodes', () => {
-    expect(episodeFilterCounts(episodes)).toEqual({ all: 4, cleaned: 1, attention: 2 });
+    expect(episodeFilterCounts(episodes)).toEqual({ all: 4, cleaned: 1, attention: 3 });
   });
 
   it('filters episodes for each tab', () => {
     expect(filterEpisodes(episodes, 'all').map((ep) => ep.id)).toEqual([1, 2, 3, 4]);
     expect(filterEpisodes(episodes, 'cleaned').map((ep) => ep.id)).toEqual([1]);
-    expect(filterEpisodes(episodes, 'attention').map((ep) => ep.id)).toEqual([2, 4]);
+    expect(filterEpisodes(episodes, 'attention').map((ep) => ep.id)).toEqual([2, 3, 4]);
   });
 });
 
 describe('playback', () => {
-  it('offers clean, non-whitelisted ready episodes', () => {
+  it('offers only ready episodes', () => {
     expect(isPlayable(base)).toBe(true);
-    expect(isPlayable({ ...base, whitelisted: true })).toBe(false);
+    expect(isPlayable({ ...base, status: 'idle' })).toBe(false);
     expect(isPlayable({ ...base, status: 'processing' })).toBe(false);
   });
 

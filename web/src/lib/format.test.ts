@@ -113,7 +113,6 @@ const baseEpisode: EpisodeView = {
   release_date: '2026-12-29T00:00:00Z',
   duration_secs: 3600,
   image_url: null,
-  whitelisted: false,
   status: 'ready',
   processing_failed: false,
   ad_count: 2,
@@ -123,13 +122,6 @@ const baseEpisode: EpisodeView = {
 describe('episodeDisplayStatus', () => {
   it('shows cleaned episodes as ads removed', () => {
     expect(episodeDisplayStatus(baseEpisode)).toEqual({ label: 'Ads removed', tone: 'success' });
-  });
-
-  it('shows whitelisted episodes as ads kept', () => {
-    expect(episodeDisplayStatus({ ...baseEpisode, status: 'idle', whitelisted: true })).toEqual({
-      label: 'Ads kept',
-      tone: 'neutral'
-    });
   });
 
   it('maps the other episode states', () => {

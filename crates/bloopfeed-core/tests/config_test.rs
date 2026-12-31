@@ -56,7 +56,7 @@ fn env_supports_secrets_booleans_and_optional_values() {
             ("BLOOPFEED_TRANSCRIBE_API_KEY", "secret-stt"),
             ("BLOOPFEED_REQUIRE_AUTH", "yes"),
             ("BLOOPFEED_INCLUDE_UNPROCESSED", "off"),
-            ("BLOOPFEED_AUTO_WHITELIST_NEW_EPISODES", "false"),
+            ("BLOOPFEED_AUTO_CLEAN_NEW_EPISODES", "false"),
             ("BLOOPFEED_CLEANUP_RETENTION_DAYS", "none"),
             ("BLOOPFEED_LLM_MODEL", "qwen4-35b-a3b"),
         ]),
@@ -66,7 +66,7 @@ fn env_supports_secrets_booleans_and_optional_values() {
     assert_eq!(cfg.transcribe.api_key.as_deref(), Some("secret-stt"));
     assert!(cfg.auth.required);
     assert!(!cfg.processing.include_unprocessed);
-    assert!(!cfg.processing.auto_whitelist_new_episodes);
+    assert!(!cfg.processing.auto_clean_new_episodes);
     assert_eq!(cfg.processing.cleanup_retention_days, None);
     assert!(locked.contains(&"transcribe.api_key".to_string()));
 }

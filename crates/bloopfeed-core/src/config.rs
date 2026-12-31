@@ -114,8 +114,7 @@ pub struct ProcessingConfig {
     pub merge_gap_secs: f64,
     pub fade_ms: u32,
     pub include_unprocessed: bool,
-    pub auto_whitelist_new_episodes: bool,
-    pub archive_episodes_to_whitelist: usize,
+    pub auto_clean_new_episodes: bool,
     pub feed_refresh_minutes: u32,
     pub cleanup_retention_days: Option<u32>,
 }
@@ -130,8 +129,7 @@ impl Default for ProcessingConfig {
             merge_gap_secs: 60.0,
             fade_ms: 3000,
             include_unprocessed: false,
-            auto_whitelist_new_episodes: true,
-            archive_episodes_to_whitelist: 1,
+            auto_clean_new_episodes: true,
             feed_refresh_minutes: 30,
             cleanup_retention_days: None,
         }
@@ -453,10 +451,7 @@ fn env_binding(name: &str) -> Option<(&'static str, EnvKind)> {
         "MERGE_GAP_SECS" => ("processing.merge_gap_secs", EnvKind::Float),
         "FADE_MS" => ("processing.fade_ms", EnvKind::Num),
         "INCLUDE_UNPROCESSED" => ("processing.include_unprocessed", EnvKind::Bool),
-        "AUTO_WHITELIST_NEW_EPISODES" => {
-            ("processing.auto_whitelist_new_episodes", EnvKind::Bool)
-        }
-        "ARCHIVE_EPISODES" => ("processing.archive_episodes_to_whitelist", EnvKind::Num),
+        "AUTO_CLEAN_NEW_EPISODES" => ("processing.auto_clean_new_episodes", EnvKind::Bool),
         "FEED_REFRESH_MINUTES" => ("processing.feed_refresh_minutes", EnvKind::Num),
         "CLEANUP_RETENTION_DAYS" => ("processing.cleanup_retention_days", EnvKind::OptNum),
         "REQUIRE_AUTH" => ("auth.required", EnvKind::Bool),
