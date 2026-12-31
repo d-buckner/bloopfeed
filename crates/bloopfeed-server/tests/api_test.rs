@@ -867,6 +867,9 @@ async fn audio_route_serves_processed_file_ranges_and_upstream_redirect() {
 async fn auth_protects_api_and_feed_with_session_and_token() {
     let mut config = Config::default();
     config.auth.required = true;
+    config.processing.include_unprocessed = true;
+    config.processing.auto_whitelist_new_episodes = false;
+    config.processing.archive_episodes_to_whitelist = 0;
     let h = harness_with(config, BTreeMap::new()).await;
     h.state
         .store
@@ -989,6 +992,30 @@ async fn auth_protects_api_and_feed_with_session_and_token() {
     )
     .await;
     assert_eq!(token_rss.status(), StatusCode::OK);
+    let token_xml = axum::body::to_bytes(token_rss.into_body(), usize::MAX)
+        .await
+        .unwrap();
+    let token_xml = String::from_utf8(token_xml.to_vec()).unwrap();
+    let enclosure_prefix = "http://localhost:8080/audio/";
+    let enclosure = token_xml
+        .split("url=\"")
+        .skip(1)
+        .find(|part| part.starts_with(enclosure_prefix))
+        .and_then(|part| part.split('"').next())
+        .expect("token RSS carries an enclosure URL");
+    assert!(
+        enclosure.ends_with(&format!("?token={token}")),
+        "token RSS enclosure URL keeps the feed token: {enclosure}"
+    );
+    let audio = send(
+        &h.app,
+        Request::builder()
+            .uri(enclosure.trim_start_matches("http://localhost:8080"))
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(audio.status(), StatusCode::TEMPORARY_REDIRECT);
 
     let bad_token = send(
         &h.app,

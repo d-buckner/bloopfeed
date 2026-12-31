@@ -81,6 +81,7 @@ describe('login page SSR', () => {
       props: { data: { username: null, workerOnline: false, activeJobs: 0, me: ssoMe, ssoError: true } }
     });
     expect(body).toContain('href="/api/auth/oidc/login"');
+    expect(body).toContain('data-sveltekit-reload');
     expect(body).toContain('Sign in with SSO');
     expect(body).toContain('Single sign-on failed');
     expect(body).not.toContain('name="password"');
