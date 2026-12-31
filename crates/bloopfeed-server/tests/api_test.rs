@@ -765,6 +765,71 @@ async fn rss_route_renders_feed_and_supports_etag_304() {
 }
 
 #[tokio::test]
+async fn rss_route_includes_episodes_once_processing_finishes() {
+    let h = harness().await;
+    let feed = add_feed(
+        &h,
+        parsed_feed("Test Show", vec![ep("g1", "Old", 1), ep("g2", "New", 2)]),
+    )
+    .await;
+    let feed_uuid = feed["uuid"].as_str().unwrap().to_string();
+    let feed_id = feed["id"].as_i64().unwrap();
+    let episodes = {
+        let resp = send(
+            &h.app,
+            Request::builder()
+                .uri(format!("/api/feeds/{feed_id}/episodes"))
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+        json_body(resp).await
+    };
+    // "New" is whitelisted by the archive policy, "Old" is not.
+    let old_id = episodes["episodes"][1]["id"].as_i64().unwrap();
+    assert_eq!(episodes["episodes"][1]["title"], "Old");
+
+    let fetch_rss = || async {
+        let resp = send(
+            &h.app,
+            Request::builder()
+                .uri(format!("/feeds/{feed_uuid}/rss.xml"))
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+        let body = axum::body::to_bytes(resp.into_body(), usize::MAX)
+            .await
+            .unwrap();
+        String::from_utf8(body.to_vec()).unwrap()
+    };
+
+    let xml = fetch_rss().await;
+    assert!(xml.contains(">New<"));
+    assert!(!xml.contains(">Old<"));
+
+    // The worker finishes "Old": the feed must include it without a whitelist.
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("old.mp3");
+    tokio::fs::write(&path, b"ID3fake-mp3").await.unwrap();
+    h.state
+        .store
+        .save_episode_result(
+            old_id,
+            path.to_str().unwrap(),
+            42.0,
+            &Transcript::new(vec![]),
+            &[],
+        )
+        .await
+        .unwrap();
+
+    let xml = fetch_rss().await;
+    assert!(xml.contains(">New<"));
+    assert!(xml.contains(">Old<"));
+}
+
+#[tokio::test]
 async fn audio_route_serves_processed_file_ranges_and_upstream_redirect() {
     let h = harness().await;
     let feed = add_feed(

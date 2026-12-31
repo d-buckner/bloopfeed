@@ -227,8 +227,9 @@ results. If the audio is missing, the worker downloads it again.
   when the user switches from the upstream feed to bloopfeed.
 - Items include `itunes:duration`, `itunes:image`, `content:encoded`, and the
   enclosure length in bytes.
-- The feed includes whitelisted episodes. When `include_unprocessed` is true,
-  it also includes non-excluded episodes. The audio route serves the processed
+- The feed includes whitelisted episodes and episodes with processed audio.
+  When `include_unprocessed` is true, it also includes non-excluded episodes.
+  The audio route serves the processed
   file when it exists. When `include_unprocessed` is true and an episode is
   not whitelisted and not processed, the audio route redirects to the upstream
   audio URL. A whitelisted episode that is still processing returns 404 until

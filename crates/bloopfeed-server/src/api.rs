@@ -759,11 +759,10 @@ async fn rss_route(
     let excludes = feed.title_exclude.clone().unwrap_or_default();
     let mut render_episodes = Vec::new();
     for episode in &episodes {
-        let include = if config.processing.include_unprocessed {
-            episode.whitelisted || !is_title_excluded(&excludes, &episode.title)
-        } else {
-            episode.whitelisted
-        };
+        // Processed episodes belong in the feed even when not whitelisted.
+        let include = episode.whitelisted
+            || episode.processed_audio_path.is_some()
+            || (config.processing.include_unprocessed && !is_title_excluded(&excludes, &episode.title));
         if !include {
             continue;
         }
