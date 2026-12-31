@@ -1,0 +1,33 @@
+[package]
+name = "bloopfeed-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "bloopfeed"
+path = "src/main.rs"
+
+[dependencies]
+async-trait.workspace = true
+axum.workspace = true
+chrono.workspace = true
+bloopfeed-core = { path = "../bloopfeed-core" }
+bloopfeed-media = { path = "../bloopfeed-media" }
+bloopfeed-store = { path = "../bloopfeed-store" }
+http.workspace = true
+openidconnect.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+url.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
