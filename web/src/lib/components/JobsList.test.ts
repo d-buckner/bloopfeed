@@ -13,7 +13,6 @@ const job: JobView = {
   progress: 68,
   stage_progress: 50,
   step: 'detect',
-  skipped_stages: ['transcribe'],
   error: null,
   created_at: '2026-04-10T10:00:00Z',
   updated_at: '2026-04-10T10:05:00Z'
@@ -31,7 +30,7 @@ describe('JobsList SSR', () => {
     expect(body).toContain('Make transcript');
     expect(body).toContain('Find ads');
     expect(body).toContain('Cut ads');
-    expect(body).toContain('rail-seg skipped');
+    expect(body).toContain('rail-seg done');
     expect(body).toContain('width: 50%');
     expect(body).not.toContain('50%</span>');
     expect(body).toContain('Cancel job');

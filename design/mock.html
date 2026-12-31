@@ -1135,7 +1135,6 @@
     background: linear-gradient(90deg, var(--accent), var(--accent-bright));
   }
   .rail-seg.done .rail-track > span { opacity: 0.8; }
-  .rail-seg.skipped .rail-track > span { background: var(--hairline-strong); opacity: 1; }
   .rail-seg.pending .rail-track { opacity: 0.65; }
   .rail-seg.current .rail-track { border-color: rgba(37, 99, 235, 0.35); background: var(--accent-soft); }
   .rail-seg.current .rail-track > span { animation: stage-glow 1.6s ease-in-out infinite alternate; }
@@ -1147,8 +1146,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .rail-seg.done .rail-label,
-  .rail-seg.skipped .rail-label { color: var(--muted); }
+  .rail-seg.done .rail-label { color: var(--muted); }
   .rail-seg.current .rail-label { color: var(--ink); font-weight: 600; }
   .job-hint { margin-top: 9px; font-size: 12px; line-height: 17px; color: var(--muted); }
   .job-foot {
@@ -1462,7 +1460,7 @@
               </div>
               <div class="job-rail" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="Overall progress">
                 <div class="rail-seg done"><div class="rail-track"><span style="width:100%"></span></div><span class="rail-label">Get episode</span></div>
-                <div class="rail-seg skipped"><div class="rail-track"><span style="width:100%"></span></div><span class="rail-label">Make transcript</span></div>
+                <div class="rail-seg done"><div class="rail-track"><span style="width:100%"></span></div><span class="rail-label">Make transcript</span></div>
                 <div class="rail-seg current"><div class="rail-track"><span style="width:50%"></span></div><span class="rail-label">Find ads</span></div>
                 <div class="rail-seg pending"><div class="rail-track"><span style="width:0%"></span></div><span class="rail-label">Cut ads</span></div>
               </div>
