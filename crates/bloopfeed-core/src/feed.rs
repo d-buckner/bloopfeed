@@ -44,6 +44,8 @@ pub struct EpisodeInput {
     pub release_date: Option<DateTime<Utc>>,
     pub duration_secs: Option<f64>,
     pub image_url: Option<String>,
+    pub season: Option<u32>,
+    pub episode_number: Option<u32>,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -57,6 +59,8 @@ pub struct ExistingEpisode {
     pub release_date: Option<DateTime<Utc>>,
     pub duration_secs: Option<f64>,
     pub image_url: Option<String>,
+    pub season: Option<u32>,
+    pub episode_number: Option<u32>,
     pub has_processed_audio: bool,
     pub status: EpisodeStatus,
 }
@@ -330,6 +334,8 @@ fn episode_changed(existing: &ExistingEpisode, incoming: &EpisodeInput) -> bool 
         || existing.description != incoming.description
         || existing.release_date != incoming.release_date
         || existing.image_url != incoming.image_url
+        || existing.season != incoming.season
+        || existing.episode_number != incoming.episode_number
     {
         return true;
     }

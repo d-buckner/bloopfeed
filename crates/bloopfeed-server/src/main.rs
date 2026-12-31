@@ -136,6 +136,7 @@ async fn run_serve() -> Result<(), Box<dyn std::error::Error>> {
         let state = state.clone();
         tokio::spawn(async move {
             loop {
+                refresh_all_feeds(&state).await;
                 let minutes = state
                     .config
                     .read()
@@ -144,7 +145,6 @@ async fn run_serve() -> Result<(), Box<dyn std::error::Error>> {
                     .feed_refresh_minutes
                     .max(1);
                 tokio::time::sleep(Duration::from_secs(minutes as u64 * 60)).await;
-                refresh_all_feeds(&state).await;
             }
         });
     }

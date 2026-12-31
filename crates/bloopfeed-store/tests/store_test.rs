@@ -46,6 +46,8 @@ fn episode(guid: &str, day: i64) -> EpisodeInput {
         release_date: Some(ts(day * 86400)),
         duration_secs: Some(120.0),
         image_url: Some("https://img/ep.png".to_string()),
+        season: None,
+        episode_number: None,
     }
 }
 
@@ -111,6 +113,8 @@ async fn episodes_insert_list_and_update() {
 
     let list = db.store.list_episodes(feed.id).await.unwrap();
     assert_eq!(list.iter().map(|e| e.guid.as_str()).collect::<Vec<_>>(), vec!["g2", "g1"]);
+    assert_eq!(old.season, None);
+    assert_eq!(old.episode_number, None);
     assert_eq!(
         db.store.get_episode_by_uuid("uuid-old").await.unwrap().unwrap().id,
         old.id
@@ -120,10 +124,14 @@ async fn episodes_insert_list_and_update() {
     let mut changed = episode("g1", 1);
     changed.title = "New title".to_string();
     changed.guid = "g1-healed".to_string();
+    changed.season = Some(3);
+    changed.episode_number = Some(12);
     db.store.update_episode_from_input(old.id, &changed).await.unwrap();
     let healed = db.store.get_episode(old.id).await.unwrap().unwrap();
     assert_eq!(healed.title, "New title");
     assert_eq!(healed.guid, "g1-healed");
+    assert_eq!(healed.season, Some(3));
+    assert_eq!(healed.episode_number, Some(12));
 
     db.store.set_episode_status(old.id, bloopfeed_core::feed::EpisodeStatus::Queued).await.unwrap();
     assert_eq!(

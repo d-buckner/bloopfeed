@@ -163,6 +163,8 @@ use std::sync::{Arc, RwLock};
                         ),
                         duration_secs: Some(60.0),
                         image_url: None,
+                        season: None,
+                        episode_number: None,
                     }],
                 }),
                 etag: None,

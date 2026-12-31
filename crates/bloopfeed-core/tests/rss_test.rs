@@ -21,6 +21,8 @@ const SAMPLE_RSS: &str = r#"<?xml version="1.0" encoding="UTF-8"?>
     <pubDate>Mon, 01 Jan 2024 12:00:00 +0000</pubDate>
     <itunes:duration>1:02:03</itunes:duration>
     <itunes:image href="https://example.com/ep1.jpg"/>
+    <itunes:season>2</itunes:season>
+    <itunes:episode>7</itunes:episode>
   </item>
   <item>
     <title>No Audio</title>
@@ -54,10 +56,24 @@ fn parse_feed_extracts_channel_and_episodes() {
     assert_eq!(first.duration_secs, Some(3723.0));
     assert_eq!(first.image_url.as_deref(), Some("https://example.com/ep1.jpg"));
     assert_eq!(first.release_date, Some(Utc.with_ymd_and_hms(2024, 1, 1, 12, 0, 0).unwrap()));
+    assert_eq!(first.season, Some(2));
+    assert_eq!(first.episode_number, Some(7));
 
     let second = &feed.episodes[1];
     assert_eq!(second.guid, "ep-2");
     assert_eq!(second.duration_secs, Some(605.0));
+    assert_eq!(second.season, None);
+    assert_eq!(second.episode_number, None);
+}
+
+#[test]
+fn parse_feed_ignores_non_numeric_season_and_episode() {
+    let xml = r#"<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"><channel><title>T</title>
+    <item><title>One</title><guid>g1</guid><itunes:season>abc</itunes:season><itunes:episode>4</itunes:episode><enclosure url="https://x/a.mp3" type="audio/mpeg"/></item>
+    </channel></rss>"#;
+    let feed = parse_feed(xml.as_bytes()).unwrap();
+    assert_eq!(feed.episodes[0].season, None);
+    assert_eq!(feed.episodes[0].episode_number, Some(4));
 }
 
 #[test]
@@ -103,6 +119,8 @@ fn render_fixture() -> (RenderFeed, Vec<RenderEpisode>) {
             image_url: Some("https://example.com/ep1.jpg".to_string()),
             enclosure_url: "https://base/audio/ep-old.mp3".to_string(),
             enclosure_length: 1234,
+            season: Some(1),
+            episode_number: Some(3),
         },
         RenderEpisode {
             uuid: "ep-new".to_string(),
@@ -114,6 +132,8 @@ fn render_fixture() -> (RenderFeed, Vec<RenderEpisode>) {
             image_url: None,
             enclosure_url: "https://base/audio/ep-new.mp3".to_string(),
             enclosure_length: 9999,
+            season: None,
+            episode_number: None,
         },
     ];
     (feed, episodes)
@@ -138,6 +158,8 @@ fn render_feed_xml_has_required_structure_and_order() {
     assert!(xml.contains("01:05"));
     assert!(xml.contains("1:02:03"));
     assert!(xml.contains("https://example.com/ep1.jpg"));
+    assert!(xml.contains("<itunes:season>1</itunes:season>"));
+    assert!(xml.contains("<itunes:episode>3</itunes:episode>"));
     assert!(xml.contains("Feb 2024"));
     assert!(xml.contains("Jan 2024"));
     assert!(xml.contains("+0000"));

@@ -70,6 +70,8 @@ fn ep(guid: &str, title: &str, day: u32) -> EpisodeInput {
         release_date: Some(Utc.with_ymd_and_hms(2024, 1, day, 12, 0, 0).unwrap()),
         duration_secs: Some(120.0),
         image_url: None,
+        season: None,
+        episode_number: None,
     }
 }
 
@@ -154,6 +156,23 @@ async fn refresh_feed_picks_up_new_episodes() {
 
     let err = svc.refresh_feed(42).await.unwrap_err();
     assert!(matches!(err, ServiceError::NotFound(_)));
+}
+
+#[tokio::test]
+async fn refresh_backfills_season_and_episode_number() {
+    let (svc, fetcher) = harness().await;
+    fetcher.push_ok(parsed_feed("Show", vec![ep("g1", "One", 1)]));
+    svc.add_feed("https://up/rss", Backfill::None).await.unwrap();
+
+    let mut numbered = ep("g1", "One", 1);
+    numbered.season = Some(2);
+    numbered.episode_number = Some(4);
+    fetcher.push_ok(parsed_feed("Show", vec![numbered]));
+    svc.refresh_feed(1).await.unwrap();
+
+    let episode = &svc.list_episodes(1).await.unwrap()[0];
+    assert_eq!(episode.season, Some(2));
+    assert_eq!(episode.episode_number, Some(4));
 }
 
 #[tokio::test]

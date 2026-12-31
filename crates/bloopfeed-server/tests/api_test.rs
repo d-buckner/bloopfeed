@@ -179,6 +179,8 @@ fn ep(guid: &str, title: &str, day: u32) -> EpisodeInput {
         release_date: Some(Utc.with_ymd_and_hms(2024, 1, day, 12, 0, 0).unwrap()),
         duration_secs: Some(120.0),
         image_url: Some("https://img/ep.png".to_string()),
+        season: None,
+        episode_number: None,
     }
 }
 
