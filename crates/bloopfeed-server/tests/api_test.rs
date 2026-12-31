@@ -5,7 +5,7 @@ use async_trait::async_trait;
 use axum::body::Body;
 use axum::http::{header, Request, StatusCode};
 use chrono::{DateTime, TimeZone, Utc};
-use bloopfeed_core::auth::{generate_token, hash_password, hash_token};
+use bloopfeed_core::auth::{hash_password, hash_token};
 use bloopfeed_core::config::Config;
 use bloopfeed_core::feed::EpisodeInput;
 use bloopfeed_core::rss::ParsedFeed;
@@ -15,7 +15,7 @@ use bloopfeed_server::models::ModelLister;
 use bloopfeed_server::{
     build_router, AppState, Clock, FeedFetcher, FetchedFeed,
 };
-use bloopfeed_store::{NewFeedToken, Store};
+use bloopfeed_store::Store;
 use tower::ServiceExt;
 
 #[derive(Clone)]
@@ -864,7 +864,7 @@ async fn audio_route_serves_processed_file_ranges_and_upstream_redirect() {
 }
 
 #[tokio::test]
-async fn auth_protects_api_and_feed_with_session_and_token() {
+async fn auth_protects_api_and_keeps_feed_public() {
     let mut config = Config::default();
     config.auth.required = true;
     config.processing.include_unprocessed = true;
@@ -948,10 +948,9 @@ async fn auth_protects_api_and_feed_with_session_and_token() {
     .await;
     assert_eq!(resp.status(), StatusCode::CREATED);
     let feed = json_body(resp).await;
-    let feed_id = feed["id"].as_i64().unwrap();
     let feed_uuid = feed["uuid"].as_str().unwrap().to_string();
 
-    let unauth_rss = send(
+    let public_rss = send(
         &h.app,
         Request::builder()
             .uri(format!("/feeds/{feed_uuid}/rss.xml"))
@@ -959,54 +958,18 @@ async fn auth_protects_api_and_feed_with_session_and_token() {
             .unwrap(),
     )
     .await;
-    assert_eq!(unauth_rss.status(), StatusCode::UNAUTHORIZED);
-
-    let auth_rss = send(
-        &h.app,
-        Request::builder()
-            .uri(format!("/feeds/{feed_uuid}/rss.xml"))
-            .header(header::COOKIE, &cookie)
-            .body(Body::empty())
-            .unwrap(),
-    )
-    .await;
-    assert_eq!(auth_rss.status(), StatusCode::OK);
-
-    let token = generate_token();
-    h.state
-        .store
-        .create_feed_token(&NewFeedToken {
-            feed_id: Some(feed_id),
-            token_hash: hash_token(&token),
-            label: Some("app".to_string()),
-            created_at: ts(0),
-        })
+    assert_eq!(public_rss.status(), StatusCode::OK);
+    let rss_body = axum::body::to_bytes(public_rss.into_body(), usize::MAX)
         .await
         .unwrap();
-    let token_rss = send(
-        &h.app,
-        Request::builder()
-            .uri(format!("/feeds/{feed_uuid}/rss.xml?token={token}"))
-            .body(Body::empty())
-            .unwrap(),
-    )
-    .await;
-    assert_eq!(token_rss.status(), StatusCode::OK);
-    let token_xml = axum::body::to_bytes(token_rss.into_body(), usize::MAX)
-        .await
-        .unwrap();
-    let token_xml = String::from_utf8(token_xml.to_vec()).unwrap();
+    let rss_xml = String::from_utf8(rss_body.to_vec()).unwrap();
     let enclosure_prefix = "http://localhost:8080/audio/";
-    let enclosure = token_xml
+    let enclosure = rss_xml
         .split("url=\"")
         .skip(1)
         .find(|part| part.starts_with(enclosure_prefix))
         .and_then(|part| part.split('"').next())
-        .expect("token RSS carries an enclosure URL");
-    assert!(
-        enclosure.ends_with(&format!("?token={token}")),
-        "token RSS enclosure URL keeps the feed token: {enclosure}"
-    );
+        .expect("RSS carries an enclosure URL");
     let audio = send(
         &h.app,
         Request::builder()
@@ -1016,16 +979,6 @@ async fn auth_protects_api_and_feed_with_session_and_token() {
     )
     .await;
     assert_eq!(audio.status(), StatusCode::TEMPORARY_REDIRECT);
-
-    let bad_token = send(
-        &h.app,
-        Request::builder()
-            .uri(format!("/feeds/{feed_uuid}/rss.xml?token=wrong"))
-            .body(Body::empty())
-            .unwrap(),
-    )
-    .await;
-    assert_eq!(bad_token.status(), StatusCode::UNAUTHORIZED);
 
     let logout = send(
         &h.app,
