@@ -20,6 +20,8 @@ SSR UI, and OpenAI-compatible LLM and transcription endpoints. Any local
   and native OIDC SSO with PKCE.
 - UI: SvelteKit 2 with Svelte 5, adapter-node, server-side rendering, and a
   streaming proxy to the Rust API.
+- Clients: one service layer behind the HTTP API, a registry-driven CLI, and
+  an MCP stdio server.
 
 See `docs/DESIGN.md` for the architecture and `docs/UI.md` for the visual
 system.
@@ -48,6 +50,45 @@ The development server uses port 5173 and proxies `/api`, `/feeds`, and
 `/audio` to the Rust service.
 
 FFmpeg and ffprobe must be on `PATH`.
+
+## CLI and MCP clients
+
+The Rust binary has three client modes over one service layer:
+
+```bash
+# List service methods and their arguments
+bloopfeed help
+bloopfeed help add_feed
+
+# Call any service method (the same code the HTTP API uses)
+bloopfeed list_feeds
+bloopfeed add_feed --rss_url https://example.com/feed.xml
+bloopfeed process_episode --episode_id 3
+
+# Run an MCP server on stdio (one tool per service method)
+bloopfeed mcp
+```
+
+Method arguments are `--key value` pairs or `--json '<object>'`. Values that
+parse as JSON keep their type; other values are strings. `--data-dir` selects
+the database directory (default: `BLOOPFEED_DATA_DIR` or `./data`).
+
+MCP client configuration:
+
+```json
+{
+  "mcpServers": {
+    "bloopfeed": {
+      "command": "bloopfeed",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+The CLI and the MCP server work on the local database and do not need a
+running server process. `process_episode` queues a job; the server worker runs
+it when the server is up.
 
 ## Configuration
 

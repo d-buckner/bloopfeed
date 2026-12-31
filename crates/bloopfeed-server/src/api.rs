@@ -7,18 +7,15 @@ use axum::http::{header, HeaderMap, StatusCode};
 use axum::response::{IntoResponse, Redirect, Response};
 use axum::routing::{delete, get, patch, post};
 use axum::{Json, Router};
-use chrono::{DateTime, Duration, SecondsFormat, Utc};
-use bloopfeed_core::auth::{
-    generate_token, hash_token, verify_password,
-};
+use chrono::Duration;
+use bloopfeed_core::auth::{generate_token, hash_token, verify_password};
 use bloopfeed_core::config::Config;
-use bloopfeed_core::feed::{is_title_excluded, EpisodeStatus};
+use bloopfeed_core::feed::is_title_excluded;
 use bloopfeed_core::rss::{
     render_feed_etag, render_feed_xml, RenderEpisode, RenderFeed,
 };
 use bloopfeed_store::{
-    EpisodeRecord, FeedRecord, JobRecord, NewFeedToken, NewOidcFlow, NewSession, Store,
-    StoreError,
+    NewOidcFlow, NewSession, Store, StoreError,
 };
 use serde::Deserialize;
 use serde_json::{json, Value};
@@ -27,7 +24,10 @@ use tower_http::services::{ServeDir, ServeFile};
 
 use crate::catalog::PodcastCatalog;
 use crate::models::ModelLister;
-use crate::sync::{add_feed, refresh_feed, FeedFetcher, SyncError, DEFAULT_MAX_ATTEMPTS};
+use crate::service::{
+    self, ConfigView, EpisodeView, FeedSummary, JobView, Service, ServiceError,
+};
+use crate::sync::FeedFetcher;
 use crate::Clock;
 
 const SESSION_COOKIE: &str = "bloopfeed_session";
@@ -43,6 +43,20 @@ pub struct AppState {
     pub model_lister: Arc<dyn ModelLister>,
     pub web_dir: Option<std::path::PathBuf>,
     pub clock: Arc<dyn Clock>,
+}
+
+impl AppState {
+    /// Builds the shared service layer from HTTP state. CLI and MCP build
+    /// their own service with `service::connect`; both reach the same code.
+    pub fn service(&self) -> Service {
+        Service::new(
+            self.store.clone(),
+            self.config.clone(),
+            self.env.clone(),
+            self.feed_fetcher.clone(),
+            self.clock.clone(),
+        )
+    }
 }
 
 pub fn build_router(state: AppState) -> Router {
@@ -119,19 +133,15 @@ impl From<StoreError> for ApiError {
     }
 }
 
-impl From<SyncError> for ApiError {
-    fn from(value: SyncError) -> Self {
+impl From<ServiceError> for ApiError {
+    fn from(value: ServiceError) -> Self {
         match value {
-            SyncError::InvalidUrl(message) => Self::bad_request(message),
-            SyncError::NotFound => Self::not_found("feed not found"),
-            SyncError::Upstream(message) => Self::new(StatusCode::BAD_GATEWAY, message),
-            SyncError::Store(err) => Self::from(err),
+            ServiceError::BadRequest(message) => Self::bad_request(message),
+            ServiceError::NotFound(message) => Self::not_found(message),
+            ServiceError::Upstream(message) => Self::new(StatusCode::BAD_GATEWAY, message),
+            ServiceError::Store(err) => Self::from(err),
         }
     }
-}
-
-fn fmt_ts(value: DateTime<Utc>) -> String {
-    value.to_rfc3339_opts(SecondsFormat::Millis, true)
 }
 
 fn cookie_value(headers: &HeaderMap, name: &str) -> Option<String> {
@@ -207,72 +217,6 @@ async fn authorize_feed(
         }
     }
     Err(ApiError::unauthorized())
-}
-
-async fn feed_summary_json(state: &AppState, feed: &FeedRecord) -> Result<Value, ApiError> {
-    let episodes = state.store.list_episodes(feed.id).await?;
-    let ready_count = episodes
-        .iter()
-        .filter(|episode| episode.status == EpisodeStatus::Ready)
-        .count();
-    let base = state
-        .config
-        .read()
-        .unwrap()
-        .base_url
-        .trim_end_matches('/')
-        .to_string();
-    let feed_url = format!("{base}/feeds/{}/rss.xml", feed.uuid);
-    Ok(json!({
-        "id": feed.id,
-        "uuid": feed.uuid,
-        "title": feed.title,
-        "description": feed.description,
-        "author": feed.author,
-        "image_url": feed.image_url,
-        "rss_url": feed.rss_url,
-        "feed_url": feed_url,
-        "episode_count": episodes.len(),
-        "ready_count": ready_count,
-        "last_changed_at": fmt_ts(feed.last_changed_at),
-    }))
-}
-
-fn episode_view_json(episode: &EpisodeRecord) -> Value {
-    let ads = episode.ad_ranges.clone().unwrap_or_default();
-    let ad_seconds: f64 = ads.iter().map(|range| range.duration()).sum();
-    json!({
-        "id": episode.id,
-        "uuid": episode.uuid,
-        "title": episode.title,
-        "description": episode.description,
-        "release_date": episode.release_date.map(fmt_ts),
-        "duration_secs": episode.processed_duration_secs.or(episode.duration_secs),
-        "image_url": episode.image_url,
-        "whitelisted": episode.whitelisted,
-        "status": episode.status.as_str(),
-        "processing_failed": episode.processing_failed,
-        "ad_count": ads.len(),
-        "ad_seconds": ad_seconds,
-    })
-}
-
-fn job_view_json(job: &JobRecord, episode_title: Option<&str>) -> Value {
-    json!({
-        "id": job.id,
-        "episode_id": job.episode_id,
-        "episode_title": episode_title,
-        "status": job.status.as_str(),
-        "attempts": job.attempts,
-        "max_attempts": job.max_attempts,
-        "progress": job.progress,
-        "stage_progress": job.stage_progress,
-        "step": job.step,
-        "skipped_stages": job.skipped_stages,
-        "error": job.error,
-        "created_at": fmt_ts(job.created_at),
-        "updated_at": fmt_ts(job.updated_at),
-    })
 }
 
 async fn health() -> Json<Value> {
@@ -670,12 +614,8 @@ async fn list_feeds(
     headers: HeaderMap,
 ) -> Result<Json<Value>, ApiError> {
     authorize_api(&state, &headers).await?;
-    let feeds = state.store.list_feeds().await?;
-    let mut summaries = Vec::with_capacity(feeds.len());
-    for feed in feeds {
-        summaries.push(feed_summary_json(&state, &feed).await?);
-    }
-    Ok(Json(json!({"feeds": summaries})))
+    let feeds = state.service().list_feeds().await?;
+    Ok(Json(json!({"feeds": feeds})))
 }
 
 #[derive(Deserialize)]
@@ -689,8 +629,9 @@ async fn create_feed(
     Json(body): Json<CreateFeedRequest>,
 ) -> Result<Response, ApiError> {
     authorize_api(&state, &headers).await?;
-    let (feed, created) = add_feed(&state, &body.rss_url).await?;
-    let summary = feed_summary_json(&state, &feed).await?;
+    let service = state.service();
+    let (feed, created) = service.add_feed(&body.rss_url).await?;
+    let summary = service.feed_summary(&feed).await?;
     let status = if created {
         StatusCode::CREATED
     } else {
@@ -705,7 +646,7 @@ async fn delete_feed(
     Path(id): Path<i64>,
 ) -> Result<StatusCode, ApiError> {
     authorize_api(&state, &headers).await?;
-    if state.store.delete_feed(id).await? {
+    if state.service().delete_feed(id).await? {
         Ok(StatusCode::NO_CONTENT)
     } else {
         Err(ApiError::not_found("feed not found"))
@@ -716,10 +657,11 @@ async fn refresh_feed_route(
     State(state): State<AppState>,
     headers: HeaderMap,
     Path(id): Path<i64>,
-) -> Result<Json<Value>, ApiError> {
+) -> Result<Json<FeedSummary>, ApiError> {
     authorize_api(&state, &headers).await?;
-    let feed = refresh_feed(&state, id).await?;
-    Ok(Json(feed_summary_json(&state, &feed).await?))
+    let service = state.service();
+    let feed = service.refresh_feed(id).await?;
+    Ok(Json(service.feed_summary(&feed).await?))
 }
 
 async fn list_episodes(
@@ -728,12 +670,8 @@ async fn list_episodes(
     Path(id): Path<i64>,
 ) -> Result<Json<Value>, ApiError> {
     authorize_api(&state, &headers).await?;
-    if state.store.get_feed(id).await?.is_none() {
-        return Err(ApiError::not_found("feed not found"));
-    }
-    let episodes = state.store.list_episodes(id).await?;
-    let views: Vec<Value> = episodes.iter().map(episode_view_json).collect();
-    Ok(Json(json!({"episodes": views})))
+    let episodes = state.service().list_episodes(id).await?;
+    Ok(Json(json!({"episodes": episodes})))
 }
 
 #[derive(Deserialize, Default)]
@@ -747,35 +685,13 @@ async fn create_feed_token(
     headers: HeaderMap,
     Path(id): Path<i64>,
     Json(body): Json<CreateFeedTokenRequest>,
-) -> Result<(StatusCode, Json<Value>), ApiError> {
+) -> Result<Response, ApiError> {
     authorize_api(&state, &headers).await?;
-    let feed = state
-        .store
-        .get_feed(id)
-        .await?
-        .ok_or_else(|| ApiError::not_found("feed not found"))?;
-    let token = generate_token();
-    let now = state.clock.now();
-    let token_id = state
-        .store
-        .create_feed_token(&NewFeedToken {
-            feed_id: Some(feed.id),
-            token_hash: hash_token(&token),
-            label: body.label.clone(),
-            created_at: now,
-        })
+    let token = state
+        .service()
+        .create_feed_token(id, body.label)
         .await?;
-    let base = state.config.read().unwrap().base_url.trim_end_matches('/').to_string();
-    let feed_url = format!("{base}/feeds/{}/rss.xml?token={token}", feed.uuid);
-    Ok((
-        StatusCode::CREATED,
-        Json(json!({
-            "id": token_id,
-            "label": body.label,
-            "token": token,
-            "feed_url": feed_url,
-        })),
-    ))
+    Ok((StatusCode::CREATED, Json(token)).into_response())
 }
 
 async fn revoke_feed_token(
@@ -784,7 +700,7 @@ async fn revoke_feed_token(
     Path(id): Path<i64>,
 ) -> Result<StatusCode, ApiError> {
     authorize_api(&state, &headers).await?;
-    if state.store.revoke_feed_token(id, state.clock.now()).await? {
+    if state.service().revoke_feed_token(id).await? {
         Ok(StatusCode::NO_CONTENT)
     } else {
         Err(ApiError::not_found("feed token not found"))
@@ -801,58 +717,23 @@ async fn patch_episode(
     headers: HeaderMap,
     Path(id): Path<i64>,
     Json(body): Json<PatchEpisodeRequest>,
-) -> Result<Json<Value>, ApiError> {
+) -> Result<Json<EpisodeView>, ApiError> {
     authorize_api(&state, &headers).await?;
     let episode = state
-        .store
-        .get_episode(id)
-        .await?
-        .ok_or_else(|| ApiError::not_found("episode not found"))?;
-    let now = state.clock.now();
-    state
-        .store
-        .set_whitelisted(episode.id, body.whitelisted)
+        .service()
+        .set_episode_whitelisted(id, body.whitelisted)
         .await?;
-    if body.whitelisted {
-        if episode.processed_audio_path.is_none() {
-            state
-                .store
-                .enqueue_job(episode.id, DEFAULT_MAX_ATTEMPTS, now)
-                .await?;
-        }
-    } else {
-        state
-            .store
-            .cancel_active_job_for_episode(episode.id, now)
-            .await?;
-    }
-    let updated = state
-        .store
-        .get_episode(episode.id)
-        .await?
-        .ok_or_else(|| ApiError::not_found("episode not found"))?;
-    Ok(Json(episode_view_json(&updated)))
+    Ok(Json(episode))
 }
 
 async fn process_episode(
     State(state): State<AppState>,
     headers: HeaderMap,
     Path(id): Path<i64>,
-) -> Result<(StatusCode, Json<Value>), ApiError> {
+) -> Result<Response, ApiError> {
     authorize_api(&state, &headers).await?;
-    let episode = state
-        .store
-        .get_episode(id)
-        .await?
-        .ok_or_else(|| ApiError::not_found("episode not found"))?;
-    let job = state
-        .store
-        .enqueue_job(episode.id, DEFAULT_MAX_ATTEMPTS, state.clock.now())
-        .await?;
-    Ok((
-        StatusCode::ACCEPTED,
-        Json(job_view_json(&job, Some(&episode.title))),
-    ))
+    let job = state.service().process_episode(id).await?;
+    Ok((StatusCode::ACCEPTED, Json(job)).into_response())
 }
 
 async fn list_jobs(
@@ -860,139 +741,35 @@ async fn list_jobs(
     headers: HeaderMap,
 ) -> Result<Json<Value>, ApiError> {
     authorize_api(&state, &headers).await?;
-    let jobs = state.store.list_jobs(100).await?;
-    let mut views = Vec::with_capacity(jobs.len());
-    for job in jobs {
-        let title = state
-            .store
-            .get_episode(job.episode_id)
-            .await?
-            .map(|episode| episode.title);
-        views.push(job_view_json(&job, title.as_deref()));
-    }
-    Ok(Json(json!({"jobs": views})))
+    let jobs = state.service().list_jobs(service::DEFAULT_JOB_LIMIT).await?;
+    Ok(Json(json!({"jobs": jobs})))
 }
 
 async fn cancel_job_route(
     State(state): State<AppState>,
     headers: HeaderMap,
     Path(id): Path<String>,
-) -> Result<Json<Value>, ApiError> {
+) -> Result<Json<JobView>, ApiError> {
     authorize_api(&state, &headers).await?;
-    let job = state
-        .store
-        .get_job(&id)
-        .await?
-        .ok_or_else(|| ApiError::not_found("job not found"))?;
-    state.store.cancel_job(&id, state.clock.now()).await?;
-    let updated = state
-        .store
-        .get_job(&id)
-        .await?
-        .ok_or_else(|| ApiError::not_found("job not found"))?;
-    let title = state
-        .store
-        .get_episode(job.episode_id)
-        .await?
-        .map(|episode| episode.title);
-    Ok(Json(job_view_json(&updated, title.as_deref())))
-}
-
-async fn config_locked_fields(state: &AppState, patch: Option<&str>) -> Vec<String> {
-    match Config::load(patch, &state.env) {
-        Ok((_, locked)) => locked,
-        Err(_) => Vec::new(),
-    }
+    let job = state.service().cancel_job(&id).await?;
+    Ok(Json(job))
 }
 
 async fn get_config(
     State(state): State<AppState>,
     headers: HeaderMap,
-) -> Result<Json<Value>, ApiError> {
+) -> Result<Json<ConfigView>, ApiError> {
     authorize_api(&state, &headers).await?;
-    let patch = state.store.get_setting("config").await?;
-    let locked = config_locked_fields(&state, patch.as_deref()).await;
-    let config = state.config.read().unwrap().redacted_json();
-    Ok(Json(json!({"config": config, "locked": locked})))
-}
-
-fn merge_json(base: &mut Value, patch: Value) {
-    match (base, patch) {
-        (Value::Object(base_map), Value::Object(patch_map)) => {
-            for (key, value) in patch_map {
-                match base_map.get_mut(&key) {
-                    Some(existing) => merge_json(existing, value),
-                    None => {
-                        base_map.insert(key, value);
-                    }
-                }
-            }
-        }
-        (base, patch) => *base = patch,
-    }
-}
-
-
-fn preserve_endpoint_secrets(previous: &Value, merged: &mut Value) {
-    let Some(incoming) = merged.get_mut("endpoints").and_then(Value::as_array_mut) else {
-        return;
-    };
-    let previous_endpoints = previous.get("endpoints").and_then(Value::as_array);
-    for endpoint in incoming {
-        let Some(object) = endpoint.as_object_mut() else {
-            continue;
-        };
-        let Some(id) = object.get("id").and_then(Value::as_str) else {
-            continue;
-        };
-        let needs_key = matches!(object.get("api_key"), None | Some(Value::Null));
-        if !needs_key {
-            continue;
-        }
-        let Some(existing_key) = previous_endpoints
-            .and_then(|items| {
-                items
-                    .iter()
-                    .find(|item| item.get("id").and_then(Value::as_str) == Some(id))
-            })
-            .and_then(|item| item.get("api_key"))
-            .cloned()
-        else {
-            continue;
-        };
-        object.insert("api_key".to_string(), existing_key);
-    }
+    Ok(Json(state.service().get_config().await?))
 }
 
 async fn put_config(
     State(state): State<AppState>,
     headers: HeaderMap,
     Json(patch): Json<Value>,
-) -> Result<Json<Value>, ApiError> {
+) -> Result<Json<ConfigView>, ApiError> {
     authorize_api(&state, &headers).await?;
-    if !patch.is_object() {
-        return Err(ApiError::bad_request("config patch must be an object"));
-    }
-    let existing_raw = state.store.get_setting("config").await?;
-    let existing_value: Option<Value> = existing_raw
-        .as_deref()
-        .and_then(|raw| serde_json::from_str(raw).ok())
-        .filter(Value::is_object);
-    let mut merged: Value = existing_value.clone().unwrap_or_else(|| json!({}));
-    merge_json(&mut merged, patch);
-    if let Some(previous) = existing_value.as_ref() {
-        preserve_endpoint_secrets(previous, &mut merged);
-    }
-    let merged_str = serde_json::to_string(&merged)
-        .map_err(|e| ApiError::bad_request(e.to_string()))?;
-    let (config, locked) = Config::load(Some(&merged_str), &state.env)
-        .map_err(|e| ApiError::bad_request(e.to_string()))?;
-    state.store.set_setting("config", &merged_str).await?;
-    *state.config.write().unwrap() = config.clone();
-    Ok(Json(json!({
-        "config": config.redacted_json(),
-        "locked": locked,
-    })))
+    Ok(Json(state.service().set_config(patch).await?))
 }
 
 async fn rss_route(

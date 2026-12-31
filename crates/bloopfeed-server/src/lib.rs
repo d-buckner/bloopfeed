@@ -1,8 +1,11 @@
 pub mod api;
 pub mod catalog;
+pub mod cli;
+pub mod mcp;
 pub mod models;
 pub mod oidc;
 pub mod runtime;
+pub mod service;
 pub mod sync;
 pub mod worker;
 
