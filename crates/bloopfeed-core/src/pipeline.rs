@@ -6,6 +6,7 @@ use crate::config::{ProcessingConfig, TranscribeConfig};
 use crate::detection::{
     predictions_to_ranges, DetectionResponse, MatchConfig,
 };
+use crate::progress::{NoProgress, PipelineStage, ProgressReporter, StageProgress};
 use crate::prompt::build_user_prompt;
 use crate::time::{plan_cuts, CutConfig, TimeRange};
 use crate::transcript::{chunk_ranges, format_excerpt, Transcript};
@@ -71,6 +72,31 @@ pub trait PipelineIo: Send + Sync {
     ) -> Result<DetectionResponse, PipelineError>;
     async fn cut(&self, request: CutRequest<'_>) -> Result<ProcessedAudio, PipelineError>;
     async fn is_cancelled(&self, episode_id: i64) -> Result<bool, PipelineError>;
+
+    async fn download_with_progress(
+        &self,
+        url: &str,
+        _progress: &dyn ProgressReporter,
+    ) -> Result<DownloadedAudio, PipelineError> {
+        self.download(url).await
+    }
+
+    async fn transcribe_with_progress(
+        &self,
+        audio: &DownloadedAudio,
+        config: &TranscribeConfig,
+        _progress: &dyn ProgressReporter,
+    ) -> Result<Transcript, PipelineError> {
+        self.transcribe(audio, config).await
+    }
+
+    async fn cut_with_progress(
+        &self,
+        request: CutRequest<'_>,
+        _progress: &dyn ProgressReporter,
+    ) -> Result<ProcessedAudio, PipelineError> {
+        self.cut(request).await
+    }
 }
 
 #[derive(Debug, Clone)]
@@ -112,13 +138,39 @@ pub async fn run_pipeline(
     config: &PipelineConfig,
     io: &dyn PipelineIo,
 ) -> Result<PipelineOutput, PipelineError> {
+    run_pipeline_with_progress(input, config, io, &NoProgress).await
+}
+
+async fn report(progress: &dyn ProgressReporter, stage: PipelineStage, fraction: f64) {
+    progress
+        .report(StageProgress::new(stage, fraction))
+        .await;
+}
+
+pub async fn run_pipeline_with_progress(
+    input: PipelineInput,
+    config: &PipelineConfig,
+    io: &dyn PipelineIo,
+    progress: &dyn ProgressReporter,
+) -> Result<PipelineOutput, PipelineError> {
     check_cancelled(io, input.episode_id).await?;
-    let audio = io.download(&input.audio_url).await?;
+    report(progress, PipelineStage::Download, 0.0).await;
+    let audio = io
+        .download_with_progress(&input.audio_url, progress)
+        .await?;
+    report(progress, PipelineStage::Download, 1.0).await;
 
     check_cancelled(io, input.episode_id).await?;
     let (transcript, transcript_reused) = match input.transcript {
         Some(transcript) => (transcript, true),
-        None => (io.transcribe(&audio, &config.transcribe).await?, false),
+        None => {
+            report(progress, PipelineStage::Transcribe, 0.0).await;
+            let transcript = io
+                .transcribe_with_progress(&audio, &config.transcribe, progress)
+                .await?;
+            report(progress, PipelineStage::Transcribe, 1.0).await;
+            (transcript, false)
+        }
     };
     if transcript.segments.is_empty() {
         return Err(PipelineError::NoSegments);
@@ -131,6 +183,7 @@ pub async fn run_pipeline(
     )
     .map_err(|e| PipelineError::InvalidConfig(e.to_string()))?;
 
+    report(progress, PipelineStage::Detect, 0.0).await;
     let mut detected_ranges: Vec<TimeRange> = Vec::new();
     for (chunk_index, chunk) in chunks.iter().enumerate() {
         check_cancelled(io, input.episode_id).await?;
@@ -157,6 +210,17 @@ pub async fn run_pipeline(
             },
         );
         detected_ranges.extend(ranges);
+        if !chunks.is_empty() {
+            report(
+                progress,
+                PipelineStage::Detect,
+                (chunk_index + 1) as f64 / chunks.len() as f64,
+            )
+            .await;
+        }
+    }
+    if chunks.is_empty() {
+        report(progress, PipelineStage::Detect, 1.0).await;
     }
 
     check_cancelled(io, input.episode_id).await?;
@@ -184,14 +248,19 @@ pub async fn run_pipeline(
             false,
         )
     } else {
+        report(progress, PipelineStage::Cut, 0.0).await;
         let processed = io
-            .cut(CutRequest {
-                source_path: &audio.path,
-                keep_ranges: &plan.keep_ranges,
-                fade_ms: plan.fade_ms,
-                total_duration_secs: audio.duration_secs,
-            })
+            .cut_with_progress(
+                CutRequest {
+                    source_path: &audio.path,
+                    keep_ranges: &plan.keep_ranges,
+                    fade_ms: plan.fade_ms,
+                    total_duration_secs: audio.duration_secs,
+                },
+                progress,
+            )
             .await?;
+        report(progress, PipelineStage::Cut, 1.0).await;
         (processed, true)
     };
 
