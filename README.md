@@ -26,29 +26,26 @@ system.
 
 ## Quick start
 
-Build and run the backend:
-
-```bash
-cargo run -p bloopfeed-server --bin bloopfeed -- serve
-```
-
-Run the SvelteKit UI in development:
+Build the UI and run the Rust service:
 
 ```bash
 npm --prefix web install
+npm --prefix web run build
+cargo run -p bloopfeed-server --bin bloopfeed -- serve
+```
+
+The Rust service listens on `0.0.0.0:8080` by default. It serves the API, RSS
+output, audio, and the built static UI from `web/build` on one port. Set
+`BLOOPFEED_WEB_DIR` to serve the UI from another directory.
+
+Run the SvelteKit UI with hot reload in development:
+
+```bash
 BLOOPFEED_API_URL=http://127.0.0.1:8080 npm --prefix web run dev
 ```
 
-The production UI build uses adapter-node:
-
-```bash
-npm --prefix web run build
-BLOOPFEED_API_URL=http://127.0.0.1:8080 node web/build
-```
-
-The Rust service listens on `0.0.0.0:8080` by default. The SvelteKit node
-server is the public entry point and proxies `/api`, `/feeds`, and `/audio` to
-the Rust service. Server loads call the Rust service directly.
+The development server uses port 5173 and proxies `/api`, `/feeds`, and
+`/audio` to the Rust service.
 
 FFmpeg and ffprobe must be on `PATH`.
 
@@ -65,6 +62,7 @@ Common settings:
 | `BLOOPFEED_BASE_URL` | Public URL used in RSS links and audio URLs |
 | `BLOOPFEED_BIND` | Rust listen address, default `0.0.0.0:8080` |
 | `BLOOPFEED_DATA_DIR` | SQLite and audio directory, default `./data` |
+| `BLOOPFEED_WEB_DIR` | Built UI directory served by Rust, default `web/build` |
 | `BLOOPFEED_LLM_BASE_URL` | OpenAI-compatible base URL for the LLM |
 | `BLOOPFEED_LLM_MODEL` | Classification model name |
 | `BLOOPFEED_LLM_API_KEY` | LLM API key, if the endpoint needs one |

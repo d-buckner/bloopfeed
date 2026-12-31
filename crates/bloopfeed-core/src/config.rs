@@ -21,6 +21,7 @@ pub struct Config {
     pub base_url: String,
     pub bind: String,
     pub data_dir: String,
+    pub endpoints: Vec<EndpointConfig>,
     pub llm: LlmConfig,
     pub transcribe: TranscribeConfig,
     pub processing: ProcessingConfig,
@@ -33,6 +34,7 @@ impl Default for Config {
             base_url: "http://localhost:8080".to_string(),
             bind: "0.0.0.0:8080".to_string(),
             data_dir: "./data".to_string(),
+            endpoints: Vec::new(),
             llm: LlmConfig::default(),
             transcribe: TranscribeConfig::default(),
             processing: ProcessingConfig::default(),
@@ -41,9 +43,19 @@ impl Default for Config {
     }
 }
 
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EndpointConfig {
+    pub id: String,
+    pub name: String,
+    pub base_url: String,
+    pub api_key: Option<String>,
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct LlmConfig {
+    pub endpoint_id: Option<String>,
     pub base_url: String,
     pub api_key: Option<String>,
     pub model: String,
@@ -55,6 +67,7 @@ pub struct LlmConfig {
 impl Default for LlmConfig {
     fn default() -> Self {
         Self {
+            endpoint_id: None,
             base_url: "https://api.openai.com/v1".to_string(),
             api_key: None,
             model: "gpt-4o-mini".to_string(),
@@ -68,6 +81,7 @@ impl Default for LlmConfig {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct TranscribeConfig {
+    pub endpoint_id: Option<String>,
     pub base_url: String,
     pub api_key: Option<String>,
     pub model: String,
@@ -79,6 +93,7 @@ pub struct TranscribeConfig {
 impl Default for TranscribeConfig {
     fn default() -> Self {
         Self {
+            endpoint_id: None,
             base_url: "https://api.openai.com/v1".to_string(),
             api_key: None,
             model: "whisper-1".to_string(),
@@ -218,14 +233,75 @@ impl Config {
         locked.sort();
         locked.dedup();
 
-        let cfg: Config =
+        let mut cfg: Config =
             serde_json::from_value(value).map_err(|e| ConfigError::Invalid(vec![e.to_string()]))?;
+        cfg.apply_endpoints(&locked);
         cfg.validate()?;
         Ok((cfg, locked))
     }
 
+    fn apply_endpoints(&mut self, locked: &[String]) {
+        let is_locked = |path: &str| locked.iter().any(|item| item == path);
+        if let Some(endpoint) = self
+            .llm
+            .endpoint_id
+            .as_deref()
+            .and_then(|id| self.endpoints.iter().find(|endpoint| endpoint.id == id))
+            .cloned()
+        {
+            if !is_locked("llm.base_url") {
+                self.llm.base_url = endpoint.base_url;
+            }
+            if !is_locked("llm.api_key") {
+                self.llm.api_key = endpoint.api_key;
+            }
+        }
+        if let Some(endpoint) = self
+            .transcribe
+            .endpoint_id
+            .as_deref()
+            .and_then(|id| self.endpoints.iter().find(|endpoint| endpoint.id == id))
+            .cloned()
+        {
+            if !is_locked("transcribe.base_url") {
+                self.transcribe.base_url = endpoint.base_url;
+            }
+            if !is_locked("transcribe.api_key") {
+                self.transcribe.api_key = endpoint.api_key;
+            }
+        }
+    }
+
     pub fn validate(&self) -> Result<(), ConfigError> {
         let mut errors = Vec::new();
+        let mut endpoint_ids = std::collections::HashSet::new();
+        for (index, endpoint) in self.endpoints.iter().enumerate() {
+            if endpoint.id.trim().is_empty() {
+                errors.push(format!("endpoints[{index}].id must not be empty"));
+            } else if !endpoint_ids.insert(endpoint.id.as_str()) {
+                errors.push(format!("endpoints[{index}].id must be unique"));
+            }
+            if endpoint.name.trim().is_empty() {
+                errors.push(format!("endpoints[{index}].name must not be empty"));
+            }
+            if !is_http_url(&endpoint.base_url) {
+                errors.push(format!(
+                    "endpoints[{index}].base_url must be an http or https URL"
+                ));
+            }
+        }
+        if let Some(id) = &self.llm.endpoint_id {
+            if !self.endpoints.iter().any(|endpoint| &endpoint.id == id) {
+                errors.push("llm.endpoint_id must reference a configured endpoint".to_string());
+            }
+        }
+        if let Some(id) = &self.transcribe.endpoint_id {
+            if !self.endpoints.iter().any(|endpoint| &endpoint.id == id) {
+                errors.push(
+                    "transcribe.endpoint_id must reference a configured endpoint".to_string(),
+                );
+            }
+        }
         if !is_http_url(&self.base_url) {
             errors.push(format!(
                 "base_url must be an http or https URL, got {:?}",
@@ -303,6 +379,18 @@ impl Config {
 
     pub fn redacted_json(&self) -> Value {
         let mut value = serde_json::to_value(self).unwrap_or(Value::Null);
+        if let Some(endpoints) = value.get_mut("endpoints").and_then(Value::as_array_mut) {
+            for endpoint in endpoints {
+                if let Some(obj) = endpoint.as_object_mut() {
+                    let set = obj
+                        .get("api_key")
+                        .and_then(Value::as_str)
+                        .is_some_and(|raw| !raw.is_empty());
+                    obj.insert("api_key".to_string(), Value::Null);
+                    obj.insert("api_key_set".to_string(), Value::Bool(set));
+                }
+            }
+        }
         if let Some(llm) = value.get_mut("llm").and_then(Value::as_object_mut) {
             let set = llm
                 .get("api_key")

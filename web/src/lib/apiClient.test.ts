@@ -4,6 +4,7 @@ import {
   addFeed,
   cancelJob,
   createPrivateLink,
+  listEndpointModels,
   saveConfig,
   searchPodcasts
 } from './apiClient';
@@ -107,5 +108,26 @@ describe('searchPodcasts', () => {
     vi.stubGlobal('fetch', fetchMock);
     await expect(searchPodcasts('  ')).resolves.toEqual([]);
     expect(fetchMock.mock.calls[0]![0]).toBe('/api/podcasts/search');
+  });
+});
+
+describe('listEndpointModels', () => {
+  it('posts the endpoint details and returns the model ids', async () => {
+    const fetchMock = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) =>
+      jsonResponse({ models: ['qwen', 'whisper'] })
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    await expect(
+      listEndpointModels({ target: 'llm', endpoint_id: 'local', base_url: 'http://local/v1' })
+    ).resolves.toEqual(['qwen', 'whisper']);
+    const [url, init] = fetchMock.mock.calls[0]!;
+    expect(url).toBe('/api/endpoints/models');
+    expect(init?.method).toBe('POST');
+    expect(JSON.parse(String(init?.body))).toEqual({
+      target: 'llm',
+      endpoint_id: 'local',
+      base_url: 'http://local/v1'
+    });
+    vi.unstubAllGlobals();
   });
 });

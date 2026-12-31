@@ -8,6 +8,7 @@ use bloopfeed_core::config::Config;
 use bloopfeed_server::runtime::{RuntimeFeedFetcher, RuntimeIoFactory};
 use bloopfeed_server::sync::refresh_feed;
 use bloopfeed_server::catalog::{CachedCatalog, ItunesCatalog, CATALOG_CACHE_TTL_SECS};
+use bloopfeed_server::models::OpenAiModelLister;
 use bloopfeed_server::{build_router, AppState, Clock, SystemClock, Worker};
 use bloopfeed_store::Store;
 use tokio::net::TcpListener;
@@ -63,6 +64,14 @@ async fn run(command: &str) -> Result<(), Box<dyn std::error::Error>> {
 
     let fetch_timeout = config.read().unwrap().llm.timeout_secs.clamp(10, 120);
     let feed_fetcher = Arc::new(RuntimeFeedFetcher::new(fetch_timeout)?);
+    let model_lister = Arc::new(
+        OpenAiModelLister::new(10).map_err(|e| format!("model lister client: {e}"))?,
+    );
+    let web_dir = std::path::PathBuf::from(
+        env.get("BLOOPFEED_WEB_DIR")
+            .cloned()
+            .unwrap_or_else(|| "web/build".to_string()),
+    );
     let clock: Arc<dyn Clock> = Arc::new(SystemClock);
     let catalog = Arc::new(CachedCatalog::new(
         Arc::new(
@@ -78,6 +87,8 @@ async fn run(command: &str) -> Result<(), Box<dyn std::error::Error>> {
         env,
         feed_fetcher,
         catalog,
+        model_lister,
+        web_dir: Some(web_dir),
         clock,
     };
 

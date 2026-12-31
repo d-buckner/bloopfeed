@@ -67,6 +67,7 @@ async fn live_stt_transcribes_fixture() {
 
     let transcriber = OpenAiTranscriber::new(300).unwrap();
     let config = TranscribeConfig {
+        endpoint_id: None,
         base_url: base_url(),
         api_key: api_key(),
         model: stt_model(),

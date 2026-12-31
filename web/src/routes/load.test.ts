@@ -1,8 +1,8 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { isRedirect } from '@sveltejs/kit';
 import type { EpisodeView, FeedSummary } from '$lib/types';
-import { load as homeLoad } from './+page.server';
-import { load as feedLoad } from './feeds/[id]/+page.server';
+import { load as homeLoad } from './+page';
+import { load as feedLoad } from './feeds/[id]/+page';
 
 const feed: FeedSummary = {
   id: 1,
@@ -40,41 +40,34 @@ function jsonResponse(body: unknown, status = 200): Response {
   });
 }
 
-function loadEvent(url: string, cookie = 'bloopfeed_session=token') {
+type FetchFn = typeof fetch;
+
+function loadEvent(url: string, fetchFn: FetchFn) {
   return {
     url: new URL(url),
-    request: new Request(url, { headers: { cookie } }),
+    fetch: fetchFn,
     params: {},
     route: { id: null },
     locals: {},
-    fetch
+    depends: () => {},
+    parent: async () => ({}),
+    untrack: <T>(fn: () => T) => fn()
   } as unknown as Parameters<typeof homeLoad>[0];
 }
 
-describe('SSR loads', () => {
-  beforeEach(() => {
-    process.env.BLOOPFEED_API_URL = 'http://api.test:8080';
-  });
-
-  afterEach(() => {
-    vi.unstubAllGlobals();
-    delete process.env.BLOOPFEED_API_URL;
-  });
-
-  it('loads feeds and the selected feed episodes with the request cookie', async () => {
+describe('client loads', () => {
+  it('loads feeds and the selected feed episodes from the same-origin API', async () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL, _init?: RequestInit) => {
       const url = String(input);
-      if (url === 'http://api.test:8080/api/feeds') {
+      if (url === '/api/feeds') {
         return jsonResponse({ feeds: [feed] });
       }
-      if (url === 'http://api.test:8080/api/feeds/1/episodes') {
+      if (url === '/api/feeds/1/episodes') {
         return jsonResponse({ episodes: [episode] });
       }
       return jsonResponse({ error: 'not found' }, 404);
     });
-    vi.stubGlobal('fetch', fetchMock);
-
-    const result = (await homeLoad(loadEvent('http://localhost/?feed=1'))) as {
+    const result = (await homeLoad(loadEvent('http://localhost/?feed=1', fetchMock))) as {
       feeds: FeedSummary[];
       selectedFeed: FeedSummary | null;
       episodes: EpisodeView[];
@@ -86,16 +79,15 @@ describe('SSR loads', () => {
     expect(result.episodes).toEqual([episode]);
     expect(typeof result.now).toBe('number');
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    for (const [, init] of fetchMock.mock.calls) {
-      expect(new Headers(init?.headers).get('cookie')).toBe('bloopfeed_session=token');
-    }
+    expect(fetchMock.mock.calls.map(([input]) => String(input))).toEqual([
+      '/api/feeds',
+      '/api/feeds/1/episodes'
+    ]);
   });
 
   it('loads only feeds when no feed is selected', async () => {
     const fetchMock = vi.fn(async () => jsonResponse({ feeds: [feed] }));
-    vi.stubGlobal('fetch', fetchMock);
-
-    const result = (await homeLoad(loadEvent('http://localhost/'))) as {
+    const result = (await homeLoad(loadEvent('http://localhost/', fetchMock))) as {
       feeds: FeedSummary[];
       selectedFeed: FeedSummary | null;
       episodes: EpisodeView[];
@@ -108,14 +100,11 @@ describe('SSR loads', () => {
   });
 
   it('redirects to /login on 401', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn(async () => jsonResponse({ error: 'unauthorized' }, 401))
-    );
+    const fetchMock = vi.fn(async () => jsonResponse({ error: 'unauthorized' }, 401));
 
     let thrown: unknown;
     try {
-      await homeLoad(loadEvent('http://localhost/'));
+      await homeLoad(loadEvent('http://localhost/', fetchMock));
     } catch (cause) {
       thrown = cause;
     }
@@ -127,18 +116,16 @@ describe('SSR loads', () => {
   it('loads feed detail by id', async () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input);
-      if (url === 'http://api.test:8080/api/feeds') {
+      if (url === '/api/feeds') {
         return jsonResponse({ feeds: [feed] });
       }
-      if (url === 'http://api.test:8080/api/feeds/1/episodes') {
+      if (url === '/api/feeds/1/episodes') {
         return jsonResponse({ episodes: [episode] });
       }
       return jsonResponse({ error: 'not found' }, 404);
     });
-    vi.stubGlobal('fetch', fetchMock);
-
     const event = {
-      ...loadEvent('http://localhost/feeds/1'),
+      ...loadEvent('http://localhost/feeds/1', fetchMock),
       params: { id: '1' }
     } as unknown as Parameters<typeof feedLoad>[0];
 

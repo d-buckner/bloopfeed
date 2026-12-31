@@ -1,10 +1,13 @@
-export type FieldKind = 'text' | 'secret' | 'number' | 'float' | 'bool' | 'optnum';
+export type FieldKind = 'text' | 'secret' | 'number' | 'float' | 'bool' | 'optnum' | 'endpoint' | 'model';
+
+export type TargetKind = 'llm' | 'transcribe';
 
 export interface FieldDef {
   path: string;
   label: string;
   kind: FieldKind;
   env: string;
+  target?: TargetKind;
   nullable?: boolean;
   wide?: boolean;
 }
@@ -16,9 +19,12 @@ export interface GroupDef {
   fields: FieldDef[];
 }
 
-export interface ApiKeyFlags {
-  llm: boolean;
-  transcribe: boolean;
+export interface EndpointForm {
+  id: string;
+  name: string;
+  base_url: string;
+  api_key: string;
+  api_key_set: boolean;
 }
 
 export type FormValues = Record<string, string | boolean>;
@@ -34,14 +40,21 @@ export const GROUPS: GroupDef[] = [
     icon: 'spark',
     fields: [
       {
-        path: 'llm.base_url',
-        label: 'Base URL',
-        kind: 'text',
+        path: 'llm.endpoint_id',
+        label: 'Endpoint',
+        kind: 'endpoint',
+        target: 'llm',
         env: 'BLOOPFEED_LLM_BASE_URL',
         wide: true
       },
-      { path: 'llm.api_key', label: 'API key', kind: 'secret', env: 'BLOOPFEED_LLM_API_KEY' },
-      { path: 'llm.model', label: 'Model', kind: 'text', env: 'BLOOPFEED_LLM_MODEL' },
+      {
+        path: 'llm.model',
+        label: 'Model',
+        kind: 'model',
+        target: 'llm',
+        env: 'BLOOPFEED_LLM_MODEL',
+        wide: true
+      },
       {
         path: 'llm.max_tokens',
         label: 'Max tokens',
@@ -68,23 +81,20 @@ export const GROUPS: GroupDef[] = [
     icon: 'mic',
     fields: [
       {
-        path: 'transcribe.base_url',
-        label: 'Base URL',
-        kind: 'text',
+        path: 'transcribe.endpoint_id',
+        label: 'Endpoint',
+        kind: 'endpoint',
+        target: 'transcribe',
         env: 'BLOOPFEED_TRANSCRIBE_BASE_URL',
         wide: true
       },
       {
-        path: 'transcribe.api_key',
-        label: 'API key',
-        kind: 'secret',
-        env: 'BLOOPFEED_TRANSCRIBE_API_KEY'
-      },
-      {
         path: 'transcribe.model',
         label: 'Model',
-        kind: 'text',
-        env: 'BLOOPFEED_TRANSCRIBE_MODEL'
+        kind: 'model',
+        target: 'transcribe',
+        env: 'BLOOPFEED_TRANSCRIBE_MODEL',
+        wide: true
       },
       {
         path: 'transcribe.language',
@@ -180,27 +190,6 @@ export const GROUPS: GroupDef[] = [
         nullable: true
       }
     ]
-  },
-  {
-    title: 'Server',
-    description: 'Public URLs, storage, and access control',
-    icon: 'server',
-    fields: [
-      { path: 'base_url', label: 'Base URL', kind: 'text', env: 'BLOOPFEED_BASE_URL' },
-      { path: 'data_dir', label: 'Data directory', kind: 'text', env: 'BLOOPFEED_DATA_DIR' },
-      {
-        path: 'auth.required',
-        label: 'Require login',
-        kind: 'bool',
-        env: 'BLOOPFEED_REQUIRE_AUTH'
-      },
-      {
-        path: 'auth.admin_username',
-        label: 'Admin username',
-        kind: 'text',
-        env: 'BLOOPFEED_ADMIN_USERNAME'
-      }
-    ]
   }
 ];
 
@@ -251,20 +240,68 @@ export function initialValues(config: Record<string, unknown>): FormValues {
   return values;
 }
 
-export function apiKeyFlags(config: Record<string, unknown>): ApiKeyFlags {
-  return {
-    llm: Boolean(getPath(config, 'llm.api_key_set')),
-    transcribe: Boolean(getPath(config, 'transcribe.api_key_set'))
-  };
+export function initialEndpoints(config: Record<string, unknown>): EndpointForm[] {
+  const raw = getPath(config, 'endpoints');
+  if (!Array.isArray(raw)) return [];
+  const endpoints: EndpointForm[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== 'object') continue;
+    const record = item as Record<string, unknown>;
+    endpoints.push({
+      id: String(record.id ?? ''),
+      name: String(record.name ?? ''),
+      base_url: String(record.base_url ?? ''),
+      api_key: '',
+      api_key_set: Boolean(record.api_key_set)
+    });
+  }
+  return endpoints;
 }
 
-export function secretPlaceholder(field: FieldDef, flags: ApiKeyFlags): string {
-  const provider = field.path.startsWith('llm.')
-    ? flags.llm
-    : field.path.startsWith('transcribe.')
-      ? flags.transcribe
-      : false;
-  return provider ? 'Configured — enter a new value to replace' : 'Not set';
+export function createEndpoint(id: string): EndpointForm {
+  return { id, name: '', base_url: '', api_key: '', api_key_set: false };
+}
+
+export function validateEndpoints(endpoints: EndpointForm[]): string | null {
+  const ids = new Set<string>();
+  const names = new Set<string>();
+  for (const [index, endpoint] of endpoints.entries()) {
+    const id = endpoint.id.trim();
+    if (!id) return `Endpoint ${index + 1} has no id.`;
+    if (ids.has(id)) return `Endpoint ${index + 1} has a duplicate id.`;
+    ids.add(id);
+    const name = endpoint.name.trim();
+    if (!name) return `Endpoint ${index + 1} needs a name.`;
+    const key = name.toLowerCase();
+    if (names.has(key)) return 'Endpoint names must be unique.';
+    names.add(key);
+    if (!/^https?:\/\//i.test(endpoint.base_url.trim())) {
+      return `${name} needs an http or https base URL.`;
+    }
+  }
+  return null;
+}
+
+export function buildEndpointsPatch(endpoints: EndpointForm[]): Record<string, unknown>[] {
+  return endpoints.map((endpoint) => {
+    const entry: Record<string, unknown> = {
+      id: endpoint.id,
+      name: endpoint.name.trim(),
+      base_url: endpoint.base_url.trim()
+    };
+    const key = endpoint.api_key.trim();
+    if (key) entry.api_key = key;
+    return entry;
+  });
+}
+
+export function endpointLocked(target: TargetKind, locked: Set<string>): boolean {
+  return locked.has(`${target}.base_url`) || locked.has(`${target}.api_key`);
+}
+
+export function modelOptions(models: string[], current: string): string[] {
+  if (!current || models.includes(current)) return models;
+  return [current, ...models];
 }
 
 export function inputType(field: FieldDef): string {
@@ -281,8 +318,17 @@ export function inputStep(field: FieldDef): string | undefined {
   return undefined;
 }
 
-export function buildPatch(values: FormValues, locked: Set<string>): PatchResult {
+export function buildPatch(
+  values: FormValues,
+  locked: Set<string>,
+  endpoints?: EndpointForm[]
+): PatchResult {
   const patch: Record<string, unknown> = {};
+  if (endpoints) {
+    const endpointError = validateEndpoints(endpoints);
+    if (endpointError) return { ok: false, error: endpointError };
+    setPath(patch, 'endpoints', buildEndpointsPatch(endpoints));
+  }
   for (const field of ALL_FIELDS) {
     if (locked.has(field.path)) continue;
     const raw = values[field.path];
@@ -296,6 +342,10 @@ export function buildPatch(values: FormValues, locked: Set<string>): PatchResult
       continue;
     }
     const text = typeof raw === 'string' ? raw.trim() : String(raw ?? '');
+    if (field.kind === 'endpoint') {
+      setPath(patch, field.path, text === '' ? null : text);
+      continue;
+    }
     if (field.kind === 'number' || field.kind === 'float' || field.kind === 'optnum') {
       if (text === '') {
         if (field.kind === 'optnum') {

@@ -108,3 +108,19 @@ export async function searchPodcasts(query: string): Promise<PodcastSearchResult
   );
   return data.results ?? [];
 }
+
+export interface EndpointModelsRequest {
+  target?: 'llm' | 'transcribe';
+  endpoint_id?: string;
+  base_url?: string;
+  api_key?: string;
+}
+
+export async function listEndpointModels(payload: EndpointModelsRequest): Promise<string[]> {
+  const data = await request<{ models: string[] }>(
+    '/api/endpoints/models',
+    jsonInit('POST', payload),
+    'Could not load models from the endpoint.'
+  );
+  return data.models ?? [];
+}
