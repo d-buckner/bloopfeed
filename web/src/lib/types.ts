@@ -39,7 +39,9 @@ export interface JobView {
   attempts: number;
   max_attempts: number;
   progress: number;
+  stage_progress: number;
   step: string | null;
+  skipped_stages: string[];
   error: string | null;
   created_at: string;
   updated_at: string;

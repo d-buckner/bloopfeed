@@ -310,3 +310,61 @@ async fn pipeline_passes_keep_ranges_to_cut_adapter() {
     assert!((keeps[1].start - 40.0).abs() < 1e-6);
     assert!((keeps[1].end - 60.0).abs() < 1e-6);
 }
+
+struct CollectProgress {
+    events: Mutex<Vec<(String, f64)>>,
+}
+
+#[async_trait]
+impl bloopfeed_core::progress::ProgressReporter for CollectProgress {
+    async fn report(&self, progress: bloopfeed_core::progress::StageProgress) {
+        self.events
+            .lock()
+            .unwrap()
+            .push((progress.stage.as_str().to_string(), progress.fraction));
+    }
+}
+
+#[tokio::test]
+async fn pipeline_reports_stage_and_chunk_progress() {
+    let io = FakeIo::with_predictions(|_| vec![pred(10.0)]);
+    let progress = CollectProgress {
+        events: Mutex::new(Vec::new()),
+    };
+    bloopfeed_core::pipeline::run_pipeline_with_progress(
+        input(false),
+        &config(),
+        &io,
+        &progress,
+    )
+    .await
+    .unwrap();
+    let events = progress.events.lock().unwrap().clone();
+    assert!(events.contains(&("download".to_string(), 0.0)));
+    assert!(events.contains(&("download".to_string(), 1.0)));
+    assert!(events.contains(&("transcribe".to_string(), 0.0)));
+    assert!(events.contains(&("transcribe".to_string(), 1.0)));
+    let detect: Vec<f64> = events
+        .iter()
+        .filter(|(stage, _)| stage == "detect")
+        .map(|(_, fraction)| *fraction)
+        .collect();
+    assert_eq!(detect.first().copied(), Some(0.0));
+    assert_eq!(detect.last().copied(), Some(1.0));
+    assert!(detect.len() > 2);
+    assert!(events.contains(&("cut".to_string(), 0.0)));
+    assert!(events.contains(&("cut".to_string(), 1.0)));
+}
+
+#[tokio::test]
+async fn pipeline_skips_transcribe_progress_when_transcript_is_cached() {
+    let io = FakeIo::with_predictions(|_| vec![]);
+    let progress = CollectProgress {
+        events: Mutex::new(Vec::new()),
+    };
+    bloopfeed_core::pipeline::run_pipeline_with_progress(input(true), &config(), &io, &progress)
+        .await
+        .unwrap();
+    let events = progress.events.lock().unwrap().clone();
+    assert!(events.iter().all(|(stage, _)| stage != "transcribe"));
+}

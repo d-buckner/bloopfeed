@@ -536,3 +536,21 @@ async fn catalog_cache_records_searches_and_text_searches_cached_podcasts() {
         Some(ts(200))
     );
 }
+
+#[tokio::test]
+async fn job_stage_progress_and_skipped_stages_round_trip() {
+    let db = db().await;
+    let feed = db.store.insert_feed(&new_feed("https://stage/rss"), ts(0)).await.unwrap();
+    let ep = db.store.insert_episode(feed.id, "stage-ep", &episode("stage-g", 1), false).await.unwrap();
+    let job = db.store.enqueue_job(ep.id, 3, ts(0)).await.unwrap();
+    db.store
+        .update_job_stage(&job.id, 68.0, "detect", 50.0, &["transcribe".to_string()], ts(5))
+        .await
+        .unwrap();
+    let stored = db.store.get_job(&job.id).await.unwrap().unwrap();
+    assert_eq!(stored.progress, 68.0);
+    assert_eq!(stored.stage_progress, 50.0);
+    assert_eq!(stored.step.as_deref(), Some("detect"));
+    assert_eq!(stored.skipped_stages, vec!["transcribe".to_string()]);
+    assert_eq!(stored.updated_at, ts(5));
+}

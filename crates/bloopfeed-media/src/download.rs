@@ -6,8 +6,17 @@ use tokio::io::AsyncWriteExt;
 use uuid::Uuid;
 
 use crate::MediaError;
+use bloopfeed_core::progress::{PipelineStage, ProgressReporter, StageProgress};
 
 pub async fn download_audio(url: &str, dest: &Path) -> Result<u64, MediaError> {
+    download_audio_with_progress(url, dest, None).await
+}
+
+pub async fn download_audio_with_progress(
+    url: &str,
+    dest: &Path,
+    progress: Option<&dyn ProgressReporter>,
+) -> Result<u64, MediaError> {
     let client = reqwest::Client::builder()
         .timeout(Duration::from_secs(1800))
         .build()
@@ -38,12 +47,17 @@ pub async fn download_audio(url: &str, dest: &Path) -> Result<u64, MediaError> {
         .unwrap_or("download");
     let temp_path: PathBuf = dest.with_file_name(format!(".{file_name}.{}.part", Uuid::new_v4()));
 
-    let result = write_stream(response, &temp_path).await;
+    let result = write_stream(response, &temp_path, progress).await;
     match result {
         Ok(bytes) => {
             tokio::fs::rename(&temp_path, dest)
                 .await
                 .map_err(|e| MediaError::Io(format!("could not move download into place: {e}")))?;
+            if let Some(reporter) = progress {
+                reporter
+                    .report(StageProgress::new(PipelineStage::Download, 1.0))
+                    .await;
+            }
             Ok(bytes)
         }
         Err(err) => {
@@ -53,7 +67,12 @@ pub async fn download_audio(url: &str, dest: &Path) -> Result<u64, MediaError> {
     }
 }
 
-async fn write_stream(response: reqwest::Response, temp_path: &Path) -> Result<u64, MediaError> {
+async fn write_stream(
+    response: reqwest::Response,
+    temp_path: &Path,
+    progress: Option<&dyn ProgressReporter>,
+) -> Result<u64, MediaError> {
+    let expected = response.content_length();
     let mut file = tokio::fs::File::create(temp_path)
         .await
         .map_err(|e| MediaError::Io(format!("could not create temp download file: {e}")))?;
@@ -65,6 +84,14 @@ async fn write_stream(response: reqwest::Response, temp_path: &Path) -> Result<u
             .await
             .map_err(|e| MediaError::Io(format!("could not write download: {e}")))?;
         total += chunk.len() as u64;
+        if let (Some(reporter), Some(length)) = (progress, expected.filter(|len| *len > 0)) {
+            reporter
+                .report(StageProgress::new(
+                    PipelineStage::Download,
+                    total as f64 / length as f64,
+                ))
+                .await;
+        }
     }
     file.flush()
         .await

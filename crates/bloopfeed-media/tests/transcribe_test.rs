@@ -154,3 +154,94 @@ async fn unauthorized_returns_status_error_with_body_snippet() {
         other => panic!("expected Status error, got {other:?}"),
     }
 }
+
+fn ffmpeg_available() -> bool {
+    std::process::Command::new("ffmpeg")
+        .arg("-version")
+        .output()
+        .map(|o| o.status.success())
+        .unwrap_or(false)
+}
+
+struct CollectProgress {
+    events: Mutex<Vec<(String, f64)>>,
+}
+
+#[async_trait::async_trait]
+impl bloopfeed_core::progress::ProgressReporter for CollectProgress {
+    async fn report(&self, progress: bloopfeed_core::progress::StageProgress) {
+        self.events
+            .lock()
+            .unwrap()
+            .push((progress.stage.as_str().to_string(), progress.fraction));
+    }
+}
+
+#[tokio::test]
+async fn chunked_transcription_reports_progress_and_offsets_segments() {
+    if !ffmpeg_available() {
+        eprintln!("skipping chunked transcription: ffmpeg not available");
+        return;
+    }
+    let requests = Arc::new(Mutex::new(0u32));
+    let requests_slot = requests.clone();
+    let app = Router::new().route(
+        "/v1/audio/transcriptions",
+        post(move || {
+            let slot = requests_slot.clone();
+            async move {
+                *slot.lock().unwrap() += 1;
+                Json(json!({
+                    "text": "part",
+                    "language": "en",
+                    "segments": [{"start": 0.0, "end": 2.0, "text": "part"}]
+                }))
+            }
+        }),
+    );
+    let base = spawn_server(app).await;
+
+    let dir = tempfile::tempdir().unwrap();
+    let audio = dir.path().join("long.mp3");
+    let status = std::process::Command::new("ffmpeg")
+        .args([
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            "-f",
+            "lavfi",
+            "-i",
+            "sine=frequency=440:duration=30",
+            "-c:a",
+            "libmp3lame",
+            "-b:a",
+            "320k",
+        ])
+        .arg(&audio)
+        .status()
+        .unwrap();
+    assert!(status.success());
+    assert!(std::fs::metadata(&audio).unwrap().len() > 1024 * 1024);
+
+    let mut cfg = config(base);
+    cfg.chunk_mb = 1;
+    let reporter = CollectProgress {
+        events: Mutex::new(Vec::new()),
+    };
+    let transcriber = OpenAiTranscriber::new(30).unwrap();
+    let transcript = transcriber
+        .transcribe_file_with_progress(&audio, &cfg, Some(&reporter))
+        .await
+        .unwrap();
+
+    assert!(*requests.lock().unwrap() > 1);
+    assert_eq!(transcript.segments.len(), *requests.lock().unwrap() as usize);
+    assert!(transcript.segments[1].start >= 1.0);
+    let events = reporter.events.lock().unwrap().clone();
+    assert!(events.len() > 1);
+    assert!(events.iter().all(|(stage, _)| stage == "transcribe"));
+    assert!(events.windows(2).all(|w| w[1].1 >= w[0].1));
+    let last = events.last().unwrap().1;
+    assert!((last - 1.0).abs() < 1e-9);
+}

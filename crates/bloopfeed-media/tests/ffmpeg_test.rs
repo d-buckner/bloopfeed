@@ -156,3 +156,64 @@ async fn cuts_out_middle_range_from_sine_mp3() {
     assert!(output.exists());
     assert!((duration - 8.0).abs() < 0.5, "unexpected cut duration {duration}");
 }
+
+struct CutReporter {
+    events: std::sync::Mutex<Vec<f64>>,
+}
+
+#[async_trait::async_trait]
+impl bloopfeed_core::progress::ProgressReporter for CutReporter {
+    async fn report(&self, progress: bloopfeed_core::progress::StageProgress) {
+        if progress.stage == bloopfeed_core::progress::PipelineStage::Cut {
+            self.events.lock().unwrap().push(progress.fraction);
+        }
+    }
+}
+
+#[tokio::test]
+async fn cut_reports_ffmpeg_progress() {
+    if !ffmpeg_available() {
+        eprintln!("skipping cut progress: ffmpeg not available");
+        return;
+    }
+    let dir = tempfile::tempdir().unwrap();
+    let source = dir.path().join("sine.mp3");
+    let output = dir.path().join("cut.mp3");
+    let status = Command::new("ffmpeg")
+        .args([
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-y",
+            "-f",
+            "lavfi",
+            "-i",
+            "sine=frequency=440:duration=10",
+            "-c:a",
+            "libmp3lame",
+            "-q:a",
+            "9",
+        ])
+        .arg(&source)
+        .status()
+        .unwrap();
+    assert!(status.success());
+    let total = probe_duration_secs(&source).await.unwrap();
+    let reporter = CutReporter {
+        events: std::sync::Mutex::new(Vec::new()),
+    };
+    bloopfeed_media::ffmpeg::cut_audio_with_progress(
+        &source,
+        &output,
+        &[range(0.0, 4.0), range(6.0, total)],
+        100,
+        total,
+        Some(&reporter),
+    )
+    .await
+    .unwrap();
+    let events = reporter.events.lock().unwrap().clone();
+    assert!(!events.is_empty());
+    assert!(events.iter().all(|fraction| *fraction >= 0.0 && *fraction <= 1.0));
+    assert_eq!(events.last().copied(), Some(1.0));
+}
