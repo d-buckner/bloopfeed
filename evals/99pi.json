@@ -1,0 +1,3291 @@
+{
+  "name": "99pi",
+  "podcast_title": "99% Invisible",
+  "title": "Time Flies",
+  "duration_secs": 1968.875,
+  "expected_ad_ranges": [
+    {
+      "start": 0.0,
+      "end": 59.8
+    },
+    {
+      "start": 1014.5,
+      "end": 1074.5
+    },
+    {
+      "start": 1905.3,
+      "end": 1967.8
+    }
+  ],
+  "notes": "Three NERTEK ODT sponsor reads: opening, mid-roll, and outro. The Falling Tree host intro is content.",
+  "transcript": {
+    "language": "english",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 3.94,
+        "text": " This podcast is supported by NERTEK ODT."
+      },
+      {
+        "start": 4.28,
+        "end": 4.88,
+        "text": " Remedipant."
+      },
+      {
+        "start": 5.44,
+        "end": 7.22,
+        "text": " We know you didn't ask for an interruption,"
+      },
+      {
+        "start": 7.72,
+        "end": 10.26,
+        "text": " but migraine doesn't wait for the right moment to interrupt either."
+      },
+      {
+        "start": 10.620000000000001,
+        "end": 14.6,
+        "text": " It just barges in, takes your time, and throws everything off."
+      },
+      {
+        "start": 15.0,
+        "end": 17.5,
+        "text": " So when migraine takes your time, take NERTEK."
+      },
+      {
+        "start": 17.84,
+        "end": 20.78,
+        "text": " It's for the acute treatment of migraine with or without aura in adults."
+      },
+      {
+        "start": 21.400000000000002,
+        "end": 24.76,
+        "text": " NERTEK can provide pain relief in two hours, which can last up to two days."
+      },
+      {
+        "start": 25.34,
+        "end": 27.580000000000002,
+        "text": " Ask your healthcare provider if NERTEK is right for you,"
+      },
+      {
+        "start": 27.580000000000002,
+        "end": 29.1,
+        "text": " because your time is for you."
+      },
+      {
+        "start": 29.5,
+        "end": 30.18,
+        "text": " Not migraine."
+      },
+      {
+        "start": 30.86,
+        "end": 32.72,
+        "text": " Don't take if allergic to NERTEK ODT."
+      },
+      {
+        "start": 33.1,
+        "end": 35.52,
+        "text": " Allergic reactions can occur even days after use."
+      },
+      {
+        "start": 35.9,
+        "end": 40.2,
+        "text": " Get help right away for trouble breathing, rash, swelling of face, mouth, tongue, or throat."
+      },
+      {
+        "start": 40.74,
+        "end": 42.58,
+        "text": " High blood pressure and Raynon syndrome can occur."
+      },
+      {
+        "start": 43.1,
+        "end": 45.660000000000004,
+        "text": " Get help for high blood pressure, numbness, coolness, pain,"
+      },
+      {
+        "start": 45.76,
+        "end": 47.300000000000004,
+        "text": " or color changes in fingers and toes."
+      },
+      {
+        "start": 47.660000000000004,
+        "end": 48.82,
+        "text": " Common side effect is nausea."
+      },
+      {
+        "start": 49.38,
+        "end": 54.84,
+        "text": " For full prescribing information, call 1-833-4-NERTEK or visit nertek.com."
+      },
+      {
+        "start": 55.160000000000004,
+        "end": 59.0,
+        "text": " All right, back to your podcast, playlist, or whatever's keeping"
+      },
+      {
+        "start": 59.0,
+        "end": 59.78,
+        "text": " you going today."
+      },
+      {
+        "start": 61.52,
+        "end": 63.24,
+        "text": " This is 99% Invisible."
+      },
+      {
+        "start": 63.800000000000004,
+        "end": 64.66,
+        "text": " I'm Roman Mars."
+      },
+      {
+        "start": 67.18,
+        "end": 71.92,
+        "text": " For the longest time, I use the terms radio and podcast interchangeably."
+      },
+      {
+        "start": 72.28,
+        "end": 77.26,
+        "text": " But market forces and audience behavior have really turned them into different genres."
+      },
+      {
+        "start": 77.60000000000001,
+        "end": 78.48,
+        "text": " I see that now."
+      },
+      {
+        "start": 78.86,
+        "end": 82.68,
+        "text": " They both offer intimacy, which is audio's greatest strength."
+      },
+      {
+        "start": 83.26,
+        "end": 88.14,
+        "text": " The modern podcast offers the intimacy of being part of a conversation with clever friends"
+      },
+      {
+        "start": 88.14,
+        "end": 93.28,
+        "text": " as they discuss the pros and cons of, I don't know, Robert Pattinson being cast as the new"
+      },
+      {
+        "start": 93.28,
+        "end": 93.88,
+        "text": " James Bond."
+      },
+      {
+        "start": 94.06,
+        "end": 96.2,
+        "text": " I love that stuff as much as anybody."
+      },
+      {
+        "start": 96.2,
+        "end": 101.66,
+        "text": " But the intimacy of classic documentary radio offers something entirely different."
+      },
+      {
+        "start": 102.16,
+        "end": 105.74000000000001,
+        "text": " That kind of radio is a direct line to your soul."
+      },
+      {
+        "start": 106.28,
+        "end": 112.98,
+        "text": " We have an innate ability to pick up on people's experience of joy and pain and loss and triumph"
+      },
+      {
+        "start": 112.98,
+        "end": 116.34,
+        "text": " when we hear them tell their story in their own voice."
+      },
+      {
+        "start": 116.56,
+        "end": 121.62,
+        "text": " For decades, the best in the business at this has been Falling Tree Productions out of the"
+      },
+      {
+        "start": 121.62,
+        "end": 121.86,
+        "text": " UK."
+      },
+      {
+        "start": 122.5,
+        "end": 127.34,
+        "text": " I've known and admired them for years, and recently they've decided to present their amazing archives"
+      },
+      {
+        "start": 127.34,
+        "end": 128.78,
+        "text": " as a weekly podcast."
+      },
+      {
+        "start": 129.26,
+        "end": 132.96,
+        "text": " And to encourage you to subscribe, I want to present one of their stories to you."
+      },
+      {
+        "start": 133.08,
+        "end": 138.08,
+        "text": " Just to put my thumb on the scale for this kind of audio storytelling in the modern podcast"
+      },
+      {
+        "start": 138.08,
+        "end": 138.62,
+        "text": " ecosystem."
+      },
+      {
+        "start": 139.16,
+        "end": 141.0,
+        "text": " The story is called Time Flies."
+      },
+      {
+        "start": 141.0,
+        "end": 143.4,
+        "text": " It was first broadcast in May 2022."
+      },
+      {
+        "start": 144.22,
+        "end": 144.52,
+        "text": " Enjoy."
+      },
+      {
+        "start": 150.76,
+        "end": 155.02,
+        "text": " We said we'd never put clocks on the floor."
+      },
+      {
+        "start": 157.20000000000002,
+        "end": 159.94,
+        "text": " Well, in the main hall, it's full."
+      },
+      {
+        "start": 160.68,
+        "end": 163.84,
+        "text": " All around the floor is full of cooker clocks."
+      },
+      {
+        "start": 171.0,
+        "end": 176.86,
+        "text": " We have over 700 in the collection, well over 700."
+      },
+      {
+        "start": 177.44,
+        "end": 184.1,
+        "text": " But when it comes to the nitty gritties about, I like using a word called stonker because"
+      },
+      {
+        "start": 184.1,
+        "end": 185.26,
+        "text": " it means brilliant."
+      },
+      {
+        "start": 185.6,
+        "end": 189.48,
+        "text": " We always say we've got 500 stonkers, 500 really good ones."
+      },
+      {
+        "start": 200.76,
+        "end": 215.18,
+        "text": " If you've got something you want to think about, sitting in here and just, it can solve a lot"
+      },
+      {
+        "start": 215.18,
+        "end": 215.70000000000002,
+        "text": " of problems."
+      },
+      {
+        "start": 216.64000000000001,
+        "end": 218.3,
+        "text": " Give you a lot of answers that you need."
+      },
+      {
+        "start": 227.24,
+        "end": 228.34,
+        "text": " What time is it?"
+      },
+      {
+        "start": 229.54,
+        "end": 230.5,
+        "text": " I'm not wearing a watch."
+      },
+      {
+        "start": 230.66,
+        "end": 231.9,
+        "text": " Why am I not wearing a watch?"
+      },
+      {
+        "start": 233.04,
+        "end": 234.1,
+        "text": " Where have I put the watch?"
+      },
+      {
+        "start": 237.20000000000002,
+        "end": 237.72,
+        "text": " 1647."
+      },
+      {
+        "start": 238.1,
+        "end": 238.74,
+        "text": " It's it?"
+      },
+      {
+        "start": 240.5,
+        "end": 242.04,
+        "text": " I thought it was only about two o'clock."
+      },
+      {
+        "start": 242.44,
+        "end": 243.24,
+        "text": " Honestly, I did."
+      },
+      {
+        "start": 255.4,
+        "end": 258.76,
+        "text": " Four cuckoo calls there because this is the four o'clock show with Mel Gedroich."
+      },
+      {
+        "start": 259.14,
+        "end": 263.18,
+        "text": " Today, Stuart Henderson finds himself in cuckoo land in Cheshire."
+      },
+      {
+        "start": 264.52,
+        "end": 266.18,
+        "text": " This is absolutely extraordinary."
+      },
+      {
+        "start": 266.32,
+        "end": 271.56,
+        "text": " I've walked into what is basically a ticking temple."
+      },
+      {
+        "start": 272.06,
+        "end": 274.5,
+        "text": " Did you, you started as a watchmaker?"
+      },
+      {
+        "start": 274.58,
+        "end": 275.58,
+        "text": " Remember the school, yes."
+      },
+      {
+        "start": 275.68,
+        "end": 275.82,
+        "text": " Yeah."
+      },
+      {
+        "start": 275.96,
+        "end": 276.36,
+        "text": " Manchester."
+      },
+      {
+        "start": 276.64,
+        "end": 277.0,
+        "text": " Right."
+      },
+      {
+        "start": 277.18,
+        "end": 280.32,
+        "text": " And then my brother followed me in here so afterwards."
+      },
+      {
+        "start": 281.0,
+        "end": 283.8,
+        "text": " And we've been doing it all our lives."
+      },
+      {
+        "start": 284.1,
+        "end": 285.52,
+        "text": " This is Roman Piafkarski."
+      },
+      {
+        "start": 285.86,
+        "end": 288.74,
+        "text": " Along with his brother, Maz, he shares an obsession."
+      },
+      {
+        "start": 289.28000000000003,
+        "end": 291.36,
+        "text": " Roman's the one that usually winds the clock."
+      },
+      {
+        "start": 291.48,
+        "end": 294.44,
+        "text": " So if anything needs doing, I'll just have a go."
+      },
+      {
+        "start": 294.98,
+        "end": 299.22,
+        "text": " And it's all on display in an old schoolhouse in Knudford in Cheshire."
+      },
+      {
+        "start": 299.66,
+        "end": 303.2,
+        "text": " My brother and I are the only two professional people in the world on antique cuckoo clocks."
+      },
+      {
+        "start": 303.40000000000003,
+        "end": 305.88,
+        "text": " We work every day till 10 o'clock at night."
+      },
+      {
+        "start": 306.24,
+        "end": 306.94,
+        "text": " Well, my brother does."
+      },
+      {
+        "start": 308.14,
+        "end": 309.78000000000003,
+        "text": " Just to keep this place going."
+      },
+      {
+        "start": 309.92,
+        "end": 310.84000000000003,
+        "text": " How many clocks do you have?"
+      },
+      {
+        "start": 310.96,
+        "end": 312.52,
+        "text": " About 630."
+      },
+      {
+        "start": 312.98,
+        "end": 316.22,
+        "text": " Roman will never get his hands on every cuckoo clock in the world."
+      },
+      {
+        "start": 316.48,
+        "end": 318.32,
+        "text": " His collection is an open one."
+      },
+      {
+        "start": 318.6,
+        "end": 322.1,
+        "text": " It's like accumulating seashells or photographs of clouds."
+      },
+      {
+        "start": 328.06,
+        "end": 328.5,
+        "text": " Lovely."
+      },
+      {
+        "start": 328.64,
+        "end": 330.90000000000003,
+        "text": " I could see you swaying back and forward in time to the music."
+      },
+      {
+        "start": 331.02,
+        "end": 333.54,
+        "text": " Well, it's a way of life for us, you know."
+      },
+      {
+        "start": 333.94,
+        "end": 336.32,
+        "text": " It's every day we're in here."
+      },
+      {
+        "start": 336.58,
+        "end": 340.96,
+        "text": " How much of your life, how much time, how much money, how much effort have you devoted to this?"
+      },
+      {
+        "start": 342.06,
+        "end": 342.5,
+        "text": " Everything."
+      },
+      {
+        "start": 343.26,
+        "end": 343.66,
+        "text": " Everything?"
+      },
+      {
+        "start": 343.86,
+        "end": 344.14,
+        "text": " Everything."
+      },
+      {
+        "start": 348.6,
+        "end": 356.32,
+        "text": " Let's put some lights on because it needs more atmosphere, don't we think?"
+      },
+      {
+        "start": 362.90000000000003,
+        "end": 365.86,
+        "text": " This last two years has knocked us for six."
+      },
+      {
+        "start": 366.6,
+        "end": 372.04,
+        "text": " We were closed down because we were a tourist attraction and we used to do guided tours,"
+      },
+      {
+        "start": 372.04,
+        "end": 379.64,
+        "text": " but we've not been able to do them during the, what do we call it, the COVID disaster."
+      },
+      {
+        "start": 380.5,
+        "end": 383.94,
+        "text": " And it has been a disaster and it's not over yet, is it?"
+      },
+      {
+        "start": 386.40000000000003,
+        "end": 388.26,
+        "text": " We're starting to get back in here."
+      },
+      {
+        "start": 388.36,
+        "end": 392.02,
+        "text": " We're starting to take back the control and everything."
+      },
+      {
+        "start": 392.46000000000004,
+        "end": 394.8,
+        "text": " And we're starting to take bookings again."
+      },
+      {
+        "start": 395.44,
+        "end": 398.02,
+        "text": " And hopefully, yeah, please God with the following,"
+      },
+      {
+        "start": 398.14,
+        "end": 400.66,
+        "text": " when things will get back to normal."
+      },
+      {
+        "start": 401.34000000000003,
+        "end": 404.32,
+        "text": " But it has been hard work."
+      },
+      {
+        "start": 405.8,
+        "end": 406.8,
+        "text": " But we're still here."
+      },
+      {
+        "start": 411.8,
+        "end": 413.04,
+        "text": " That's a nice piece."
+      },
+      {
+        "start": 426.04,
+        "end": 431.40000000000003,
+        "text": " Many years ago when we used to have a retail shop and we had the clocks around our work room,"
+      },
+      {
+        "start": 432.36,
+        "end": 435.76,
+        "text": " I knew which clock was firing off because of the particular sound."
+      },
+      {
+        "start": 436.0,
+        "end": 441.14,
+        "text": " Be it the gong it was striking or the cuckoo sound it made or even the music it played afterwards."
+      },
+      {
+        "start": 441.78000000000003,
+        "end": 442.8,
+        "text": " We're all different."
+      },
+      {
+        "start": 442.94,
+        "end": 443.68,
+        "text": " Everyone's different."
+      },
+      {
+        "start": 444.38,
+        "end": 448.64,
+        "text": " And that's the thing I like about it really because you can have two very similar,"
+      },
+      {
+        "start": 449.28000000000003,
+        "end": 451.06,
+        "text": " but never, ever exactly the same."
+      },
+      {
+        "start": 452.5,
+        "end": 461.54,
+        "text": " It's a trumpeter."
+      },
+      {
+        "start": 461.54,
+        "end": 461.6,
+        "text": " It's a trumpeter."
+      },
+      {
+        "start": 464.2,
+        "end": 466.22,
+        "text": " It's been a lifetime's work."
+      },
+      {
+        "start": 466.40000000000003,
+        "end": 467.96000000000004,
+        "text": " We haven't finished, but it's..."
+      },
+      {
+        "start": 467.96000000000004,
+        "end": 472.96000000000004,
+        "text": " I'm slowing down now a little bit."
+      },
+      {
+        "start": 473.96000000000004,
+        "end": 476.36,
+        "text": " And my brother's definitely slowing down."
+      },
+      {
+        "start": 492.36,
+        "end": 493.68,
+        "text": " It's cold and tight."
+      },
+      {
+        "start": 502.16,
+        "end": 505.78000000000003,
+        "text": " Let's face it, a lot of the clocks are well over 100 years old."
+      },
+      {
+        "start": 505.92,
+        "end": 506.74,
+        "text": " And they go wrong."
+      },
+      {
+        "start": 506.88,
+        "end": 507.68,
+        "text": " They can go wrong."
+      },
+      {
+        "start": 514.6800000000001,
+        "end": 522.3,
+        "text": " The one part of a clock that we will never, ever play about with or restore, the dial,"
+      },
+      {
+        "start": 522.6,
+        "end": 525.38,
+        "text": " because that's the part where they've always wound the clocks."
+      },
+      {
+        "start": 525.66,
+        "end": 527.2,
+        "text": " That's where the wear and tear is."
+      },
+      {
+        "start": 527.52,
+        "end": 531.0,
+        "text": " And that's the family's wear and tear for the hundreds of years."
+      },
+      {
+        "start": 531.5,
+        "end": 532.3,
+        "text": " Grandad's done it."
+      },
+      {
+        "start": 532.38,
+        "end": 532.98,
+        "text": " Dad's done it."
+      },
+      {
+        "start": 533.0,
+        "end": 534.04,
+        "text": " They've all had a go at it."
+      },
+      {
+        "start": 534.52,
+        "end": 535.72,
+        "text": " And, yeah, that's important."
+      },
+      {
+        "start": 536.48,
+        "end": 539.12,
+        "text": " And they tell a story."
+      },
+      {
+        "start": 539.58,
+        "end": 540.72,
+        "text": " And you can't forget it."
+      },
+      {
+        "start": 541.5,
+        "end": 543.28,
+        "text": " You've collected someone else's history."
+      },
+      {
+        "start": 544.02,
+        "end": 548.46,
+        "text": " And the fascinating thing about it is you're not going to find it out."
+      },
+      {
+        "start": 548.58,
+        "end": 549.9,
+        "text": " That's the fascinating thing."
+      },
+      {
+        "start": 550.3000000000001,
+        "end": 551.0600000000001,
+        "text": " But you can dream."
+      },
+      {
+        "start": 563.52,
+        "end": 584.12,
+        "text": " Cheat's in the fire lights."
+      },
+      {
+        "start": 593.52,
+        "end": 595.9,
+        "text": " I love the owls."
+      },
+      {
+        "start": 596.44,
+        "end": 597.5,
+        "text": " We hear them every night."
+      },
+      {
+        "start": 598.22,
+        "end": 598.7,
+        "text": " There we go."
+      },
+      {
+        "start": 598.84,
+        "end": 599.94,
+        "text": " Oh, look at this."
+      },
+      {
+        "start": 603.28,
+        "end": 604.8000000000001,
+        "text": " What's the different owls we have, Maz?"
+      },
+      {
+        "start": 605.02,
+        "end": 605.64,
+        "text": " All of them?"
+      },
+      {
+        "start": 606.16,
+        "end": 607.02,
+        "text": " Tony, Tone."
+      },
+      {
+        "start": 607.3000000000001,
+        "end": 608.6,
+        "text": " Well, the barn owl's quite popular."
+      },
+      {
+        "start": 608.8000000000001,
+        "end": 610.0,
+        "text": " Little owls are popular."
+      },
+      {
+        "start": 610.1800000000001,
+        "end": 610.7,
+        "text": " Oh, the little owls."
+      },
+      {
+        "start": 610.72,
+        "end": 612.42,
+        "text": " The main one's a barn owl."
+      },
+      {
+        "start": 612.86,
+        "end": 614.36,
+        "text": " And we get them screeching in the wood."
+      },
+      {
+        "start": 615.12,
+        "end": 616.1,
+        "text": " They screech at each other."
+      },
+      {
+        "start": 616.2,
+        "end": 617.72,
+        "text": " And then the dogs start barking at them."
+      },
+      {
+        "start": 617.84,
+        "end": 621.2,
+        "text": " And they screech back at the dogs."
+      },
+      {
+        "start": 622.5,
+        "end": 623.3000000000001,
+        "text": " Later now."
+      },
+      {
+        "start": 623.52,
+        "end": 625.0,
+        "text": " I don't go out so much."
+      },
+      {
+        "start": 625.28,
+        "end": 628.1800000000001,
+        "text": " But Maz has seen when it's been a clear night."
+      },
+      {
+        "start": 628.6800000000001,
+        "end": 630.16,
+        "text": " And you see the shooting stars."
+      },
+      {
+        "start": 630.74,
+        "end": 634.02,
+        "text": " And because the pollution here is a lot less than in London."
+      },
+      {
+        "start": 634.52,
+        "end": 638.04,
+        "text": " But when we do see, it's clear blue skies."
+      },
+      {
+        "start": 638.72,
+        "end": 642.98,
+        "text": " And we can see all the patterns from all the stars and everything."
+      },
+      {
+        "start": 649.38,
+        "end": 651.52,
+        "text": " We don't have to put the television on."
+      },
+      {
+        "start": 651.72,
+        "end": 655.64,
+        "text": " We've got all the sounds from these clocks and everything going."
+      },
+      {
+        "start": 655.64,
+        "end": 660.7,
+        "text": " And in the middle room there, there's a huge radio."
+      },
+      {
+        "start": 660.7,
+        "end": 664.28,
+        "text": " When that's on full, you can do it throughout the house and everything."
+      },
+      {
+        "start": 664.4,
+        "end": 665.28,
+        "text": " It's brilliant, you know."
+      },
+      {
+        "start": 665.46,
+        "end": 668.0,
+        "text": " People think we listen to classical music."
+      },
+      {
+        "start": 668.3000000000001,
+        "end": 668.6800000000001,
+        "text": " Oh, I do."
+      },
+      {
+        "start": 668.88,
+        "end": 669.7,
+        "text": " I don't mind."
+      },
+      {
+        "start": 669.7,
+        "end": 671.3000000000001,
+        "text": " No, not when you're working."
+      },
+      {
+        "start": 671.3000000000001,
+        "end": 672.22,
+        "text": " Come on."
+      },
+      {
+        "start": 673.08,
+        "end": 674.88,
+        "text": " I do sometimes put it on."
+      },
+      {
+        "start": 676.28,
+        "end": 680.8000000000001,
+        "text": " What's on my radio permanently now in my workroom is Radio 4 Extra."
+      },
+      {
+        "start": 681.6800000000001,
+        "end": 683.08,
+        "text": " And it's all the plays."
+      },
+      {
+        "start": 683.26,
+        "end": 686.2,
+        "text": " And all those plays are from the, even the 30s and the 40s."
+      },
+      {
+        "start": 686.28,
+        "end": 688.02,
+        "text": " You know, some of the fantastic stuff."
+      },
+      {
+        "start": 688.86,
+        "end": 693.92,
+        "text": " Every time they bring out these lagoon and all this lot, there's a little recital before each one."
+      },
+      {
+        "start": 694.52,
+        "end": 695.52,
+        "text": " Times have changed."
+      },
+      {
+        "start": 696.1800000000001,
+        "end": 697.1800000000001,
+        "text": " Attitudes have changed."
+      },
+      {
+        "start": 697.36,
+        "end": 699.24,
+        "text": " Well, that's how we were brought up."
+      },
+      {
+        "start": 701.74,
+        "end": 705.6,
+        "text": " Today's age of what goes on, it's all alien to me."
+      },
+      {
+        "start": 705.7,
+        "end": 706.1800000000001,
+        "text": " I don't want to know."
+      },
+      {
+        "start": 706.34,
+        "end": 707.66,
+        "text": " I was brought up then."
+      },
+      {
+        "start": 707.74,
+        "end": 708.58,
+        "text": " That's what I believe."
+      },
+      {
+        "start": 709.3000000000001,
+        "end": 710.5600000000001,
+        "text": " And they want to change my mind."
+      },
+      {
+        "start": 710.6800000000001,
+        "end": 711.44,
+        "text": " And I don't like it."
+      },
+      {
+        "start": 713.6800000000001,
+        "end": 715.1800000000001,
+        "text": " We like music as well."
+      },
+      {
+        "start": 715.26,
+        "end": 715.84,
+        "text": " Frank Zappa."
+      },
+      {
+        "start": 716.5,
+        "end": 720.6,
+        "text": " And a little bit more, nothing like pop music, if you like."
+      },
+      {
+        "start": 721.5,
+        "end": 722.36,
+        "text": " The pistols."
+      },
+      {
+        "start": 722.9,
+        "end": 723.84,
+        "text": " The pistols."
+      },
+      {
+        "start": 724.04,
+        "end": 724.7,
+        "text": " Things like that."
+      },
+      {
+        "start": 724.82,
+        "end": 726.1800000000001,
+        "text": " You know, at the time, we were there."
+      },
+      {
+        "start": 726.82,
+        "end": 728.28,
+        "text": " And it was all very interesting."
+      },
+      {
+        "start": 729.5,
+        "end": 736.26,
+        "text": " And now, since we've gone back to the early, well, late 90s, to the year 2000,"
+      },
+      {
+        "start": 737.02,
+        "end": 739.42,
+        "text": " where it was not just dance, but trance music."
+      },
+      {
+        "start": 740.02,
+        "end": 743.36,
+        "text": " When I was young, it seemed like I was so wonderful."
+      },
+      {
+        "start": 743.6800000000001,
+        "end": 771.88,
+        "text": " When people come through the door, what happens is, first of all, they're in the car park."
+      },
+      {
+        "start": 773.14,
+        "end": 774.4200000000001,
+        "text": " And I go out."
+      },
+      {
+        "start": 776.58,
+        "end": 778.0,
+        "text": " And I welcome them in."
+      },
+      {
+        "start": 778.08,
+        "end": 779.4200000000001,
+        "text": " And so they were school children."
+      },
+      {
+        "start": 780.58,
+        "end": 781.84,
+        "text": " From when this was a school."
+      },
+      {
+        "start": 782.66,
+        "end": 789.1800000000001,
+        "text": " And that goes down so well with the elderly people, because they can remember."
+      },
+      {
+        "start": 789.76,
+        "end": 793.4,
+        "text": " And I always say to them, I mean, the last time you were brought in with a bell ringing."
+      },
+      {
+        "start": 794.38,
+        "end": 795.88,
+        "text": " That's when the giggling starts."
+      },
+      {
+        "start": 795.88,
+        "end": 797.2,
+        "text": " We're having a great time."
+      },
+      {
+        "start": 797.32,
+        "end": 798.0600000000001,
+        "text": " Break the ice."
+      },
+      {
+        "start": 798.0600000000001,
+        "end": 801.9,
+        "text": " Then I come in and I introduce everybody to what they've come to see today."
+      },
+      {
+        "start": 802.24,
+        "end": 805.1800000000001,
+        "text": " The world's largest collection of antique cuckoo clocks."
+      },
+      {
+        "start": 806.48,
+        "end": 813.36,
+        "text": " Everything we have in our house, except for my brother and I, was made within the 25 mile radius of each other,"
+      },
+      {
+        "start": 813.46,
+        "end": 815.6800000000001,
+        "text": " all in the Black Forest in southern Germany."
+      },
+      {
+        "start": 816.34,
+        "end": 819.5600000000001,
+        "text": " And that's a lot that people can't take in."
+      },
+      {
+        "start": 819.5600000000001,
+        "end": 827.1800000000001,
+        "text": " You see all the big hunting clocks with the dead animals, which was food for the table."
+      },
+      {
+        "start": 827.54,
+        "end": 829.1,
+        "text": " But look at the hands on that one."
+      },
+      {
+        "start": 830.36,
+        "end": 831.94,
+        "text": " They are so intricate."
+      },
+      {
+        "start": 832.62,
+        "end": 837.14,
+        "text": " And they use the bone from the deer."
+      },
+      {
+        "start": 837.84,
+        "end": 842.36,
+        "text": " And this is where we have a different style of cuckoo game, which is..."
+      },
+      {
+        "start": 843.8000000000001,
+        "end": 846.62,
+        "text": " That's the quail."
+      },
+      {
+        "start": 847.1,
+        "end": 849.32,
+        "text": " And he's saying, wet me lips."
+      },
+      {
+        "start": 849.8000000000001,
+        "end": 850.64,
+        "text": " Wet me lips."
+      },
+      {
+        "start": 851.0,
+        "end": 851.34,
+        "text": " Look at that."
+      },
+      {
+        "start": 854.28,
+        "end": 858.4200000000001,
+        "text": " Or, if you're from Blackpool, listen."
+      },
+      {
+        "start": 860.36,
+        "end": 861.32,
+        "text": " Kiss me quick."
+      },
+      {
+        "start": 863.08,
+        "end": 864.6800000000001,
+        "text": " I'm trying to look quite good."
+      },
+      {
+        "start": 869.5600000000001,
+        "end": 870.48,
+        "text": " Kiss me quick."
+      },
+      {
+        "start": 871.48,
+        "end": 873.02,
+        "text": " Oh, that does make the ladies laugh."
+      },
+      {
+        "start": 873.84,
+        "end": 875.6800000000001,
+        "text": " I always like the banter."
+      },
+      {
+        "start": 876.22,
+        "end": 880.1,
+        "text": " And I always tease a lot of the ladies as well, which is..."
+      },
+      {
+        "start": 880.1,
+        "end": 883.0,
+        "text": " And they love that, so..."
+      },
+      {
+        "start": 883.0,
+        "end": 887.3000000000001,
+        "text": " Some days, I have to sit down."
+      },
+      {
+        "start": 888.1,
+        "end": 890.1,
+        "text": " I can't walk all the way around sometimes."
+      },
+      {
+        "start": 890.36,
+        "end": 892.4200000000001,
+        "text": " Which is terrible in a way."
+      },
+      {
+        "start": 893.32,
+        "end": 894.78,
+        "text": " But, er..."
+      },
+      {
+        "start": 894.78,
+        "end": 895.78,
+        "text": " It's, er..."
+      },
+      {
+        "start": 895.78,
+        "end": 898.1800000000001,
+        "text": " That's the sad part about it."
+      },
+      {
+        "start": 898.5,
+        "end": 901.08,
+        "text": " That I can't do as much as what Maz does."
+      },
+      {
+        "start": 901.84,
+        "end": 903.12,
+        "text": " And, er..."
+      },
+      {
+        "start": 903.12,
+        "end": 903.58,
+        "text": " He's..."
+      },
+      {
+        "start": 903.58,
+        "end": 904.94,
+        "text": " I feel sorry for him sometimes."
+      },
+      {
+        "start": 905.1,
+        "end": 905.76,
+        "text": " I really well do."
+      },
+      {
+        "start": 905.94,
+        "end": 907.26,
+        "text": " Because he's having to do all that."
+      },
+      {
+        "start": 912.26,
+        "end": 913.48,
+        "text": " So, we turn it all on."
+      },
+      {
+        "start": 913.54,
+        "end": 914.46,
+        "text": " Let it all power up."
+      },
+      {
+        "start": 914.82,
+        "end": 916.64,
+        "text": " You'll hear when it all gets full of wind."
+      },
+      {
+        "start": 917.26,
+        "end": 919.66,
+        "text": " This particular piece is called the Great Waltz."
+      },
+      {
+        "start": 920.16,
+        "end": 921.12,
+        "text": " So, it's an old..."
+      },
+      {
+        "start": 921.12,
+        "end": 922.1800000000001,
+        "text": " It's not a..."
+      },
+      {
+        "start": 922.1800000000001,
+        "end": 922.74,
+        "text": " It's..."
+      },
+      {
+        "start": 922.74,
+        "end": 925.16,
+        "text": " It's a waltz."
+      },
+      {
+        "start": 925.16,
+        "end": 938.62,
+        "text": " When I've finished the tour and I've gone round, Maz comes in and plays the fairground all in."
+      },
+      {
+        "start": 943.86,
+        "end": 950.34,
+        "text": " I always walk down to the bottom of the museum there and sit down and I like to watch what goes on."
+      },
+      {
+        "start": 951.5,
+        "end": 955.4200000000001,
+        "text": " And you get these people in their 80s and what have you."
+      },
+      {
+        "start": 955.66,
+        "end": 958.26,
+        "text": " And they're all dancing away to the music."
+      },
+      {
+        "start": 958.6,
+        "end": 959.9,
+        "text": " They absolutely love it."
+      },
+      {
+        "start": 962.54,
+        "end": 963.54,
+        "text": " When I was..."
+      },
+      {
+        "start": 963.54,
+        "end": 969.16,
+        "text": " When I was at school, my mum used to send me tap dancing."
+      },
+      {
+        "start": 970.76,
+        "end": 975.36,
+        "text": " And then when I left school, I joined a place for ballroom dancing."
+      },
+      {
+        "start": 975.58,
+        "end": 976.96,
+        "text": " And I loved it to bits."
+      },
+      {
+        "start": 977.3000000000001,
+        "end": 978.24,
+        "text": " Never told anybody."
+      },
+      {
+        "start": 978.36,
+        "end": 979.0600000000001,
+        "text": " Just used to go."
+      },
+      {
+        "start": 979.4200000000001,
+        "end": 980.32,
+        "text": " And it was great fun."
+      },
+      {
+        "start": 980.84,
+        "end": 982.9,
+        "text": " Waltzes and all sorts quick step."
+      },
+      {
+        "start": 983.3000000000001,
+        "end": 984.44,
+        "text": " And because I was the only blow."
+      },
+      {
+        "start": 984.450612,
+        "end": 987.210612,
+        "text": " I was on the ultimate winner. I couldn't lose."
+      },
+      {
+        "start": 987.8706119999999,
+        "end": 992.190612,
+        "text": " But the one dance I envy everybody doing is one they do in a line."
+      },
+      {
+        "start": 992.590612,
+        "end": 994.430612,
+        "text": " The Americans have got it off to a tee,"
+      },
+      {
+        "start": 994.7506119999999,
+        "end": 997.930612,
+        "text": " and I envy it so much because everybody looks so happy"
+      },
+      {
+        "start": 997.930612,
+        "end": 1000.310612,
+        "text": " and they're just bending and twisting to suit."
+      },
+      {
+        "start": 1000.310612,
+        "end": 1004.1306119999999,
+        "text": " And, yeah, I'd like to have done that, but sadly I never did"
+      },
+      {
+        "start": 1004.1306119999999,
+        "end": 1008.590612,
+        "text": " because I can't put weight on this leg."
+      },
+      {
+        "start": 1010.9906119999999,
+        "end": 1012.070612,
+        "text": " We'll be right back."
+      },
+      {
+        "start": 1014.450612,
+        "end": 1018.670612,
+        "text": " This podcast is supported by Nertek ODT."
+      },
+      {
+        "start": 1019.010612,
+        "end": 1019.590612,
+        "text": " Remedipant."
+      },
+      {
+        "start": 1020.150612,
+        "end": 1021.950612,
+        "text": " We know you didn't ask for an interruption,"
+      },
+      {
+        "start": 1022.450612,
+        "end": 1024.990612,
+        "text": " but migraine doesn't wait for the right moment to interrupt either."
+      },
+      {
+        "start": 1025.350612,
+        "end": 1029.330612,
+        "text": " It just barges in, takes your time, and throws everything off."
+      },
+      {
+        "start": 1029.530612,
+        "end": 1032.1906119999999,
+        "text": " So when migraine takes your time, take Nertek."
+      },
+      {
+        "start": 1032.550612,
+        "end": 1035.530612,
+        "text": " It's for the acute treatment of migraine with or without aura in adults."
+      },
+      {
+        "start": 1036.150612,
+        "end": 1039.490612,
+        "text": " Nertek can provide pain relief in two hours, which can last up to two days."
+      },
+      {
+        "start": 1040.090612,
+        "end": 1042.310612,
+        "text": " Ask your health care provider if Nertek is right for you"
+      },
+      {
+        "start": 1042.310612,
+        "end": 1043.810612,
+        "text": " because your time is for you,"
+      },
+      {
+        "start": 1043.970612,
+        "end": 1044.910612,
+        "text": " not migraine."
+      },
+      {
+        "start": 1045.410612,
+        "end": 1047.4306119999999,
+        "text": " Don't take if allergic to Nertek ODT."
+      },
+      {
+        "start": 1047.830612,
+        "end": 1050.230612,
+        "text": " Allergic reactions can occur even days after use."
+      },
+      {
+        "start": 1050.630612,
+        "end": 1054.9306119999999,
+        "text": " Get help right away for trouble breathing, rash, swelling of face, mouth, tongue, or throat."
+      },
+      {
+        "start": 1055.470612,
+        "end": 1057.290612,
+        "text": " High blood pressure and Raynon syndrome can occur."
+      },
+      {
+        "start": 1057.830612,
+        "end": 1060.370612,
+        "text": " Get help for high blood pressure, numbness, coolness, pain,"
+      },
+      {
+        "start": 1060.490612,
+        "end": 1062.030612,
+        "text": " or color changes in fingers and toes."
+      },
+      {
+        "start": 1062.390612,
+        "end": 1063.530612,
+        "text": " Common side effect is nausea."
+      },
+      {
+        "start": 1064.110612,
+        "end": 1067.990612,
+        "text": " For full prescribing information, call 1-833-4-NERTEC"
+      },
+      {
+        "start": 1067.990612,
+        "end": 1069.570612,
+        "text": " or visit nertek.com."
+      },
+      {
+        "start": 1070.030612,
+        "end": 1074.510612,
+        "text": " All right, back to your podcast, playlist, or whatever's keeping you going today."
+      },
+      {
+        "start": 1078.110612,
+        "end": 1080.950612,
+        "text": " We're back with Time Flies from Falling Tree."
+      },
+      {
+        "start": 1084.570612,
+        "end": 1085.890612,
+        "text": " I was 28."
+      },
+      {
+        "start": 1085.950612,
+        "end": 1089.170612,
+        "text": " I was given the wrong injections by the hospital."
+      },
+      {
+        "start": 1092.030612,
+        "end": 1094.1906119999999,
+        "text": " And they never told me about the MS."
+      },
+      {
+        "start": 1094.290612,
+        "end": 1095.750612,
+        "text": " They kept it a secret from me."
+      },
+      {
+        "start": 1096.6906119999999,
+        "end": 1099.010612,
+        "text": " And I found out I'd got three,"
+      },
+      {
+        "start": 1099.290612,
+        "end": 1100.730612,
+        "text": " they give me three years to go."
+      },
+      {
+        "start": 1103.310612,
+        "end": 1105.030612,
+        "text": " My life was taken off me."
+      },
+      {
+        "start": 1105.9306119999999,
+        "end": 1107.210612,
+        "text": " So what would you have done?"
+      },
+      {
+        "start": 1107.6906119999999,
+        "end": 1110.950612,
+        "text": " You had to weigh up in your life what you want to do the most."
+      },
+      {
+        "start": 1111.1906119999999,
+        "end": 1112.590612,
+        "text": " People say go and visit the world."
+      },
+      {
+        "start": 1112.750612,
+        "end": 1113.330612,
+        "text": " On your own."
+      },
+      {
+        "start": 1113.530612,
+        "end": 1114.910612,
+        "text": " I don't know who wants to do that."
+      },
+      {
+        "start": 1115.510612,
+        "end": 1116.450612,
+        "text": " That's a load of rubbish."
+      },
+      {
+        "start": 1117.110612,
+        "end": 1120.2106119999999,
+        "text": " I'm not going to get married because I don't want to burden myself with anybody."
+      },
+      {
+        "start": 1120.830612,
+        "end": 1122.990612,
+        "text": " With my problem, I'm going to go down the neck."
+      },
+      {
+        "start": 1123.070612,
+        "end": 1124.330612,
+        "text": " That's the last thing you want to do to anybody."
+      },
+      {
+        "start": 1124.770612,
+        "end": 1127.790612,
+        "text": " So we carried on collecting in a big way, actually,"
+      },
+      {
+        "start": 1127.910612,
+        "end": 1130.130612,
+        "text": " because I'd wanted to do what I enjoyed."
+      },
+      {
+        "start": 1130.530612,
+        "end": 1133.370612,
+        "text": " And I used to say to Maz and my dad,"
+      },
+      {
+        "start": 1133.7106119999999,
+        "end": 1136.4306119999999,
+        "text": " let's just see how long I can keep going for and everything."
+      },
+      {
+        "start": 1136.9306119999999,
+        "end": 1138.1906119999999,
+        "text": " And I'm still here."
+      },
+      {
+        "start": 1139.570612,
+        "end": 1140.470612,
+        "text": " 40 years on."
+      },
+      {
+        "start": 1142.770612,
+        "end": 1145.850612,
+        "text": " When I said, I want to continue, I'm going to do the collecting,"
+      },
+      {
+        "start": 1146.2106119999999,
+        "end": 1149.170612,
+        "text": " Maz said straight away, yeah, I'd like to do the same."
+      },
+      {
+        "start": 1150.010612,
+        "end": 1154.370612,
+        "text": " And it was fate it had to be."
+      },
+      {
+        "start": 1154.450612,
+        "end": 1156.770612,
+        "text": " We believe in fate in a lot of things."
+      },
+      {
+        "start": 1156.990612,
+        "end": 1158.170612,
+        "text": " And yeah, it was meant to be."
+      },
+      {
+        "start": 1159.4306119999999,
+        "end": 1160.4306119999999,
+        "text": " Neither of us married."
+      },
+      {
+        "start": 1160.7106119999999,
+        "end": 1165.490612,
+        "text": " So we've got no wife to worry about, kids to worry about."
+      },
+      {
+        "start": 1166.7106119999999,
+        "end": 1168.730612,
+        "text": " The only thing we've got to worry about are the dogs."
+      },
+      {
+        "start": 1171.410612,
+        "end": 1171.810612,
+        "text": " Hello."
+      },
+      {
+        "start": 1172.130612,
+        "end": 1172.670612,
+        "text": " Hey, trouble."
+      },
+      {
+        "start": 1173.670612,
+        "end": 1176.830612,
+        "text": " We have two little dogs."
+      },
+      {
+        "start": 1177.150612,
+        "end": 1179.270612,
+        "text": " One's called Liliana and one's called Polly."
+      },
+      {
+        "start": 1179.650612,
+        "end": 1180.050612,
+        "text": " Pollyanna."
+      },
+      {
+        "start": 1180.810612,
+        "end": 1181.790612,
+        "text": " They're only small."
+      },
+      {
+        "start": 1182.7106119999999,
+        "end": 1184.350612,
+        "text": " They look a bit like Rottweilers."
+      },
+      {
+        "start": 1184.390612,
+        "end": 1186.470612,
+        "text": " They are softies."
+      },
+      {
+        "start": 1186.470612,
+        "end": 1187.750612,
+        "text": " Come back at 10 o'clock."
+      },
+      {
+        "start": 1188.150612,
+        "end": 1188.430612,
+        "text": " Yeah."
+      },
+      {
+        "start": 1188.7106119999999,
+        "end": 1189.770612,
+        "text": " Different story."
+      },
+      {
+        "start": 1189.990612,
+        "end": 1190.910612,
+        "text": " Polly, what's this?"
+      },
+      {
+        "start": 1191.150612,
+        "end": 1194.1906119999999,
+        "text": " We have a few key words with them."
+      },
+      {
+        "start": 1194.910612,
+        "end": 1195.130612,
+        "text": " Listen."
+      },
+      {
+        "start": 1196.250612,
+        "end": 1196.670612,
+        "text": " Listen."
+      },
+      {
+        "start": 1197.7106119999999,
+        "end": 1200.770612,
+        "text": " I said listen."
+      },
+      {
+        "start": 1201.770612,
+        "end": 1206.010612,
+        "text": " If we can look up in a certain way,"
+      },
+      {
+        "start": 1206.850612,
+        "end": 1207.770612,
+        "text": " and they'll start barking."
+      },
+      {
+        "start": 1208.770612,
+        "end": 1211.130612,
+        "text": " Does it make you cringe when you hear the barking?"
+      },
+      {
+        "start": 1211.130612,
+        "end": 1217.950612,
+        "text": " When we first moved in and opened as a small museum, we were unundated with people."
+      },
+      {
+        "start": 1218.310612,
+        "end": 1222.130612,
+        "text": " Honestly, we got to the point where I had to have one day off."
+      },
+      {
+        "start": 1223.130612,
+        "end": 1223.270612,
+        "text": " Yeah."
+      },
+      {
+        "start": 1223.270612,
+        "end": 1225.090612,
+        "text": " The next day, a coach party."
+      },
+      {
+        "start": 1225.250612,
+        "end": 1227.230612,
+        "text": " Another day off, another coach party."
+      },
+      {
+        "start": 1227.230612,
+        "end": 1228.150612,
+        "text": " Well, it wasn't a day off."
+      },
+      {
+        "start": 1228.450612,
+        "end": 1229.550612,
+        "text": " It was doing other jobs."
+      },
+      {
+        "start": 1229.790612,
+        "end": 1230.810612,
+        "text": " Catch-up time."
+      },
+      {
+        "start": 1230.910612,
+        "end": 1231.050612,
+        "text": " Yeah."
+      },
+      {
+        "start": 1231.530612,
+        "end": 1235.650612,
+        "text": " And obviously, the last couple of years have been quite horrible and nasty,"
+      },
+      {
+        "start": 1235.850612,
+        "end": 1237.710612,
+        "text": " if you're nitty gritty, is that bit all."
+      },
+      {
+        "start": 1238.450612,
+        "end": 1241.930612,
+        "text": " But yeah, it can't, as I keep saying, it can't get any worse."
+      },
+      {
+        "start": 1242.450612,
+        "end": 1247.230612,
+        "text": " The only immediate thing that will actually happen is they will sell the clocks off one by one."
+      },
+      {
+        "start": 1247.850612,
+        "end": 1249.090612,
+        "text": " That's a horrible scenario."
+      },
+      {
+        "start": 1249.110612,
+        "end": 1249.6906119999999,
+        "text": " Yeah, sad."
+      },
+      {
+        "start": 1249.950612,
+        "end": 1250.910612,
+        "text": " But what can we do?"
+      },
+      {
+        "start": 1251.810612,
+        "end": 1252.230612,
+        "text": " We'll see what happens."
+      },
+      {
+        "start": 1252.230612,
+        "end": 1256.770612,
+        "text": " What we said to the Germans were, when they were interested in taking over Kukulam,"
+      },
+      {
+        "start": 1257.310612,
+        "end": 1259.650612,
+        "text": " we said, you know, you better do something about it,"
+      },
+      {
+        "start": 1260.030612,
+        "end": 1262.490612,
+        "text": " because I need to teach them all the guided tour,"
+      },
+      {
+        "start": 1263.070612,
+        "end": 1266.730612,
+        "text": " and Maz will have to show them the best ways of doing the clocks and everything."
+      },
+      {
+        "start": 1267.510612,
+        "end": 1269.390612,
+        "text": " And they just, no, no."
+      },
+      {
+        "start": 1270.310612,
+        "end": 1271.6906119999999,
+        "text": " And they've left it too late now."
+      },
+      {
+        "start": 1272.450612,
+        "end": 1273.770612,
+        "text": " When I go, what happens?"
+      },
+      {
+        "start": 1274.6906119999999,
+        "end": 1279.330612,
+        "text": " What happens to me workroom and all the materials I've collected all my life?"
+      },
+      {
+        "start": 1280.030612,
+        "end": 1284.970612,
+        "text": " It's invaluable to me, but to anybody else, it's a rubbish, scrap, shame."
+      },
+      {
+        "start": 1285.450612,
+        "end": 1285.930612,
+        "text": " How sad."
+      },
+      {
+        "start": 1286.730612,
+        "end": 1287.370612,
+        "text": " But it's a fact."
+      },
+      {
+        "start": 1288.550612,
+        "end": 1290.490612,
+        "text": " It's been hours for the last 30-odd years,"
+      },
+      {
+        "start": 1290.850612,
+        "end": 1294.730612,
+        "text": " and hopefully, please God, it'll be that till we turn our toes."
+      },
+      {
+        "start": 1295.790612,
+        "end": 1297.170612,
+        "text": " Which, not for a while, perhaps."
+      },
+      {
+        "start": 1297.250612,
+        "end": 1298.6906119999999,
+        "text": " Well, hopefully we go out in a box."
+      },
+      {
+        "start": 1299.050612,
+        "end": 1300.050612,
+        "text": " Yeah, that's what I meant."
+      },
+      {
+        "start": 1301.150612,
+        "end": 1302.2106119999999,
+        "text": " Turn your toes up."
+      },
+      {
+        "start": 1302.450612,
+        "end": 1303.530612,
+        "text": " You've heard that one before."
+      },
+      {
+        "start": 1304.410612,
+        "end": 1305.030612,
+        "text": " Getting old."
+      },
+      {
+        "start": 1305.7106119999999,
+        "end": 1306.410612,
+        "text": " Horrible time."
+      },
+      {
+        "start": 1306.570612,
+        "end": 1308.010612,
+        "text": " People say to us, what should we do?"
+      },
+      {
+        "start": 1308.130612,
+        "end": 1309.530612,
+        "text": " Make the most of it."
+      },
+      {
+        "start": 1309.550612,
+        "end": 1311.470612,
+        "text": " When the youngsters make the most of it."
+      },
+      {
+        "start": 1311.750612,
+        "end": 1313.250612,
+        "text": " How many people say, I wish?"
+      },
+      {
+        "start": 1313.730612,
+        "end": 1315.830612,
+        "text": " When they get older, why didn't I do this?"
+      },
+      {
+        "start": 1315.890612,
+        "end": 1316.610612,
+        "text": " Why didn't I do that?"
+      },
+      {
+        "start": 1316.850612,
+        "end": 1317.330612,
+        "text": " Do it."
+      },
+      {
+        "start": 1318.270612,
+        "end": 1320.530612,
+        "text": " We left school with nothing, didn't we?"
+      },
+      {
+        "start": 1321.430612,
+        "end": 1323.230612,
+        "text": " We'd start from..."
+      },
+      {
+        "start": 1323.230612,
+        "end": 1325.850612,
+        "text": " No education in the early days."
+      },
+      {
+        "start": 1325.990612,
+        "end": 1326.950612,
+        "text": " No, none at all."
+      },
+      {
+        "start": 1327.570612,
+        "end": 1328.150612,
+        "text": " I guess it's..."
+      },
+      {
+        "start": 1328.150612,
+        "end": 1331.1906119999999,
+        "text": " If you're clever or if you have money and you're funded correctly,"
+      },
+      {
+        "start": 1331.730612,
+        "end": 1333.050612,
+        "text": " yeah, you'll do well in life."
+      },
+      {
+        "start": 1333.650612,
+        "end": 1335.430612,
+        "text": " But we had absolutely nothing."
+      },
+      {
+        "start": 1335.570612,
+        "end": 1336.510612,
+        "text": " We were workers."
+      },
+      {
+        "start": 1336.770612,
+        "end": 1339.550612,
+        "text": " Mum and Dad used to clean office blocks when we were children,"
+      },
+      {
+        "start": 1339.6906119999999,
+        "end": 1340.470612,
+        "text": " and we used to help them."
+      },
+      {
+        "start": 1340.470612,
+        "end": 1342.650612,
+        "text": " Sunday morning we were cleaning office blocks,"
+      },
+      {
+        "start": 1343.130612,
+        "end": 1344.990612,
+        "text": " mopping the corridors and dusting."
+      },
+      {
+        "start": 1345.730612,
+        "end": 1346.830612,
+        "text": " We didn't know any different."
+      },
+      {
+        "start": 1347.170612,
+        "end": 1347.850612,
+        "text": " That was normal."
+      },
+      {
+        "start": 1347.990612,
+        "end": 1348.470612,
+        "text": " That was right."
+      },
+      {
+        "start": 1349.610612,
+        "end": 1351.290612,
+        "text": " And if you don't know anything else,"
+      },
+      {
+        "start": 1352.370612,
+        "end": 1354.650612,
+        "text": " if you said something about going somewhere,"
+      },
+      {
+        "start": 1354.770612,
+        "end": 1355.6906119999999,
+        "text": " we'd say, day off."
+      },
+      {
+        "start": 1356.030612,
+        "end": 1356.6906119999999,
+        "text": " Day off?"
+      },
+      {
+        "start": 1358.550612,
+        "end": 1360.250612,
+        "text": " Can't remember the last day off."
+      },
+      {
+        "start": 1370.070612,
+        "end": 1370.630612,
+        "text": " Molly!"
+      },
+      {
+        "start": 1371.330612,
+        "end": 1372.090612,
+        "text": " Come on, there!"
+      },
+      {
+        "start": 1372.430612,
+        "end": 1372.6906119999999,
+        "text": " Molly!"
+      },
+      {
+        "start": 1373.170612,
+        "end": 1373.6906119999999,
+        "text": " Stop it!"
+      },
+      {
+        "start": 1374.6906119999999,
+        "end": 1375.030612,
+        "text": " Molly!"
+      },
+      {
+        "start": 1375.930612,
+        "end": 1376.270612,
+        "text": " Heel!"
+      },
+      {
+        "start": 1377.370612,
+        "end": 1378.010612,
+        "text": " Heel!"
+      },
+      {
+        "start": 1380.310612,
+        "end": 1382.370612,
+        "text": " Everything's starting to come up, great."
+      },
+      {
+        "start": 1383.670612,
+        "end": 1384.550612,
+        "text": " All pushing up."
+      },
+      {
+        "start": 1388.550612,
+        "end": 1392.270612,
+        "text": " Now this is nature at its best, isn't it?"
+      },
+      {
+        "start": 1394.070612,
+        "end": 1394.6906119999999,
+        "text": " The sound."
+      },
+      {
+        "start": 1398.870612,
+        "end": 1400.730612,
+        "text": " If you don't know which way the wind's blowing,"
+      },
+      {
+        "start": 1401.230612,
+        "end": 1402.650612,
+        "text": " you can actually get sailing."
+      },
+      {
+        "start": 1403.790612,
+        "end": 1405.890612,
+        "text": " You know, you can hear the motorway now in the background,"
+      },
+      {
+        "start": 1405.890612,
+        "end": 1408.370612,
+        "text": " but some days when the wind's going the other way,"
+      },
+      {
+        "start": 1408.450612,
+        "end": 1409.130612,
+        "text": " it really is."
+      },
+      {
+        "start": 1409.730612,
+        "end": 1410.650612,
+        "text": " It's priceless."
+      },
+      {
+        "start": 1410.870612,
+        "end": 1411.530612,
+        "text": " It's just quiet."
+      },
+      {
+        "start": 1412.390612,
+        "end": 1413.590612,
+        "text": " Just got the birds tweeting."
+      },
+      {
+        "start": 1418.550612,
+        "end": 1419.230612,
+        "text": " Lily!"
+      },
+      {
+        "start": 1420.130612,
+        "end": 1421.070612,
+        "text": " Lily, come!"
+      },
+      {
+        "start": 1422.250612,
+        "end": 1422.770612,
+        "text": " There you are."
+      },
+      {
+        "start": 1426.590612,
+        "end": 1427.830612,
+        "text": " Feels like yesterday,"
+      },
+      {
+        "start": 1428.290612,
+        "end": 1429.6906119999999,
+        "text": " that we moved in here."
+      },
+      {
+        "start": 1430.970612,
+        "end": 1432.510612,
+        "text": " And that's the God's honest truth."
+      },
+      {
+        "start": 1432.870612,
+        "end": 1433.330612,
+        "text": " Yesterday."
+      },
+      {
+        "start": 1434.230612,
+        "end": 1435.470612,
+        "text": " It's gone that fast."
+      },
+      {
+        "start": 1435.7106119999999,
+        "end": 1437.610612,
+        "text": " I do get upset sometimes."
+      },
+      {
+        "start": 1438.090612,
+        "end": 1439.350612,
+        "text": " Where's my life gone?"
+      },
+      {
+        "start": 1439.730612,
+        "end": 1440.290612,
+        "text": " Where's it gone?"
+      },
+      {
+        "start": 1440.610612,
+        "end": 1441.530612,
+        "text": " What have we been doing?"
+      },
+      {
+        "start": 1443.050612,
+        "end": 1443.6906119999999,
+        "text": " Slowly."
+      },
+      {
+        "start": 1444.130612,
+        "end": 1444.350612,
+        "text": " Hold."
+      },
+      {
+        "start": 1445.230612,
+        "end": 1446.890612,
+        "text": " Make the most of the time."
+      },
+      {
+        "start": 1447.550612,
+        "end": 1452.070612,
+        "text": " That's the saying that my brother and I think is the most important."
+      },
+      {
+        "start": 1452.550612,
+        "end": 1455.450612,
+        "text": " But people get themselves in such a rut,"
+      },
+      {
+        "start": 1455.810612,
+        "end": 1458.290612,
+        "text": " and they can't get out of it."
+      },
+      {
+        "start": 1463.010612,
+        "end": 1464.070612,
+        "text": " Widows and widowers."
+      },
+      {
+        "start": 1464.470612,
+        "end": 1465.450612,
+        "text": " That's the worst."
+      },
+      {
+        "start": 1466.4106120000001,
+        "end": 1469.590612,
+        "text": " Because they just give up when they've lost their better half."
+      },
+      {
+        "start": 1470.110612,
+        "end": 1472.890612,
+        "text": " I mean, there's a lot of couples that have been married 50 years,"
+      },
+      {
+        "start": 1473.570612,
+        "end": 1475.4106120000001,
+        "text": " and they've had wonderful lives,"
+      },
+      {
+        "start": 1475.510612,
+        "end": 1476.4106120000001,
+        "text": " and then all of a sudden,"
+      },
+      {
+        "start": 1476.890612,
+        "end": 1478.110612,
+        "text": " the one's left on their own."
+      },
+      {
+        "start": 1478.330612,
+        "end": 1479.590612,
+        "text": " It's horrible for them."
+      },
+      {
+        "start": 1480.230612,
+        "end": 1483.290612,
+        "text": " We know some that people have to take them shopping,"
+      },
+      {
+        "start": 1483.390612,
+        "end": 1484.470612,
+        "text": " because they won't even go shopping."
+      },
+      {
+        "start": 1485.270612,
+        "end": 1486.530612,
+        "text": " They just let themselves go,"
+      },
+      {
+        "start": 1486.630612,
+        "end": 1487.530612,
+        "text": " if they had the choice."
+      },
+      {
+        "start": 1488.230612,
+        "end": 1489.290612,
+        "text": " And it's sad, that, really,"
+      },
+      {
+        "start": 1489.330612,
+        "end": 1490.2106119999999,
+        "text": " when you think about it."
+      },
+      {
+        "start": 1490.250612,
+        "end": 1490.9106120000001,
+        "text": " But it's life."
+      },
+      {
+        "start": 1491.990612,
+        "end": 1493.090612,
+        "text": " If your better half's gone,"
+      },
+      {
+        "start": 1493.1906119999999,
+        "end": 1495.670612,
+        "text": " well, what are you supposed to do?"
+      },
+      {
+        "start": 1496.670612,
+        "end": 1497.7106119999999,
+        "text": " I can't say that,"
+      },
+      {
+        "start": 1497.790612,
+        "end": 1498.550612,
+        "text": " so I'm going to live forever."
+      },
+      {
+        "start": 1499.450612,
+        "end": 1501.330612,
+        "text": " That's something that people say about me."
+      },
+      {
+        "start": 1501.670612,
+        "end": 1503.010612,
+        "text": " You're on that much medication,"
+      },
+      {
+        "start": 1503.1906119999999,
+        "end": 1504.2106119999999,
+        "text": " you're going to outlive everybody."
+      },
+      {
+        "start": 1504.570612,
+        "end": 1507.470612,
+        "text": " And it's usually my doctor and the surgeons that say it,"
+      },
+      {
+        "start": 1507.7506119999998,
+        "end": 1509.070612,
+        "text": " because they're keeping me going."
+      },
+      {
+        "start": 1509.1906119999999,
+        "end": 1510.630612,
+        "text": " Well, they're not keeping me going now."
+      },
+      {
+        "start": 1510.990612,
+        "end": 1516.070612,
+        "text": " But I have to take a look every day of things,"
+      },
+      {
+        "start": 1516.1906119999999,
+        "end": 1516.870612,
+        "text": " not only these,"
+      },
+      {
+        "start": 1516.970612,
+        "end": 1518.970612,
+        "text": " but also other stuff as well,"
+      },
+      {
+        "start": 1519.010612,
+        "end": 1519.790612,
+        "text": " to keep going on."
+      },
+      {
+        "start": 1520.2506119999998,
+        "end": 1521.450612,
+        "text": " But I'm still here,"
+      },
+      {
+        "start": 1521.530612,
+        "end": 1523.4106120000001,
+        "text": " and it's this lot that's kept it going."
+      },
+      {
+        "start": 1524.670612,
+        "end": 1525.310612,
+        "text": " Plus Maz."
+      },
+      {
+        "start": 1527.510612,
+        "end": 1530.450612,
+        "text": " Get married, mortgage, kids, full mountain,"
+      },
+      {
+        "start": 1530.610612,
+        "end": 1531.790612,
+        "text": " you know, we've done none of that."
+      },
+      {
+        "start": 1533.2306119999998,
+        "end": 1534.450612,
+        "text": " Yeah, don't get us wrong, you know,"
+      },
+      {
+        "start": 1534.490612,
+        "end": 1535.810612,
+        "text": " we've been there and had a go."
+      },
+      {
+        "start": 1537.030612,
+        "end": 1540.770612,
+        "text": " But, you know, it's what we've decided on."
+      },
+      {
+        "start": 1540.990612,
+        "end": 1543.130612,
+        "text": " And it keeps us busy, I must admit."
+      },
+      {
+        "start": 1547.170612,
+        "end": 1548.870612,
+        "text": " I feel as though I'm 21."
+      },
+      {
+        "start": 1549.7306119999998,
+        "end": 1550.3906120000001,
+        "text": " I'm not."
+      },
+      {
+        "start": 1550.830612,
+        "end": 1551.510612,
+        "text": " I'm 68."
+      },
+      {
+        "start": 1552.430612,
+        "end": 1554.2306119999998,
+        "text": " And, yeah, what happens is,"
+      },
+      {
+        "start": 1554.290612,
+        "end": 1555.350612,
+        "text": " you get older, it's horrible."
+      },
+      {
+        "start": 1556.050612,
+        "end": 1557.150612,
+        "text": " It is horrible, honestly."
+      },
+      {
+        "start": 1557.270612,
+        "end": 1558.010612,
+        "text": " You've got it to come."
+      },
+      {
+        "start": 1558.610612,
+        "end": 1560.010612,
+        "text": " I know it sounds daft,"
+      },
+      {
+        "start": 1560.370612,
+        "end": 1561.010612,
+        "text": " but it's horrible."
+      },
+      {
+        "start": 1561.130612,
+        "end": 1563.6906119999999,
+        "text": " You get aches and pains and all the rest of it that happen,"
+      },
+      {
+        "start": 1563.750612,
+        "end": 1564.550612,
+        "text": " and it's not very pleasant."
+      },
+      {
+        "start": 1565.350612,
+        "end": 1568.430612,
+        "text": " And it's just an eye-opener as to what you do."
+      },
+      {
+        "start": 1568.930612,
+        "end": 1569.570612,
+        "text": " Prepare yourself."
+      },
+      {
+        "start": 1569.810612,
+        "end": 1572.2306119999998,
+        "text": " You know, I can't do this every day in the future."
+      },
+      {
+        "start": 1574.810612,
+        "end": 1595.270612,
+        "text": " The clocks are alive."
+      },
+      {
+        "start": 1598.070612,
+        "end": 1598.790612,
+        "text": " Everything's alive."
+      },
+      {
+        "start": 1599.110612,
+        "end": 1601.930612,
+        "text": " You have a piece of wood that may be a thousand years old."
+      },
+      {
+        "start": 1602.490612,
+        "end": 1604.2106119999999,
+        "text": " It's still alive, that piece of wood."
+      },
+      {
+        "start": 1605.150612,
+        "end": 1605.750612,
+        "text": " The outlivers."
+      },
+      {
+        "start": 1609.610612,
+        "end": 1611.870612,
+        "text": " The clocks are going to last hundreds of years."
+      },
+      {
+        "start": 1612.530612,
+        "end": 1614.9106120000001,
+        "text": " The bright bodies come in to look after this collection,"
+      },
+      {
+        "start": 1615.130612,
+        "end": 1617.050612,
+        "text": " or it goes to the right place."
+      },
+      {
+        "start": 1617.430612,
+        "end": 1619.150612,
+        "text": " They'll last for hundreds and hundreds."
+      },
+      {
+        "start": 1619.310612,
+        "end": 1620.150612,
+        "text": " They'll last forever."
+      },
+      {
+        "start": 1622.070612,
+        "end": 1622.510612,
+        "text": " Magic."
+      },
+      {
+        "start": 1623.130612,
+        "end": 1625.6906119999999,
+        "text": " That's why we've got my dad's couple of clock in the house."
+      },
+      {
+        "start": 1626.010612,
+        "end": 1626.790612,
+        "text": " And we listen to that."
+      },
+      {
+        "start": 1626.850612,
+        "end": 1627.630612,
+        "text": " That's our clock."
+      },
+      {
+        "start": 1627.810612,
+        "end": 1628.850612,
+        "text": " That's for my dad."
+      },
+      {
+        "start": 1629.370612,
+        "end": 1630.130612,
+        "text": " Where the fire is."
+      },
+      {
+        "start": 1633.470612,
+        "end": 1634.970612,
+        "text": " We do talk to them, you know."
+      },
+      {
+        "start": 1635.1906119999999,
+        "end": 1636.110612,
+        "text": " I've been in here and say,"
+      },
+      {
+        "start": 1636.170612,
+        "end": 1636.8906120000001,
+        "text": " what would you do, Pop?"
+      },
+      {
+        "start": 1637.110612,
+        "end": 1638.150612,
+        "text": " Because we called him Pop."
+      },
+      {
+        "start": 1638.6906119999999,
+        "end": 1640.010612,
+        "text": " And, you know,"
+      },
+      {
+        "start": 1640.6906119999999,
+        "end": 1641.770612,
+        "text": " which way should we do it?"
+      },
+      {
+        "start": 1642.130612,
+        "end": 1643.6906119999999,
+        "text": " And that's what you do."
+      },
+      {
+        "start": 1643.850612,
+        "end": 1645.430612,
+        "text": " A lot of people do that."
+      },
+      {
+        "start": 1645.870612,
+        "end": 1647.150612,
+        "text": " You don't..."
+      },
+      {
+        "start": 1647.150612,
+        "end": 1649.330612,
+        "text": " The idea is not to forget them."
+      },
+      {
+        "start": 1659.050612,
+        "end": 1661.630612,
+        "text": " I've not seen these pictures for years."
+      },
+      {
+        "start": 1662.4106120000001,
+        "end": 1662.8906120000001,
+        "text": " Crikey."
+      },
+      {
+        "start": 1664.350612,
+        "end": 1666.590612,
+        "text": " The price brings back some memories, this does."
+      },
+      {
+        "start": 1668.070612,
+        "end": 1668.510612,
+        "text": " Wow."
+      },
+      {
+        "start": 1669.450612,
+        "end": 1670.290612,
+        "text": " That's my dad."
+      },
+      {
+        "start": 1670.990612,
+        "end": 1671.610612,
+        "text": " There he was."
+      },
+      {
+        "start": 1672.310612,
+        "end": 1674.010612,
+        "text": " Some people used to call him Giuseppe,"
+      },
+      {
+        "start": 1674.490612,
+        "end": 1675.970612,
+        "text": " the man that made Pinocchio,"
+      },
+      {
+        "start": 1676.610612,
+        "end": 1677.850612,
+        "text": " because he looked just like that."
+      },
+      {
+        "start": 1677.9106120000001,
+        "end": 1679.670612,
+        "text": " And when he's wearing the overalls and what have you,"
+      },
+      {
+        "start": 1679.950612,
+        "end": 1682.3906120000001,
+        "text": " he did actually look the part."
+      },
+      {
+        "start": 1684.3906120000001,
+        "end": 1686.870612,
+        "text": " I only wish my mum had seen what we were doing,"
+      },
+      {
+        "start": 1686.990612,
+        "end": 1688.790612,
+        "text": " because she did love the football clock."
+      },
+      {
+        "start": 1700.7106119999999,
+        "end": 1703.510612,
+        "text": " You get people like you come to see us,"
+      },
+      {
+        "start": 1703.510612,
+        "end": 1707.170612,
+        "text": " and we've had lots and lots over the years,"
+      },
+      {
+        "start": 1707.270612,
+        "end": 1710.290612,
+        "text": " and you all come in with the enthusiasm about,"
+      },
+      {
+        "start": 1710.490612,
+        "end": 1712.290612,
+        "text": " wow, what a fantastic place,"
+      },
+      {
+        "start": 1712.570612,
+        "end": 1713.6906119999999,
+        "text": " but then you go away."
+      },
+      {
+        "start": 1714.990612,
+        "end": 1717.830612,
+        "text": " And then we're just left behind again."
+      },
+      {
+        "start": 1718.250612,
+        "end": 1719.030612,
+        "text": " It's difficult."
+      },
+      {
+        "start": 1719.870612,
+        "end": 1722.950612,
+        "text": " I know we're probably not the best people to get on with,"
+      },
+      {
+        "start": 1722.990612,
+        "end": 1723.550612,
+        "text": " I don't know,"
+      },
+      {
+        "start": 1723.950612,
+        "end": 1724.7106119999999,
+        "text": " but..."
+      },
+      {
+        "start": 1724.7106119999999,
+        "end": 1727.970612,
+        "text": " I don't know,"
+      },
+      {
+        "start": 1728.090612,
+        "end": 1728.990612,
+        "text": " I don't understand."
+      },
+      {
+        "start": 1729.770612,
+        "end": 1731.490612,
+        "text": " I would have thought people would have been"
+      },
+      {
+        "start": 1731.490612,
+        "end": 1734.350612,
+        "text": " queuing up to help."
+      },
+      {
+        "start": 1736.490612,
+        "end": 1739.670612,
+        "text": " It is nice to hear comments"
+      },
+      {
+        "start": 1739.670612,
+        "end": 1741.350612,
+        "text": " and see what people have written"
+      },
+      {
+        "start": 1741.350612,
+        "end": 1744.830612,
+        "text": " into the visitor's book and what have you,"
+      },
+      {
+        "start": 1745.250612,
+        "end": 1749.330612,
+        "text": " but nobody's kept in touch with us."
+      },
+      {
+        "start": 1750.090612,
+        "end": 1750.450612,
+        "text": " Sad,"
+      },
+      {
+        "start": 1750.9106120000001,
+        "end": 1752.1906119999999,
+        "text": " but that's the way."
+      },
+      {
+        "start": 1752.310612,
+        "end": 1752.510612,
+        "text": " I mean,"
+      },
+      {
+        "start": 1752.510612,
+        "end": 1753.750612,
+        "text": " everybody's got their own lives to lead,"
+      },
+      {
+        "start": 1754.150612,
+        "end": 1757.530612,
+        "text": " but when people absolutely lose it over what we've got,"
+      },
+      {
+        "start": 1757.6906119999999,
+        "end": 1758.850612,
+        "text": " they're fantastic,"
+      },
+      {
+        "start": 1759.050612,
+        "end": 1759.550612,
+        "text": " that magic."
+      },
+      {
+        "start": 1760.130612,
+        "end": 1760.670612,
+        "text": " And yeah,"
+      },
+      {
+        "start": 1760.790612,
+        "end": 1761.3706120000002,
+        "text": " thank you,"
+      },
+      {
+        "start": 1761.830612,
+        "end": 1762.070612,
+        "text": " but"
+      },
+      {
+        "start": 1762.070612,
+        "end": 1764.470612,
+        "text": " at the end of the day,"
+      },
+      {
+        "start": 1764.750612,
+        "end": 1765.830612,
+        "text": " it's just still us two."
+      },
+      {
+        "start": 1775.830612,
+        "end": 1777.070612,
+        "text": " I mean,"
+      },
+      {
+        "start": 1777.1906119999999,
+        "end": 1779.090612,
+        "text": " let's put the question to you."
+      },
+      {
+        "start": 1779.430612,
+        "end": 1781.3906120000001,
+        "text": " What would you do in our situation?"
+      },
+      {
+        "start": 1782.610612,
+        "end": 1784.110612,
+        "text": " Make the most of what we've got now."
+      },
+      {
+        "start": 1786.450612,
+        "end": 1787.8706120000002,
+        "text": " I don't know what's going to happen."
+      },
+      {
+        "start": 1788.8906120000001,
+        "end": 1790.2306119999998,
+        "text": " Hopefully one day I drop dead."
+      },
+      {
+        "start": 1790.630612,
+        "end": 1790.950612,
+        "text": " That's it."
+      },
+      {
+        "start": 1791.130612,
+        "end": 1791.290612,
+        "text": " Well,"
+      },
+      {
+        "start": 1791.570612,
+        "end": 1792.830612,
+        "text": " my problem's solved."
+      },
+      {
+        "start": 1798.110612,
+        "end": 1798.3906120000001,
+        "text": " Sure,"
+      },
+      {
+        "start": 1798.470612,
+        "end": 1799.110612,
+        "text": " nothing's coming."
+      },
+      {
+        "start": 1799.290612,
+        "end": 1800.050612,
+        "text": " It's a bad bend."
+      },
+      {
+        "start": 1800.9106120000001,
+        "end": 1803.7306119999998,
+        "text": " This is actually the old Chester Road."
+      },
+      {
+        "start": 1804.3706120000002,
+        "end": 1806.8706120000002,
+        "text": " So if you turn right and follow the road,"
+      },
+      {
+        "start": 1806.930612,
+        "end": 1807.810612,
+        "text": " it'll take you into Chester."
+      },
+      {
+        "start": 1808.550612,
+        "end": 1809.510612,
+        "text": " Beautiful place,"
+      },
+      {
+        "start": 1809.630612,
+        "end": 1810.550612,
+        "text": " Roman fortress,"
+      },
+      {
+        "start": 1810.7306119999998,
+        "end": 1811.950612,
+        "text": " all the rest of your walled city,"
+      },
+      {
+        "start": 1812.310612,
+        "end": 1812.6906119999999,
+        "text": " but"
+      },
+      {
+        "start": 1812.6906119999999,
+        "end": 1814.250612,
+        "text": " it's getting in,"
+      },
+      {
+        "start": 1814.3906120000001,
+        "end": 1814.810612,
+        "text": " parking,"
+      },
+      {
+        "start": 1815.010612,
+        "end": 1815.450612,
+        "text": " people,"
+      },
+      {
+        "start": 1815.590612,
+        "end": 1816.6906119999999,
+        "text": " it's just gone now."
+      },
+      {
+        "start": 1817.330612,
+        "end": 1819.790612,
+        "text": " It's a difficult task just to get into the city."
+      },
+      {
+        "start": 1820.8706120000002,
+        "end": 1821.610612,
+        "text": " On the left,"
+      },
+      {
+        "start": 1821.6906119999999,
+        "end": 1823.570612,
+        "text": " we're going towards a place called Mir,"
+      },
+      {
+        "start": 1824.030612,
+        "end": 1826.310612,
+        "text": " and then it actually ends up in Altsringham."
+      },
+      {
+        "start": 1826.550612,
+        "end": 1827.3706120000002,
+        "text": " That's where we're from."
+      },
+      {
+        "start": 1827.470612,
+        "end": 1828.270612,
+        "text": " That's where we were born."
+      },
+      {
+        "start": 1829.8906120000001,
+        "end": 1831.930612,
+        "text": " And now we're back to reality with this."
+      },
+      {
+        "start": 1833.1906119999999,
+        "end": 1833.950612,
+        "text": " Main road."
+      },
+      {
+        "start": 1853.630612,
+        "end": 1858.490612,
+        "text": " Time flies was produced by Michael Segaloff and Eleanor McDowell in 2022,"
+      },
+      {
+        "start": 1858.490612,
+        "end": 1861.810612,
+        "text": " with original music composed by Jeremy Wormsley."
+      },
+      {
+        "start": 1862.530612,
+        "end": 1863.130612,
+        "text": " In 2024,"
+      },
+      {
+        "start": 1863.650612,
+        "end": 1866.810612,
+        "text": " two years after this documentary was first broadcast on the BBC,"
+      },
+      {
+        "start": 1867.550612,
+        "end": 1872.8706120000002,
+        "text": " the entire collection at Cuckoo Land was sold and moved to the Irish Museum of Time."
+      },
+      {
+        "start": 1873.470612,
+        "end": 1873.9106120000001,
+        "text": " Sadly,"
+      },
+      {
+        "start": 1874.110612,
+        "end": 1876.750612,
+        "text": " Roman Piekarski died that same year in June,"
+      },
+      {
+        "start": 1876.8906120000001,
+        "end": 1877.3706120000002,
+        "text": " 2024,"
+      },
+      {
+        "start": 1877.770612,
+        "end": 1879.010612,
+        "text": " after the sale of the collection,"
+      },
+      {
+        "start": 1879.470612,
+        "end": 1881.8906120000001,
+        "text": " but before the exhibition opened to the public."
+      },
+      {
+        "start": 1882.4106120000001,
+        "end": 1885.630612,
+        "text": " You can still see and hear the clocks collected by the brothers,"
+      },
+      {
+        "start": 1885.630612,
+        "end": 1886.930612,
+        "text": " more than 900,"
+      },
+      {
+        "start": 1887.470612,
+        "end": 1888.130612,
+        "text": " at the museum,"
+      },
+      {
+        "start": 1888.470612,
+        "end": 1890.010612,
+        "text": " alongside the fairground organ,"
+      },
+      {
+        "start": 1890.4106120000001,
+        "end": 1892.510612,
+        "text": " which still plays several times a day."
+      },
+      {
+        "start": 1893.030612,
+        "end": 1897.150612,
+        "text": " The Falling Tree podcast is produced by Eleanor McDowell and Alan Hall,"
+      },
+      {
+        "start": 1897.650612,
+        "end": 1901.670612,
+        "text": " sharing documentaries from the last three decades of Falling Tree's archives."
+      },
+      {
+        "start": 1905.270612,
+        "end": 1911.990612,
+        "text": " This podcast is supported by NERTECH ODT."
+      },
+      {
+        "start": 1912.330612,
+        "end": 1912.8906120000001,
+        "text": " Remedipant."
+      },
+      {
+        "start": 1913.450612,
+        "end": 1915.250612,
+        "text": " We know you didn't ask for an interruption,"
+      },
+      {
+        "start": 1915.770612,
+        "end": 1918.290612,
+        "text": " but migraine doesn't wait for the right moment to interrupt either."
+      },
+      {
+        "start": 1918.650612,
+        "end": 1920.270612,
+        "text": " It just barges in,"
+      },
+      {
+        "start": 1920.430612,
+        "end": 1921.130612,
+        "text": " takes your time,"
+      },
+      {
+        "start": 1921.2306119999998,
+        "end": 1922.650612,
+        "text": " and throws everything off."
+      },
+      {
+        "start": 1923.050612,
+        "end": 1923.3706120000002,
+        "text": " So,"
+      },
+      {
+        "start": 1923.510612,
+        "end": 1924.770612,
+        "text": " when migraine takes your time,"
+      },
+      {
+        "start": 1924.950612,
+        "end": 1925.530612,
+        "text": " take NERTECH."
+      },
+      {
+        "start": 1925.790612,
+        "end": 1928.830612,
+        "text": " It's for the acute treatment of migraine with or without aura in adults."
+      },
+      {
+        "start": 1929.450612,
+        "end": 1931.3706120000002,
+        "text": " NERTECH can provide pain relief in two hours,"
+      },
+      {
+        "start": 1931.490612,
+        "end": 1932.790612,
+        "text": " which can last up to two days."
+      },
+      {
+        "start": 1933.3706120000002,
+        "end": 1935.610612,
+        "text": " Ask your healthcare provider if NERTECH is right for you,"
+      },
+      {
+        "start": 1935.7306119999998,
+        "end": 1937.130612,
+        "text": " because your time is for you,"
+      },
+      {
+        "start": 1937.450612,
+        "end": 1938.2106119999999,
+        "text": " not migraine."
+      },
+      {
+        "start": 1938.8706120000002,
+        "end": 1940.7306119999998,
+        "text": " Don't take if allergic to NERTECH ODT."
+      },
+      {
+        "start": 1941.130612,
+        "end": 1943.550612,
+        "text": " Allergic reactions can occur even days after use."
+      },
+      {
+        "start": 1943.930612,
+        "end": 1945.330612,
+        "text": " Get help right away for trouble breathing,"
+      },
+      {
+        "start": 1945.630612,
+        "end": 1945.930612,
+        "text": " rash,"
+      },
+      {
+        "start": 1946.110612,
+        "end": 1946.790612,
+        "text": " swelling of face,"
+      },
+      {
+        "start": 1946.990612,
+        "end": 1947.270612,
+        "text": " mouth,"
+      },
+      {
+        "start": 1947.450612,
+        "end": 1947.7106119999999,
+        "text": " tongue,"
+      },
+      {
+        "start": 1947.830612,
+        "end": 1948.2306119999998,
+        "text": " or throat."
+      },
+      {
+        "start": 1948.750612,
+        "end": 1950.610612,
+        "text": " High blood pressure and Raynon syndrome can occur."
+      },
+      {
+        "start": 1951.130612,
+        "end": 1952.1906119999999,
+        "text": " Get help for high blood pressure,"
+      },
+      {
+        "start": 1952.4106120000001,
+        "end": 1952.810612,
+        "text": " numbness,"
+      },
+      {
+        "start": 1952.930612,
+        "end": 1953.330612,
+        "text": " coolness,"
+      },
+      {
+        "start": 1953.450612,
+        "end": 1953.6906119999999,
+        "text": " pain,"
+      },
+      {
+        "start": 1953.810612,
+        "end": 1955.3706120000002,
+        "text": " or color changes in fingers and toes."
+      },
+      {
+        "start": 1955.6906119999999,
+        "end": 1956.8706120000002,
+        "text": " Common side effect is nausea."
+      },
+      {
+        "start": 1957.430612,
+        "end": 1958.770612,
+        "text": " For full prescribing information,"
+      },
+      {
+        "start": 1959.030612,
+        "end": 1961.310612,
+        "text": " call 1-833-4-NERTECH"
+      },
+      {
+        "start": 1961.310612,
+        "end": 1962.8906120000001,
+        "text": " or visit nertech.com."
+      },
+      {
+        "start": 1963.530612,
+        "end": 1963.930612,
+        "text": " All right,"
+      },
+      {
+        "start": 1964.110612,
+        "end": 1965.2306119999998,
+        "text": " back to your podcast,"
+      },
+      {
+        "start": 1965.4106120000001,
+        "end": 1965.670612,
+        "text": " playlist,"
+      },
+      {
+        "start": 1965.9106120000001,
+        "end": 1967.750612,
+        "text": " or whatever's keeping you going today."
+      }
+    ]
+  }
+}

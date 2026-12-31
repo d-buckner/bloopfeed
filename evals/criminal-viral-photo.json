@@ -1,0 +1,2146 @@
+{
+  "name": "criminal-viral-photo",
+  "title": "A Viral Photo, Unanswered Questions, and a Push for a Federal Investigation",
+  "podcast_title": "Criminal",
+  "duration_secs": 2343.81,
+  "expected_ad_ranges": [
+    {
+      "start": 0.0,
+      "end": 62.12
+    },
+    {
+      "start": 1027.32,
+      "end": 1163.7
+    },
+    {
+      "start": 2317.99,
+      "end": 2343.81
+    }
+  ],
+  "notes": "Ep 1: Wayfair 0.00-37.40 then Netflix 38.22-62.12 (two ads, no show content between). Ep 2: Talkiatry 1027.32-1101.12 then T-Mobile 1103.94-1163.70; 'We'll be right back.' at 1023.52 is an optional transition. Ep 3: Netflix outro 2317.99-2343.81.",
+  "transcript": {
+    "language": "english",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 1.98,
+        "text": " Support for Criminal comes from Wayfair."
+      },
+      {
+        "start": 2.44,
+        "end": 4.34,
+        "text": " The holiday season can get overwhelming."
+      },
+      {
+        "start": 4.8,
+        "end": 7.6,
+        "text": " Between hosting and gift shopping, Wayfair can help."
+      },
+      {
+        "start": 8.1,
+        "end": 10.24,
+        "text": " From festive home essentials to thoughtful gifts,"
+      },
+      {
+        "start": 10.72,
+        "end": 13.86,
+        "text": " Wayfair delivers high-quality, customer-trusted products"
+      },
+      {
+        "start": 13.86,
+        "end": 16.12,
+        "text": " to help you make the most of the holiday season."
+      },
+      {
+        "start": 16.68,
+        "end": 20.76,
+        "text": " Make the holiday shopping season even more rewarding with Wayfair Rewards."
+      },
+      {
+        "start": 21.3,
+        "end": 26.22,
+        "text": " For just $29 per year, you can get 5% back in rewards on every purchase."
+      },
+      {
+        "start": 26.22,
+        "end": 30.16,
+        "text": " Head to Wayfair.com to shop all things home for the holidays."
+      },
+      {
+        "start": 30.8,
+        "end": 33.7,
+        "text": " That's W-A-Y-F-A-I-R dot com."
+      },
+      {
+        "start": 34.24,
+        "end": 34.82,
+        "text": " Terms apply."
+      },
+      {
+        "start": 35.32,
+        "end": 37.4,
+        "text": " Wayfair, every style, every home."
+      },
+      {
+        "start": 38.22,
+        "end": 40.46,
+        "text": " This episode is brought to you by Netflix."
+      },
+      {
+        "start": 41.18,
+        "end": 44.58,
+        "text": " Denzel Washington, Robert Pattinson, and Daisy Edgar-Jones"
+      },
+      {
+        "start": 44.58,
+        "end": 48.72,
+        "text": " star in an unconventional heist movie about a bank guard, a teller,"
+      },
+      {
+        "start": 49.0,
+        "end": 52.1,
+        "text": " and a master thief in a deadly game of cons and double crosses."
+      },
+      {
+        "start": 52.28,
+        "end": 55.620000000000005,
+        "text": " From Academy Award-nominated director of City of God,"
+      },
+      {
+        "start": 55.92,
+        "end": 56.96,
+        "text": " Fernando Morelos."
+      },
+      {
+        "start": 57.4,
+        "end": 57.98,
+        "text": " The Take."
+      },
+      {
+        "start": 58.22,
+        "end": 58.78,
+        "text": " Read it R."
+      },
+      {
+        "start": 59.16,
+        "end": 62.120000000000005,
+        "text": " In select theaters and on Netflix, January 15th."
+      },
+      {
+        "start": 65.72,
+        "end": 71.3,
+        "text": " The last known photo of him is him on a boat with three white teenagers,"
+      },
+      {
+        "start": 71.7,
+        "end": 73.22,
+        "text": " and this happens in Mississippi."
+      },
+      {
+        "start": 73.82000000000001,
+        "end": 76.08,
+        "text": " And we all know the history of Mississippi."
+      },
+      {
+        "start": 76.3,
+        "end": 77.56,
+        "text": " We all know the history of America."
+      },
+      {
+        "start": 79.14,
+        "end": 88.88,
+        "text": " It was, in my opinion, completely reasonable for people to jump to suspicions of, uh-oh, you know, was he in an unsafe space?"
+      },
+      {
+        "start": 90.88,
+        "end": 94.16,
+        "text": " I'm Phoebe Judge, and this is what happened next from Criminal."
+      },
+      {
+        "start": 94.9,
+        "end": 105.34,
+        "text": " This past summer, an 18-year-old student athlete named Nolan Wells was found dead in the water off of a Mississippi island after attending a party there on 4th of July."
+      },
+      {
+        "start": 106.2,
+        "end": 111.26,
+        "text": " A few months later, a grand jury declined to issue any indictments in his death."
+      },
+      {
+        "start": 112.18,
+        "end": 116.46,
+        "text": " Albert Samaha is a journalist who recently covered the story for New York Magazine."
+      },
+      {
+        "start": 116.94,
+        "end": 118.22,
+        "text": " Albert, thanks for joining us."
+      },
+      {
+        "start": 118.46,
+        "end": 119.06,
+        "text": " Thank you for having me."
+      },
+      {
+        "start": 119.56,
+        "end": 124.42,
+        "text": " You went to Ocean Springs, Mississippi, where Nolan Wells was from."
+      },
+      {
+        "start": 124.68,
+        "end": 128.1,
+        "text": " You talked to a lot of his friends, teammates, family members."
+      },
+      {
+        "start": 128.42000000000002,
+        "end": 133.24,
+        "text": " Let's just start with talking about who Nolan Wells was."
+      },
+      {
+        "start": 134.44,
+        "end": 138.36,
+        "text": " Nolan was a very popular teenager at Ocean Springs High School."
+      },
+      {
+        "start": 138.74,
+        "end": 141.98,
+        "text": " I call him in the story a pillar of the Ocean Springs High School community."
+      },
+      {
+        "start": 142.64,
+        "end": 147.84,
+        "text": " And it's one of those things where, you know, obviously you've covered lots of people who have suffered, you know, tragic ends."
+      },
+      {
+        "start": 147.84,
+        "end": 150.62,
+        "text": " And you often hear people speak very highly of them."
+      },
+      {
+        "start": 151.28,
+        "end": 157.58,
+        "text": " All of the friends that I spoke with were sort of very conscious of that sort of, you know, trope when someone young dies."
+      },
+      {
+        "start": 157.68,
+        "end": 159.28,
+        "text": " But they were all like, no, no, no, no, no."
+      },
+      {
+        "start": 159.32,
+        "end": 161.4,
+        "text": " But with Nolan, he was actually special."
+      },
+      {
+        "start": 161.84,
+        "end": 164.56,
+        "text": " The friends I spoke with would say how he was friends with everybody."
+      },
+      {
+        "start": 164.70000000000002,
+        "end": 165.86,
+        "text": " He was friends with the band kids."
+      },
+      {
+        "start": 165.96,
+        "end": 167.08,
+        "text": " He was friends with the athletes."
+      },
+      {
+        "start": 167.34,
+        "end": 168.82,
+        "text": " He was friends with the tough guys."
+      },
+      {
+        "start": 168.88,
+        "end": 170.18,
+        "text": " He was friends with the soft people."
+      },
+      {
+        "start": 170.66,
+        "end": 174.96,
+        "text": " He was friends with boys, girls, black, whites, Mexican, Vietnamese."
+      },
+      {
+        "start": 175.58,
+        "end": 181.58,
+        "text": " Everybody who went to the school seemed to know Nolan and seemed to have these really deep intimate stories about him."
+      },
+      {
+        "start": 181.7,
+        "end": 189.0,
+        "text": " I think one thing that really struck me in the coverage in the weeks after his death is how many people have called Nolan their best friend."
+      },
+      {
+        "start": 189.14,
+        "end": 192.62,
+        "text": " There have been seven or eight specific people that have called Nolan their best friend."
+      },
+      {
+        "start": 193.04,
+        "end": 195.16,
+        "text": " Others that have called him a brother to them."
+      },
+      {
+        "start": 195.36,
+        "end": 203.3,
+        "text": " And he just seemed to be that sort of person that made everybody feel better about themselves and carried himself with a maturity that was beyond his years."
+      },
+      {
+        "start": 204.6,
+        "end": 210.02,
+        "text": " He grew up in Ocean Springs, Mississippi, which is on the Gulf Coast of Mississippi."
+      },
+      {
+        "start": 210.22,
+        "end": 216.72,
+        "text": " And a lot of people will say, you know, I mean, I lived there and worked there in Gulfport and on the Gulf Coast."
+      },
+      {
+        "start": 216.76,
+        "end": 224.46,
+        "text": " And a lot of people will say the south of Mississippi is different than northern Mississippi or central Mississippi."
+      },
+      {
+        "start": 224.46,
+        "end": 237.42,
+        "text": " The culture of southern Mississippi is more maybe akin to New Orleans or Mobile as opposed to this very prim and proper, very conservative, buttoned up central or northern Mississippi."
+      },
+      {
+        "start": 237.94,
+        "end": 242.52,
+        "text": " Did you hear anything like that when you went to the south of Mississippi?"
+      },
+      {
+        "start": 242.96,
+        "end": 243.7,
+        "text": " Very much so."
+      },
+      {
+        "start": 244.02,
+        "end": 249.76,
+        "text": " Locals in Ocean Springs took a lot of pride in distinguishing their area from the rest of Mississippi."
+      },
+      {
+        "start": 250.42,
+        "end": 260.16,
+        "text": " You know, the white folks I talked to would point out that, you know, this was a cosmopolitan community that was a melting pot that welcomed people from different parts of the world."
+      },
+      {
+        "start": 260.64,
+        "end": 263.12,
+        "text": " They would mention different immigrant communities that would come in."
+      },
+      {
+        "start": 263.12,
+        "end": 269.1,
+        "text": " They would mention all the different black families that would come in from different parts of Mississippi, different parts of the Gulf Coast."
+      },
+      {
+        "start": 269.7,
+        "end": 276.32,
+        "text": " You know, one of Nolan's friends described to me that, you know, Ocean Springs is the kind of place where most people that live in Ocean Springs aren't from Ocean Springs."
+      },
+      {
+        "start": 276.5,
+        "end": 280.72,
+        "text": " It's a place people go where they feel they're making it in the world."
+      },
+      {
+        "start": 280.84000000000003,
+        "end": 284.94,
+        "text": " It's a place where a lot of upwardly mobile families move to for the school district."
+      },
+      {
+        "start": 285.1,
+        "end": 285.92,
+        "text": " And it is affluent."
+      },
+      {
+        "start": 285.92,
+        "end": 290.58,
+        "text": " You know, when I was driving around there, there were certain districts where people are riding around in golf carts."
+      },
+      {
+        "start": 291.18,
+        "end": 296.56,
+        "text": " You know, a lot of people live in big houses where there's a boat ramp in their backyard."
+      },
+      {
+        "start": 296.82,
+        "end": 300.04,
+        "text": " Boating is a big part of the community there."
+      },
+      {
+        "start": 300.8,
+        "end": 302.42,
+        "text": " The football stadium is massive."
+      },
+      {
+        "start": 302.64,
+        "end": 304.3,
+        "text": " It's the biggest structure for miles."
+      },
+      {
+        "start": 305.04,
+        "end": 310.48,
+        "text": " And especially in contrast to a lot of the communities in the periphery of Ocean Springs, which are not as affluent."
+      },
+      {
+        "start": 310.58,
+        "end": 313.82,
+        "text": " And you see, within a matter of miles, the roads will get bumpier."
+      },
+      {
+        "start": 313.82,
+        "end": 317.28000000000003,
+        "text": " The grocery stores will become fewer and further between."
+      },
+      {
+        "start": 317.88,
+        "end": 322.52,
+        "text": " And the violence rates, the gun violence rates go up in the places surrounding Ocean Springs."
+      },
+      {
+        "start": 322.74,
+        "end": 327.24,
+        "text": " So to a lot of people around the Gulf Coast, this was sort of the aspirational place."
+      },
+      {
+        "start": 327.74,
+        "end": 331.44,
+        "text": " Let's go back to July 4th of this past year."
+      },
+      {
+        "start": 332.34000000000003,
+        "end": 334.48,
+        "text": " Nolan was no longer at Ocean Springs High School."
+      },
+      {
+        "start": 334.6,
+        "end": 336.02,
+        "text": " He was playing football."
+      },
+      {
+        "start": 336.28000000000003,
+        "end": 338.98,
+        "text": " Tell me what his life was like then."
+      },
+      {
+        "start": 338.98,
+        "end": 351.3,
+        "text": " So by July 2026, by July of this year, Nolan had just finished his freshman year at Southwest Mississippi Community College, which is in Summit, Mississippi, about three hours north of Ocean Springs."
+      },
+      {
+        "start": 351.68,
+        "end": 358.32,
+        "text": " It's actually one of the top junior colleges in Mississippi, in America, academically, has a really good football team."
+      },
+      {
+        "start": 358.8,
+        "end": 362.88,
+        "text": " And several of his teammates from Ocean Springs High School ended up there."
+      },
+      {
+        "start": 363.28,
+        "end": 371.86,
+        "text": " So it was sort of a common place to go for top high school football players to try to earn a scholarship to a four-year university."
+      },
+      {
+        "start": 372.12,
+        "end": 375.78,
+        "text": " You know, you'll have one or two years at the junior college to try to earn that scholarship."
+      },
+      {
+        "start": 375.92,
+        "end": 382.74,
+        "text": " So he had just finished his freshman season, and he didn't play much that freshman season, but he made a lot of friends."
+      },
+      {
+        "start": 383.1,
+        "end": 389.56,
+        "text": " And based on what his coaches have said and his teammates have said, he was on track to play a lot more that sophomore season."
+      },
+      {
+        "start": 389.86,
+        "end": 400.18,
+        "text": " So July 4th weekend was actually the last weekend he was going to be back in Ocean Springs before returning to college for summer football practice."
+      },
+      {
+        "start": 400.18,
+        "end": 404.5,
+        "text": " So there are many different accounts of what happened."
+      },
+      {
+        "start": 405.08,
+        "end": 411.5,
+        "text": " But let's just talk a little bit about what we know to be true, things that aren't disputed."
+      },
+      {
+        "start": 411.96,
+        "end": 417.82,
+        "text": " Nolan goes to celebrate Fourth of July to somewhere called Horn Island."
+      },
+      {
+        "start": 418.54,
+        "end": 420.08,
+        "text": " What is Horn Island?"
+      },
+      {
+        "start": 420.78,
+        "end": 428.38,
+        "text": " Horn Island is this 13-mile strip of sandy wilderness, about an hour boat ride out from the bayou."
+      },
+      {
+        "start": 428.82,
+        "end": 439.0,
+        "text": " So if you look at a map, Ocean Springs is right there on the coast, and then there's sort of this sprinkle of islands just south of it in the Gulf."
+      },
+      {
+        "start": 439.5,
+        "end": 442.1,
+        "text": " And Horn Island is one of the more popular places people like to go."
+      },
+      {
+        "start": 442.18,
+        "end": 443.1,
+        "text": " It's quite undeveloped."
+      },
+      {
+        "start": 443.3,
+        "end": 446.24,
+        "text": " There's not like restaurants or resorts or anything like that."
+      },
+      {
+        "start": 446.6,
+        "end": 449.84,
+        "text": " So people like to go out there, take their boats out, go fishing."
+      },
+      {
+        "start": 450.1,
+        "end": 451.48,
+        "text": " They'll drink, they'll barbecue."
+      },
+      {
+        "start": 452.02,
+        "end": 463.04,
+        "text": " And that day, Nolan and a bunch of his friends, dozens of his friends, caravaned on three boats out to Horn Island for a big Fourth of July party where they waited in the water."
+      },
+      {
+        "start": 463.36,
+        "end": 464.6,
+        "text": " They went out to the beach."
+      },
+      {
+        "start": 465.08,
+        "end": 466.26,
+        "text": " They met up with some girls."
+      },
+      {
+        "start": 466.5,
+        "end": 475.56,
+        "text": " They met up with some other friends and just sort of had this day on the beach with hundreds and hundreds of other people from around the region."
+      },
+      {
+        "start": 476.18,
+        "end": 479.38,
+        "text": " Horn Island is one of the more popular places to go."
+      },
+      {
+        "start": 479.38,
+        "end": 483.48,
+        "text": " Some families I spoke with will go out to Horn Island to fish every weekend."
+      },
+      {
+        "start": 484.6,
+        "end": 497.7,
+        "text": " There's a really intense boating community out in Ocean Springs, and Horn Island is kind of the go-to paradisical, undeveloped wilderness island that folks like to go out to, to swim, to fish, to party on weekends."
+      },
+      {
+        "start": 498.7,
+        "end": 504.96,
+        "text": " And he had mostly gone out there with friends that he had known from high school, with other Ocean Springs friends?"
+      },
+      {
+        "start": 504.96,
+        "end": 510.02,
+        "text": " Yeah, it was a group of friends that he knew from high school who liked to go boating."
+      },
+      {
+        "start": 510.16,
+        "end": 511.06,
+        "text": " They went boating often."
+      },
+      {
+        "start": 511.16,
+        "end": 512.02,
+        "text": " Their families had boats."
+      },
+      {
+        "start": 512.1,
+        "end": 513.5600000000001,
+        "text": " Some of them had boats themselves."
+      },
+      {
+        "start": 514.26,
+        "end": 518.72,
+        "text": " This particular crew he'd been hanging out with quite frequently throughout that summer."
+      },
+      {
+        "start": 519.7,
+        "end": 523.28,
+        "text": " He went out to Horn Island the previous year with the same group of friends."
+      },
+      {
+        "start": 523.78,
+        "end": 526.74,
+        "text": " It was a group of kids that was mostly white, not all white."
+      },
+      {
+        "start": 527.34,
+        "end": 534.84,
+        "text": " And one of Nolan's friends from the football and basketball teams, Skylin Hunter, you know, he jokingly called these kids the preppy kids."
+      },
+      {
+        "start": 535.0,
+        "end": 540.92,
+        "text": " You know, they were, you know, kids that wore flip-flops and drove pickup trucks and went fishing and went boating a lot."
+      },
+      {
+        "start": 541.5,
+        "end": 551.22,
+        "text": " And Nolan had been spending a lot of time with them that summer, spent the night at one of their houses the night before, and then got up early that morning and went off to their boats."
+      },
+      {
+        "start": 552.0600000000001,
+        "end": 555.78,
+        "text": " There's a photo of him sitting with three friends on a boat."
+      },
+      {
+        "start": 556.3000000000001,
+        "end": 565.44,
+        "text": " Yeah, so when Nolan went missing, you know, his mother and the Coast Guard asked if there were any photos of him in what he was wearing that day."
+      },
+      {
+        "start": 565.52,
+        "end": 568.32,
+        "text": " So they could spread it on social media and put it out there."
+      },
+      {
+        "start": 569.3000000000001,
+        "end": 573.12,
+        "text": " And there was a photo that had been taken while he was on the boat."
+      },
+      {
+        "start": 573.54,
+        "end": 578.1,
+        "text": " It was him and three of his high school buddies, including one, you know, former football teammate."
+      },
+      {
+        "start": 578.9,
+        "end": 580.98,
+        "text": " And the three other guys were white guys."
+      },
+      {
+        "start": 580.98,
+        "end": 583.62,
+        "text": " And Nolan was the only, you know, black person in that photo."
+      },
+      {
+        "start": 584.24,
+        "end": 594.28,
+        "text": " And when it goes online, because his family and the Coast Guard are trying to find him and spread word to the hundreds of people who are out there on Horn Island,"
+      },
+      {
+        "start": 594.74,
+        "end": 602.44,
+        "text": " that was sort of what fueled the virality of the incident, is that for a lot of people, including myself,"
+      },
+      {
+        "start": 603.12,
+        "end": 608.94,
+        "text": " all we're seeing is, okay, a black teenager has gone missing on an island."
+      },
+      {
+        "start": 608.94,
+        "end": 614.28,
+        "text": " The last known photo of him is him on a boat with three white teenagers."
+      },
+      {
+        "start": 614.6800000000001,
+        "end": 616.22,
+        "text": " And this happened in Mississippi."
+      },
+      {
+        "start": 616.84,
+        "end": 619.0600000000001,
+        "text": " And we all know the history of Mississippi."
+      },
+      {
+        "start": 619.28,
+        "end": 620.54,
+        "text": " We all know the history of America."
+      },
+      {
+        "start": 622.2,
+        "end": 631.84,
+        "text": " It was, in my opinion, completely reasonable for people to jump to suspicions of, uh-oh, you know, was he in an unsafe space?"
+      },
+      {
+        "start": 632.02,
+        "end": 638.66,
+        "text": " Was he with people that did not care for him as much as they should have?"
+      },
+      {
+        "start": 638.76,
+        "end": 640.96,
+        "text": " Was he with people that might have wanted to harm him?"
+      },
+      {
+        "start": 641.12,
+        "end": 645.12,
+        "text": " You know, was he with people that might have been jealous of him?"
+      },
+      {
+        "start": 645.36,
+        "end": 650.1,
+        "text": " Or might have, you know, seen him, you know, flirting with a white woman or something like that?"
+      },
+      {
+        "start": 650.16,
+        "end": 659.72,
+        "text": " You know, these suspicions that are tied to very real histories in America and Mississippi that immediately came to many people's minds,"
+      },
+      {
+        "start": 659.84,
+        "end": 667.44,
+        "text": " including my own, when the news story hit the next day that a black teen went missing after hanging out with a group of white guys."
+      },
+      {
+        "start": 667.44,
+        "end": 675.5600000000001,
+        "text": " The boat that Nolan came on, driven by a friend of his named Wyatt, it starts to have mechanical issues."
+      },
+      {
+        "start": 675.72,
+        "end": 677.92,
+        "text": " And they make a call to a towing company."
+      },
+      {
+        "start": 678.26,
+        "end": 684.44,
+        "text": " And we do have audio of this call to the towing company asking for help."
+      },
+      {
+        "start": 684.62,
+        "end": 685.72,
+        "text": " What does it reveal?"
+      },
+      {
+        "start": 685.9,
+        "end": 687.16,
+        "text": " What happens on that call?"
+      },
+      {
+        "start": 687.38,
+        "end": 690.02,
+        "text": " I'm not a boating expert, but from what the friends have said,"
+      },
+      {
+        "start": 690.44,
+        "end": 694.74,
+        "text": " it's basically the bilge pump wasn't filtering out the water."
+      },
+      {
+        "start": 695.26,
+        "end": 696.3000000000001,
+        "text": " It flooded the battery."
+      },
+      {
+        "start": 696.54,
+        "end": 699.54,
+        "text": " There had been people going in and off the boat all day."
+      },
+      {
+        "start": 699.66,
+        "end": 702.6800000000001,
+        "text": " And that sort of splashed water into places water shouldn't have been."
+      },
+      {
+        "start": 703.86,
+        "end": 713.54,
+        "text": " So around 3.30, 4 o'clock, Nolan's group of friends, they start realizing there's a problem with Wyatt's boat."
+      },
+      {
+        "start": 713.7,
+        "end": 716.38,
+        "text": " They start trying to fix the problem."
+      },
+      {
+        "start": 717.0600000000001,
+        "end": 724.82,
+        "text": " Wyatt calls this private boat towing service that, his grandfather's boat, that his grandfather has sort of an account with."
+      },
+      {
+        "start": 725.32,
+        "end": 728.0600000000001,
+        "text": " And calls him and basically just says, hey, we're taking on water."
+      },
+      {
+        "start": 728.46,
+        "end": 729.34,
+        "text": " We need a tow."
+      },
+      {
+        "start": 730.48,
+        "end": 731.66,
+        "text": " Ultimately, they didn't get the tow."
+      },
+      {
+        "start": 731.74,
+        "end": 733.54,
+        "text": " They figured out the issue."
+      },
+      {
+        "start": 734.24,
+        "end": 746.5,
+        "text": " But what you hear on the call is basically Wyatt panicking and trying to figure out how to answer the questions that the dispatcher is asking."
+      },
+      {
+        "start": 747.34,
+        "end": 755.08,
+        "text": " There's a lot of voices in the background that could be interpreted as like panicking and there's some shouting."
+      },
+      {
+        "start": 755.08,
+        "end": 763.76,
+        "text": " And this audio, once it's kind of publicly released, it becomes a potential clue."
+      },
+      {
+        "start": 763.76,
+        "end": 766.02,
+        "text": " And people parse it and people listen closely."
+      },
+      {
+        "start": 766.16,
+        "end": 769.88,
+        "text": " And some people apply this AI technology to try to draw out the words in the background."
+      },
+      {
+        "start": 770.54,
+        "end": 782.3000000000001,
+        "text": " And some people say they hear words like, you know, words that basically implicate the people on the boat in some kind of violent incident involving Nolan."
+      },
+      {
+        "start": 782.4200000000001,
+        "end": 785.14,
+        "text": " Some people say they hear, you know, Nolan's name called."
+      },
+      {
+        "start": 785.28,
+        "end": 786.4,
+        "text": " Some people say they hear."
+      },
+      {
+        "start": 786.88,
+        "end": 793.52,
+        "text": " Some people say things that involve, you know, like a body on the boat, all this and that."
+      },
+      {
+        "start": 793.52,
+        "end": 804.78,
+        "text": " And to a lot of people, this infamous sea tow call, as it's called, has become a primary piece of evidence allegedly implicating the people on the boat."
+      },
+      {
+        "start": 806.58,
+        "end": 808.9,
+        "text": " Now, I've heard the tape myself."
+      },
+      {
+        "start": 808.98,
+        "end": 809.72,
+        "text": " I've listened to it."
+      },
+      {
+        "start": 810.48,
+        "end": 815.12,
+        "text": " You know, you can sort of hear whatever you think you hear on it."
+      },
+      {
+        "start": 815.2,
+        "end": 820.72,
+        "text": " It's unclear is sort of my personal conclusion after listening to the tape a few times."
+      },
+      {
+        "start": 820.72,
+        "end": 832.9200000000001,
+        "text": " But it has become this sort of canonical piece of evidence for a lot of the online detectives trying to find any sort of clue to lead to answers of what happened to Nolan."
+      },
+      {
+        "start": 832.9200000000001,
+        "end": 842.9200000000001,
+        "text": " And it is an important moment in the timeline because the friends on the boat, they say they last saw Nolan right before their boat left."
+      },
+      {
+        "start": 843.78,
+        "end": 847.24,
+        "text": " And they saw him in the water with a girl named Katie."
+      },
+      {
+        "start": 847.6800000000001,
+        "end": 861.36,
+        "text": " And when Wyatt says to Nolan, hey, get on the boat, we're heading out, according to these friends, particularly Warren Hudson, who was one of the friends on that boat, you know, he had said, you know, publicly that Nolan said, no, I'm going to stay here."
+      },
+      {
+        "start": 861.54,
+        "end": 862.48,
+        "text": " You know, you guys go ahead."
+      },
+      {
+        "start": 862.62,
+        "end": 864.0,
+        "text": " I'll get a ride with somebody else."
+      },
+      {
+        "start": 864.72,
+        "end": 880.12,
+        "text": " And that's the last we know of anyone who has publicly said they saw Nolan Wells alive, was as Wyatt and Warren and that group of friends on the boat are departing Horn Island in this state of chaos."
+      },
+      {
+        "start": 880.12,
+        "end": 894.94,
+        "text": " And so that call sort of becomes this Rorschach test of if you think these boys had anything to do with Nolan's death, that call could potentially implicate them in your mind."
+      },
+      {
+        "start": 895.78,
+        "end": 906.14,
+        "text": " And if you don't, then it's sort of just this innocent call of these drunk teenagers trying to figure out how to keep their boat from sinking and trying to figure out how to get back home."
+      },
+      {
+        "start": 907.04,
+        "end": 916.72,
+        "text": " I mean, and it's normal for, I guess, for people to give other people rides back to the mainland."
+      },
+      {
+        "start": 917.34,
+        "end": 918.96,
+        "text": " You know, this happens often."
+      },
+      {
+        "start": 919.08,
+        "end": 925.78,
+        "text": " So Nolan, if he was to have said, hey, I'm going to stay here, I'll get a ride back, that wouldn't have been that odd."
+      },
+      {
+        "start": 926.42,
+        "end": 926.54,
+        "text": " Yeah."
+      },
+      {
+        "start": 927.46,
+        "end": 939.62,
+        "text": " Nolan's friends from the boats, they say that in this sort of community on Horn Island, in the boating community in Ocean Springs, if you're out on the island and you need a ride back and you ask someone for a ride back, they'll give you a ride back."
+      },
+      {
+        "start": 941.36,
+        "end": 957.02,
+        "text": " I do want to be careful with that point, though, because I've also heard some people say that, you know, on that same day at Horn Island, I heard, you know, one person went on a national TV interview and mentioned that he had been turning down rides from, you know, people who had asked rides because he was at capacity."
+      },
+      {
+        "start": 957.28,
+        "end": 958.44,
+        "text": " He was out of life vests."
+      },
+      {
+        "start": 958.44,
+        "end": 975.94,
+        "text": " So it's another one of these things where you can sort of find the evidence for what you, you know, want to believe in terms of whether or not it was responsible for these boys to leave Nolan behind to fetch his own ride."
+      },
+      {
+        "start": 976.52,
+        "end": 989.94,
+        "text": " Skyland, the friend I mentioned, who wasn't a part of this group and wasn't on Horn Island, but was a close friend of Nolan from the sports teams, he is upset about how those friends from the boat handled the situation."
+      },
+      {
+        "start": 990.36,
+        "end": 997.16,
+        "text": " He believes that it was irresponsible for them to leave Nolan out there without assurances of a ride."
+      },
+      {
+        "start": 997.32,
+        "end": 1021.64,
+        "text": " And while he hasn't accused them of causing any violent harm to Nolan, he told me that he feels a sense of betrayal, that they sort of let him down as a friend, that they were bad friends for leaving him on the island and trusting him to just kind of find a ride back when perhaps maybe in his mind they should have been more forceful and saw to it that he got a ride back."
+      },
+      {
+        "start": 1023.52,
+        "end": 1024.86,
+        "text": " We'll be right back."
+      },
+      {
+        "start": 1027.32,
+        "end": 1041.94,
+        "text": " Support for criminal comes from talkiatry."
+      },
+      {
+        "start": 1042.54,
+        "end": 1046.94,
+        "text": " If you've ever been interested in seeing a psychiatrist, you might like talkiatry."
+      },
+      {
+        "start": 1047.4,
+        "end": 1054.22,
+        "text": " As a hundred percent online practice, they make the whole process of seeing someone a lot more accessible and flexible."
+      },
+      {
+        "start": 1055.58,
+        "end": 1065.2,
+        "text": " Psychiatry providers give comprehensive evaluations, diagnoses, and ongoing medication management for conditions like ADHD, anxiety, depression, and more."
+      },
+      {
+        "start": 1065.86,
+        "end": 1069.78,
+        "text": " In just a few days, you'll see a licensed psychiatrist who takes your insurance."
+      },
+      {
+        "start": 1070.48,
+        "end": 1074.88,
+        "text": " Your provider takes the time to get to know you and builds you a personalized treatment plan."
+      },
+      {
+        "start": 1075.42,
+        "end": 1079.26,
+        "text": " And there's more than 800 in-network clinicians on talkiatry."
+      },
+      {
+        "start": 1079.7,
+        "end": 1083.26,
+        "text": " So you're sure to find someone that you'll look forward to meeting with each session."
+      },
+      {
+        "start": 1083.86,
+        "end": 1091.72,
+        "text": " Go to talkiatry.com slash criminal to complete the short assessment and get matched with an in-network psychiatrist in just a few minutes."
+      },
+      {
+        "start": 1092.2,
+        "end": 1098.24,
+        "text": " That's T-A-L-K-I-A-T-R-Y dot com slash criminal to get matched in minutes."
+      },
+      {
+        "start": 1098.96,
+        "end": 1101.12,
+        "text": " Talkiatry.com slash criminal."
+      },
+      {
+        "start": 1103.94,
+        "end": 1106.26,
+        "text": " Everyone, it's time to wake up."
+      },
+      {
+        "start": 1106.26,
+        "end": 1107.8,
+        "text": " Ugh, five more minutes."
+      },
+      {
+        "start": 1108.22,
+        "end": 1113.4,
+        "text": " We've been sleeping long enough and hitting snooze on the fact that we're still stuck with the old way to phone plan."
+      },
+      {
+        "start": 1114.34,
+        "end": 1115.46,
+        "text": " Is that a..."
+      },
+      {
+        "start": 1115.46,
+        "end": 1117.42,
+        "text": " Yes, it's old and cuckoo."
+      },
+      {
+        "start": 1117.56,
+        "end": 1119.3,
+        "text": " Just like that phone plan you have."
+      },
+      {
+        "start": 1119.62,
+        "end": 1120.1,
+        "text": " Okay."
+      },
+      {
+        "start": 1120.36,
+        "end": 1121.82,
+        "text": " I know, it makes no sense."
+      },
+      {
+        "start": 1122.3,
+        "end": 1124.02,
+        "text": " So rise and shine."
+      },
+      {
+        "start": 1124.46,
+        "end": 1126.84,
+        "text": " It's time for a whole new way to phone plan."
+      },
+      {
+        "start": 1127.1,
+        "end": 1128.38,
+        "text": " T-Mix from T-Mobile."
+      },
+      {
+        "start": 1128.62,
+        "end": 1130.5,
+        "text": " Where you pick what's in your plan."
+      },
+      {
+        "start": 1130.74,
+        "end": 1132.4,
+        "text": " Like streaming, travel, or gaming."
+      },
+      {
+        "start": 1132.76,
+        "end": 1134.54,
+        "text": " And then change those picks too."
+      },
+      {
+        "start": 1134.76,
+        "end": 1136.92,
+        "text": " Because there's been a change in plans."
+      },
+      {
+        "start": 1138.26,
+        "end": 1139.56,
+        "text": " Okay, we're awake."
+      },
+      {
+        "start": 1140.06,
+        "end": 1141.54,
+        "text": " And T-Mix sounds great."
+      },
+      {
+        "start": 1141.84,
+        "end": 1142.06,
+        "text": " Good."
+      },
+      {
+        "start": 1142.26,
+        "end": 1143.78,
+        "text": " Because I'm all out of alarm sounds."
+      },
+      {
+        "start": 1144.5,
+        "end": 1146.0,
+        "text": " There's been a change in plans."
+      },
+      {
+        "start": 1146.32,
+        "end": 1147.92,
+        "text": " Introducing T-Mix from T-Mobile."
+      },
+      {
+        "start": 1148.14,
+        "end": 1148.88,
+        "text": " Pick what you want."
+      },
+      {
+        "start": 1149.02,
+        "end": 1149.9,
+        "text": " Change what you want."
+      },
+      {
+        "start": 1150.02,
+        "end": 1152.78,
+        "text": " Included in your plan on America's best network."
+      },
+      {
+        "start": 1153.96,
+        "end": 1155.88,
+        "text": " Number of picks varies by plan and lines on account."
+      },
+      {
+        "start": 1156.04,
+        "end": 1158.2,
+        "text": " Account or pick changes may impact existing device and other promotions."
+      },
+      {
+        "start": 1158.34,
+        "end": 1159.26,
+        "text": " Best mobile network in the U.S."
+      },
+      {
+        "start": 1159.3,
+        "end": 1162.38,
+        "text": " Based on analysis by Uklav Speedtest Intelligence Data 1H2026."
+      },
+      {
+        "start": 1162.52,
+        "end": 1163.7,
+        "text": " Visit T-Mobile.com slash picks."
+      },
+      {
+        "start": 1165.84,
+        "end": 1169.58,
+        "text": " Do we know anything else about what happened after on the island?"
+      },
+      {
+        "start": 1169.82,
+        "end": 1171.9,
+        "text": " There were a lot of rumors about other people who..."
+      },
+      {
+        "start": 1171.905306,
+        "end": 1172.5453060000002,
+        "text": " Who were there?"
+      },
+      {
+        "start": 1173.8853060000001,
+        "end": 1179.265306,
+        "text": " We don't know much about what happened after Warren and Wyatt and that group left."
+      },
+      {
+        "start": 1179.8053060000002,
+        "end": 1195.245306,
+        "text": " What we do know comes from some Snapchat messages that involved, basically, Nolan's family ran a forensic analysis of his phone, and they were able to get messages from all the different group chats that he was involved in."
+      },
+      {
+        "start": 1195.245306,
+        "end": 1200.0853060000002,
+        "text": " So there are Snapchat messages involving friends who were on Horn Island."
+      },
+      {
+        "start": 1200.425306,
+        "end": 1205.165306,
+        "text": " After he went missing, they themselves were speculating about what might have happened to him."
+      },
+      {
+        "start": 1205.765306,
+        "end": 1214.8853060000001,
+        "text": " And a couple of them mentioned seeing some sketchy guys on a nearby boat or having a girl on their boat who seemed fishy."
+      },
+      {
+        "start": 1215.3453060000002,
+        "end": 1217.0453060000002,
+        "text": " All very tenuous things."
+      },
+      {
+        "start": 1217.685306,
+        "end": 1222.965306,
+        "text": " The family's lawyer, Ben Crump, has pointed to some of these messages as evidence that a deeper investigation is needed."
+      },
+      {
+        "start": 1223.6453060000001,
+        "end": 1226.985306,
+        "text": " This is all becoming very second, third, fourth hand."
+      },
+      {
+        "start": 1226.985306,
+        "end": 1233.265306,
+        "text": " But it sort of all points to the question of who was back on the island after Nolan's friends left."
+      },
+      {
+        "start": 1233.725306,
+        "end": 1246.1453060000001,
+        "text": " The girl he was with, Katie, she says that they parted ways shortly after Nolan's friends had left and that he didn't ride back with her on the boat and that they had only interacted for a short period of time."
+      },
+      {
+        "start": 1246.665306,
+        "end": 1257.7853060000002,
+        "text": " Nolan's parents have raised their suspicions about the slight inconsistencies between the story of what the girl says and the story of what the boy says."
+      },
+      {
+        "start": 1257.905306,
+        "end": 1262.525306,
+        "text": " You know, the boy is saying that Nolan was with this girl for a while and was with her when they left."
+      },
+      {
+        "start": 1262.8853060000001,
+        "end": 1268.685306,
+        "text": " The girl is saying they only hung out briefly and that they parted ways shortly after the boys left."
+      },
+      {
+        "start": 1268.685306,
+        "end": 1278.925306,
+        "text": " It all sort of leads back to where we started, which is all these unanswered questions and a complete mystery in terms of what happened after his friends left the island and who Nolan was with."
+      },
+      {
+        "start": 1280.0653060000002,
+        "end": 1283.945306,
+        "text": " So that night, Nolan hasn't been heard from."
+      },
+      {
+        "start": 1284.205306,
+        "end": 1285.5653060000002,
+        "text": " What happens that night?"
+      },
+      {
+        "start": 1287.965306,
+        "end": 1299.1253060000001,
+        "text": " Nolan's mother, Christine, she had, you know, been texting him and calling him throughout the day and hadn't heard back from him yet."
+      },
+      {
+        "start": 1299.485306,
+        "end": 1302.0853060000002,
+        "text": " That wasn't anything concerning to her in the moment."
+      },
+      {
+        "start": 1302.965306,
+        "end": 1304.2853060000002,
+        "text": " He was an 18-year-old kid."
+      },
+      {
+        "start": 1304.405306,
+        "end": 1305.1253060000001,
+        "text": " He was responsible."
+      },
+      {
+        "start": 1305.3853060000001,
+        "end": 1306.2853060000002,
+        "text": " He's out all the time."
+      },
+      {
+        "start": 1306.405306,
+        "end": 1307.1253060000001,
+        "text": " He was out with friends."
+      },
+      {
+        "start": 1307.205306,
+        "end": 1310.8653060000001,
+        "text": " It was his last weekend before going back to college for football practice."
+      },
+      {
+        "start": 1311.0853060000002,
+        "end": 1314.8453060000002,
+        "text": " So she would call, she would text, wasn't yet getting nervous."
+      },
+      {
+        "start": 1315.445306,
+        "end": 1321.545306,
+        "text": " She said that, you know, her last attempt to call him was around 10.48 p.m."
+      },
+      {
+        "start": 1322.1253060000001,
+        "end": 1332.705306,
+        "text": " Around 20 minutes later, she gets a call from Warren, who was one of the friends who was out on the boat to Horn Island with Nolan."
+      },
+      {
+        "start": 1333.025306,
+        "end": 1335.665306,
+        "text": " And he calls her asking, hey, have you seen Nolan?"
+      },
+      {
+        "start": 1336.205306,
+        "end": 1338.0853060000002,
+        "text": " And Christine says, no."
+      },
+      {
+        "start": 1338.0853060000002,
+        "end": 1339.3653060000001,
+        "text": " I mean, isn't he with you?"
+      },
+      {
+        "start": 1340.525306,
+        "end": 1342.985306,
+        "text": " And he says, no, he never wrote back."
+      },
+      {
+        "start": 1343.1053060000002,
+        "end": 1344.8653060000001,
+        "text": " That's when Christine starts to worry."
+      },
+      {
+        "start": 1345.8253060000002,
+        "end": 1353.705306,
+        "text": " On Warren's side of it, after the boys on the boat returned to the mainland, you know, they said they napped."
+      },
+      {
+        "start": 1354.0853060000002,
+        "end": 1358.7853060000002,
+        "text": " They gathered together again for a house party at somebody's house."
+      },
+      {
+        "start": 1359.0653060000002,
+        "end": 1366.405306,
+        "text": " And then around 10, 11 p.m., Warren and Wyatt raised the question of, oh, has anyone seen Nolan?"
+      },
+      {
+        "start": 1366.485306,
+        "end": 1367.185306,
+        "text": " What's happened to Nolan?"
+      },
+      {
+        "start": 1367.185306,
+        "end": 1376.1453060000001,
+        "text": " And that's when Warren starts texting, calling around to Nolan's other friends and slowly realizes that no one knows where Nolan is."
+      },
+      {
+        "start": 1376.485306,
+        "end": 1380.025306,
+        "text": " And his mother files a missing persons report."
+      },
+      {
+        "start": 1380.705306,
+        "end": 1383.8453060000002,
+        "text": " Where is his actual phone at this point?"
+      },
+      {
+        "start": 1384.2853060000002,
+        "end": 1386.2653060000002,
+        "text": " Nolan's phone is with the friends from the boat."
+      },
+      {
+        "start": 1386.445306,
+        "end": 1387.465306,
+        "text": " It had never left the boat."
+      },
+      {
+        "start": 1388.165306,
+        "end": 1394.2653060000002,
+        "text": " So, as you mentioned, his mother files the missing persons report, speaks with authorities,"
+      },
+      {
+        "start": 1394.665306,
+        "end": 1410.3453060000002,
+        "text": " and then immediately looks to use technology to track where his phone is and was able to track the location of his phone to the home of one of his friends, a home where many of his friends were gathered."
+      },
+      {
+        "start": 1410.3453060000002,
+        "end": 1425.6453060000001,
+        "text": " So, a family friend, the mother of one of Nolan's closest friends, and a group of Nolan's friends go to this house where his phone is located and say, hey, we tracked his phone here."
+      },
+      {
+        "start": 1425.745306,
+        "end": 1426.3253060000002,
+        "text": " Where's his phone?"
+      },
+      {
+        "start": 1426.405306,
+        "end": 1427.3053060000002,
+        "text": " Can we look through his phone?"
+      },
+      {
+        "start": 1428.3853060000001,
+        "end": 1433.7453060000003,
+        "text": " And then sort of what happens next, sort of conflicting perspectives."
+      },
+      {
+        "start": 1435.685306,
+        "end": 1444.025306,
+        "text": " The family friend, Tashima Hands, mother of Nolan's friend, Javon Williams, she says that it took a while for the friends to find the phone."
+      },
+      {
+        "start": 1444.1253060000001,
+        "end": 1446.8453060000002,
+        "text": " She estimated it took about 15 minutes for the friends to find the phone."
+      },
+      {
+        "start": 1447.485306,
+        "end": 1455.7653060000002,
+        "text": " And this fills Nolan's other friends, the non-boat friends, mostly his black friends, with suspicion."
+      },
+      {
+        "start": 1455.7653060000002,
+        "end": 1462.965306,
+        "text": " Why are you having so much trouble finding the phone of, you know, our friend who is missing suddenly?"
+      },
+      {
+        "start": 1463.685306,
+        "end": 1469.3853060000001,
+        "text": " The boat friends, the white friends, they say, we had a lot of phones on the boat."
+      },
+      {
+        "start": 1469.6053060000002,
+        "end": 1472.525306,
+        "text": " You know, when you go out to Horn Island, you leave the phones on the boat."
+      },
+      {
+        "start": 1473.6253060000001,
+        "end": 1478.965306,
+        "text": " They point out that Nolan wasn't the only person from the friend group who didn't go back on those boats,"
+      },
+      {
+        "start": 1479.005306,
+        "end": 1482.5653060000002,
+        "text": " that there were some other people that also stayed after the boats had mechanical issues,"
+      },
+      {
+        "start": 1483.3653060000001,
+        "end": 1490.8053060000002,
+        "text": " and that there were a bunch of unclaimed phones that were transferred from the boat to Wyatt's pickup truck."
+      },
+      {
+        "start": 1491.0853060000002,
+        "end": 1496.2853060000002,
+        "text": " And it took a moment for them to go through all the phones and figure out which was Nolan's."
+      },
+      {
+        "start": 1496.3653060000001,
+        "end": 1497.8053060000002,
+        "text": " And then that got handed over."
+      },
+      {
+        "start": 1498.025306,
+        "end": 1504.965306,
+        "text": " Some of those white friends from the boat, you know, they claimed that Nolan's black friends were, you know, a bit confrontational."
+      },
+      {
+        "start": 1505.985306,
+        "end": 1511.3053060000002,
+        "text": " You know, on that occasion when they came over, you know, Nolan's black friends would rightfully point out,"
+      },
+      {
+        "start": 1511.3053060000002,
+        "end": 1514.905306,
+        "text": " well, hey, our friend's missing. You were the last ones to see him. You have possession of his phone."
+      },
+      {
+        "start": 1515.525306,
+        "end": 1516.5853060000002,
+        "text": " We want answers."
+      },
+      {
+        "start": 1517.2853060000002,
+        "end": 1523.025306,
+        "text": " On July 6th, a park ranger finds Nolan Wells' body on Horn Island."
+      },
+      {
+        "start": 1523.3853060000001,
+        "end": 1525.945306,
+        "text": " Where was it and what kind of condition was it in?"
+      },
+      {
+        "start": 1526.465306,
+        "end": 1532.965306,
+        "text": " It was found on the shore, quite a ways from where the parting had been happening,"
+      },
+      {
+        "start": 1533.185306,
+        "end": 1534.1253060000001,
+        "text": " taking on a lot of water."
+      },
+      {
+        "start": 1535.1253060000001,
+        "end": 1544.7653060000002,
+        "text": " It had reached the point where it made it hard for the autopsies to definitively say what caused his death."
+      },
+      {
+        "start": 1545.525306,
+        "end": 1548.025306,
+        "text": " There were bruises on the back of his head."
+      },
+      {
+        "start": 1549.185306,
+        "end": 1553.185306,
+        "text": " Hard to say at what point that happened or whether they contributed to the death."
+      },
+      {
+        "start": 1553.8453060000002,
+        "end": 1559.2853060000002,
+        "text": " There was no water in his airways, no water in his lungs."
+      },
+      {
+        "start": 1559.7653060000002,
+        "end": 1565.8453060000002,
+        "text": " But because at least a day or two had passed since he may have died,"
+      },
+      {
+        "start": 1566.965306,
+        "end": 1572.665306,
+        "text": " the medical examiners, both of the county and the independent medical examiner the family hired,"
+      },
+      {
+        "start": 1573.3053060000002,
+        "end": 1577.005306,
+        "text": " could not definitively say whether he had or had not drowned."
+      },
+      {
+        "start": 1577.6253060000001,
+        "end": 1582.3053060000002,
+        "text": " All they could say was that they could not exclude drowning as the cause of death."
+      },
+      {
+        "start": 1582.7653060000002,
+        "end": 1588.7853060000002,
+        "text": " But neither could they exclude the role that the, you know, blunt force trauma on the back of his head played."
+      },
+      {
+        "start": 1589.1453060000001,
+        "end": 1595.505306,
+        "text": " So the condition of the body was in such a state that the experts, the medical examiners,"
+      },
+      {
+        "start": 1595.905306,
+        "end": 1597.225306,
+        "text": " could not conclude how he died."
+      },
+      {
+        "start": 1598.465306,
+        "end": 1601.665306,
+        "text": " Did Nolan's friends, his white friends, you know, been on the body,"
+      },
+      {
+        "start": 1601.8453060000002,
+        "end": 1604.745306,
+        "text": " did they make any kind of public statement at this point?"
+      },
+      {
+        "start": 1605.1053060000002,
+        "end": 1606.8053060000002,
+        "text": " What was going on with them?"
+      },
+      {
+        "start": 1607.405306,
+        "end": 1612.245306,
+        "text": " From the moment the photo of Nolan on the boat with the white friends went out,"
+      },
+      {
+        "start": 1612.8453060000002,
+        "end": 1616.185306,
+        "text": " they were immediately cast in the light of suspicion."
+      },
+      {
+        "start": 1616.905306,
+        "end": 1621.6453060000001,
+        "text": " And the Snapchat messages from their group chat show them reckoning with that in real time,"
+      },
+      {
+        "start": 1622.1053060000002,
+        "end": 1625.445306,
+        "text": " telling each other, don't check your Facebook, you know, don't check your socials."
+      },
+      {
+        "start": 1625.545306,
+        "end": 1626.545306,
+        "text": " They're blaming us."
+      },
+      {
+        "start": 1626.925306,
+        "end": 1628.525306,
+        "text": " They think we had something to do with this."
+      },
+      {
+        "start": 1630.045306,
+        "end": 1635.225306,
+        "text": " And many of them shut down their social media, you know, deactivated their Instagram accounts,"
+      },
+      {
+        "start": 1635.225306,
+        "end": 1638.6253060000001,
+        "text": " which, you know, to other people on the outside only feeds more suspicion,"
+      },
+      {
+        "start": 1638.6253060000001,
+        "end": 1646.005306,
+        "text": " until eventually they hire attorneys to send cease and desist letters to some of the people online"
+      },
+      {
+        "start": 1646.005306,
+        "end": 1649.5853060000002,
+        "text": " that are accusing them of having anything to do with Nolan's death."
+      },
+      {
+        "start": 1649.7853060000002,
+        "end": 1656.905306,
+        "text": " And then several of them go on a podcast to speak with this conservative commentator, Brandon Tatum,"
+      },
+      {
+        "start": 1657.425306,
+        "end": 1658.8653060000001,
+        "text": " about what happened."
+      },
+      {
+        "start": 1658.925306,
+        "end": 1661.6253060000001,
+        "text": " And they give an extended, you know, interview,"
+      },
+      {
+        "start": 1662.165306,
+        "end": 1665.8053060000002,
+        "text": " basically recalling everything they remember from that day."
+      },
+      {
+        "start": 1665.945306,
+        "end": 1672.745306,
+        "text": " But between that interview and, you know, their lawyers who have spoken publicly defending their clients,"
+      },
+      {
+        "start": 1673.545306,
+        "end": 1679.1253060000001,
+        "text": " there is a good amount of information presenting their side of the story, their defense."
+      },
+      {
+        "start": 1680.225306,
+        "end": 1681.6453060000001,
+        "text": " But they didn't speak with me."
+      },
+      {
+        "start": 1681.745306,
+        "end": 1683.965306,
+        "text": " They didn't respond to my requests."
+      },
+      {
+        "start": 1684.925306,
+        "end": 1695.8653060000001,
+        "text": " But the bulk of the public knowledge of the boys on the boat side of the story came from the series of interviews on that podcast."
+      },
+      {
+        "start": 1696.565306,
+        "end": 1698.3253060000002,
+        "text": " What do we know about the police investigation?"
+      },
+      {
+        "start": 1699.3253060000002,
+        "end": 1708.7453060000003,
+        "text": " Within 24 hours, the Jackson County Sheriff publicly declared that there was no foul play suspected."
+      },
+      {
+        "start": 1710.3253060000002,
+        "end": 1714.7853060000002,
+        "text": " And within 24 hours of Nolan's body being found, he declared that."
+      },
+      {
+        "start": 1715.6453060000001,
+        "end": 1722.905306,
+        "text": " That remains to be one of the details that has made people suspicious about how authorities have handled this."
+      },
+      {
+        "start": 1723.3853060000001,
+        "end": 1732.065306,
+        "text": " Because a lot of people would say that, you know, how could you say that so quickly before there's been any sort of investigation?"
+      },
+      {
+        "start": 1732.525306,
+        "end": 1736.3253060000002,
+        "text": " How could you say so quickly that this was likely an accidental drowning?"
+      },
+      {
+        "start": 1737.925306,
+        "end": 1741.6453060000001,
+        "text": " When the autopsies had not even been completed?"
+      },
+      {
+        "start": 1742.065306,
+        "end": 1744.0853060000002,
+        "text": " When the interviews had not even completed?"
+      },
+      {
+        "start": 1744.505306,
+        "end": 1748.8053060000002,
+        "text": " When there had been no extensive investigation into what had happened?"
+      },
+      {
+        "start": 1749.505306,
+        "end": 1754.945306,
+        "text": " In September, a grand jury unanimously found no evidence of criminal misconduct."
+      },
+      {
+        "start": 1755.185306,
+        "end": 1757.565306,
+        "text": " And they declined to indict anyone."
+      },
+      {
+        "start": 1757.7253060000003,
+        "end": 1758.8653060000001,
+        "text": " Do we know why?"
+      },
+      {
+        "start": 1759.965306,
+        "end": 1770.565306,
+        "text": " The grand jury concluded that they believe the evidence points to an accidental drowning."
+      },
+      {
+        "start": 1770.925306,
+        "end": 1774.2053060000003,
+        "text": " Or at least that that was, in their opinion, the most likely scenario."
+      },
+      {
+        "start": 1774.3653060000001,
+        "end": 1777.6253060000001,
+        "text": " It was sort of an unorthodox grand jury, though."
+      },
+      {
+        "start": 1777.685306,
+        "end": 1795.025306,
+        "text": " Because I think a lot of the times, at least in my experience as a criminal justice reporter, when a prosecutor, you know, seeks to bring an indictment and brings a case to a grand jury, they have specific suspects in mind that they're seeking to prosecute, right?"
+      },
+      {
+        "start": 1795.025306,
+        "end": 1797.665306,
+        "text": " There's that famous phrase, a prosecutor can indict a ham sandwich."
+      },
+      {
+        "start": 1800.1453060000001,
+        "end": 1803.7453060000003,
+        "text": " And in this case, that wasn't what would happen."
+      },
+      {
+        "start": 1803.7453060000003,
+        "end": 1824.665306,
+        "text": " In this case, it seemed, you know, in my opinion, that the purpose of the grand jury was to assess the evidence targeting the boys on the boat, even though they were not suspects."
+      },
+      {
+        "start": 1824.985306,
+        "end": 1831.425306,
+        "text": " And I won't directly, I'm not going to say that the purpose of the grand jury was to exonerate those boys."
+      },
+      {
+        "start": 1831.7253060000003,
+        "end": 1842.2253060000003,
+        "text": " But I will say that I believe the grand jury was brought because of all of the public allegations being directed at those boys."
+      },
+      {
+        "start": 1842.2253060000003,
+        "end": 1850.2653060000002,
+        "text": " And in terms of the dawning suspicions nationwide about these boys on the boat."
+      },
+      {
+        "start": 1851.8053060000002,
+        "end": 1866.8453060000002,
+        "text": " And it seems to me that part of the motivation, and I'm speculating here, but part of the motivation for the district attorney in bringing this case to a grand jury was to be able to have, to be able to say, hey, look, we've looked into this."
+      },
+      {
+        "start": 1866.965306,
+        "end": 1875.445306,
+        "text": " And a lot of these public allegations that are being made, a lot of these kind of viral suspicions are not based on any facts."
+      },
+      {
+        "start": 1875.685306,
+        "end": 1887.1453060000001,
+        "text": " And this grand jury affirms that these boys should be able to move forward with their lives and not be the target of a lot of these attacks online, a lot of these suspicions online."
+      },
+      {
+        "start": 1887.7853060000002,
+        "end": 1891.505306,
+        "text": " And that's sort of not usually what the purpose of a grand jury is for."
+      },
+      {
+        "start": 1892.2853060000002,
+        "end": 1904.7053060000003,
+        "text": " So when the DA in Jackson County, where Ocean Springs is, announced that the grand jury wouldn't be indicting anyone, she also said something else interesting about the history of Mississippi."
+      },
+      {
+        "start": 1905.565306,
+        "end": 1917.425306,
+        "text": " Yeah, she acknowledged the history of Mississippi and acknowledged that a lot of the suspicions were fueled by everyone's awareness of the racist violence, you know, in Mississippi soil."
+      },
+      {
+        "start": 1918.2053060000003,
+        "end": 1936.3453060000002,
+        "text": " But in addition to that, she also sort of laid some blame on the family and on Ben Crump's legal team for inflaming those tensions, which seemed strange to me because in kind of all the interviews that I've listened to with the family and in my own interviews with the family,"
+      },
+      {
+        "start": 1937.025306,
+        "end": 1945.485306,
+        "text": " they haven't made any direct allegations against the boys on the boat who went out to Horn Island with Nolan."
+      },
+      {
+        "start": 1945.965306,
+        "end": 1952.525306,
+        "text": " They've raised suspicions, they've given their reasons for suspicions, but they have not made any accusations."
+      },
+      {
+        "start": 1953.465306,
+        "end": 1966.405306,
+        "text": " And the district attorney claimed that the family had unfairly inflamed these tensions, claimed that the family had spread false information or spread information they knew not to be true,"
+      },
+      {
+        "start": 1966.8253060000002,
+        "end": 1974.925306,
+        "text": " which seemed like quite an extreme thing for a district attorney to say about the family of a victim whose death she was investigating,"
+      },
+      {
+        "start": 1976.065306,
+        "end": 1989.6053060000002,
+        "text": " but seemed to direct a lot of blame towards the family and towards their legal team for inflaming tensions that, to my eyes, sort of organically erupted through the online discourse,"
+      },
+      {
+        "start": 1990.0853060000002,
+        "end": 1996.2653060000002,
+        "text": " through all the people following the case, because of the very history of Mississippi that the district attorney mentioned."
+      },
+      {
+        "start": 1997.425306,
+        "end": 2004.925306,
+        "text": " I mean, she was almost saying, listen, that might happen in other parts of Mississippi, but it doesn't happen here on the Gulf Coast."
+      },
+      {
+        "start": 2005.065306,
+        "end": 2007.3053060000002,
+        "text": " We're a different type of place."
+      },
+      {
+        "start": 2008.405306,
+        "end": 2009.665306,
+        "text": " That's how I read it as well."
+      },
+      {
+        "start": 2009.7453060000003,
+        "end": 2010.8053060000002,
+        "text": " That's how I heard it as well."
+      },
+      {
+        "start": 2010.925306,
+        "end": 2022.7853060000002,
+        "text": " This idea that don't conflate the racism, the racist violence of the Delta, of northern Mississippi, of Jackson, with what's happening here."
+      },
+      {
+        "start": 2022.965306,
+        "end": 2030.6053060000002,
+        "text": " It's a sentiment, almost word for word, that I'd heard from several other white long-time residents of Ocean Springs,"
+      },
+      {
+        "start": 2030.6453060000001,
+        "end": 2034.2053060000003,
+        "text": " who were saying, you know, this isn't other parts of Mississippi, this is different."
+      },
+      {
+        "start": 2034.2053060000003,
+        "end": 2038.2253060000003,
+        "text": " And there is a bit of a sense of exceptionalism amongst those in Ocean Springs."
+      },
+      {
+        "start": 2039.465306,
+        "end": 2046.3453060000002,
+        "text": " And these folks expressed to me frustrations that a lot of people around the country were like, oh, it's just Mississippi."
+      },
+      {
+        "start": 2047.1053060000002,
+        "end": 2050.325306,
+        "text": " And that sort of idea really bothered a lot of people."
+      },
+      {
+        "start": 2050.485306,
+        "end": 2053.005306,
+        "text": " It's really bothered a lot of white people I spoke with."
+      },
+      {
+        "start": 2053.045306,
+        "end": 2064.085306,
+        "text": " Of course, a lot of black people I spoke with did not have that same hesitance to apply, you know, that path to any part of Mississippi, including the Gulf Coast."
+      },
+      {
+        "start": 2064.085306,
+        "end": 2067.885306,
+        "text": " Because, you know, America is America and racism exists all over America."
+      },
+      {
+        "start": 2069.165306,
+        "end": 2075.405306,
+        "text": " When you talked with Nolan's family and friends about the grand jury's decision, how did they feel about it?"
+      },
+      {
+        "start": 2076.205306,
+        "end": 2077.165306,
+        "text": " They were frustrated."
+      },
+      {
+        "start": 2077.305306,
+        "end": 2077.985306,
+        "text": " They were disappointed."
+      },
+      {
+        "start": 2078.545306,
+        "end": 2079.6853060000003,
+        "text": " They were saddened."
+      },
+      {
+        "start": 2080.385306,
+        "end": 2081.965306,
+        "text": " They were not necessarily surprised."
+      },
+      {
+        "start": 2083.2653060000002,
+        "end": 2106.925306,
+        "text": " They were just a sense of disappointment without necessarily a sense of surprise."
+      },
+      {
+        "start": 2108.445306,
+        "end": 2112.305306,
+        "text": " And do they believe that race has been a factor in the investigation?"
+      },
+      {
+        "start": 2113.985306,
+        "end": 2131.6453060000003,
+        "text": " Yes, in the sense that they believe that if this had happened to a child of a prominent white family, that there would be more resources put into figuring out what happened, that it wouldn't be so quickly dismissed as an accident."
+      },
+      {
+        "start": 2133.305306,
+        "end": 2142.125306,
+        "text": " And also, in a broader sense, like, I mean, I think everyone I've spoken to on Nolan's side, all the black friends I've spoken to, they're all very careful in how they speak about this."
+      },
+      {
+        "start": 2142.2453060000003,
+        "end": 2148.505306,
+        "text": " You know, they're conscious of the fact that no one knows what happened."
+      },
+      {
+        "start": 2148.885306,
+        "end": 2159.925306,
+        "text": " And the people I've spoken to who were frustrated by the result of the grand jury aren't, you know, offering up any specific theories of what they think happened."
+      },
+      {
+        "start": 2159.925306,
+        "end": 2186.325306,
+        "text": " And I was actually a bit struck by the fact that these 18, 19-year-old young men, boys who I spoke to, who knew Nolan, as upset as they were, as much grief as they were processing, they were not pivoting that grief into any sort of unfair allegations or any sort of, you know, rage-based suspicions."
+      },
+      {
+        "start": 2186.945306,
+        "end": 2188.885306,
+        "text": " They just wanted answers."
+      },
+      {
+        "start": 2189.125306,
+        "end": 2199.965306,
+        "text": " And that's the same thing I heard from his parents, which is that, you know, while they might have some suspicions, while they are upset about how law enforcement has handled the situation, ultimately, they're people that just want to know what happened."
+      },
+      {
+        "start": 2200.505306,
+        "end": 2207.165306,
+        "text": " There remains the same number of questions about how he died now as there was on the day he was discovered."
+      },
+      {
+        "start": 2209.005306,
+        "end": 2215.045306,
+        "text": " Nolan's family and their lawyer, Ben Crump, are pushing Congress to open a federal investigation."
+      },
+      {
+        "start": 2216.6453060000003,
+        "end": 2224.1453060000003,
+        "text": " What is their argument that there are still too many unanswered questions, that all the avenues haven't been explored enough?"
+      },
+      {
+        "start": 2224.1853060000003,
+        "end": 2225.425306,
+        "text": " That's exactly it."
+      },
+      {
+        "start": 2225.505306,
+        "end": 2236.885306,
+        "text": " They've said that Mississippi has not done a good enough job in looking into what happened, has not devoted the resources and time into the investigation that they believe the case merited."
+      },
+      {
+        "start": 2237.545306,
+        "end": 2241.045306,
+        "text": " They've also made the case that Horn Island is federal land."
+      },
+      {
+        "start": 2241.6853060000003,
+        "end": 2247.525306,
+        "text": " And so, therefore, there is some jurisdiction for the federal government to jump in, though that's not necessarily essential."
+      },
+      {
+        "start": 2248.0653060000004,
+        "end": 2249.865306,
+        "text": " You know, that's not needed for the federal government to jump in."
+      },
+      {
+        "start": 2249.905306,
+        "end": 2251.885306,
+        "text": " They can jump into any case they want to."
+      },
+      {
+        "start": 2252.1453060000003,
+        "end": 2263.805306,
+        "text": " But basically, yes, that this case was in a tight-knit community where a set of outside eyes who are not tied to the community and the families of those involved on Horn Island, that that's necessary to get justice."
+      },
+      {
+        "start": 2264.425306,
+        "end": 2266.005306,
+        "text": " Albert, thank you very much for being here."
+      },
+      {
+        "start": 2266.285306,
+        "end": 2267.165306,
+        "text": " Thank you for having me, Phoebe."
+      },
+      {
+        "start": 2269.525306,
+        "end": 2274.865306,
+        "text": " Albert Samaha's article about Nolan Wells for New York Magazine is linked in our show notes."
+      },
+      {
+        "start": 2276.025306,
+        "end": 2280.2253060000003,
+        "text": " We'd love to hear what you think about these Tuesday What Happened Next conversations."
+      },
+      {
+        "start": 2280.6453060000003,
+        "end": 2284.625306,
+        "text": " You can email us anytime at hello at thisiscriminal.com."
+      },
+      {
+        "start": 2285.625306,
+        "end": 2293.365306,
+        "text": " And in addition to listening here, you can also watch them on our YouTube channel at youtube.com slash criminalpodcast."
+      },
+      {
+        "start": 2293.885306,
+        "end": 2301.405306,
+        "text": " You'll find lots of other videos there, too, including clips from our chat show, Please Continue, and favorite episodes from the Criminal Archives."
+      },
+      {
+        "start": 2302.045306,
+        "end": 2305.125306,
+        "text": " We hope you'll subscribe to our channel while you're there."
+      },
+      {
+        "start": 2305.865306,
+        "end": 2307.085306,
+        "text": " I'm Phoebe Judge."
+      },
+      {
+        "start": 2307.405306,
+        "end": 2308.385306,
+        "text": " Thanks for listening."
+      },
+      {
+        "start": 2317.985306,
+        "end": 2320.125306,
+        "text": " This episode is brought to you by Netflix."
+      },
+      {
+        "start": 2320.125306,
+        "end": 2320.1453060000003,
+        "text": " This episode is brought to you by Netflix."
+      },
+      {
+        "start": 2320.845306,
+        "end": 2324.205306,
+        "text": " Denzel Washington, Robert Pattinson, and Daisy Edgar Jones."
+      },
+      {
+        "start": 2324.485306,
+        "end": 2331.7653060000002,
+        "text": " Star in an unconventional heist movie about a bank guard, a teller, and a master thief in a deadly game of cons and double crosses."
+      },
+      {
+        "start": 2332.345306,
+        "end": 2336.6053060000004,
+        "text": " From Academy Award-nominated director of City of God, Fernando Morelos."
+      },
+      {
+        "start": 2337.0653060000004,
+        "end": 2337.6453060000003,
+        "text": " The Take."
+      },
+      {
+        "start": 2337.885306,
+        "end": 2338.445306,
+        "text": " Read it R."
+      },
+      {
+        "start": 2338.825306,
+        "end": 2340.465306,
+        "text": " In select theaters and on Netflix."
+      },
+      {
+        "start": 2340.6453060000003,
+        "end": 2341.7253060000003,
+        "text": " January 15th."
+      },
+      {
+        "start": 2341.7253060000003,
+        "end": 2343.245306,
+        "text": " Thank you."
+      }
+    ]
+  }
+}

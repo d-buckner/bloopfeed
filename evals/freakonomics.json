@@ -1,0 +1,6022 @@
+{
+  "name": "freakonomics",
+  "podcast_title": "Freakonomics Radio",
+  "title": "\u201cWe\u2019ve Got to Figure Out How to Live Together\u201d",
+  "duration_secs": 2586.514,
+  "expected_ad_ranges": [
+    {
+      "start": 0.0,
+      "end": 151.2
+    },
+    {
+      "start": 1769.3,
+      "end": 1869.8
+    }
+  ],
+  "notes": "Opening NERTEK + Wise + ChatGPT + Lowe's. Mid break NERTEK + The Rockford Files. No outro ads.",
+  "transcript": {
+    "language": "english",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 3.94,
+        "text": " This podcast is supported by NERTEK ODT."
+      },
+      {
+        "start": 4.28,
+        "end": 4.88,
+        "text": " Remedipant."
+      },
+      {
+        "start": 5.44,
+        "end": 7.22,
+        "text": " We know you didn't ask for an interruption,"
+      },
+      {
+        "start": 7.72,
+        "end": 10.26,
+        "text": " but migraine doesn't wait for the right moment to interrupt either."
+      },
+      {
+        "start": 10.620000000000001,
+        "end": 14.6,
+        "text": " It just barges in, takes your time, and throws everything off."
+      },
+      {
+        "start": 15.0,
+        "end": 17.5,
+        "text": " So when migraine takes your time, take NERTEK."
+      },
+      {
+        "start": 17.84,
+        "end": 20.78,
+        "text": " It's for the acute treatment of migraine with or without aura in adults."
+      },
+      {
+        "start": 21.400000000000002,
+        "end": 24.76,
+        "text": " NERTEK can provide pain relief in two hours, which can last up to two days."
+      },
+      {
+        "start": 25.34,
+        "end": 27.580000000000002,
+        "text": " Ask your healthcare provider if NERTEK is right for you,"
+      },
+      {
+        "start": 27.580000000000002,
+        "end": 29.1,
+        "text": " because your time is for you."
+      },
+      {
+        "start": 29.5,
+        "end": 30.18,
+        "text": " Not migraine."
+      },
+      {
+        "start": 30.86,
+        "end": 32.72,
+        "text": " Don't take if allergic to NERTEK ODT."
+      },
+      {
+        "start": 33.1,
+        "end": 35.5,
+        "text": " Allergic reactions can occur even days after use."
+      },
+      {
+        "start": 35.9,
+        "end": 40.2,
+        "text": " Get help right away for trouble breathing, rash, swelling of face, mouth, tongue, or throat."
+      },
+      {
+        "start": 40.74,
+        "end": 42.58,
+        "text": " High blood pressure and Raynon syndrome can occur."
+      },
+      {
+        "start": 43.1,
+        "end": 45.660000000000004,
+        "text": " Get help for high blood pressure, numbness, coolness, pain,"
+      },
+      {
+        "start": 45.76,
+        "end": 47.300000000000004,
+        "text": " or color changes in fingers and toes."
+      },
+      {
+        "start": 47.660000000000004,
+        "end": 48.82,
+        "text": " Common side effect is nausea."
+      },
+      {
+        "start": 49.38,
+        "end": 54.84,
+        "text": " For full prescribing information, call 1-833-4-NERTEK or visit nertek.com."
+      },
+      {
+        "start": 55.160000000000004,
+        "end": 59.0,
+        "text": " All right, back to your podcast, playlist, or whatever's keeping"
+      },
+      {
+        "start": 59.0,
+        "end": 59.78,
+        "text": " you going today."
+      },
+      {
+        "start": 60.6,
+        "end": 62.58,
+        "text": " This podcast is brought to you by Wise,"
+      },
+      {
+        "start": 62.72,
+        "end": 65.4,
+        "text": " the app for international people using money around the globe."
+      },
+      {
+        "start": 65.76,
+        "end": 69.98,
+        "text": " With the Wise account, you can send, spend, and receive in over 40 currencies"
+      },
+      {
+        "start": 69.98,
+        "end": 71.74,
+        "text": " with no markups or hidden fees."
+      },
+      {
+        "start": 72.16,
+        "end": 74.24,
+        "text": " Whether you're sending pesos across the pond,"
+      },
+      {
+        "start": 74.66,
+        "end": 75.96000000000001,
+        "text": " spending Ray Ice in Rio,"
+      },
+      {
+        "start": 76.10000000000001,
+        "end": 78.26,
+        "text": " or getting paid in dollars for your side gig,"
+      },
+      {
+        "start": 78.48,
+        "end": 81.22,
+        "text": " you'll get the mid-market exchange rate on every transaction."
+      },
+      {
+        "start": 81.68,
+        "end": 84.10000000000001,
+        "text": " Plus, most transfers arrive in less than 20 seconds."
+      },
+      {
+        "start": 84.68,
+        "end": 86.26,
+        "text": " Join 15 million customers."
+      },
+      {
+        "start": 86.78,
+        "end": 87.2,
+        "text": " Be smart."
+      },
+      {
+        "start": 87.7,
+        "end": 88.18,
+        "text": " Get Wise."
+      },
+      {
+        "start": 88.78,
+        "end": 89.74,
+        "text": " Download the Wise app."
+      },
+      {
+        "start": 90.08,
+        "end": 91.10000000000001,
+        "text": " Terms and conditions apply."
+      },
+      {
+        "start": 91.34,
+        "end": 96.38,
+        "text": " I'm Ellie, and right now I'm using ChatGPT to stay on top of my kids' school requests."
+      },
+      {
+        "start": 97.2,
+        "end": 101.0,
+        "text": " There's a lot of school emails to keep track of, which can be a lot to manage,"
+      },
+      {
+        "start": 101.16,
+        "end": 104.88,
+        "text": " so I asked ChatGPT any important school stuff I should know about."
+      },
+      {
+        "start": 105.12,
+        "end": 107.64,
+        "text": " I see a field trip chaperone sign-up deadline on Tuesday."
+      },
+      {
+        "start": 107.92,
+        "end": 110.2,
+        "text": " Your calendar's free the day of the field trip."
+      },
+      {
+        "start": 110.4,
+        "end": 111.24000000000001,
+        "text": " Interested in signing up?"
+      },
+      {
+        "start": 111.3,
+        "end": 111.92,
+        "text": " Let's do it."
+      },
+      {
+        "start": 112.06,
+        "end": 112.98,
+        "text": " Here's the form to sign."
+      },
+      {
+        "start": 113.44,
+        "end": 114.06,
+        "text": " Let's go."
+      },
+      {
+        "start": 114.16,
+        "end": 116.94,
+        "text": " And now I'm off to the art museum with my kid and their class."
+      },
+      {
+        "start": 117.14,
+        "end": 117.94,
+        "text": " ChatGPT."
+      },
+      {
+        "start": 118.10000000000001,
+        "end": 119.7,
+        "text": " Less kid school email time."
+      },
+      {
+        "start": 119.88,
+        "end": 121.18,
+        "text": " More kid and mom time."
+      },
+      {
+        "start": 123.18,
+        "end": 124.7,
+        "text": " Need it Lowe's fast?"
+      },
+      {
+        "start": 124.98,
+        "end": 125.8,
+        "text": " We've got you."
+      },
+      {
+        "start": 126.44,
+        "end": 128.26,
+        "text": " Introducing Lowe's Rush Delivery."
+      },
+      {
+        "start": 128.58,
+        "end": 130.14000000000001,
+        "text": " Get it in two hours or less."
+      },
+      {
+        "start": 130.38,
+        "end": 131.92000000000002,
+        "text": " Only $5 for members."
+      },
+      {
+        "start": 132.5,
+        "end": 134.62,
+        "text": " Find what you need online or in the app,"
+      },
+      {
+        "start": 134.68,
+        "end": 136.98,
+        "text": " and we'll get it to your door in under two hours."
+      },
+      {
+        "start": 136.98,
+        "end": 139.12,
+        "text": " For those have-to-have-it moments,"
+      },
+      {
+        "start": 139.28,
+        "end": 141.4,
+        "text": " count on our fastest delivery ever."
+      },
+      {
+        "start": 141.92000000000002,
+        "end": 142.42000000000002,
+        "text": " Lowe's."
+      },
+      {
+        "start": 142.52,
+        "end": 143.20000000000002,
+        "text": " We help."
+      },
+      {
+        "start": 143.46,
+        "end": 144.08,
+        "text": " You save."
+      },
+      {
+        "start": 144.58,
+        "end": 145.5,
+        "text": " Select areas only."
+      },
+      {
+        "start": 145.64000000000001,
+        "end": 146.9,
+        "text": " Subject to size and weight restrictions,"
+      },
+      {
+        "start": 147.04,
+        "end": 149.76,
+        "text": " availability, and more terms at lowes.com slash shipping terms."
+      },
+      {
+        "start": 149.88,
+        "end": 150.68,
+        "text": " Order by 4 p.m."
+      },
+      {
+        "start": 150.74,
+        "end": 151.20000000000002,
+        "text": " Fees vary."
+      },
+      {
+        "start": 159.16,
+        "end": 159.78,
+        "text": " Hey there."
+      },
+      {
+        "start": 159.96,
+        "end": 160.54,
+        "text": " It's Stephen Dubner."
+      },
+      {
+        "start": 160.76,
+        "end": 163.18,
+        "text": " We are in the middle of replaying our three-part series"
+      },
+      {
+        "start": 163.18,
+        "end": 165.16,
+        "text": " on the making, meaning, and economics"
+      },
+      {
+        "start": 165.16,
+        "end": 167.04,
+        "text": " of George Friedrich Handel's Messiah."
+      },
+      {
+        "start": 167.04,
+        "end": 169.58,
+        "text": " The final episode will feature Jane Glover,"
+      },
+      {
+        "start": 169.82,
+        "end": 172.78,
+        "text": " who conducted Messiah last year with the New York Philharmonic."
+      },
+      {
+        "start": 172.98,
+        "end": 175.56,
+        "text": " While we were updating that episode,"
+      },
+      {
+        "start": 175.94,
+        "end": 178.04,
+        "text": " I got to wondering, as I'm sure you would have,"
+      },
+      {
+        "start": 178.20000000000002,
+        "end": 180.4,
+        "text": " who was this year's conductor?"
+      },
+      {
+        "start": 181.06,
+        "end": 182.8,
+        "text": " It turned out to be this person."
+      },
+      {
+        "start": 183.6,
+        "end": 184.5,
+        "text": " I'm Jeanette Sorrell,"
+      },
+      {
+        "start": 184.66,
+        "end": 187.04,
+        "text": " and I'm a conductor and harpsichordist."
+      },
+      {
+        "start": 187.36,
+        "end": 190.70000000000002,
+        "text": " In her day job, Sorrell runs Apollo's Fire,"
+      },
+      {
+        "start": 190.70000000000002,
+        "end": 195.32,
+        "text": " the Grammy-winning Baroque orchestra she founded in 1992 in Cleveland."
+      },
+      {
+        "start": 195.64000000000001,
+        "end": 200.58,
+        "text": " This year's Messiah in New York would not be the first Messiah Sorrell has conducted."
+      },
+      {
+        "start": 200.70000000000002,
+        "end": 204.58,
+        "text": " Would you like to guess how many times she has conducted it?"
+      },
+      {
+        "start": 204.58,
+        "end": 208.22,
+        "text": " Well, I think at least 75 times."
+      },
+      {
+        "start": 208.64000000000001,
+        "end": 212.34,
+        "text": " One of those 75 was the first Messiah I ever saw,"
+      },
+      {
+        "start": 212.42000000000002,
+        "end": 215.1,
+        "text": " the one that ultimately led me to make this series."
+      },
+      {
+        "start": 215.76,
+        "end": 218.86,
+        "text": " So thanks, Jeanette Sorrell, for that,"
+      },
+      {
+        "start": 218.98000000000002,
+        "end": 222.70000000000002,
+        "text": " but especially for the conversation you are about to hear."
+      },
+      {
+        "start": 222.92000000000002,
+        "end": 226.22,
+        "text": " I found her story moving in a number of ways,"
+      },
+      {
+        "start": 226.46,
+        "end": 228.24,
+        "text": " and a little bit wild, too."
+      },
+      {
+        "start": 228.36,
+        "end": 231.92000000000002,
+        "text": " It's a story about passion, about exclusion,"
+      },
+      {
+        "start": 232.70000000000002,
+        "end": 235.20000000000002,
+        "text": " about a long-held family secret,"
+      },
+      {
+        "start": 235.6,
+        "end": 238.0,
+        "text": " and, as corny as this may sound,"
+      },
+      {
+        "start": 238.1,
+        "end": 240.32,
+        "text": " about the power of music."
+      },
+      {
+        "start": 242.82,
+        "end": 245.98000000000002,
+        "text": " I think you will like Jeanette Sorrell's story, too."
+      },
+      {
+        "start": 246.26000000000002,
+        "end": 246.86,
+        "text": " Happy holidays."
+      },
+      {
+        "start": 259.48,
+        "end": 261.42,
+        "text": " This is Freakonomics Radio,"
+      },
+      {
+        "start": 261.8,
+        "end": 264.68,
+        "text": " the podcast that explores the hidden side of everything,"
+      },
+      {
+        "start": 265.0,
+        "end": 266.64,
+        "text": " with your host, Stephen Dubner."
+      },
+      {
+        "start": 272.82,
+        "end": 282.98,
+        "text": " That first Messiah that I saw with Jeanette Sorrell conducting"
+      },
+      {
+        "start": 282.98,
+        "end": 284.58,
+        "text": " was back in 2021."
+      },
+      {
+        "start": 285.06,
+        "end": 287.84000000000003,
+        "text": " The New York Philharmonic's longtime home at Lincoln Center"
+      },
+      {
+        "start": 287.84000000000003,
+        "end": 288.74,
+        "text": " was under renovation."
+      },
+      {
+        "start": 288.98,
+        "end": 292.40000000000003,
+        "text": " So this Messiah was performed at Riverside Church,"
+      },
+      {
+        "start": 292.40000000000003,
+        "end": 295.68,
+        "text": " a big neo-Gothic landmark near Columbia University."
+      },
+      {
+        "start": 296.54,
+        "end": 298.0,
+        "text": " Well, I love that church."
+      },
+      {
+        "start": 298.18,
+        "end": 300.74,
+        "text": " The acoustics and the ambiance are so beautiful."
+      },
+      {
+        "start": 301.52,
+        "end": 303.64,
+        "text": " That was my debut with the New York Phil,"
+      },
+      {
+        "start": 303.88,
+        "end": 305.5,
+        "text": " and it's sort of interesting,"
+      },
+      {
+        "start": 305.98,
+        "end": 307.94,
+        "text": " I had been warned by quite a few colleagues"
+      },
+      {
+        "start": 307.94,
+        "end": 311.0,
+        "text": " that at the time they sort of had a reputation"
+      },
+      {
+        "start": 311.0,
+        "end": 313.92,
+        "text": " of not being so friendly to guest conductors."
+      },
+      {
+        "start": 314.06,
+        "end": 315.3,
+        "text": " The orchestra itself?"
+      },
+      {
+        "start": 315.42,
+        "end": 317.0,
+        "text": " You mean not the administration, I gather."
+      },
+      {
+        "start": 317.44,
+        "end": 318.5,
+        "text": " Correct, the musicians."
+      },
+      {
+        "start": 319.12,
+        "end": 320.56,
+        "text": " They're bringing you in on purpose,"
+      },
+      {
+        "start": 320.7,
+        "end": 322.18,
+        "text": " but then the orchestra says, well."
+      },
+      {
+        "start": 322.5,
+        "end": 323.38,
+        "text": " Yeah, you're right."
+      },
+      {
+        "start": 323.44,
+        "end": 325.28000000000003,
+        "text": " The musicians sort of had that reputation,"
+      },
+      {
+        "start": 325.44,
+        "end": 327.96,
+        "text": " and particularly, I was told, with women conductors,"
+      },
+      {
+        "start": 328.2,
+        "end": 329.62,
+        "text": " of which there had not been too many."
+      },
+      {
+        "start": 330.66,
+        "end": 332.02,
+        "text": " So that's what I had been warned."
+      },
+      {
+        "start": 332.02,
+        "end": 336.3,
+        "text": " But interestingly, when I walked into the first rehearsal,"
+      },
+      {
+        "start": 337.22,
+        "end": 341.66,
+        "text": " what I saw was a largely young orchestra,"
+      },
+      {
+        "start": 342.54,
+        "end": 344.6,
+        "text": " and very friendly and welcoming,"
+      },
+      {
+        "start": 345.34000000000003,
+        "end": 348.0,
+        "text": " and really very keen and engaged"
+      },
+      {
+        "start": 348.0,
+        "end": 351.04,
+        "text": " in wanting to know exactly what I wanted to do with the music."
+      },
+      {
+        "start": 351.68,
+        "end": 353.68,
+        "text": " What had happened was that during the pandemic,"
+      },
+      {
+        "start": 354.08,
+        "end": 354.8,
+        "text": " during 2020,"
+      },
+      {
+        "start": 355.40000000000003,
+        "end": 358.5,
+        "text": " I guess a lot of the senior players had retired."
+      },
+      {
+        "start": 359.3,
+        "end": 362.26,
+        "text": " And so then there were a lot of openings and auditions,"
+      },
+      {
+        "start": 362.5,
+        "end": 364.82,
+        "text": " and they were all won by young musicians,"
+      },
+      {
+        "start": 365.0,
+        "end": 366.42,
+        "text": " which is often what happens."
+      },
+      {
+        "start": 367.28000000000003,
+        "end": 368.86,
+        "text": " And so the character of the orchestra,"
+      },
+      {
+        "start": 369.0,
+        "end": 371.18,
+        "text": " I think, changed during the pandemic."
+      },
+      {
+        "start": 371.96,
+        "end": 372.82,
+        "text": " So here's the question."
+      },
+      {
+        "start": 372.92,
+        "end": 374.08,
+        "text": " It's a very straightforward question."
+      },
+      {
+        "start": 374.5,
+        "end": 376.46,
+        "text": " What is the job of a conductor?"
+      },
+      {
+        "start": 376.96,
+        "end": 380.66,
+        "text": " Well, I kind of think it's largely psychological."
+      },
+      {
+        "start": 381.22,
+        "end": 382.2,
+        "text": " You have a group of people,"
+      },
+      {
+        "start": 382.38,
+        "end": 384.78000000000003,
+        "text": " and you have to get them all onto the same page"
+      },
+      {
+        "start": 384.78000000000003,
+        "end": 388.0,
+        "text": " and get them all to be passionately convinced"
+      },
+      {
+        "start": 388.0,
+        "end": 390.54,
+        "text": " of your own vision of the music"
+      },
+      {
+        "start": 390.54,
+        "end": 393.02,
+        "text": " so that everybody will do it the same way."
+      },
+      {
+        "start": 393.74,
+        "end": 395.7,
+        "text": " What share of that happens in rehearsals,"
+      },
+      {
+        "start": 395.76,
+        "end": 397.1,
+        "text": " or maybe even before rehearsals,"
+      },
+      {
+        "start": 397.14,
+        "end": 398.8,
+        "text": " and what share happens in the performance?"
+      },
+      {
+        "start": 399.52,
+        "end": 400.82,
+        "text": " Some of it happens beforehand,"
+      },
+      {
+        "start": 401.26,
+        "end": 404.72,
+        "text": " especially in early music or Baroque music."
+      },
+      {
+        "start": 405.0,
+        "end": 407.58,
+        "text": " I think it's quite important to mark"
+      },
+      {
+        "start": 407.58,
+        "end": 409.98,
+        "text": " various little indications into the music"
+      },
+      {
+        "start": 409.98,
+        "end": 412.08,
+        "text": " that the players are playing from."
+      },
+      {
+        "start": 412.92,
+        "end": 414.66,
+        "text": " So I do quite a bit of that,"
+      },
+      {
+        "start": 415.12,
+        "end": 416.5,
+        "text": " marking in the nuances,"
+      },
+      {
+        "start": 417.04,
+        "end": 418.44,
+        "text": " the direction of the phrase,"
+      },
+      {
+        "start": 418.74,
+        "end": 419.72,
+        "text": " where are we going to breathe,"
+      },
+      {
+        "start": 420.46000000000004,
+        "end": 421.34000000000003,
+        "text": " things like that."
+      },
+      {
+        "start": 421.34000000000003,
+        "end": 424.68,
+        "text": " You mentioned you need to get everybody together"
+      },
+      {
+        "start": 424.68,
+        "end": 427.68,
+        "text": " so that they can execute your vision of the piece."
+      },
+      {
+        "start": 427.84000000000003,
+        "end": 429.54,
+        "text": " What is your vision of Messiah?"
+      },
+      {
+        "start": 430.24,
+        "end": 432.6,
+        "text": " I like to take Messiah back"
+      },
+      {
+        "start": 432.6,
+        "end": 434.72,
+        "text": " to what I believe its roots were"
+      },
+      {
+        "start": 434.72,
+        "end": 436.24,
+        "text": " in Handel's concept,"
+      },
+      {
+        "start": 436.86,
+        "end": 440.5,
+        "text": " which is that it is an entertainment,"
+      },
+      {
+        "start": 441.04,
+        "end": 442.68,
+        "text": " but a spiritual one."
+      },
+      {
+        "start": 443.3,
+        "end": 445.7,
+        "text": " There was a tension between those two things"
+      },
+      {
+        "start": 445.7,
+        "end": 447.1,
+        "text": " that the public, I think,"
+      },
+      {
+        "start": 447.16,
+        "end": 448.42,
+        "text": " was quite sensitive to"
+      },
+      {
+        "start": 448.42,
+        "end": 449.86,
+        "text": " when Messiah was premiered."
+      },
+      {
+        "start": 450.5,
+        "end": 451.82,
+        "text": " There was an anonymous letter"
+      },
+      {
+        "start": 451.82,
+        "end": 454.0,
+        "text": " that appeared in a newspaper in London,"
+      },
+      {
+        "start": 454.7,
+        "end": 455.90000000000003,
+        "text": " I think 1743,"
+      },
+      {
+        "start": 456.78000000000003,
+        "end": 457.52,
+        "text": " where they were asking,"
+      },
+      {
+        "start": 457.84000000000003,
+        "end": 461.34000000000003,
+        "text": " an oratorio is either an act of religion or not."
+      },
+      {
+        "start": 462.12,
+        "end": 464.26,
+        "text": " And if it is fit for a playhouse,"
+      },
+      {
+        "start": 464.38,
+        "end": 466.28000000000003,
+        "text": " then is it also fit for a temple?"
+      },
+      {
+        "start": 467.0,
+        "end": 468.42,
+        "text": " Let's back up for a bit."
+      },
+      {
+        "start": 468.52,
+        "end": 470.64,
+        "text": " Did you set out to become a conductor?"
+      },
+      {
+        "start": 471.2,
+        "end": 474.76,
+        "text": " I began as a pianist and a violinist as a child."
+      },
+      {
+        "start": 475.64,
+        "end": 477.72,
+        "text": " And when I was about 14,"
+      },
+      {
+        "start": 477.72,
+        "end": 480.06,
+        "text": " I started leading an ensemble"
+      },
+      {
+        "start": 480.06,
+        "end": 483.18,
+        "text": " of instruments and singers from the keyboard,"
+      },
+      {
+        "start": 483.6,
+        "end": 484.56,
+        "text": " just totally for fun."
+      },
+      {
+        "start": 484.66,
+        "end": 486.88,
+        "text": " I wasn't thinking about it as a career path."
+      },
+      {
+        "start": 487.34000000000003,
+        "end": 488.56,
+        "text": " But then my mom,"
+      },
+      {
+        "start": 488.76,
+        "end": 489.54,
+        "text": " when I was 16,"
+      },
+      {
+        "start": 489.7,
+        "end": 491.14,
+        "text": " suggested that maybe I would like"
+      },
+      {
+        "start": 491.14,
+        "end": 492.3,
+        "text": " to take conducting lessons."
+      },
+      {
+        "start": 493.08,
+        "end": 494.62,
+        "text": " And like a typical teenager,"
+      },
+      {
+        "start": 494.88,
+        "end": 495.38,
+        "text": " I said,"
+      },
+      {
+        "start": 496.02000000000004,
+        "end": 496.68,
+        "text": " oh, mom,"
+      },
+      {
+        "start": 496.8,
+        "end": 497.76,
+        "text": " what a stupid idea."
+      },
+      {
+        "start": 497.88,
+        "end": 499.06,
+        "text": " Why would I want to do that?"
+      },
+      {
+        "start": 500.0,
+        "end": 501.46000000000004,
+        "text": " But then after a couple of months,"
+      },
+      {
+        "start": 501.48,
+        "end": 502.14,
+        "text": " I thought about it"
+      },
+      {
+        "start": 502.14,
+        "end": 503.82,
+        "text": " and decided maybe it was worth a try."
+      },
+      {
+        "start": 504.08,
+        "end": 505.7,
+        "text": " And what did you think of conducting"
+      },
+      {
+        "start": 505.7,
+        "end": 506.56,
+        "text": " when you first tried it?"
+      },
+      {
+        "start": 507.12,
+        "end": 508.06,
+        "text": " I liked it."
+      },
+      {
+        "start": 508.26,
+        "end": 509.94,
+        "text": " I had grown up as a ballet dancer"
+      },
+      {
+        "start": 509.94,
+        "end": 511.44,
+        "text": " in addition to being a musician."
+      },
+      {
+        "start": 512.1800000000001,
+        "end": 514.36,
+        "text": " And so the idea of moving my arms"
+      },
+      {
+        "start": 514.36,
+        "end": 515.64,
+        "text": " to express the music"
+      },
+      {
+        "start": 515.64,
+        "end": 518.4,
+        "text": " was by that point quite ingrained in me."
+      },
+      {
+        "start": 518.96,
+        "end": 520.76,
+        "text": " I was considered to be musical,"
+      },
+      {
+        "start": 521.12,
+        "end": 521.92,
+        "text": " but technically,"
+      },
+      {
+        "start": 522.28,
+        "end": 523.84,
+        "text": " I was probably not destined"
+      },
+      {
+        "start": 523.84,
+        "end": 524.8,
+        "text": " to be a concert pianist"
+      },
+      {
+        "start": 524.8,
+        "end": 526.32,
+        "text": " because my hands are very narrow."
+      },
+      {
+        "start": 527.02,
+        "end": 528.14,
+        "text": " I couldn't reach things."
+      },
+      {
+        "start": 528.14,
+        "end": 529.66,
+        "text": " I started harpsichord"
+      },
+      {
+        "start": 529.66,
+        "end": 532.54,
+        "text": " my junior year in college."
+      },
+      {
+        "start": 533.22,
+        "end": 533.74,
+        "text": " That was the year"
+      },
+      {
+        "start": 533.74,
+        "end": 534.82,
+        "text": " when I switched my major"
+      },
+      {
+        "start": 534.82,
+        "end": 535.98,
+        "text": " from piano to conducting."
+      },
+      {
+        "start": 536.38,
+        "end": 537.44,
+        "text": " And as a conducting major,"
+      },
+      {
+        "start": 537.58,
+        "end": 538.36,
+        "text": " there was a requirement"
+      },
+      {
+        "start": 538.36,
+        "end": 540.02,
+        "text": " to take a secondary instrument."
+      },
+      {
+        "start": 540.9,
+        "end": 542.2,
+        "text": " And my real secondary instrument"
+      },
+      {
+        "start": 542.2,
+        "end": 543.14,
+        "text": " was already violin,"
+      },
+      {
+        "start": 543.32,
+        "end": 544.42,
+        "text": " but I didn't want to"
+      },
+      {
+        "start": 544.42,
+        "end": 545.44,
+        "text": " have to practice the violin"
+      },
+      {
+        "start": 545.44,
+        "end": 548.42,
+        "text": " because to sound good on the violin,"
+      },
+      {
+        "start": 548.54,
+        "end": 549.58,
+        "text": " you have to practice a lot."
+      },
+      {
+        "start": 550.04,
+        "end": 551.72,
+        "text": " And my priorities were"
+      },
+      {
+        "start": 551.72,
+        "end": 553.32,
+        "text": " keyboard and conducting."
+      },
+      {
+        "start": 554.26,
+        "end": 556.1800000000001,
+        "text": " So I looked through the list"
+      },
+      {
+        "start": 556.1800000000001,
+        "end": 557.52,
+        "text": " of instruments that were offered"
+      },
+      {
+        "start": 557.52,
+        "end": 559.78,
+        "text": " and I just picked harpsichord"
+      },
+      {
+        "start": 559.78,
+        "end": 560.64,
+        "text": " because it would be easy."
+      },
+      {
+        "start": 561.32,
+        "end": 562.24,
+        "text": " I read here that"
+      },
+      {
+        "start": 562.24,
+        "end": 563.24,
+        "text": " you had an audition"
+      },
+      {
+        "start": 563.24,
+        "end": 564.5600000000001,
+        "text": " at Juilliard at one point"
+      },
+      {
+        "start": 564.5600000000001,
+        "end": 565.92,
+        "text": " where there was a professor"
+      },
+      {
+        "start": 565.92,
+        "end": 567.32,
+        "text": " who discouraged you"
+      },
+      {
+        "start": 567.32,
+        "end": 568.38,
+        "text": " from conducting."
+      },
+      {
+        "start": 568.5,
+        "end": 569.0600000000001,
+        "text": " Is that the case?"
+      },
+      {
+        "start": 569.8000000000001,
+        "end": 570.2,
+        "text": " Yep."
+      },
+      {
+        "start": 570.48,
+        "end": 573.5,
+        "text": " Can I hear that whole story?"
+      },
+      {
+        "start": 573.72,
+        "end": 574.74,
+        "text": " So the Juilliard audition,"
+      },
+      {
+        "start": 575.0600000000001,
+        "end": 576.42,
+        "text": " it's very competitive,"
+      },
+      {
+        "start": 576.6,
+        "end": 577.26,
+        "text": " as you can imagine,"
+      },
+      {
+        "start": 577.46,
+        "end": 578.04,
+        "text": " for conducting."
+      },
+      {
+        "start": 578.24,
+        "end": 579.02,
+        "text": " First, there was"
+      },
+      {
+        "start": 579.02,
+        "end": 581.46,
+        "text": " a very difficult ear training test."
+      },
+      {
+        "start": 582.12,
+        "end": 583.32,
+        "text": " There were, I'd say,"
+      },
+      {
+        "start": 583.4,
+        "end": 584.3000000000001,
+        "text": " 40 of us maybe."
+      },
+      {
+        "start": 585.08,
+        "end": 587.1,
+        "text": " And then they chose the top,"
+      },
+      {
+        "start": 587.1,
+        "end": 587.64,
+        "text": " I think,"
+      },
+      {
+        "start": 587.64,
+        "end": 588.82,
+        "text": " three or four people"
+      },
+      {
+        "start": 588.82,
+        "end": 589.42,
+        "text": " from that"
+      },
+      {
+        "start": 589.42,
+        "end": 591.1800000000001,
+        "text": " to go to the next round,"
+      },
+      {
+        "start": 591.64,
+        "end": 593.04,
+        "text": " which was score reading"
+      },
+      {
+        "start": 593.04,
+        "end": 593.6,
+        "text": " at the piano."
+      },
+      {
+        "start": 593.96,
+        "end": 595.12,
+        "text": " I was chosen for that"
+      },
+      {
+        "start": 595.12,
+        "end": 596.98,
+        "text": " and we had to sight read"
+      },
+      {
+        "start": 596.98,
+        "end": 598.1800000000001,
+        "text": " some orchestral scores"
+      },
+      {
+        "start": 598.1800000000001,
+        "end": 598.6800000000001,
+        "text": " at the piano."
+      },
+      {
+        "start": 599.32,
+        "end": 599.8000000000001,
+        "text": " And honestly,"
+      },
+      {
+        "start": 599.94,
+        "end": 601.14,
+        "text": " I am not good at that."
+      },
+      {
+        "start": 601.4,
+        "end": 602.38,
+        "text": " I'm really not good at it."
+      },
+      {
+        "start": 602.48,
+        "end": 603.0600000000001,
+        "text": " But somehow,"
+      },
+      {
+        "start": 603.52,
+        "end": 603.94,
+        "text": " I don't know,"
+      },
+      {
+        "start": 604.02,
+        "end": 604.54,
+        "text": " I made it through."
+      },
+      {
+        "start": 604.98,
+        "end": 605.86,
+        "text": " So then three of us"
+      },
+      {
+        "start": 605.86,
+        "end": 606.7,
+        "text": " were chosen"
+      },
+      {
+        "start": 606.7,
+        "end": 607.46,
+        "text": " to conduct"
+      },
+      {
+        "start": 607.46,
+        "end": 608.34,
+        "text": " the Juilliard Orchestra"
+      },
+      {
+        "start": 608.34,
+        "end": 609.4,
+        "text": " as the finals"
+      },
+      {
+        "start": 609.4,
+        "end": 610.0,
+        "text": " of the audition."
+      },
+      {
+        "start": 610.5600000000001,
+        "end": 611.96,
+        "text": " I remember conducting"
+      },
+      {
+        "start": 611.96,
+        "end": 612.6,
+        "text": " Beethoven's"
+      },
+      {
+        "start": 612.6,
+        "end": 613.14,
+        "text": " Semon Symphony."
+      },
+      {
+        "start": 613.94,
+        "end": 614.6800000000001,
+        "text": " For example,"
+      },
+      {
+        "start": 614.84,
+        "end": 615.6,
+        "text": " the slow movement,"
+      },
+      {
+        "start": 615.72,
+        "end": 616.24,
+        "text": " I'm sure people"
+      },
+      {
+        "start": 616.24,
+        "end": 616.98,
+        "text": " would recognize."
+      },
+      {
+        "start": 631.04,
+        "end": 631.84,
+        "text": " That's the one."
+      },
+      {
+        "start": 632.26,
+        "end": 633.98,
+        "text": " So after I finished"
+      },
+      {
+        "start": 633.98,
+        "end": 634.96,
+        "text": " working with the orchestra,"
+      },
+      {
+        "start": 635.22,
+        "end": 636.52,
+        "text": " there was a break"
+      },
+      {
+        "start": 636.52,
+        "end": 637.16,
+        "text": " in the rehearsal."
+      },
+      {
+        "start": 637.5600000000001,
+        "end": 638.5600000000001,
+        "text": " Everybody gets coffee"
+      },
+      {
+        "start": 638.5600000000001,
+        "end": 639.0,
+        "text": " or something."
+      },
+      {
+        "start": 639.46,
+        "end": 640.28,
+        "text": " And a whole bunch"
+      },
+      {
+        "start": 640.28,
+        "end": 641.32,
+        "text": " of the musicians"
+      },
+      {
+        "start": 641.32,
+        "end": 642.84,
+        "text": " were coming up to me"
+      },
+      {
+        "start": 642.84,
+        "end": 643.66,
+        "text": " and just saying"
+      },
+      {
+        "start": 643.66,
+        "end": 644.1800000000001,
+        "text": " very nicely"
+      },
+      {
+        "start": 644.1800000000001,
+        "end": 645.36,
+        "text": " that they enjoyed"
+      },
+      {
+        "start": 645.36,
+        "end": 646.0600000000001,
+        "text": " working with me."
+      },
+      {
+        "start": 646.42,
+        "end": 647.58,
+        "text": " Just very friendly."
+      },
+      {
+        "start": 647.94,
+        "end": 649.48,
+        "text": " And the professor,"
+      },
+      {
+        "start": 650.04,
+        "end": 650.84,
+        "text": " Otto Werner M\u00fcller,"
+      },
+      {
+        "start": 651.12,
+        "end": 652.04,
+        "text": " was standing there"
+      },
+      {
+        "start": 652.04,
+        "end": 653.4,
+        "text": " and he saw them"
+      },
+      {
+        "start": 653.4,
+        "end": 654.26,
+        "text": " telling me"
+      },
+      {
+        "start": 654.26,
+        "end": 655.16,
+        "text": " that they enjoyed it."
+      },
+      {
+        "start": 655.82,
+        "end": 657.48,
+        "text": " But he then"
+      },
+      {
+        "start": 657.48,
+        "end": 658.5600000000001,
+        "text": " pulled me aside"
+      },
+      {
+        "start": 658.5600000000001,
+        "end": 659.14,
+        "text": " and he said,"
+      },
+      {
+        "start": 659.26,
+        "end": 660.16,
+        "text": " I'm very sorry,"
+      },
+      {
+        "start": 660.3000000000001,
+        "end": 661.9,
+        "text": " but you should really"
+      },
+      {
+        "start": 661.9,
+        "end": 663.28,
+        "text": " find a different profession"
+      },
+      {
+        "start": 663.28,
+        "end": 663.98,
+        "text": " because,"
+      },
+      {
+        "start": 664.3000000000001,
+        "end": 665.2,
+        "text": " I'm sorry,"
+      },
+      {
+        "start": 665.3000000000001,
+        "end": 666.14,
+        "text": " but orchestras"
+      },
+      {
+        "start": 666.14,
+        "end": 666.96,
+        "text": " will never accept"
+      },
+      {
+        "start": 666.96,
+        "end": 668.2,
+        "text": " a woman as a conductor."
+      },
+      {
+        "start": 669.0600000000001,
+        "end": 670.36,
+        "text": " What did you say,"
+      },
+      {
+        "start": 670.52,
+        "end": 670.76,
+        "text": " think,"
+      },
+      {
+        "start": 670.86,
+        "end": 671.32,
+        "text": " or feel?"
+      },
+      {
+        "start": 671.94,
+        "end": 673.4,
+        "text": " I was incredibly shocked"
+      },
+      {
+        "start": 673.4,
+        "end": 675.28,
+        "text": " because that was"
+      },
+      {
+        "start": 675.28,
+        "end": 676.0600000000001,
+        "text": " my first time"
+      },
+      {
+        "start": 676.0600000000001,
+        "end": 676.86,
+        "text": " encountering that."
+      },
+      {
+        "start": 677.26,
+        "end": 677.9,
+        "text": " It was certainly"
+      },
+      {
+        "start": 677.9,
+        "end": 678.58,
+        "text": " not the last,"
+      },
+      {
+        "start": 678.6800000000001,
+        "end": 679.5600000000001,
+        "text": " but it was the first."
+      },
+      {
+        "start": 680.04,
+        "end": 680.66,
+        "text": " My parents"
+      },
+      {
+        "start": 680.66,
+        "end": 681.84,
+        "text": " had really raised me"
+      },
+      {
+        "start": 681.84,
+        "end": 683.04,
+        "text": " to feel that"
+      },
+      {
+        "start": 683.04,
+        "end": 683.6,
+        "text": " I could do"
+      },
+      {
+        "start": 683.6,
+        "end": 684.84,
+        "text": " anything I wanted to do"
+      },
+      {
+        "start": 684.84,
+        "end": 685.76,
+        "text": " as long as I worked"
+      },
+      {
+        "start": 685.76,
+        "end": 686.38,
+        "text": " hard on it."
+      },
+      {
+        "start": 686.5600000000001,
+        "end": 687.02,
+        "text": " That was what"
+      },
+      {
+        "start": 687.02,
+        "end": 687.6800000000001,
+        "text": " I grew up with."
+      },
+      {
+        "start": 688.34,
+        "end": 689.34,
+        "text": " My dad was"
+      },
+      {
+        "start": 689.34,
+        "end": 691.1800000000001,
+        "text": " very supportive"
+      },
+      {
+        "start": 691.1800000000001,
+        "end": 692.0600000000001,
+        "text": " of feminism"
+      },
+      {
+        "start": 692.0600000000001,
+        "end": 693.66,
+        "text": " and my mom"
+      },
+      {
+        "start": 693.66,
+        "end": 694.3000000000001,
+        "text": " had a career."
+      },
+      {
+        "start": 694.6800000000001,
+        "end": 694.9,
+        "text": " So,"
+      },
+      {
+        "start": 695.54,
+        "end": 696.0600000000001,
+        "text": " I was just"
+      },
+      {
+        "start": 696.0600000000001,
+        "end": 696.9,
+        "text": " completely shocked."
+      },
+      {
+        "start": 697.34,
+        "end": 698.12,
+        "text": " I didn't argue"
+      },
+      {
+        "start": 698.12,
+        "end": 698.58,
+        "text": " with him."
+      },
+      {
+        "start": 699.02,
+        "end": 699.8000000000001,
+        "text": " I'm just not"
+      },
+      {
+        "start": 699.8000000000001,
+        "end": 700.82,
+        "text": " interested in arguing"
+      },
+      {
+        "start": 700.82,
+        "end": 701.4,
+        "text": " with people"
+      },
+      {
+        "start": 701.4,
+        "end": 702.1800000000001,
+        "text": " in general."
+      },
+      {
+        "start": 702.58,
+        "end": 703.66,
+        "text": " But I went home"
+      },
+      {
+        "start": 703.66,
+        "end": 704.64,
+        "text": " and I told my"
+      },
+      {
+        "start": 704.64,
+        "end": 705.32,
+        "text": " conducting teacher"
+      },
+      {
+        "start": 705.32,
+        "end": 705.78,
+        "text": " about it."
+      },
+      {
+        "start": 705.9,
+        "end": 706.74,
+        "text": " He was not surprised"
+      },
+      {
+        "start": 706.74,
+        "end": 707.1800000000001,
+        "text": " at all."
+      },
+      {
+        "start": 707.86,
+        "end": 708.86,
+        "text": " And then I figured"
+      },
+      {
+        "start": 708.86,
+        "end": 709.52,
+        "text": " I'll have to go"
+      },
+      {
+        "start": 709.52,
+        "end": 710.24,
+        "text": " somewhere else."
+      },
+      {
+        "start": 710.44,
+        "end": 711.42,
+        "text": " It won't be Julliard."
+      },
+      {
+        "start": 712.34,
+        "end": 712.7,
+        "text": " So,"
+      },
+      {
+        "start": 712.96,
+        "end": 713.14,
+        "text": " yeah,"
+      },
+      {
+        "start": 713.24,
+        "end": 714.36,
+        "text": " I had a circuitous"
+      },
+      {
+        "start": 714.36,
+        "end": 715.2,
+        "text": " route into"
+      },
+      {
+        "start": 715.2,
+        "end": 716.38,
+        "text": " a conducting career."
+      },
+      {
+        "start": 717.08,
+        "end": 717.74,
+        "text": " Where did you go"
+      },
+      {
+        "start": 717.74,
+        "end": 718.24,
+        "text": " then instead"
+      },
+      {
+        "start": 718.24,
+        "end": 718.7,
+        "text": " of Julliard?"
+      },
+      {
+        "start": 719.28,
+        "end": 719.62,
+        "text": " Well,"
+      },
+      {
+        "start": 719.78,
+        "end": 720.8000000000001,
+        "text": " I basically"
+      },
+      {
+        "start": 720.8000000000001,
+        "end": 721.96,
+        "text": " went and did"
+      },
+      {
+        "start": 721.96,
+        "end": 722.6800000000001,
+        "text": " an artist's diploma"
+      },
+      {
+        "start": 722.6800000000001,
+        "end": 723.6,
+        "text": " in harpsichord"
+      },
+      {
+        "start": 723.6,
+        "end": 724.9,
+        "text": " at Oberlin,"
+      },
+      {
+        "start": 725.38,
+        "end": 726.82,
+        "text": " which I loved."
+      },
+      {
+        "start": 727.24,
+        "end": 728.0,
+        "text": " But in the summers,"
+      },
+      {
+        "start": 728.12,
+        "end": 728.94,
+        "text": " I was studying"
+      },
+      {
+        "start": 728.94,
+        "end": 730.1800000000001,
+        "text": " conducting three summers"
+      },
+      {
+        "start": 730.1800000000001,
+        "end": 731.58,
+        "text": " at the Aspen Music Festival"
+      },
+      {
+        "start": 731.58,
+        "end": 733.22,
+        "text": " and a summer"
+      },
+      {
+        "start": 733.22,
+        "end": 733.94,
+        "text": " at Tanglewood."
+      },
+      {
+        "start": 734.38,
+        "end": 735.96,
+        "text": " And what happened"
+      },
+      {
+        "start": 735.96,
+        "end": 736.66,
+        "text": " from that"
+      },
+      {
+        "start": 736.66,
+        "end": 737.22,
+        "text": " was that"
+      },
+      {
+        "start": 737.22,
+        "end": 738.0600000000001,
+        "text": " I was,"
+      },
+      {
+        "start": 738.22,
+        "end": 738.62,
+        "text": " I guess,"
+      },
+      {
+        "start": 738.76,
+        "end": 740.38,
+        "text": " seen by a talent scout"
+      },
+      {
+        "start": 740.38,
+        "end": 741.1800000000001,
+        "text": " who kind of"
+      },
+      {
+        "start": 741.1800000000001,
+        "end": 742.1,
+        "text": " worked with the major"
+      },
+      {
+        "start": 742.1,
+        "end": 743.26,
+        "text": " orchestras at that time."
+      },
+      {
+        "start": 744.26,
+        "end": 744.52,
+        "text": " And so,"
+      },
+      {
+        "start": 744.6,
+        "end": 745.04,
+        "text": " I ended up"
+      },
+      {
+        "start": 745.04,
+        "end": 745.74,
+        "text": " on this list"
+      },
+      {
+        "start": 745.74,
+        "end": 747.28,
+        "text": " of the 15"
+      },
+      {
+        "start": 747.28,
+        "end": 747.86,
+        "text": " up-and-coming"
+      },
+      {
+        "start": 747.86,
+        "end": 748.86,
+        "text": " young conductors"
+      },
+      {
+        "start": 748.86,
+        "end": 749.58,
+        "text": " in the U.S."
+      },
+      {
+        "start": 750.08,
+        "end": 751.34,
+        "text": " I didn't even know"
+      },
+      {
+        "start": 751.34,
+        "end": 752.2,
+        "text": " that I was on the list,"
+      },
+      {
+        "start": 752.58,
+        "end": 754.3000000000001,
+        "text": " but that led to"
+      },
+      {
+        "start": 754.3000000000001,
+        "end": 755.84,
+        "text": " me being invited"
+      },
+      {
+        "start": 755.84,
+        "end": 756.96,
+        "text": " to interview"
+      },
+      {
+        "start": 756.96,
+        "end": 758.86,
+        "text": " for a conducting position,"
+      },
+      {
+        "start": 759.22,
+        "end": 759.84,
+        "text": " assistant conductor,"
+      },
+      {
+        "start": 760.28,
+        "end": 761.2,
+        "text": " with the Cleveland Orchestra."
+      },
+      {
+        "start": 761.74,
+        "end": 763.22,
+        "text": " It was the Cleveland Orchestra"
+      },
+      {
+        "start": 763.22,
+        "end": 764.96,
+        "text": " where you began"
+      },
+      {
+        "start": 764.96,
+        "end": 766.12,
+        "text": " Apollo's Fire,"
+      },
+      {
+        "start": 766.22,
+        "end": 766.5,
+        "text": " yes?"
+      },
+      {
+        "start": 768.5,
+        "end": 768.98,
+        "text": " Basically,"
+      },
+      {
+        "start": 769.26,
+        "end": 769.96,
+        "text": " in the interview,"
+      },
+      {
+        "start": 770.34,
+        "end": 771.4,
+        "text": " Maestro von Dohnanyi"
+      },
+      {
+        "start": 771.4,
+        "end": 773.02,
+        "text": " told me,"
+      },
+      {
+        "start": 773.3000000000001,
+        "end": 774.08,
+        "text": " I'm very sorry,"
+      },
+      {
+        "start": 774.2,
+        "end": 774.74,
+        "text": " but I'm not going"
+      },
+      {
+        "start": 774.74,
+        "end": 775.54,
+        "text": " to give you any time"
+      },
+      {
+        "start": 775.54,
+        "end": 776.04,
+        "text": " to audition"
+      },
+      {
+        "start": 776.04,
+        "end": 776.8000000000001,
+        "text": " with the orchestra"
+      },
+      {
+        "start": 776.8000000000001,
+        "end": 778.64,
+        "text": " because the audience"
+      },
+      {
+        "start": 778.64,
+        "end": 779.2,
+        "text": " in Cleveland"
+      },
+      {
+        "start": 779.2,
+        "end": 780.04,
+        "text": " would never accept"
+      },
+      {
+        "start": 780.04,
+        "end": 781.0,
+        "text": " a woman as a conductor."
+      },
+      {
+        "start": 781.46,
+        "end": 782.5,
+        "text": " This was what year?"
+      },
+      {
+        "start": 782.9,
+        "end": 784.02,
+        "text": " This was 1992."
+      },
+      {
+        "start": 784.96,
+        "end": 785.7,
+        "text": " Were you angry?"
+      },
+      {
+        "start": 785.88,
+        "end": 787.3000000000001,
+        "text": " Were you confused?"
+      },
+      {
+        "start": 787.82,
+        "end": 789.16,
+        "text": " Were you retributive?"
+      },
+      {
+        "start": 789.8000000000001,
+        "end": 790.12,
+        "text": " Well,"
+      },
+      {
+        "start": 790.26,
+        "end": 790.66,
+        "text": " you know,"
+      },
+      {
+        "start": 791.12,
+        "end": 792.7,
+        "text": " I had no idea"
+      },
+      {
+        "start": 792.7,
+        "end": 793.84,
+        "text": " whether I was any good"
+      },
+      {
+        "start": 793.84,
+        "end": 794.32,
+        "text": " at conducting"
+      },
+      {
+        "start": 794.32,
+        "end": 795.08,
+        "text": " at that point."
+      },
+      {
+        "start": 795.2,
+        "end": 795.98,
+        "text": " I really didn't know."
+      },
+      {
+        "start": 796.1,
+        "end": 796.32,
+        "text": " I mean,"
+      },
+      {
+        "start": 796.96,
+        "end": 797.54,
+        "text": " clearly,"
+      },
+      {
+        "start": 797.72,
+        "end": 798.64,
+        "text": " I had ended up"
+      },
+      {
+        "start": 798.64,
+        "end": 799.4200000000001,
+        "text": " on that list"
+      },
+      {
+        "start": 799.4200000000001,
+        "end": 800.32,
+        "text": " of the 15,"
+      },
+      {
+        "start": 800.54,
+        "end": 801.58,
+        "text": " but other than that,"
+      },
+      {
+        "start": 801.64,
+        "end": 802.38,
+        "text": " I just didn't know."
+      },
+      {
+        "start": 803.04,
+        "end": 804.04,
+        "text": " I knew I was a musician"
+      },
+      {
+        "start": 804.04,
+        "end": 805.5,
+        "text": " and that I could lead groups"
+      },
+      {
+        "start": 805.5,
+        "end": 806.3000000000001,
+        "text": " from the keyboard"
+      },
+      {
+        "start": 806.3000000000001,
+        "end": 807.14,
+        "text": " and things like that,"
+      },
+      {
+        "start": 807.6,
+        "end": 810.3000000000001,
+        "text": " but I kind of assumed"
+      },
+      {
+        "start": 810.3000000000001,
+        "end": 811.96,
+        "text": " that I probably"
+      },
+      {
+        "start": 811.96,
+        "end": 813.12,
+        "text": " wasn't really good enough."
+      },
+      {
+        "start": 813.5,
+        "end": 814.1800000000001,
+        "text": " But what happened"
+      },
+      {
+        "start": 814.1800000000001,
+        "end": 815.36,
+        "text": " at the end of that interview"
+      },
+      {
+        "start": 815.36,
+        "end": 816.26,
+        "text": " with Dohnanyi"
+      },
+      {
+        "start": 816.26,
+        "end": 819.26,
+        "text": " was that the administrator"
+      },
+      {
+        "start": 819.26,
+        "end": 819.86,
+        "text": " who was there"
+      },
+      {
+        "start": 819.86,
+        "end": 820.54,
+        "text": " from the orchestra,"
+      },
+      {
+        "start": 820.9,
+        "end": 822.2,
+        "text": " he took me aside afterwards"
+      },
+      {
+        "start": 822.2,
+        "end": 823.36,
+        "text": " and he was the one"
+      },
+      {
+        "start": 823.36,
+        "end": 824.1800000000001,
+        "text": " who had set it up"
+      },
+      {
+        "start": 824.1800000000001,
+        "end": 824.98,
+        "text": " and contacted me"
+      },
+      {
+        "start": 824.98,
+        "end": 826.1800000000001,
+        "text": " and he said,"
+      },
+      {
+        "start": 826.32,
+        "end": 826.44,
+        "text": " oh,"
+      },
+      {
+        "start": 826.48,
+        "end": 827.2,
+        "text": " I'm so sorry."
+      },
+      {
+        "start": 827.44,
+        "end": 828.5600000000001,
+        "text": " I had no idea"
+      },
+      {
+        "start": 828.5600000000001,
+        "end": 829.24,
+        "text": " that the Maestro"
+      },
+      {
+        "start": 829.24,
+        "end": 830.1,
+        "text": " felt this way"
+      },
+      {
+        "start": 830.1,
+        "end": 832.4200000000001,
+        "text": " and I think it's ridiculous,"
+      },
+      {
+        "start": 832.86,
+        "end": 833.78,
+        "text": " but I understand"
+      },
+      {
+        "start": 833.78,
+        "end": 834.82,
+        "text": " that you love early music"
+      },
+      {
+        "start": 834.82,
+        "end": 836.88,
+        "text": " and I do too"
+      },
+      {
+        "start": 836.88,
+        "end": 837.82,
+        "text": " and I've always wanted"
+      },
+      {
+        "start": 837.82,
+        "end": 839.4,
+        "text": " to see a Baroque"
+      },
+      {
+        "start": 839.4,
+        "end": 840.6800000000001,
+        "text": " period instrument orchestra"
+      },
+      {
+        "start": 840.6800000000001,
+        "end": 841.9200000000001,
+        "text": " happen in Cleveland"
+      },
+      {
+        "start": 841.9200000000001,
+        "end": 843.5600000000001,
+        "text": " and I think you are"
+      },
+      {
+        "start": 843.5600000000001,
+        "end": 844.6800000000001,
+        "text": " the person to do it."
+      },
+      {
+        "start": 845.24,
+        "end": 845.7,
+        "text": " And this is how"
+      },
+      {
+        "start": 845.7,
+        "end": 846.88,
+        "text": " Apollo's Fire came about?"
+      },
+      {
+        "start": 847.54,
+        "end": 847.94,
+        "text": " Yes,"
+      },
+      {
+        "start": 848.32,
+        "end": 848.76,
+        "text": " yes."
+      },
+      {
+        "start": 849.1800000000001,
+        "end": 849.6,
+        "text": " I guess"
+      },
+      {
+        "start": 849.6,
+        "end": 851.12,
+        "text": " my life maybe"
+      },
+      {
+        "start": 851.12,
+        "end": 852.16,
+        "text": " is an example"
+      },
+      {
+        "start": 852.16,
+        "end": 852.66,
+        "text": " of the fact"
+      },
+      {
+        "start": 852.66,
+        "end": 853.22,
+        "text": " that there's"
+      },
+      {
+        "start": 853.22,
+        "end": 854.88,
+        "text": " ultimately more than"
+      },
+      {
+        "start": 854.88,
+        "end": 855.5600000000001,
+        "text": " one way to become"
+      },
+      {
+        "start": 855.5600000000001,
+        "end": 856.0,
+        "text": " a musician."
+      },
+      {
+        "start": 856.46,
+        "end": 857.94,
+        "text": " Did you then"
+      },
+      {
+        "start": 857.94,
+        "end": 859.16,
+        "text": " assume that you"
+      },
+      {
+        "start": 859.16,
+        "end": 860.22,
+        "text": " never would conduct"
+      },
+      {
+        "start": 860.22,
+        "end": 861.1800000000001,
+        "text": " a symphony orchestra?"
+      },
+      {
+        "start": 861.78,
+        "end": 862.34,
+        "text": " Kind of."
+      },
+      {
+        "start": 862.62,
+        "end": 863.02,
+        "text": " I mean,"
+      },
+      {
+        "start": 863.04,
+        "end": 864.24,
+        "text": " I was not pursuing it"
+      },
+      {
+        "start": 864.24,
+        "end": 866.08,
+        "text": " and I was"
+      },
+      {
+        "start": 866.08,
+        "end": 866.96,
+        "text": " quite busy then"
+      },
+      {
+        "start": 866.96,
+        "end": 867.72,
+        "text": " with my group,"
+      },
+      {
+        "start": 867.82,
+        "end": 868.46,
+        "text": " Apollo's Fire,"
+      },
+      {
+        "start": 868.86,
+        "end": 869.78,
+        "text": " happily busy"
+      },
+      {
+        "start": 869.78,
+        "end": 870.2,
+        "text": " touring,"
+      },
+      {
+        "start": 870.6,
+        "end": 871.24,
+        "text": " making CDs."
+      },
+      {
+        "start": 871.84,
+        "end": 872.9,
+        "text": " It was all going well."
+      },
+      {
+        "start": 873.52,
+        "end": 873.88,
+        "text": " I mean,"
+      },
+      {
+        "start": 873.9,
+        "end": 874.98,
+        "text": " I was not looking"
+      },
+      {
+        "start": 874.98,
+        "end": 876.34,
+        "text": " for a guest conducting"
+      },
+      {
+        "start": 876.34,
+        "end": 876.6800000000001,
+        "text": " career,"
+      },
+      {
+        "start": 876.86,
+        "end": 878.24,
+        "text": " but when the"
+      },
+      {
+        "start": 878.24,
+        "end": 879.08,
+        "text": " Me Too movement"
+      },
+      {
+        "start": 879.08,
+        "end": 879.72,
+        "text": " came along,"
+      },
+      {
+        "start": 880.14,
+        "end": 881.08,
+        "text": " things changed."
+      },
+      {
+        "start": 881.8000000000001,
+        "end": 882.86,
+        "text": " Orchestra administrators"
+      },
+      {
+        "start": 882.86,
+        "end": 884.66,
+        "text": " maybe looked around"
+      },
+      {
+        "start": 884.66,
+        "end": 885.2,
+        "text": " and thought,"
+      },
+      {
+        "start": 885.64,
+        "end": 887.24,
+        "text": " perhaps we should"
+      },
+      {
+        "start": 887.24,
+        "end": 887.78,
+        "text": " take a look"
+      },
+      {
+        "start": 887.78,
+        "end": 888.94,
+        "text": " at the women conductors."
+      },
+      {
+        "start": 889.52,
+        "end": 890.46,
+        "text": " There are some"
+      },
+      {
+        "start": 890.46,
+        "end": 891.2,
+        "text": " out there"
+      },
+      {
+        "start": 891.2,
+        "end": 891.94,
+        "text": " and maybe"
+      },
+      {
+        "start": 891.94,
+        "end": 892.64,
+        "text": " some of them"
+      },
+      {
+        "start": 892.64,
+        "end": 893.36,
+        "text": " could be hired."
+      },
+      {
+        "start": 894.02,
+        "end": 894.5,
+        "text": " this is just"
+      },
+      {
+        "start": 894.5,
+        "end": 895.0600000000001,
+        "text": " my impression"
+      },
+      {
+        "start": 895.0600000000001,
+        "end": 895.72,
+        "text": " of what happened"
+      },
+      {
+        "start": 895.72,
+        "end": 896.22,
+        "text": " because"
+      },
+      {
+        "start": 896.22,
+        "end": 898.26,
+        "text": " now suddenly"
+      },
+      {
+        "start": 898.26,
+        "end": 899.74,
+        "text": " I'm guest conducting"
+      },
+      {
+        "start": 899.74,
+        "end": 900.14,
+        "text": " a lot."
+      },
+      {
+        "start": 900.64,
+        "end": 901.26,
+        "text": " Did it make you think,"
+      },
+      {
+        "start": 901.44,
+        "end": 901.6,
+        "text": " oh,"
+      },
+      {
+        "start": 901.6800000000001,
+        "end": 902.86,
+        "text": " I'm benefiting"
+      },
+      {
+        "start": 902.86,
+        "end": 903.78,
+        "text": " from this correction,"
+      },
+      {
+        "start": 903.88,
+        "end": 904.4200000000001,
+        "text": " but this all should"
+      },
+      {
+        "start": 904.4200000000001,
+        "end": 904.72,
+        "text": " have happened"
+      },
+      {
+        "start": 904.72,
+        "end": 905.4200000000001,
+        "text": " 20 years ago?"
+      },
+      {
+        "start": 905.9,
+        "end": 906.26,
+        "text": " I mean,"
+      },
+      {
+        "start": 906.28,
+        "end": 907.24,
+        "text": " it would have been nice"
+      },
+      {
+        "start": 907.24,
+        "end": 907.86,
+        "text": " if some of it"
+      },
+      {
+        "start": 907.86,
+        "end": 908.46,
+        "text": " could have happened"
+      },
+      {
+        "start": 908.46,
+        "end": 909.14,
+        "text": " earlier"
+      },
+      {
+        "start": 909.14,
+        "end": 910.34,
+        "text": " so that I wouldn't"
+      },
+      {
+        "start": 910.34,
+        "end": 911.26,
+        "text": " be so damn busy"
+      },
+      {
+        "start": 911.26,
+        "end": 911.9,
+        "text": " right now."
+      },
+      {
+        "start": 916.9,
+        "end": 918.44,
+        "text": " Sorrel has indeed"
+      },
+      {
+        "start": 918.44,
+        "end": 919.1,
+        "text": " been busy"
+      },
+      {
+        "start": 919.1,
+        "end": 920.36,
+        "text": " as a guest conductor"
+      },
+      {
+        "start": 920.36,
+        "end": 921.86,
+        "text": " four times now"
+      },
+      {
+        "start": 921.86,
+        "end": 922.58,
+        "text": " with the New York"
+      },
+      {
+        "start": 922.58,
+        "end": 923.24,
+        "text": " Philharmonic"
+      },
+      {
+        "start": 923.24,
+        "end": 924.58,
+        "text": " as well as visits"
+      },
+      {
+        "start": 924.58,
+        "end": 925.58,
+        "text": " to Philadelphia,"
+      },
+      {
+        "start": 925.9,
+        "end": 926.16,
+        "text": " Pittsburgh,"
+      },
+      {
+        "start": 926.5,
+        "end": 926.82,
+        "text": " Detroit,"
+      },
+      {
+        "start": 927.08,
+        "end": 927.4200000000001,
+        "text": " Seattle,"
+      },
+      {
+        "start": 927.74,
+        "end": 928.36,
+        "text": " and quite a few"
+      },
+      {
+        "start": 928.36,
+        "end": 929.64,
+        "text": " more in the U.S.,"
+      },
+      {
+        "start": 929.64,
+        "end": 930.44,
+        "text": " along with several"
+      },
+      {
+        "start": 930.44,
+        "end": 931.4,
+        "text": " major engagements"
+      },
+      {
+        "start": 931.4,
+        "end": 932.28,
+        "text": " in the U.K."
+      },
+      {
+        "start": 932.44,
+        "end": 932.96,
+        "text": " Next year,"
+      },
+      {
+        "start": 933.0600000000001,
+        "end": 934.2,
+        "text": " she adds Berlin"
+      },
+      {
+        "start": 934.2,
+        "end": 934.94,
+        "text": " to the list."
+      },
+      {
+        "start": 935.58,
+        "end": 936.26,
+        "text": " I asked Sorrel"
+      },
+      {
+        "start": 936.26,
+        "end": 937.86,
+        "text": " if she was resentful"
+      },
+      {
+        "start": 937.86,
+        "end": 938.7,
+        "text": " or bitter"
+      },
+      {
+        "start": 938.7,
+        "end": 939.58,
+        "text": " about having had"
+      },
+      {
+        "start": 939.58,
+        "end": 940.52,
+        "text": " to wait so long"
+      },
+      {
+        "start": 940.52,
+        "end": 941.44,
+        "text": " for these opportunities."
+      },
+      {
+        "start": 941.44,
+        "end": 943.04,
+        "text": " I think that people"
+      },
+      {
+        "start": 943.04,
+        "end": 944.62,
+        "text": " like the conducting"
+      },
+      {
+        "start": 944.62,
+        "end": 945.82,
+        "text": " professor at Juilliard"
+      },
+      {
+        "start": 945.82,
+        "end": 947.5,
+        "text": " and Maestro von Dachnani"
+      },
+      {
+        "start": 947.5,
+        "end": 949.02,
+        "text": " of course were products"
+      },
+      {
+        "start": 949.02,
+        "end": 949.72,
+        "text": " of their time,"
+      },
+      {
+        "start": 950.48,
+        "end": 951.22,
+        "text": " perhaps a little bit"
+      },
+      {
+        "start": 951.22,
+        "end": 952.1,
+        "text": " slow to change."
+      },
+      {
+        "start": 953.1800000000001,
+        "end": 954.36,
+        "text": " But what's great"
+      },
+      {
+        "start": 954.36,
+        "end": 955.2,
+        "text": " is that I think"
+      },
+      {
+        "start": 955.2,
+        "end": 956.82,
+        "text": " the change finally"
+      },
+      {
+        "start": 956.82,
+        "end": 958.0,
+        "text": " now has come"
+      },
+      {
+        "start": 958.0,
+        "end": 959.4,
+        "text": " and in the younger"
+      },
+      {
+        "start": 959.4,
+        "end": 960.02,
+        "text": " generation,"
+      },
+      {
+        "start": 960.44,
+        "end": 960.98,
+        "text": " there are now"
+      },
+      {
+        "start": 960.98,
+        "end": 962.66,
+        "text": " a lot of excellent"
+      },
+      {
+        "start": 962.66,
+        "end": 963.5600000000001,
+        "text": " women conductors."
+      },
+      {
+        "start": 963.98,
+        "end": 964.54,
+        "text": " Ae-Lim Chan"
+      },
+      {
+        "start": 964.54,
+        "end": 965.74,
+        "text": " is now named"
+      },
+      {
+        "start": 965.74,
+        "end": 966.4200000000001,
+        "text": " music director"
+      },
+      {
+        "start": 966.4200000000001,
+        "end": 967.16,
+        "text": " of the San Francisco"
+      },
+      {
+        "start": 967.16,
+        "end": 967.58,
+        "text": " Symphony,"
+      },
+      {
+        "start": 968.04,
+        "end": 969.08,
+        "text": " which is fantastic."
+      },
+      {
+        "start": 969.9,
+        "end": 971.22,
+        "text": " I think women"
+      },
+      {
+        "start": 971.22,
+        "end": 971.8000000000001,
+        "text": " are really here"
+      },
+      {
+        "start": 971.8000000000001,
+        "end": 972.94,
+        "text": " to stay in the field."
+      },
+      {
+        "start": 973.5600000000001,
+        "end": 974.3000000000001,
+        "text": " But it's taken"
+      },
+      {
+        "start": 974.3000000000001,
+        "end": 974.96,
+        "text": " a long time."
+      },
+      {
+        "start": 975.52,
+        "end": 975.84,
+        "text": " Describe,"
+      },
+      {
+        "start": 976.34,
+        "end": 977.52,
+        "text": " or at least"
+      },
+      {
+        "start": 977.52,
+        "end": 978.46,
+        "text": " describe your memory"
+      },
+      {
+        "start": 978.46,
+        "end": 980.58,
+        "text": " of the first Messiah"
+      },
+      {
+        "start": 980.58,
+        "end": 981.6,
+        "text": " you ever heard"
+      },
+      {
+        "start": 981.6,
+        "end": 982.12,
+        "text": " or saw,"
+      },
+      {
+        "start": 982.32,
+        "end": 983.4,
+        "text": " whether live,"
+      },
+      {
+        "start": 983.58,
+        "end": 984.12,
+        "text": " on a record,"
+      },
+      {
+        "start": 984.58,
+        "end": 985.76,
+        "text": " someone singing"
+      },
+      {
+        "start": 985.76,
+        "end": 986.36,
+        "text": " in your house,"
+      },
+      {
+        "start": 986.38,
+        "end": 986.82,
+        "text": " I don't know."
+      },
+      {
+        "start": 987.46,
+        "end": 988.66,
+        "text": " When I was in high school,"
+      },
+      {
+        "start": 988.96,
+        "end": 989.86,
+        "text": " the recordings"
+      },
+      {
+        "start": 989.86,
+        "end": 991.2,
+        "text": " on period instruments"
+      },
+      {
+        "start": 991.2,
+        "end": 992.16,
+        "text": " were coming out"
+      },
+      {
+        "start": 992.16,
+        "end": 992.9200000000001,
+        "text": " from Europe"
+      },
+      {
+        "start": 992.9200000000001,
+        "end": 994.0,
+        "text": " and England,"
+      },
+      {
+        "start": 994.4200000000001,
+        "end": 995.84,
+        "text": " and I really fell"
+      },
+      {
+        "start": 995.84,
+        "end": 996.34,
+        "text": " in love with"
+      },
+      {
+        "start": 996.34,
+        "end": 997.02,
+        "text": " those recordings,"
+      },
+      {
+        "start": 997.3000000000001,
+        "end": 998.12,
+        "text": " which would include"
+      },
+      {
+        "start": 998.12,
+        "end": 998.96,
+        "text": " Messiah,"
+      },
+      {
+        "start": 1000.32,
+        "end": 1001.0600000000001,
+        "text": " probably the"
+      },
+      {
+        "start": 1001.0600000000001,
+        "end": 1001.52,
+        "text": " John Elliott"
+      },
+      {
+        "start": 1001.52,
+        "end": 1002.0600000000001,
+        "text": " Gardner"
+      },
+      {
+        "start": 1002.0600000000001,
+        "end": 1003.02,
+        "text": " recording,"
+      },
+      {
+        "start": 1003.4,
+        "end": 1004.26,
+        "text": " and Hogwood"
+      },
+      {
+        "start": 1004.26,
+        "end": 1005.38,
+        "text": " with the Academy"
+      },
+      {
+        "start": 1005.38,
+        "end": 1006.02,
+        "text": " of Ancient Music."
+      },
+      {
+        "start": 1007.44,
+        "end": 1009.14,
+        "text": " I loved those,"
+      },
+      {
+        "start": 1009.32,
+        "end": 1010.64,
+        "text": " particularly for the"
+      },
+      {
+        "start": 1010.64,
+        "end": 1012.12,
+        "text": " sound of the choir"
+      },
+      {
+        "start": 1012.12,
+        "end": 1013.0,
+        "text": " with the straight"
+      },
+      {
+        "start": 1013.0,
+        "end": 1013.52,
+        "text": " tone singing"
+      },
+      {
+        "start": 1013.52,
+        "end": 1014.82,
+        "text": " and sort of"
+      },
+      {
+        "start": 1014.82,
+        "end": 1015.64,
+        "text": " the boy soprano"
+      },
+      {
+        "start": 1015.64,
+        "end": 1016.28,
+        "text": " sound."
+      },
+      {
+        "start": 1016.72,
+        "end": 1017.9200000000001,
+        "text": " And then the"
+      },
+      {
+        "start": 1017.9200000000001,
+        "end": 1018.66,
+        "text": " string instruments"
+      },
+      {
+        "start": 1018.66,
+        "end": 1019.76,
+        "text": " playing with gut strings"
+      },
+      {
+        "start": 1019.76,
+        "end": 1020.8000000000001,
+        "text": " and no vibrato."
+      },
+      {
+        "start": 1021.0400000000001,
+        "end": 1021.96,
+        "text": " It's just a very"
+      },
+      {
+        "start": 1021.96,
+        "end": 1023.62,
+        "text": " pure sound"
+      },
+      {
+        "start": 1023.62,
+        "end": 1024.34,
+        "text": " that to me"
+      },
+      {
+        "start": 1024.34,
+        "end": 1025.34,
+        "text": " seems more organic."
+      },
+      {
+        "start": 1026.34,
+        "end": 1027.4,
+        "text": " Why do you think"
+      },
+      {
+        "start": 1027.4,
+        "end": 1028.6,
+        "text": " Messiah is one"
+      },
+      {
+        "start": 1028.6,
+        "end": 1030.28,
+        "text": " of the most"
+      },
+      {
+        "start": 1030.28,
+        "end": 1031.5,
+        "text": " long-lasting"
+      },
+      {
+        "start": 1031.5,
+        "end": 1032.72,
+        "text": " beloved pieces"
+      },
+      {
+        "start": 1032.72,
+        "end": 1033.78,
+        "text": " of music,"
+      },
+      {
+        "start": 1034.08,
+        "end": 1034.44,
+        "text": " period,"
+      },
+      {
+        "start": 1034.88,
+        "end": 1035.42,
+        "text": " in history?"
+      },
+      {
+        "start": 1035.88,
+        "end": 1036.66,
+        "text": " What is it about"
+      },
+      {
+        "start": 1036.66,
+        "end": 1038.02,
+        "text": " either the piece,"
+      },
+      {
+        "start": 1038.46,
+        "end": 1039.1,
+        "text": " the message,"
+      },
+      {
+        "start": 1039.5,
+        "end": 1040.14,
+        "text": " the music,"
+      },
+      {
+        "start": 1040.9,
+        "end": 1042.3,
+        "text": " the emotions"
+      },
+      {
+        "start": 1042.3,
+        "end": 1043.08,
+        "text": " it conjures?"
+      },
+      {
+        "start": 1043.72,
+        "end": 1044.6,
+        "text": " Well, I think"
+      },
+      {
+        "start": 1044.6,
+        "end": 1046.52,
+        "text": " that the"
+      },
+      {
+        "start": 1046.52,
+        "end": 1047.2,
+        "text": " librettist,"
+      },
+      {
+        "start": 1047.28,
+        "end": 1048.14,
+        "text": " Charles Jennings,"
+      },
+      {
+        "start": 1048.28,
+        "end": 1049.28,
+        "text": " he really set out"
+      },
+      {
+        "start": 1049.28,
+        "end": 1050.94,
+        "text": " not just to tell"
+      },
+      {
+        "start": 1050.94,
+        "end": 1051.44,
+        "text": " a story,"
+      },
+      {
+        "start": 1051.6200000000001,
+        "end": 1052.34,
+        "text": " but mainly to"
+      },
+      {
+        "start": 1052.34,
+        "end": 1053.08,
+        "text": " draw his listeners"
+      },
+      {
+        "start": 1053.08,
+        "end": 1054.8600000000001,
+        "text": " through a"
+      },
+      {
+        "start": 1054.8600000000001,
+        "end": 1056.1,
+        "text": " contemplation of"
+      },
+      {
+        "start": 1056.1,
+        "end": 1056.7,
+        "text": " spirituality."
+      },
+      {
+        "start": 1057.3600000000001,
+        "end": 1058.24,
+        "text": " Through the piece,"
+      },
+      {
+        "start": 1058.32,
+        "end": 1059.26,
+        "text": " we're reflecting"
+      },
+      {
+        "start": 1059.26,
+        "end": 1060.28,
+        "text": " not just on the"
+      },
+      {
+        "start": 1060.28,
+        "end": 1061.16,
+        "text": " events of Jesus'"
+      },
+      {
+        "start": 1061.38,
+        "end": 1063.16,
+        "text": " life, but on"
+      },
+      {
+        "start": 1063.16,
+        "end": 1064.3,
+        "text": " God's impact"
+      },
+      {
+        "start": 1064.3,
+        "end": 1065.02,
+        "text": " on human"
+      },
+      {
+        "start": 1065.02,
+        "end": 1065.5,
+        "text": " experience,"
+      },
+      {
+        "start": 1065.98,
+        "end": 1067.3600000000001,
+        "text": " both before"
+      },
+      {
+        "start": 1067.3600000000001,
+        "end": 1067.92,
+        "text": " the time of"
+      },
+      {
+        "start": 1067.92,
+        "end": 1068.64,
+        "text": " Christ and"
+      },
+      {
+        "start": 1068.64,
+        "end": 1069.38,
+        "text": " since."
+      },
+      {
+        "start": 1070.0,
+        "end": 1070.76,
+        "text": " So it's"
+      },
+      {
+        "start": 1070.76,
+        "end": 1071.78,
+        "text": " very universal."
+      },
+      {
+        "start": 1072.88,
+        "end": 1074.04,
+        "text": " Then you get"
+      },
+      {
+        "start": 1074.04,
+        "end": 1075.1,
+        "text": " Handel's great"
+      },
+      {
+        "start": 1075.1,
+        "end": 1075.52,
+        "text": " music."
+      },
+      {
+        "start": 1076.48,
+        "end": 1077.06,
+        "text": " Handel did such"
+      },
+      {
+        "start": 1077.06,
+        "end": 1077.88,
+        "text": " a wonderful job"
+      },
+      {
+        "start": 1077.88,
+        "end": 1079.54,
+        "text": " of telling the"
+      },
+      {
+        "start": 1079.54,
+        "end": 1080.32,
+        "text": " story even"
+      },
+      {
+        "start": 1080.32,
+        "end": 1080.68,
+        "text": " through the"
+      },
+      {
+        "start": 1080.68,
+        "end": 1081.1200000000001,
+        "text": " orchestra."
+      },
+      {
+        "start": 1081.88,
+        "end": 1082.7,
+        "text": " The overture,"
+      },
+      {
+        "start": 1083.04,
+        "end": 1083.7,
+        "text": " your listeners"
+      },
+      {
+        "start": 1083.7,
+        "end": 1085.18,
+        "text": " may recall"
+      },
+      {
+        "start": 1085.18,
+        "end": 1086.1,
+        "text": " that it's in a"
+      },
+      {
+        "start": 1086.1,
+        "end": 1086.74,
+        "text": " minor key,"
+      },
+      {
+        "start": 1086.9,
+        "end": 1087.68,
+        "text": " it's an E minor."
+      },
+      {
+        "start": 1091.6,
+        "end": 1092.92,
+        "text": " It's very dark"
+      },
+      {
+        "start": 1092.92,
+        "end": 1093.68,
+        "text": " and has this"
+      },
+      {
+        "start": 1093.68,
+        "end": 1094.56,
+        "text": " kind of angular"
+      },
+      {
+        "start": 1094.56,
+        "end": 1095.18,
+        "text": " theme,"
+      },
+      {
+        "start": 1095.4,
+        "end": 1095.76,
+        "text": " jagged"
+      },
+      {
+        "start": 1095.76,
+        "end": 1096.22,
+        "text": " intervals,"
+      },
+      {
+        "start": 1096.9,
+        "end": 1098.0,
+        "text": " and it's not"
+      },
+      {
+        "start": 1098.0,
+        "end": 1098.5,
+        "text": " what you might"
+      },
+      {
+        "start": 1098.5,
+        "end": 1099.22,
+        "text": " expect if you're"
+      },
+      {
+        "start": 1099.22,
+        "end": 1099.6000000000001,
+        "text": " thinking of"
+      },
+      {
+        "start": 1099.6000000000001,
+        "end": 1099.98,
+        "text": " Messiah,"
+      },
+      {
+        "start": 1100.0,
+        "end": 1100.66,
+        "text": " as being a"
+      },
+      {
+        "start": 1100.66,
+        "end": 1101.32,
+        "text": " Christmas piece."
+      },
+      {
+        "start": 1102.7,
+        "end": 1103.46,
+        "text": " Which it"
+      },
+      {
+        "start": 1103.46,
+        "end": 1103.88,
+        "text": " wasn't."
+      },
+      {
+        "start": 1104.14,
+        "end": 1104.66,
+        "text": " Right, it"
+      },
+      {
+        "start": 1104.66,
+        "end": 1105.22,
+        "text": " wasn't."
+      },
+      {
+        "start": 1105.58,
+        "end": 1106.06,
+        "text": " And then you"
+      },
+      {
+        "start": 1106.06,
+        "end": 1106.74,
+        "text": " get the first"
+      },
+      {
+        "start": 1106.74,
+        "end": 1107.48,
+        "text": " recitative,"
+      },
+      {
+        "start": 1107.8,
+        "end": 1108.26,
+        "text": " which is the"
+      },
+      {
+        "start": 1108.26,
+        "end": 1109.06,
+        "text": " tenor coming"
+      },
+      {
+        "start": 1109.06,
+        "end": 1110.64,
+        "text": " out, singing"
+      },
+      {
+        "start": 1110.64,
+        "end": 1111.16,
+        "text": " Comfort"
+      },
+      {
+        "start": 1111.16,
+        "end": 1111.56,
+        "text": " Ye My"
+      },
+      {
+        "start": 1111.56,
+        "end": 1111.96,
+        "text": " People,"
+      },
+      {
+        "start": 1113.0,
+        "end": 1113.46,
+        "text": " which are the"
+      },
+      {
+        "start": 1113.46,
+        "end": 1113.98,
+        "text": " words of the"
+      },
+      {
+        "start": 1113.98,
+        "end": 1114.76,
+        "text": " prophet Isaiah,"
+      },
+      {
+        "start": 1115.5,
+        "end": 1116.6200000000001,
+        "text": " calling on the"
+      },
+      {
+        "start": 1116.6200000000001,
+        "end": 1117.14,
+        "text": " Lord to bring"
+      },
+      {
+        "start": 1117.14,
+        "end": 1117.6000000000001,
+        "text": " comfort."
+      },
+      {
+        "start": 1121.1200000000001,
+        "end": 1124.22,
+        "text": " On a"
+      },
+      {
+        "start": 1124.22,
+        "end": 1124.94,
+        "text": " spiritual level,"
+      },
+      {
+        "start": 1125.5,
+        "end": 1126.14,
+        "text": " it applies to"
+      },
+      {
+        "start": 1126.14,
+        "end": 1126.66,
+        "text": " all of us."
+      },
+      {
+        "start": 1127.46,
+        "end": 1127.92,
+        "text": " And so then"
+      },
+      {
+        "start": 1127.92,
+        "end": 1128.34,
+        "text": " Handel writes"
+      },
+      {
+        "start": 1128.34,
+        "end": 1128.9,
+        "text": " this very"
+      },
+      {
+        "start": 1128.9,
+        "end": 1129.98,
+        "text": " plaintive music,"
+      },
+      {
+        "start": 1129.98,
+        "end": 1130.78,
+        "text": " to accompany"
+      },
+      {
+        "start": 1130.78,
+        "end": 1131.2,
+        "text": " the tenor."
+      },
+      {
+        "start": 1131.64,
+        "end": 1131.96,
+        "text": " If the"
+      },
+      {
+        "start": 1131.96,
+        "end": 1132.52,
+        "text": " orchestra is"
+      },
+      {
+        "start": 1132.52,
+        "end": 1133.14,
+        "text": " alive to"
+      },
+      {
+        "start": 1133.14,
+        "end": 1133.6200000000001,
+        "text": " all of those"
+      },
+      {
+        "start": 1133.6200000000001,
+        "end": 1134.32,
+        "text": " moods in"
+      },
+      {
+        "start": 1134.32,
+        "end": 1134.6200000000001,
+        "text": " the notes"
+      },
+      {
+        "start": 1134.6200000000001,
+        "end": 1134.96,
+        "text": " that they're"
+      },
+      {
+        "start": 1134.96,
+        "end": 1135.38,
+        "text": " playing,"
+      },
+      {
+        "start": 1135.84,
+        "end": 1136.44,
+        "text": " then it's"
+      },
+      {
+        "start": 1136.44,
+        "end": 1136.82,
+        "text": " like a"
+      },
+      {
+        "start": 1136.82,
+        "end": 1137.3,
+        "text": " continuous"
+      },
+      {
+        "start": 1137.3,
+        "end": 1138.74,
+        "text": " and very"
+      },
+      {
+        "start": 1138.74,
+        "end": 1139.46,
+        "text": " emotional"
+      },
+      {
+        "start": 1139.46,
+        "end": 1140.02,
+        "text": " theatrical"
+      },
+      {
+        "start": 1140.02,
+        "end": 1140.64,
+        "text": " experience."
+      },
+      {
+        "start": 1141.48,
+        "end": 1142.22,
+        "text": " I really"
+      },
+      {
+        "start": 1142.22,
+        "end": 1143.0,
+        "text": " love what I"
+      },
+      {
+        "start": 1143.0,
+        "end": 1143.42,
+        "text": " think of as"
+      },
+      {
+        "start": 1143.42,
+        "end": 1143.92,
+        "text": " the choral"
+      },
+      {
+        "start": 1143.92,
+        "end": 1144.7,
+        "text": " triptych in"
+      },
+      {
+        "start": 1144.7,
+        "end": 1145.28,
+        "text": " Act 2,"
+      },
+      {
+        "start": 1145.8,
+        "end": 1146.48,
+        "text": " which is"
+      },
+      {
+        "start": 1146.48,
+        "end": 1148.04,
+        "text": " surely he"
+      },
+      {
+        "start": 1148.04,
+        "end": 1148.5,
+        "text": " hath borne"
+      },
+      {
+        "start": 1148.5,
+        "end": 1149.22,
+        "text": " our griefs,"
+      },
+      {
+        "start": 1149.28,
+        "end": 1150.0,
+        "text": " which is very"
+      },
+      {
+        "start": 1150.0,
+        "end": 1150.96,
+        "text": " outraged,"
+      },
+      {
+        "start": 1151.4,
+        "end": 1152.28,
+        "text": " and you've"
+      },
+      {
+        "start": 1152.28,
+        "end": 1152.92,
+        "text": " got a lot"
+      },
+      {
+        "start": 1152.92,
+        "end": 1153.46,
+        "text": " of, again,"
+      },
+      {
+        "start": 1153.64,
+        "end": 1154.04,
+        "text": " angular"
+      },
+      {
+        "start": 1154.04,
+        "end": 1154.78,
+        "text": " intervals in the"
+      },
+      {
+        "start": 1154.78,
+        "end": 1155.1000000000001,
+        "text": " orchestra."
+      },
+      {
+        "start": 1155.1000000000001,
+        "end": 1163.66,
+        "text": " and then it"
+      },
+      {
+        "start": 1163.66,
+        "end": 1164.28,
+        "text": " goes directly"
+      },
+      {
+        "start": 1164.28,
+        "end": 1164.88,
+        "text": " into"
+      },
+      {
+        "start": 1164.88,
+        "end": 1166.4,
+        "text": " And With"
+      },
+      {
+        "start": 1166.4,
+        "end": 1167.08,
+        "text": " His Stripes"
+      },
+      {
+        "start": 1167.08,
+        "end": 1167.56,
+        "text": " We Are"
+      },
+      {
+        "start": 1167.56,
+        "end": 1168.02,
+        "text": " Healed,"
+      },
+      {
+        "start": 1168.02,
+        "end": 1176.52,
+        "text": " Which is a"
+      },
+      {
+        "start": 1176.52,
+        "end": 1177.08,
+        "text": " sort of"
+      },
+      {
+        "start": 1177.08,
+        "end": 1177.74,
+        "text": " Handel used"
+      },
+      {
+        "start": 1177.74,
+        "end": 1178.26,
+        "text": " in almost"
+      },
+      {
+        "start": 1178.26,
+        "end": 1179.1000000000001,
+        "text": " Renaissance"
+      },
+      {
+        "start": 1179.1000000000001,
+        "end": 1180.18,
+        "text": " kind of"
+      },
+      {
+        "start": 1180.18,
+        "end": 1180.56,
+        "text": " fugal"
+      },
+      {
+        "start": 1180.56,
+        "end": 1181.3,
+        "text": " subject."
+      },
+      {
+        "start": 1182.1000000000001,
+        "end": 1188.88,
+        "text": " Which was"
+      },
+      {
+        "start": 1188.88,
+        "end": 1189.3,
+        "text": " also used"
+      },
+      {
+        "start": 1189.3,
+        "end": 1189.74,
+        "text": " by Bach."
+      },
+      {
+        "start": 1190.34,
+        "end": 1190.98,
+        "text": " And then"
+      },
+      {
+        "start": 1190.98,
+        "end": 1191.32,
+        "text": " it goes"
+      },
+      {
+        "start": 1191.32,
+        "end": 1191.9,
+        "text": " into"
+      },
+      {
+        "start": 1191.9,
+        "end": 1192.74,
+        "text": " All We"
+      },
+      {
+        "start": 1192.74,
+        "end": 1193.22,
+        "text": " Like Sheep"
+      },
+      {
+        "start": 1193.22,
+        "end": 1193.48,
+        "text": " Have Gone"
+      },
+      {
+        "start": 1193.48,
+        "end": 1193.8600000000001,
+        "text": " Astray."
+      },
+      {
+        "start": 1194.3,
+        "end": 1194.68,
+        "text": " Sing a"
+      },
+      {
+        "start": 1194.68,
+        "end": 1194.8600000000001,
+        "text": " little."
+      },
+      {
+        "start": 1195.58,
+        "end": 1196.1000000000001,
+        "text": " All We"
+      },
+      {
+        "start": 1196.1000000000001,
+        "end": 1197.26,
+        "text": " Like Sheep"
+      },
+      {
+        "start": 1197.26,
+        "end": 1198.02,
+        "text": " Have Gone"
+      },
+      {
+        "start": 1198.02,
+        "end": 1198.68,
+        "text": " Astray."
+      },
+      {
+        "start": 1200.16,
+        "end": 1200.92,
+        "text": " So you've"
+      },
+      {
+        "start": 1200.92,
+        "end": 1201.22,
+        "text": " got these"
+      },
+      {
+        "start": 1201.22,
+        "end": 1201.74,
+        "text": " little figures"
+      },
+      {
+        "start": 1201.74,
+        "end": 1202.46,
+        "text": " dancing around"
+      },
+      {
+        "start": 1202.46,
+        "end": 1202.88,
+        "text": " which sound"
+      },
+      {
+        "start": 1202.88,
+        "end": 1203.28,
+        "text": " like little"
+      },
+      {
+        "start": 1203.28,
+        "end": 1203.6200000000001,
+        "text": " sheep"
+      },
+      {
+        "start": 1203.6200000000001,
+        "end": 1204.28,
+        "text": " wandering"
+      },
+      {
+        "start": 1204.28,
+        "end": 1204.6200000000001,
+        "text": " around."
+      },
+      {
+        "start": 1205.42,
+        "end": 1205.92,
+        "text": " And it"
+      },
+      {
+        "start": 1205.92,
+        "end": 1206.7,
+        "text": " becomes very"
+      },
+      {
+        "start": 1206.7,
+        "end": 1207.44,
+        "text": " virtuosic for"
+      },
+      {
+        "start": 1207.44,
+        "end": 1207.88,
+        "text": " the choir."
+      },
+      {
+        "start": 1210.2,
+        "end": 1211.48,
+        "text": " And swirling"
+      },
+      {
+        "start": 1211.48,
+        "end": 1211.88,
+        "text": " around,"
+      },
+      {
+        "start": 1212.1000000000001,
+        "end": 1212.38,
+        "text": " like,"
+      },
+      {
+        "start": 1212.78,
+        "end": 1212.98,
+        "text": " you're"
+      },
+      {
+        "start": 1212.98,
+        "end": 1213.22,
+        "text": " dizzy."
+      },
+      {
+        "start": 1213.72,
+        "end": 1214.24,
+        "text": " And I"
+      },
+      {
+        "start": 1214.24,
+        "end": 1214.56,
+        "text": " think that"
+      },
+      {
+        "start": 1214.56,
+        "end": 1214.92,
+        "text": " the piece"
+      },
+      {
+        "start": 1214.92,
+        "end": 1215.64,
+        "text": " just builds"
+      },
+      {
+        "start": 1215.64,
+        "end": 1216.8600000000001,
+        "text": " up like"
+      },
+      {
+        "start": 1216.8600000000001,
+        "end": 1217.4,
+        "text": " a wild"
+      },
+      {
+        "start": 1217.4,
+        "end": 1217.82,
+        "text": " party."
+      },
+      {
+        "start": 1217.96,
+        "end": 1218.4,
+        "text": " Everybody's"
+      },
+      {
+        "start": 1218.4,
+        "end": 1218.78,
+        "text": " drinking,"
+      },
+      {
+        "start": 1219.06,
+        "end": 1219.5,
+        "text": " dancing,"
+      },
+      {
+        "start": 1220.22,
+        "end": 1220.5,
+        "text": " going"
+      },
+      {
+        "start": 1220.5,
+        "end": 1220.98,
+        "text": " astray."
+      },
+      {
+        "start": 1227.54,
+        "end": 1228.38,
+        "text": " And then"
+      },
+      {
+        "start": 1228.38,
+        "end": 1229.64,
+        "text": " suddenly Handel"
+      },
+      {
+        "start": 1229.64,
+        "end": 1230.42,
+        "text": " brings it to"
+      },
+      {
+        "start": 1230.42,
+        "end": 1231.16,
+        "text": " a full stop."
+      },
+      {
+        "start": 1231.48,
+        "end": 1231.98,
+        "text": " And there's"
+      },
+      {
+        "start": 1231.98,
+        "end": 1232.52,
+        "text": " just this"
+      },
+      {
+        "start": 1232.52,
+        "end": 1232.96,
+        "text": " moment of"
+      },
+      {
+        "start": 1232.96,
+        "end": 1233.48,
+        "text": " silence."
+      },
+      {
+        "start": 1234.44,
+        "end": 1235.08,
+        "text": " And then"
+      },
+      {
+        "start": 1235.08,
+        "end": 1235.3,
+        "text": " you have"
+      },
+      {
+        "start": 1235.3,
+        "end": 1235.76,
+        "text": " this very"
+      },
+      {
+        "start": 1235.76,
+        "end": 1236.9,
+        "text": " slow music"
+      },
+      {
+        "start": 1236.9,
+        "end": 1238.44,
+        "text": " which is"
+      },
+      {
+        "start": 1238.44,
+        "end": 1239.22,
+        "text": " lamentation"
+      },
+      {
+        "start": 1239.22,
+        "end": 1239.76,
+        "text": " and grief"
+      },
+      {
+        "start": 1239.76,
+        "end": 1240.46,
+        "text": " because it's"
+      },
+      {
+        "start": 1240.46,
+        "end": 1240.96,
+        "text": " like suddenly"
+      },
+      {
+        "start": 1240.96,
+        "end": 1241.76,
+        "text": " we realize"
+      },
+      {
+        "start": 1241.76,
+        "end": 1242.52,
+        "text": " that we're"
+      },
+      {
+        "start": 1242.52,
+        "end": 1242.96,
+        "text": " burning up"
+      },
+      {
+        "start": 1242.96,
+        "end": 1243.38,
+        "text": " the planet."
+      },
+      {
+        "start": 1249.32,
+        "end": 1249.84,
+        "text": " We're"
+      },
+      {
+        "start": 1249.84,
+        "end": 1250.08,
+        "text": " bringing"
+      },
+      {
+        "start": 1250.08,
+        "end": 1250.56,
+        "text": " destruction"
+      },
+      {
+        "start": 1250.56,
+        "end": 1250.9,
+        "text": " upon"
+      },
+      {
+        "start": 1250.9,
+        "end": 1251.4,
+        "text": " ourselves"
+      },
+      {
+        "start": 1251.4,
+        "end": 1252.54,
+        "text": " in some"
+      },
+      {
+        "start": 1252.54,
+        "end": 1252.9,
+        "text": " way."
+      },
+      {
+        "start": 1253.16,
+        "end": 1253.82,
+        "text": " And this"
+      },
+      {
+        "start": 1253.82,
+        "end": 1254.56,
+        "text": " party that's"
+      },
+      {
+        "start": 1254.56,
+        "end": 1254.96,
+        "text": " been going"
+      },
+      {
+        "start": 1254.96,
+        "end": 1256.02,
+        "text": " on was"
+      },
+      {
+        "start": 1256.02,
+        "end": 1256.54,
+        "text": " thoughtless."
+      },
+      {
+        "start": 1257.2,
+        "end": 1257.46,
+        "text": " It's a"
+      },
+      {
+        "start": 1257.46,
+        "end": 1258.14,
+        "text": " great moment."
+      },
+      {
+        "start": 1264.14,
+        "end": 1264.82,
+        "text": " If you"
+      },
+      {
+        "start": 1264.82,
+        "end": 1265.08,
+        "text": " look at"
+      },
+      {
+        "start": 1265.08,
+        "end": 1266.02,
+        "text": " the 1740s"
+      },
+      {
+        "start": 1266.02,
+        "end": 1266.22,
+        "text": " when it"
+      },
+      {
+        "start": 1266.22,
+        "end": 1266.34,
+        "text": " was"
+      },
+      {
+        "start": 1266.34,
+        "end": 1266.6200000000001,
+        "text": " written"
+      },
+      {
+        "start": 1266.6200000000001,
+        "end": 1267.26,
+        "text": " and look"
+      },
+      {
+        "start": 1267.26,
+        "end": 1267.98,
+        "text": " at now,"
+      },
+      {
+        "start": 1268.3600000000001,
+        "end": 1268.84,
+        "text": " the times"
+      },
+      {
+        "start": 1268.84,
+        "end": 1269.38,
+        "text": " are obviously"
+      },
+      {
+        "start": 1269.38,
+        "end": 1270.3,
+        "text": " quite different"
+      },
+      {
+        "start": 1270.3,
+        "end": 1271.1200000000001,
+        "text": " in many,"
+      },
+      {
+        "start": 1271.22,
+        "end": 1271.74,
+        "text": " many dimensions."
+      },
+      {
+        "start": 1272.46,
+        "end": 1272.72,
+        "text": " But even"
+      },
+      {
+        "start": 1272.72,
+        "end": 1273.18,
+        "text": " then,"
+      },
+      {
+        "start": 1273.46,
+        "end": 1274.6000000000001,
+        "text": " the public"
+      },
+      {
+        "start": 1274.6000000000001,
+        "end": 1275.06,
+        "text": " perception"
+      },
+      {
+        "start": 1275.06,
+        "end": 1275.52,
+        "text": " of what"
+      },
+      {
+        "start": 1275.52,
+        "end": 1276.26,
+        "text": " religion was"
+      },
+      {
+        "start": 1276.26,
+        "end": 1276.68,
+        "text": " and wasn't"
+      },
+      {
+        "start": 1276.68,
+        "end": 1277.2,
+        "text": " or what it"
+      },
+      {
+        "start": 1277.2,
+        "end": 1277.74,
+        "text": " should or"
+      },
+      {
+        "start": 1277.74,
+        "end": 1278.3,
+        "text": " shouldn't be,"
+      },
+      {
+        "start": 1278.5,
+        "end": 1278.84,
+        "text": " and even"
+      },
+      {
+        "start": 1278.84,
+        "end": 1279.46,
+        "text": " the difference"
+      },
+      {
+        "start": 1279.46,
+        "end": 1280.02,
+        "text": " in thinking"
+      },
+      {
+        "start": 1280.02,
+        "end": 1280.7,
+        "text": " between"
+      },
+      {
+        "start": 1280.7,
+        "end": 1281.84,
+        "text": " Handel himself"
+      },
+      {
+        "start": 1281.84,
+        "end": 1282.28,
+        "text": " and Charles"
+      },
+      {
+        "start": 1282.28,
+        "end": 1282.74,
+        "text": " Jennings"
+      },
+      {
+        "start": 1282.74,
+        "end": 1283.04,
+        "text": " who wrote"
+      },
+      {
+        "start": 1283.04,
+        "end": 1283.84,
+        "text": " the libretto,"
+      },
+      {
+        "start": 1283.92,
+        "end": 1284.44,
+        "text": " there's quite a"
+      },
+      {
+        "start": 1284.44,
+        "end": 1285.1000000000001,
+        "text": " gap between"
+      },
+      {
+        "start": 1285.1000000000001,
+        "end": 1285.42,
+        "text": " them."
+      },
+      {
+        "start": 1285.78,
+        "end": 1286.38,
+        "text": " So do you"
+      },
+      {
+        "start": 1286.38,
+        "end": 1286.88,
+        "text": " think of it"
+      },
+      {
+        "start": 1286.88,
+        "end": 1287.26,
+        "text": " as a"
+      },
+      {
+        "start": 1287.26,
+        "end": 1287.58,
+        "text": " religious"
+      },
+      {
+        "start": 1287.58,
+        "end": 1288.08,
+        "text": " piece?"
+      },
+      {
+        "start": 1288.3600000000001,
+        "end": 1288.76,
+        "text": " Obviously"
+      },
+      {
+        "start": 1288.76,
+        "end": 1289.48,
+        "text": " every single"
+      },
+      {
+        "start": 1289.48,
+        "end": 1290.22,
+        "text": " word is drawn"
+      },
+      {
+        "start": 1290.22,
+        "end": 1290.82,
+        "text": " from one"
+      },
+      {
+        "start": 1290.82,
+        "end": 1291.3,
+        "text": " scripture or"
+      },
+      {
+        "start": 1291.3,
+        "end": 1291.44,
+        "text": " another,"
+      },
+      {
+        "start": 1291.54,
+        "end": 1291.92,
+        "text": " most of it"
+      },
+      {
+        "start": 1291.92,
+        "end": 1292.18,
+        "text": " from the"
+      },
+      {
+        "start": 1292.18,
+        "end": 1292.38,
+        "text": " Jewish"
+      },
+      {
+        "start": 1292.38,
+        "end": 1292.74,
+        "text": " scriptures,"
+      },
+      {
+        "start": 1292.98,
+        "end": 1293.26,
+        "text": " some from"
+      },
+      {
+        "start": 1293.270204,
+        "end": 1296.450204,
+        "text": " Christian, but do you think of it as a religious peace per se or not?"
+      },
+      {
+        "start": 1296.970204,
+        "end": 1304.690204,
+        "text": " I think of it as a spiritual peace, hopefully very universal. It really draws from the Old"
+      },
+      {
+        "start": 1304.690204,
+        "end": 1311.3902039999998,
+        "text": " Testament in terms of its text, but also the New Testament in terms of its spirit of hope,"
+      },
+      {
+        "start": 1311.490204,
+        "end": 1316.750204,
+        "text": " I think. I think your listeners know that when he wrote Messiah, he was really in a terrible crisis"
+      },
+      {
+        "start": 1316.750204,
+        "end": 1322.910204,
+        "text": " because the public had really turned against his music. He was in dire straits financially,"
+      },
+      {
+        "start": 1322.910204,
+        "end": 1325.290204,
+        "text": " and they weren't coming to his performances."
+      },
+      {
+        "start": 1325.8102039999999,
+        "end": 1327.210204,
+        "text": " Physically, he was not in good shape."
+      },
+      {
+        "start": 1327.430204,
+        "end": 1333.0902039999999,
+        "text": " It was all of a peace, I think. In that very short time of just a few weeks in which he composed"
+      },
+      {
+        "start": 1333.0902039999999,
+        "end": 1341.750204,
+        "text": " Messiah, in the music you hear a resurrection, right? And I think that it resurrected him also."
+      },
+      {
+        "start": 1342.5702039999999,
+        "end": 1350.030204,
+        "text": " Perhaps the experience of composing this music that needs to sound like a resurrection and an"
+      },
+      {
+        "start": 1350.030204,
+        "end": 1357.150204,
+        "text": " eternal salvation, it must have in some way inspired him personally, I think. Because when you get to"
+      },
+      {
+        "start": 1357.150204,
+        "end": 1364.750204,
+        "text": " the Amen, it's so glorious and you just feel that all the angels are there in heaven singing with you."
+      },
+      {
+        "start": 1365.290204,
+        "end": 1369.050204,
+        "text": " And I think it's impossible not to feel uplifted hearing that."
+      },
+      {
+        "start": 1376.050204,
+        "end": 1383.8102039999999,
+        "text": " If we were to ask someone who you've conducted many, many times, I'm sure there are many musicians that you've conducted dozens and dozens of times."
+      },
+      {
+        "start": 1384.210204,
+        "end": 1390.3502039999998,
+        "text": " What's your reputation? What kind of conductor are you or what sort of spirit do you bring to the podium?"
+      },
+      {
+        "start": 1390.430204,
+        "end": 1396.730204,
+        "text": " I sort of have always had one foot in the period instrument world and one in the symphonic world."
+      },
+      {
+        "start": 1397.0902039999999,
+        "end": 1402.3102039999999,
+        "text": " That goes back to when I was very young, obviously studying harpsichord, which is a period instrument."
+      },
+      {
+        "start": 1402.530204,
+        "end": 1406.670204,
+        "text": " But I also studied conducting with Leonard Bernstein at Tanglewood."
+      },
+      {
+        "start": 1407.3302039999999,
+        "end": 1422.230204,
+        "text": " So I think that when I work with symphony orchestras, such as the New York Philharmonic, they seem to feel that I'm exceptionally collaborative because I sort of approach it as chamber music, which is what I believe that Baroque music really needs to be."
+      },
+      {
+        "start": 1422.770204,
+        "end": 1430.450204,
+        "text": " Which is to say I'm encouraging each musician to feel free to be individually expressive within some parameters, of course."
+      },
+      {
+        "start": 1430.450204,
+        "end": 1440.6102039999998,
+        "text": " If you're playing in a big symphony orchestra, you're playing Mahler or something, I think the musicians need to subjugate their personality quite a bit to be part of the matched section."
+      },
+      {
+        "start": 1441.250204,
+        "end": 1445.050204,
+        "text": " But in Baroque music, I feel the music requires more individuality of expression."
+      },
+      {
+        "start": 1445.790204,
+        "end": 1451.130204,
+        "text": " I've conducted The Messiah a zillion times, so I know it really well and I don't look at the music."
+      },
+      {
+        "start": 1451.8702039999998,
+        "end": 1453.690204,
+        "text": " I don't even necessarily have the score there."
+      },
+      {
+        "start": 1453.790204,
+        "end": 1462.990204,
+        "text": " But there was just one moment in one of the performances where in my mind, in my memory, I just had a split second of doubt."
+      },
+      {
+        "start": 1463.8302039999999,
+        "end": 1466.8102039999999,
+        "text": " It was like a fraction of a second, like what's coming next."
+      },
+      {
+        "start": 1467.470204,
+        "end": 1471.270204,
+        "text": " And it really didn't affect what I was doing with my hands."
+      },
+      {
+        "start": 1471.270204,
+        "end": 1482.0702039999999,
+        "text": " It was so brief, but I felt this moment of hesitation flash across the orchestra because they're so telepathic."
+      },
+      {
+        "start": 1482.490204,
+        "end": 1485.430204,
+        "text": " And that was something I had never felt with any other orchestra."
+      },
+      {
+        "start": 1485.8902039999998,
+        "end": 1493.210204,
+        "text": " And it made me realize what a responsibility that I have to be completely together in my head."
+      },
+      {
+        "start": 1493.210204,
+        "end": 1499.990204,
+        "text": " Because I hadn't messed up anything with my hands, but I could just tell that the orchestra sensed my split second of doubt."
+      },
+      {
+        "start": 1500.5702039999999,
+        "end": 1501.990204,
+        "text": " You weren't quite connected somehow."
+      },
+      {
+        "start": 1502.430204,
+        "end": 1502.990204,
+        "text": " That's amazing."
+      },
+      {
+        "start": 1503.270204,
+        "end": 1507.3302039999999,
+        "text": " Does that say something about the caliber of that particular orchestra?"
+      },
+      {
+        "start": 1507.730204,
+        "end": 1508.710204,
+        "text": " Yes, I think so."
+      },
+      {
+        "start": 1509.170204,
+        "end": 1509.3902039999998,
+        "text": " Yeah."
+      },
+      {
+        "start": 1509.5702039999999,
+        "end": 1509.790204,
+        "text": " Wow."
+      },
+      {
+        "start": 1510.3702039999998,
+        "end": 1513.450204,
+        "text": " So you mentioned that you've conducted Messiah many times."
+      },
+      {
+        "start": 1513.650204,
+        "end": 1515.3302039999999,
+        "text": " Name a few other places you've conducted it."
+      },
+      {
+        "start": 1515.630204,
+        "end": 1524.170204,
+        "text": " I've conducted it with Philadelphia Orchestra, the Manchester Halle Orchestra in the UK, Royal Scottish National Orchestra,"
+      },
+      {
+        "start": 1525.3502039999998,
+        "end": 1528.230204,
+        "text": " Houston Symphony, a few other places."
+      },
+      {
+        "start": 1528.8702039999998,
+        "end": 1533.730204,
+        "text": " My own group, Apollo's Fire, does five or six or seven performances of it every other year."
+      },
+      {
+        "start": 1534.250204,
+        "end": 1534.770204,
+        "text": " It's a lot."
+      },
+      {
+        "start": 1534.930204,
+        "end": 1537.670204,
+        "text": " We do, you know, quite a few performances when we do it."
+      },
+      {
+        "start": 1538.170204,
+        "end": 1540.010204,
+        "text": " So Apollo's Fire is still going strong."
+      },
+      {
+        "start": 1540.690204,
+        "end": 1549.3102039999999,
+        "text": " And from what I've read, you started it on a very small budget and fueled it or fueled yourself, at least, with ramen for a long time."
+      },
+      {
+        "start": 1549.5702039999999,
+        "end": 1549.970204,
+        "text": " Yes."
+      },
+      {
+        "start": 1549.970204,
+        "end": 1562.950204,
+        "text": " And it sounds as though it's as much an entrepreneurial endeavor as a creative one that you've set it up as a production company, recruiting musicians and managing budgets and building an audience from zero in a smaller city in Cleveland."
+      },
+      {
+        "start": 1563.490204,
+        "end": 1569.130204,
+        "text": " When we looked at the career of Handel, by the time he wrote Messiah, obviously, he was a large known quantity."
+      },
+      {
+        "start": 1569.3502039999998,
+        "end": 1576.010204,
+        "text": " But one reason that the switch to oratorio was so appealing was because opera had been so expensive and difficult for him."
+      },
+      {
+        "start": 1576.650204,
+        "end": 1582.770204,
+        "text": " And so he really did become, or he always was, but I gather he did become even more entrepreneurial later in life."
+      },
+      {
+        "start": 1582.8302039999999,
+        "end": 1593.650204,
+        "text": " I'm just curious whether you think much about the need to be entrepreneurial as a musician now versus then, whether that's a major part of your enterprise."
+      },
+      {
+        "start": 1594.030204,
+        "end": 1597.3302039999999,
+        "text": " I mean, as a guest conductor, you know, it's much less of an issue."
+      },
+      {
+        "start": 1597.610204,
+        "end": 1598.930204,
+        "text": " You just show up and cash the check."
+      },
+      {
+        "start": 1599.010204,
+        "end": 1599.470204,
+        "text": " It's easy."
+      },
+      {
+        "start": 1601.8302039999999,
+        "end": 1603.690204,
+        "text": " And leave the marketing to them mostly."
+      },
+      {
+        "start": 1603.930204,
+        "end": 1608.190204,
+        "text": " But Apollo's Fire is a quite entrepreneurial organization."
+      },
+      {
+        "start": 1608.630204,
+        "end": 1611.470204,
+        "text": " And that's even been mentioned sometimes in reviews."
+      },
+      {
+        "start": 1612.050204,
+        "end": 1618.130204,
+        "text": " One of the first times we ever played in London, I think it was one of the major London papers, said something like,"
+      },
+      {
+        "start": 1618.710204,
+        "end": 1625.550204,
+        "text": " superlative music making, combining European stylish and American can-do entrepreneurialism."
+      },
+      {
+        "start": 1626.050204,
+        "end": 1629.030204,
+        "text": " Which I thought was funny that that would have come across in a concert."
+      },
+      {
+        "start": 1629.5902039999999,
+        "end": 1632.3302039999999,
+        "text": " What do you think it was about the concert that indicated that to them?"
+      },
+      {
+        "start": 1633.010204,
+        "end": 1635.750204,
+        "text": " Maybe just that quite a number of things about it."
+      },
+      {
+        "start": 1636.0702039999999,
+        "end": 1641.3302039999999,
+        "text": " Apollo's Fire plays in a more animated way than the British groups did at that time anyway."
+      },
+      {
+        "start": 1641.770204,
+        "end": 1644.450204,
+        "text": " But I mean, were they wearing mismatched socks or something?"
+      },
+      {
+        "start": 1646.130204,
+        "end": 1653.010204,
+        "text": " Well, no, but actually Apollo's Fire dresses nicely with black and metallic gold accents."
+      },
+      {
+        "start": 1653.8302039999999,
+        "end": 1657.8302039999999,
+        "text": " Because Apollo was the god of music and healing."
+      },
+      {
+        "start": 1658.610204,
+        "end": 1660.3102039999999,
+        "text": " So black and gold is our thing."
+      },
+      {
+        "start": 1660.3102039999999,
+        "end": 1665.3102039999999,
+        "text": " And actually, the British critics did comment a lot on our dress."
+      },
+      {
+        "start": 1665.4102039999998,
+        "end": 1668.0702039999999,
+        "text": " Because it was not just your typical all black."
+      },
+      {
+        "start": 1668.9102039999998,
+        "end": 1674.250204,
+        "text": " But in general, I think the British critics were surprised at how animated the group is on stage."
+      },
+      {
+        "start": 1674.710204,
+        "end": 1678.8902039999998,
+        "text": " And we play some things from memory, you know, and it's just a little more forward-looking."
+      },
+      {
+        "start": 1679.430204,
+        "end": 1684.710204,
+        "text": " It's funny, the older I get and the more history I read, the more I realize how idiotic we all are about history."
+      },
+      {
+        "start": 1684.710204,
+        "end": 1693.010204,
+        "text": " Because I think of someone from 250 years ago or 300 years ago as being kind of stiff and formal, when in fact, they weren't."
+      },
+      {
+        "start": 1693.0902039999999,
+        "end": 1694.4102039999998,
+        "text": " They were people just like us."
+      },
+      {
+        "start": 1694.8502039999998,
+        "end": 1702.710204,
+        "text": " Is there a way in which you try to, I don't know, capture the time of a piece like Messiah when you're conducting it?"
+      },
+      {
+        "start": 1703.110204,
+        "end": 1707.4102039999998,
+        "text": " Yeah, well, certainly I try to learn as much as I can about the time."
+      },
+      {
+        "start": 1708.050204,
+        "end": 1714.610204,
+        "text": " An example I could give would be, last year I led a production of a Purcell opera, Daidon Aeneas."
+      },
+      {
+        "start": 1715.210204,
+        "end": 1718.0702039999999,
+        "text": " In the modern world, it's performed by opera companies."
+      },
+      {
+        "start": 1718.610204,
+        "end": 1728.190204,
+        "text": " But I really felt, based on when it was written in 17th century England, that surely it must have come more out of the Shakespearean tradition."
+      },
+      {
+        "start": 1728.950204,
+        "end": 1733.5702039999999,
+        "text": " Because Purcell, the composer, was really involved in the theater scene of London."
+      },
+      {
+        "start": 1733.930204,
+        "end": 1737.010204,
+        "text": " It was after the Globe Theater of Shakespeare had closed down."
+      },
+      {
+        "start": 1737.3302039999999,
+        "end": 1750.550204,
+        "text": " So I created a production that is more like going to the Globe Theater, where the actors are really engaged with the audience, going out into the audience a lot, and the audience boos and hisses."
+      },
+      {
+        "start": 1751.050204,
+        "end": 1759.4102039999998,
+        "text": " It's much more lively and fast-paced than what modern audiences are used to for a classical opera."
+      },
+      {
+        "start": 1762.4102039999998,
+        "end": 1767.8902039999998,
+        "text": " After the break, how a family secret shaped and reshaped Jeanette Sorrell."
+      },
+      {
+        "start": 1768.230204,
+        "end": 1769.0702039999999,
+        "text": " I'm Stephen Dubner."
+      },
+      {
+        "start": 1769.3302039999999,
+        "end": 1770.470204,
+        "text": " This is Freakonomics Radio."
+      },
+      {
+        "start": 1770.5902039999999,
+        "end": 1771.190204,
+        "text": " We'll be right back."
+      },
+      {
+        "start": 1780.690204,
+        "end": 1783.430204,
+        "text": " This podcast is supported by Nertech ODT."
+      },
+      {
+        "start": 1783.770204,
+        "end": 1784.3702039999998,
+        "text": " Remedipant."
+      },
+      {
+        "start": 1784.690204,
+        "end": 1786.710204,
+        "text": " We know you didn't ask for an interruption."
+      },
+      {
+        "start": 1787.190204,
+        "end": 1789.750204,
+        "text": " But migraine doesn't wait for the right moment to interrupt either."
+      },
+      {
+        "start": 1789.750204,
+        "end": 1794.0902039999999,
+        "text": " It just barges in, takes your time, and throws everything off."
+      },
+      {
+        "start": 1794.5902039999999,
+        "end": 1796.8502039999998,
+        "text": " So when migraine takes your time, take Nertech."
+      },
+      {
+        "start": 1797.190204,
+        "end": 1800.290204,
+        "text": " It's for the acute treatment of migraine with or without aura in adults."
+      },
+      {
+        "start": 1800.8902039999998,
+        "end": 1804.250204,
+        "text": " Nertech can provide pain relief in two hours, which can last up to two days."
+      },
+      {
+        "start": 1804.8502039999998,
+        "end": 1809.670204,
+        "text": " Ask your health care provider if Nertech is right for you, because your time is for you, not migraine."
+      },
+      {
+        "start": 1810.3902039999998,
+        "end": 1812.190204,
+        "text": " Don't take if allergic to Nertech ODT."
+      },
+      {
+        "start": 1812.590204,
+        "end": 1814.990204,
+        "text": " Allergic reactions can occur even days after use."
+      },
+      {
+        "start": 1814.990204,
+        "end": 1819.690204,
+        "text": " Get help right away for trouble breathing, rash, swelling of face, mouth, tongue, or throat."
+      },
+      {
+        "start": 1820.230204,
+        "end": 1822.0702039999999,
+        "text": " High blood pressure and Raynon syndrome can occur."
+      },
+      {
+        "start": 1822.590204,
+        "end": 1826.790204,
+        "text": " Get help for high blood pressure, numbness, coolness, pain, or color changes in fingers and toes."
+      },
+      {
+        "start": 1827.150204,
+        "end": 1828.3102039999999,
+        "text": " Common side effect is nausea."
+      },
+      {
+        "start": 1828.8902039999998,
+        "end": 1834.3302039999999,
+        "text": " For full prescribing information, call 1-833-4-NERTEC or visit nertech.com."
+      },
+      {
+        "start": 1834.770204,
+        "end": 1839.250204,
+        "text": " All right, back to your podcast, playlist, or whatever's keeping you going today."
+      },
+      {
+        "start": 1840.3702039999998,
+        "end": 1845.4302039999998,
+        "text": " January 7th on NBC, David Boreanaz stars in the Rockford Files."
+      },
+      {
+        "start": 1845.510204,
+        "end": 1847.050204,
+        "text": " Jim Rockford, private investigator."
+      },
+      {
+        "start": 1847.4102039999998,
+        "end": 1848.130204,
+        "text": " Buckle up."
+      },
+      {
+        "start": 1848.190204,
+        "end": 1849.090204,
+        "text": " Back in the saddle."
+      },
+      {
+        "start": 1849.4102039999998,
+        "end": 1851.570204,
+        "text": " For the return of a legend."
+      },
+      {
+        "start": 1852.290204,
+        "end": 1854.950204,
+        "text": " Oh, it is good to be back."
+      },
+      {
+        "start": 1855.590204,
+        "end": 1856.650204,
+        "text": " You just got out of prison."
+      },
+      {
+        "start": 1856.8302039999999,
+        "end": 1857.550204,
+        "text": " Who's going to hire you?"
+      },
+      {
+        "start": 1857.650204,
+        "end": 1858.750204,
+        "text": " You obstructed justice."
+      },
+      {
+        "start": 1858.950204,
+        "end": 1859.9302039999998,
+        "text": " Disturbed a crime scene."
+      },
+      {
+        "start": 1860.090204,
+        "end": 1860.750204,
+        "text": " Installed a car."
+      },
+      {
+        "start": 1860.750204,
+        "end": 1863.130204,
+        "text": " You know what is most frustrating about you?"
+      },
+      {
+        "start": 1863.4102039999998,
+        "end": 1865.290204,
+        "text": " Then I'm smart and good looking."
+      },
+      {
+        "start": 1866.170204,
+        "end": 1869.790204,
+        "text": " The Rockford Files premieres Thursday, January 7th on NBC."
+      },
+      {
+        "start": 1878.470204,
+        "end": 1881.470204,
+        "text": " Okay, let's get back to my conversation with Jeanette Sorrell,"
+      },
+      {
+        "start": 1881.730204,
+        "end": 1885.250204,
+        "text": " who has been guest conducting orchestras all over the place,"
+      },
+      {
+        "start": 1885.250204,
+        "end": 1890.090204,
+        "text": " including recently the New York Philharmonic in their holiday run of Handel's Messiah."
+      },
+      {
+        "start": 1890.9102039999998,
+        "end": 1896.030204,
+        "text": " You said earlier that Messiah is, if not a religious piece, at least a spiritual piece."
+      },
+      {
+        "start": 1896.170204,
+        "end": 1897.730204,
+        "text": " What about you growing up?"
+      },
+      {
+        "start": 1897.790204,
+        "end": 1901.170204,
+        "text": " Did you grow up in a spiritual or even religious household?"
+      },
+      {
+        "start": 1901.790204,
+        "end": 1902.210204,
+        "text": " Yes."
+      },
+      {
+        "start": 1902.3902039999998,
+        "end": 1908.770204,
+        "text": " We were quite a church-going family, which was somewhat interesting because I didn't know it at the time,"
+      },
+      {
+        "start": 1908.8102039999999,
+        "end": 1910.3702039999998,
+        "text": " but my father was actually Jewish."
+      },
+      {
+        "start": 1910.8702039999998,
+        "end": 1913.030204,
+        "text": " But he completely hid that from us."
+      },
+      {
+        "start": 1913.090204,
+        "end": 1915.670204,
+        "text": " So we were all a church-going family, including him."
+      },
+      {
+        "start": 1916.190204,
+        "end": 1919.8102039999999,
+        "text": " And I was really involved in the music programs."
+      },
+      {
+        "start": 1920.030204,
+        "end": 1924.770204,
+        "text": " I was in five different choirs, and I played for the children's choir, and I played in the handbell choir."
+      },
+      {
+        "start": 1924.970204,
+        "end": 1926.550204,
+        "text": " Then I led my little ensemble."
+      },
+      {
+        "start": 1927.090204,
+        "end": 1928.090204,
+        "text": " It was all super fun."
+      },
+      {
+        "start": 1928.3502039999998,
+        "end": 1942.8502039999998,
+        "text": " The idea of expressing spirituality through music and trying to bring a room full or a church full of people together through a musical performance is something that I grew up with pretty early on."
+      },
+      {
+        "start": 1943.490204,
+        "end": 1949.230204,
+        "text": " Tell me about your father's Jewish history and background and why he hid it from even his own family."
+      },
+      {
+        "start": 1949.8702039999998,
+        "end": 1953.750204,
+        "text": " Well, growing up, we had a very tight-knit little family."
+      },
+      {
+        "start": 1953.9302039999998,
+        "end": 1956.030204,
+        "text": " It was just my parents and my sister and me."
+      },
+      {
+        "start": 1956.3702039999998,
+        "end": 1958.170204,
+        "text": " My parents had a very close marriage."
+      },
+      {
+        "start": 1958.790204,
+        "end": 1959.710204,
+        "text": " We did everything together."
+      },
+      {
+        "start": 1960.250204,
+        "end": 1964.4302039999998,
+        "text": " After every piano recital, we went out for ice cream, and they came to everything."
+      },
+      {
+        "start": 1965.030204,
+        "end": 1968.8902039999998,
+        "text": " And they also, as I mentioned, taught us that we could be anything we want to be."
+      },
+      {
+        "start": 1969.450204,
+        "end": 1975.3702039999998,
+        "text": " But my father was really extremely unwilling to talk about his past."
+      },
+      {
+        "start": 1975.3702039999998,
+        "end": 1978.3102039999999,
+        "text": " He had a European accent that he could not hide."
+      },
+      {
+        "start": 1979.130204,
+        "end": 1986.270204,
+        "text": " But at a party, if people were trying to get to know him and they would ask, where are you from or what did you do in Europe, he would just shut down and didn't want to talk about it."
+      },
+      {
+        "start": 1987.090204,
+        "end": 1989.530204,
+        "text": " So that's what I grew up with, and it was mysterious."
+      },
+      {
+        "start": 1990.3502039999998,
+        "end": 1992.110204,
+        "text": " And our house was lined with books."
+      },
+      {
+        "start": 1992.250204,
+        "end": 1993.8102039999999,
+        "text": " We had more books than the public library."
+      },
+      {
+        "start": 1994.9102039999998,
+        "end": 2000.990204,
+        "text": " And an enormous number of the books were about World War II, Hitler, all this."
+      },
+      {
+        "start": 2000.990204,
+        "end": 2007.590204,
+        "text": " And so eventually, I started asking my father a lot of questions, which he didn't want to answer."
+      },
+      {
+        "start": 2008.630204,
+        "end": 2018.8302039999999,
+        "text": " And finally, when Ancestry.com came along, not that long ago, really, I did a DNA test and found out that I was half Jewish, which was a huge surprise."
+      },
+      {
+        "start": 2019.690204,
+        "end": 2021.590204,
+        "text": " And then you go to Dad and say, hey, Dad."
+      },
+      {
+        "start": 2022.170204,
+        "end": 2022.690204,
+        "text": " Yeah."
+      },
+      {
+        "start": 2023.070204,
+        "end": 2024.4102039999998,
+        "text": " And I remember that."
+      },
+      {
+        "start": 2024.530204,
+        "end": 2027.130204,
+        "text": " And he tried to suggest, oh, well, maybe it's your mother who's Jewish."
+      },
+      {
+        "start": 2029.250204,
+        "end": 2033.290204,
+        "text": " So then she did a DNA test and hers was 0% Jewish."
+      },
+      {
+        "start": 2033.8502039999998,
+        "end": 2038.530204,
+        "text": " But eventually, my partner Jeff and I took a trip to the Holocaust Museum in Washington."
+      },
+      {
+        "start": 2039.230204,
+        "end": 2040.8702039999998,
+        "text": " The librarians are amazing."
+      },
+      {
+        "start": 2041.590204,
+        "end": 2045.070204,
+        "text": " You go there and you say, I'd like to find out about my relative."
+      },
+      {
+        "start": 2045.070204,
+        "end": 2048.0302039999997,
+        "text": " You give them the name and the date of birth."
+      },
+      {
+        "start": 2048.4902039999997,
+        "end": 2050.390204,
+        "text": " And then they say, okay, sit down over there."
+      },
+      {
+        "start": 2050.630204,
+        "end": 2054.270204,
+        "text": " And in a couple of hours, we'll be able to bring you a lot of information."
+      },
+      {
+        "start": 2055.170204,
+        "end": 2056.050204,
+        "text": " And they did."
+      },
+      {
+        "start": 2056.770204,
+        "end": 2060.210204,
+        "text": " Now, the name you knew him as was not the name he was born with, though."
+      },
+      {
+        "start": 2060.930204,
+        "end": 2061.330204,
+        "text": " Correct."
+      },
+      {
+        "start": 2061.790204,
+        "end": 2063.370204,
+        "text": " Did he give you his birth name?"
+      },
+      {
+        "start": 2063.970204,
+        "end": 2064.770204,
+        "text": " Well, no."
+      },
+      {
+        "start": 2065.050204,
+        "end": 2065.710204,
+        "text": " He never did."
+      },
+      {
+        "start": 2066.070204,
+        "end": 2076.0302039999997,
+        "text": " So when I joined Ancestry.com, I went there actually to look in their documents because I was looking for my father's immigration papers when he became a U.S. citizen."
+      },
+      {
+        "start": 2076.810204,
+        "end": 2079.9502039999998,
+        "text": " And so I typed in Gregory Sorrell and his date of birth."
+      },
+      {
+        "start": 2079.9502039999998,
+        "end": 2083.650204,
+        "text": " And immediately, his naturalization certificate came up."
+      },
+      {
+        "start": 2083.970204,
+        "end": 2084.830204,
+        "text": " And it was him."
+      },
+      {
+        "start": 2084.9502039999998,
+        "end": 2086.970204,
+        "text": " And it had his street address."
+      },
+      {
+        "start": 2087.370204,
+        "end": 2088.630204,
+        "text": " Oh, it had that name on it."
+      },
+      {
+        "start": 2088.9502039999998,
+        "end": 2090.830204,
+        "text": " Gregory Sorrell at the top, yes."
+      },
+      {
+        "start": 2090.970204,
+        "end": 2096.4502039999998,
+        "text": " And his street address in San Francisco, which indeed is where my parents met and it's where I was born."
+      },
+      {
+        "start": 2096.890204,
+        "end": 2102.830204,
+        "text": " And then at the bottom of the page, it said, name changed from Tibor Pulgar."
+      },
+      {
+        "start": 2103.550204,
+        "end": 2110.310204,
+        "text": " That was such a huge shock, seeing that he had a name that we had no idea."
+      },
+      {
+        "start": 2111.430204,
+        "end": 2112.850204,
+        "text": " And I showed it to my mom."
+      },
+      {
+        "start": 2112.9502039999998,
+        "end": 2113.930204,
+        "text": " I said, did you know this?"
+      },
+      {
+        "start": 2114.010204,
+        "end": 2115.650204,
+        "text": " And she was completely shocked."
+      },
+      {
+        "start": 2116.270204,
+        "end": 2117.870204,
+        "text": " So she met him as Gregory Sorrell?"
+      },
+      {
+        "start": 2118.510204,
+        "end": 2118.930204,
+        "text": " Yes."
+      },
+      {
+        "start": 2119.110204,
+        "end": 2124.310204,
+        "text": " She met him, I think, about nine months after he had become a U.S. citizen and legally changed his name."
+      },
+      {
+        "start": 2124.310204,
+        "end": 2130.230204,
+        "text": " So what was his history in Europe that he didn't want to talk about?"
+      },
+      {
+        "start": 2130.770204,
+        "end": 2145.770204,
+        "text": " What I eventually learned from getting this big dossier from the Holocaust Museum was that in 1944, he was one of many, many thousands of Jewish people in Transylvania who were deported."
+      },
+      {
+        "start": 2146.110204,
+        "end": 2151.5302039999997,
+        "text": " He was deported along with his parents and his sister to Auschwitz."
+      },
+      {
+        "start": 2152.190204,
+        "end": 2156.050204,
+        "text": " And then later, he and his father were transferred over to Buchenwald."
+      },
+      {
+        "start": 2156.4902039999997,
+        "end": 2160.790204,
+        "text": " And he was there until the Americans arrived and liberated Buchenwald."
+      },
+      {
+        "start": 2161.590204,
+        "end": 2162.930204,
+        "text": " What happened to his parents and sister?"
+      },
+      {
+        "start": 2163.4902039999997,
+        "end": 2167.050204,
+        "text": " His parents were killed in the camps, Auschwitz and Buchenwald."
+      },
+      {
+        "start": 2167.510204,
+        "end": 2171.4902039999997,
+        "text": " His sister was sent to an equally horrible camp called Mauthausen."
+      },
+      {
+        "start": 2171.930204,
+        "end": 2173.290204,
+        "text": " But she survived."
+      },
+      {
+        "start": 2173.830204,
+        "end": 2176.430204,
+        "text": " And she eventually ended up in San Francisco."
+      },
+      {
+        "start": 2177.4902039999997,
+        "end": 2182.310204,
+        "text": " And so when my father came to the States, he stayed with her initially."
+      },
+      {
+        "start": 2183.110204,
+        "end": 2183.410204,
+        "text": " I see."
+      },
+      {
+        "start": 2183.750204,
+        "end": 2186.970204,
+        "text": " So your father, he was a university professor."
+      },
+      {
+        "start": 2187.150204,
+        "end": 2187.570204,
+        "text": " Is that right?"
+      },
+      {
+        "start": 2188.190204,
+        "end": 2188.550204,
+        "text": " Yes."
+      },
+      {
+        "start": 2188.550204,
+        "end": 2189.970204,
+        "text": " He became a university professor."
+      },
+      {
+        "start": 2190.710204,
+        "end": 2198.750204,
+        "text": " So Gregory Sorrell, a professor in Virginia, was also Tibor Polgar, a Holocaust survivor from Transylvania."
+      },
+      {
+        "start": 2199.390204,
+        "end": 2199.770204,
+        "text": " Yes."
+      },
+      {
+        "start": 2200.470204,
+        "end": 2206.5302039999997,
+        "text": " And did he want to talk about it at all once you came to him with this knowledge?"
+      },
+      {
+        "start": 2207.210204,
+        "end": 2209.690204,
+        "text": " Initially, he just completely tried to deny it."
+      },
+      {
+        "start": 2210.270204,
+        "end": 2212.090204,
+        "text": " He didn't want to acknowledge it at all."
+      },
+      {
+        "start": 2212.970204,
+        "end": 2216.890204,
+        "text": " But my mom gently said to him, you know, DNA doesn't lie."
+      },
+      {
+        "start": 2218.250204,
+        "end": 2224.810204,
+        "text": " And actually, the reason we decided to confront him and tell him what we knew was because through"
+      },
+      {
+        "start": 2224.810204,
+        "end": 2230.410204,
+        "text": " Ancestry.com, we had discovered two cousins, basically grandnephews of my father, who lived"
+      },
+      {
+        "start": 2230.410204,
+        "end": 2231.110204,
+        "text": " in New York City."
+      },
+      {
+        "start": 2232.150204,
+        "end": 2238.370204,
+        "text": " And we all at that time had plane tickets to New York for my Carnegie Hall debut."
+      },
+      {
+        "start": 2239.230204,
+        "end": 2242.4502039999998,
+        "text": " And my parents were coming because, as I mentioned, they came to everything."
+      },
+      {
+        "start": 2243.730204,
+        "end": 2245.9902039999997,
+        "text": " And my father was 87 at that time."
+      },
+      {
+        "start": 2246.410204,
+        "end": 2250.970204,
+        "text": " And so my mom and I felt that we didn't know if he would be able to come back to New York"
+      },
+      {
+        "start": 2250.970204,
+        "end": 2251.390204,
+        "text": " again."
+      },
+      {
+        "start": 2251.630204,
+        "end": 2257.270204,
+        "text": " And these young cousins wanted to meet him in New York City, really wanted to meet him."
+      },
+      {
+        "start": 2257.590204,
+        "end": 2262.870204,
+        "text": " So that was why we decided to tell him that we had discovered his secret."
+      },
+      {
+        "start": 2263.290204,
+        "end": 2270.550204,
+        "text": " And it was a really difficult, scary night because we so much didn't want to hurt him."
+      },
+      {
+        "start": 2271.130204,
+        "end": 2271.550204,
+        "text": " How did it go?"
+      },
+      {
+        "start": 2272.290204,
+        "end": 2278.110204,
+        "text": " Well, after my mom said to him, look, DNA doesn't lie, it was quiet for a couple of minutes."
+      },
+      {
+        "start": 2278.350204,
+        "end": 2280.470204,
+        "text": " And then he said, okay."
+      },
+      {
+        "start": 2281.730204,
+        "end": 2285.750204,
+        "text": " I was not born in Switzerland, which is what he had always given us to think."
+      },
+      {
+        "start": 2286.130204,
+        "end": 2287.650204,
+        "text": " I was born in Romania."
+      },
+      {
+        "start": 2288.630204,
+        "end": 2291.010204,
+        "text": " I left Romania when I was 13."
+      },
+      {
+        "start": 2291.630204,
+        "end": 2294.150204,
+        "text": " I arrived in Switzerland when I was 14."
+      },
+      {
+        "start": 2295.130204,
+        "end": 2301.790204,
+        "text": " And that's when I learned French, which was for him a huge confession because he became"
+      },
+      {
+        "start": 2301.790204,
+        "end": 2304.050204,
+        "text": " a French professor and he was such a Francophile."
+      },
+      {
+        "start": 2304.310204,
+        "end": 2306.830204,
+        "text": " And we always celebrated the Marseillaise in my family."
+      },
+      {
+        "start": 2307.250204,
+        "end": 2310.970204,
+        "text": " And to admit that it was not his native language was really a big deal for him."
+      },
+      {
+        "start": 2311.710204,
+        "end": 2316.870204,
+        "text": " And so then I asked him, so Daddy, you know, you left Romania when you were 13."
+      },
+      {
+        "start": 2317.130204,
+        "end": 2319.150204,
+        "text": " You arrived in Switzerland when you were 14."
+      },
+      {
+        "start": 2319.790204,
+        "end": 2322.8902040000003,
+        "text": " That year in between there, where were you?"
+      },
+      {
+        "start": 2324.210204,
+        "end": 2327.190204,
+        "text": " And he just said, that year is a blank."
+      },
+      {
+        "start": 2329.1102039999996,
+        "end": 2330.5302039999997,
+        "text": " And we just left that there."
+      },
+      {
+        "start": 2331.170204,
+        "end": 2338.4302040000002,
+        "text": " But from getting the dossier from the Holocaust Museum, I learned with plenty of documentation"
+      },
+      {
+        "start": 2338.4302040000002,
+        "end": 2341.8902040000003,
+        "text": " that where he was in that year was Auschwitz and Buchenwald."
+      },
+      {
+        "start": 2342.410204,
+        "end": 2346.550204,
+        "text": " After learning that your father was Jewish and had survived the Holocaust,"
+      },
+      {
+        "start": 2347.050204,
+        "end": 2350.510204,
+        "text": " did that change the way you thought about or heard Messiah?"
+      },
+      {
+        "start": 2351.1102039999996,
+        "end": 2357.850204,
+        "text": " Well, I had always felt and believed that all of the great religions of the world are different"
+      },
+      {
+        "start": 2357.850204,
+        "end": 2360.410204,
+        "text": " ways of looking at the same great truths."
+      },
+      {
+        "start": 2361.510204,
+        "end": 2364.590204,
+        "text": " You know, even when I was like 12 years old, I already felt that way."
+      },
+      {
+        "start": 2365.710204,
+        "end": 2369.370204,
+        "text": " So I had never really specifically thought of myself as a Christian,"
+      },
+      {
+        "start": 2370.050204,
+        "end": 2373.4302040000002,
+        "text": " but rather as someone who's trying to have a spiritual life,"
+      },
+      {
+        "start": 2374.090204,
+        "end": 2378.690204,
+        "text": " which I say trying because I don't think it's that easy for any of us these days."
+      },
+      {
+        "start": 2379.810204,
+        "end": 2385.4502039999998,
+        "text": " So it didn't really change the way I felt about Messiah because I'd always seen it as universal."
+      },
+      {
+        "start": 2386.5302039999997,
+        "end": 2386.5702039999996,
+        "text": " Okay."
+      },
+      {
+        "start": 2386.850204,
+        "end": 2388.810204,
+        "text": " Did it change the way you felt about yourself?"
+      },
+      {
+        "start": 2389.5302039999997,
+        "end": 2389.9902039999997,
+        "text": " It has."
+      },
+      {
+        "start": 2391.010204,
+        "end": 2397.190204,
+        "text": " It's actually opened up a whole new world to me of understanding my many, many Jewish friends."
+      },
+      {
+        "start": 2398.310204,
+        "end": 2401.770204,
+        "text": " Because when I did my DNA test and got the results,"
+      },
+      {
+        "start": 2402.170204,
+        "end": 2406.550204,
+        "text": " I went to an elderly Jewish friend of mine and told her this news and she said,"
+      },
+      {
+        "start": 2406.6102039999996,
+        "end": 2407.4302040000002,
+        "text": " Can I guess?"
+      },
+      {
+        "start": 2407.550204,
+        "end": 2409.0302039999997,
+        "text": " She was deeply unsurprised?"
+      },
+      {
+        "start": 2409.630204,
+        "end": 2410.0302039999997,
+        "text": " Right."
+      },
+      {
+        "start": 2411.090204,
+        "end": 2411.4902039999997,
+        "text": " Right."
+      },
+      {
+        "start": 2412.0702039999996,
+        "end": 2416.590204,
+        "text": " She said, Jeanette, I'm not surprised because it seems to me that from what I know about you,"
+      },
+      {
+        "start": 2417.350204,
+        "end": 2419.170204,
+        "text": " all of your closest friends have been Jewish."
+      },
+      {
+        "start": 2420.0702039999996,
+        "end": 2423.370204,
+        "text": " And I realized that she was right, but I had never thought about it"
+      },
+      {
+        "start": 2423.370204,
+        "end": 2427.710204,
+        "text": " because I didn't think in terms of how people, you know, you're Jewish or Christian, like I didn't care."
+      },
+      {
+        "start": 2428.270204,
+        "end": 2429.090204,
+        "text": " But it's true."
+      },
+      {
+        "start": 2429.190204,
+        "end": 2432.4302040000002,
+        "text": " I have a lot of Jewish people in my life, including my partner, Jeff,"
+      },
+      {
+        "start": 2432.4902039999997,
+        "end": 2436.0702039999996,
+        "text": " who I've been together for many, many years, and he's very Jewish."
+      },
+      {
+        "start": 2436.0702039999996,
+        "end": 2445.270204,
+        "text": " So, Messiah is thought of as a Christian work, but built overwhelmingly, as we discussed, from Jewish scripture."
+      },
+      {
+        "start": 2445.6102039999996,
+        "end": 2450.9902039999997,
+        "text": " Has that felt any different to you since you discovered your father's Jewish history?"
+      },
+      {
+        "start": 2451.0702039999996,
+        "end": 2459.050204,
+        "text": " Well, I guess, you know, coming more into touch with Jewish history, how the Jewish people think of their history,"
+      },
+      {
+        "start": 2459.470204,
+        "end": 2466.050204,
+        "text": " at least has helped me, I think, to bring a little more clarity to the opening parts of Messiah,"
+      },
+      {
+        "start": 2466.210204,
+        "end": 2468.710204,
+        "text": " which are really about the ancient Israelites in captivity,"
+      },
+      {
+        "start": 2469.270204,
+        "end": 2473.230204,
+        "text": " and wanting to really make that clear for the audience."
+      },
+      {
+        "start": 2473.9302040000002,
+        "end": 2478.9302040000002,
+        "text": " But I feel pretty strongly it should not just be a message about the Israelites in captivity."
+      },
+      {
+        "start": 2478.9302040000002,
+        "end": 2484.9902039999997,
+        "text": " It's a message about all of us in captivity to the errors of our ways,"
+      },
+      {
+        "start": 2485.710204,
+        "end": 2490.850204,
+        "text": " and whether we're Christian, Jewish, Palestinian, Muslim, whatever."
+      },
+      {
+        "start": 2491.9502039999998,
+        "end": 2493.4302040000002,
+        "text": " We're all in this together."
+      },
+      {
+        "start": 2493.710204,
+        "end": 2498.310204,
+        "text": " We're all citizens of this planet, and we've got to figure out how to live together."
+      },
+      {
+        "start": 2503.4502039999998,
+        "end": 2505.710204,
+        "text": " Okay, how's that for a New Year's resolution?"
+      },
+      {
+        "start": 2505.910204,
+        "end": 2508.330204,
+        "text": " To figure out how to live together."
+      },
+      {
+        "start": 2508.550204,
+        "end": 2512.550204,
+        "text": " My thanks to Jeanette Sorrell, and thanks, as always, to you for listening."
+      },
+      {
+        "start": 2512.710204,
+        "end": 2513.970204,
+        "text": " We will be back here soon."
+      },
+      {
+        "start": 2514.130204,
+        "end": 2515.5702039999996,
+        "text": " Until then, take care of yourself."
+      },
+      {
+        "start": 2515.770204,
+        "end": 2517.650204,
+        "text": " And if you can, someone else too."
+      },
+      {
+        "start": 2518.650204,
+        "end": 2520.790204,
+        "text": " Freakonomics Radio is produced by Renbud Radio."
+      },
+      {
+        "start": 2520.790204,
+        "end": 2524.090204,
+        "text": " You can find our entire archive on any podcast app."
+      },
+      {
+        "start": 2524.190204,
+        "end": 2528.090204,
+        "text": " It's also at Freakonomics.com, where we publish transcripts and show notes."
+      },
+      {
+        "start": 2528.290204,
+        "end": 2530.4902039999997,
+        "text": " This episode was produced by Dalvin Abawaji."
+      },
+      {
+        "start": 2531.010204,
+        "end": 2535.170204,
+        "text": " It was edited by Ellen Frankman and mixed by Jake Loomis, with help from Jeremy Johnston."
+      },
+      {
+        "start": 2535.650204,
+        "end": 2539.550204,
+        "text": " The Freakonomics Radio staff also includes Claire Keenan-Kurgan, Eleanor Osborne,"
+      },
+      {
+        "start": 2539.710204,
+        "end": 2543.850204,
+        "text": " Elsa Hernandez, Emma Keisner, Pete Madden, Tessa Troitlein, and Tao Jacobs."
+      },
+      {
+        "start": 2544.170204,
+        "end": 2551.510204,
+        "text": " Special thanks to the London Symphony Orchestra and LSO Live for allowing us to use their 2006 recording of Messiah,"
+      },
+      {
+        "start": 2551.690204,
+        "end": 2553.870204,
+        "text": " conducted by Sir Colin Davis."
+      },
+      {
+        "start": 2554.310204,
+        "end": 2559.790204,
+        "text": " Our theme song is Mr. Fortune by the Hitchhikers, and our composer is Luis Guerra."
+      },
+      {
+        "start": 2571.5702039999996,
+        "end": 2575.090204,
+        "text": " Oh, this is an economics program, right, Freakonomics?"
+      },
+      {
+        "start": 2575.170204,
+        "end": 2575.4902039999997,
+        "text": " Sometimes."
+      },
+      {
+        "start": 2579.9902039999997,
+        "end": 2582.0702039999996,
+        "text": " The Freakonomics Radio Network."
+      },
+      {
+        "start": 2582.410204,
+        "end": 2583.850204,
+        "text": " The hidden side of everything."
+      }
+    ]
+  }
+}

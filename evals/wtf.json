@@ -1,0 +1,6383 @@
+{
+  "name": "wtf",
+  "podcast_title": "WTF with Marc Maron",
+  "title": "Episode 1686 - Barack Obama",
+  "duration_secs": 4043.86,
+  "expected_ad_ranges": [],
+  "notes": "No ads in this feed audio. Negative fixture for false positives.",
+  "transcript": {
+    "language": "english",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 11.26,
+        "text": " All right, let's do this."
+      },
+      {
+        "start": 11.66,
+        "end": 12.58,
+        "text": " How are you, folks?"
+      },
+      {
+        "start": 13.16,
+        "end": 14.02,
+        "text": " This is it."
+      },
+      {
+        "start": 14.540000000000001,
+        "end": 18.14,
+        "text": " This is the last episode of WTF."
+      },
+      {
+        "start": 18.94,
+        "end": 22.400000000000002,
+        "text": " I didn't really know what we were going to do for this episode."
+      },
+      {
+        "start": 22.56,
+        "end": 27.54,
+        "text": " Initially, I thought, well, maybe I could just talk to you guys and reflect."
+      },
+      {
+        "start": 27.64,
+        "end": 29.02,
+        "text": " But we did that on Thursday."
+      },
+      {
+        "start": 29.54,
+        "end": 35.64,
+        "text": " So then it came down to, well, who are we going to have on the last episode?"
+      },
+      {
+        "start": 36.18,
+        "end": 43.82,
+        "text": " And, well, you know, I do a lot of talking about how I feel about the world, both interior"
+      },
+      {
+        "start": 43.82,
+        "end": 48.42,
+        "text": " and exterior, micro, macro, what's going on in me?"
+      },
+      {
+        "start": 48.96,
+        "end": 51.96,
+        "text": " How am I reacting to what's going on in the world?"
+      },
+      {
+        "start": 51.96,
+        "end": 59.08,
+        "text": " And it became clear that the guest we needed to have was singular in that."
+      },
+      {
+        "start": 59.08,
+        "end": 66.24,
+        "text": " And that he could address the importance of this being our final episode, but also address"
+      },
+      {
+        "start": 66.24,
+        "end": 73.26,
+        "text": " how we move through the world we're living in, as frightening as it is with what's happening."
+      },
+      {
+        "start": 73.26,
+        "end": 80.18,
+        "text": " And how do we do it with some grace and perhaps some hope and some focus and really call what's"
+      },
+      {
+        "start": 80.18,
+        "end": 81.38,
+        "text": " going on what it is?"
+      },
+      {
+        "start": 81.64,
+        "end": 85.60000000000001,
+        "text": " And that guest is President Barack Obama."
+      },
+      {
+        "start": 85.60000000000001,
+        "end": 88.22,
+        "text": " So I went to Washington, D.C."
+      },
+      {
+        "start": 88.48,
+        "end": 90.5,
+        "text": " He came to my house the last time."
+      },
+      {
+        "start": 90.58,
+        "end": 92.72,
+        "text": " So I figured I'd go to him."
+      },
+      {
+        "start": 93.2,
+        "end": 96.14,
+        "text": " And we sat down for about an hour plus."
+      },
+      {
+        "start": 96.96000000000001,
+        "end": 99.52,
+        "text": " And we talked about a lot of things."
+      },
+      {
+        "start": 99.52,
+        "end": 108.56,
+        "text": " But I think there's a lot of grounding, sort of instructive advice in this conversation about"
+      },
+      {
+        "start": 108.56,
+        "end": 114.58,
+        "text": " how we frame where we're at and how we think about it and what's necessary."
+      },
+      {
+        "start": 114.58,
+        "end": 122.34,
+        "text": " So this is me talking to Barack Obama, President Barack Obama in Washington, D.C."
+      },
+      {
+        "start": 129.74,
+        "end": 138.88,
+        "text": " Can I say before we start or whenever you want to start?"
+      },
+      {
+        "start": 139.84,
+        "end": 147.44,
+        "text": " To me, I can't imagine anything tougher or more terrifying than doing stand-up comedy."
+      },
+      {
+        "start": 147.56,
+        "end": 151.5,
+        "text": " So once you do that, I mean, everything else is..."
+      },
+      {
+        "start": 151.5,
+        "end": 152.18,
+        "text": " Is easy?"
+      },
+      {
+        "start": 152.74,
+        "end": 153.78,
+        "text": " I won't say easy."
+      },
+      {
+        "start": 154.12,
+        "end": 155.18,
+        "text": " I'm saying..."
+      },
+      {
+        "start": 155.18,
+        "end": 155.88,
+        "text": " Not as frightening."
+      },
+      {
+        "start": 156.20000000000002,
+        "end": 156.44,
+        "text": " Yeah."
+      },
+      {
+        "start": 157.12,
+        "end": 164.68,
+        "text": " To me, standing alone on a stage and hoping a bunch of people laugh at your stuff."
+      },
+      {
+        "start": 164.68,
+        "end": 165.16,
+        "text": " Yeah."
+      },
+      {
+        "start": 165.52,
+        "end": 166.12,
+        "text": " It's..."
+      },
+      {
+        "start": 166.12,
+        "end": 166.4,
+        "text": " Yeah."
+      },
+      {
+        "start": 166.54,
+        "end": 167.98,
+        "text": " You get used to it."
+      },
+      {
+        "start": 168.18,
+        "end": 168.34,
+        "text": " Yeah."
+      },
+      {
+        "start": 168.4,
+        "end": 171.04,
+        "text": " But not unlike, I'm sure, your gig."
+      },
+      {
+        "start": 171.24,
+        "end": 171.46,
+        "text": " Yeah."
+      },
+      {
+        "start": 172.28,
+        "end": 174.4,
+        "text": " You know, sometimes it's not going to go exactly right."
+      },
+      {
+        "start": 175.02,
+        "end": 176.5,
+        "text": " It's not always going to..."
+      },
+      {
+        "start": 176.5,
+        "end": 179.42000000000002,
+        "text": " You're not always going to hit it out of the park."
+      },
+      {
+        "start": 179.52,
+        "end": 179.72,
+        "text": " Right."
+      },
+      {
+        "start": 180.28,
+        "end": 183.82,
+        "text": " But I guess what I'm saying is at a certain point for you, there's got to be just..."
+      },
+      {
+        "start": 183.82,
+        "end": 184.68,
+        "text": " You've had a lot of reps."
+      },
+      {
+        "start": 184.92000000000002,
+        "end": 185.12,
+        "text": " Yeah."
+      },
+      {
+        "start": 185.34,
+        "end": 186.18,
+        "text": " Reps are helpful, man."
+      },
+      {
+        "start": 186.5,
+        "end": 189.16,
+        "text": " Reps in talking to people and reps in comedy."
+      },
+      {
+        "start": 189.16,
+        "end": 196.16,
+        "text": " But it's weird with both for me because I seem to get just as anxious and..."
+      },
+      {
+        "start": 196.16,
+        "end": 198.70000000000002,
+        "text": " It never goes away."
+      },
+      {
+        "start": 198.8,
+        "end": 199.56,
+        "text": " Not for me."
+      },
+      {
+        "start": 200.4,
+        "end": 209.5,
+        "text": " Because I don't know if it's part of my preparation, but with stand-up, it's a little less where I know that a part of me lives up there."
+      },
+      {
+        "start": 209.72,
+        "end": 209.92000000000002,
+        "text": " Yeah."
+      },
+      {
+        "start": 210.04,
+        "end": 212.3,
+        "text": " That I exist on that stage."
+      },
+      {
+        "start": 212.36,
+        "end": 212.5,
+        "text": " Yeah."
+      },
+      {
+        "start": 213.46,
+        "end": 216.1,
+        "text": " And so I don't freak myself out as much."
+      },
+      {
+        "start": 216.5,
+        "end": 220.14000000000001,
+        "text": " But with conversations, I don't generally know what's going to happen."
+      },
+      {
+        "start": 220.24,
+        "end": 221.54,
+        "text": " And the anxiety is different."
+      },
+      {
+        "start": 222.38,
+        "end": 225.68,
+        "text": " But yeah, I still keep it fresh by being terrified."
+      },
+      {
+        "start": 226.28,
+        "end": 229.38,
+        "text": " Well, look, there's Bill Russell."
+      },
+      {
+        "start": 229.8,
+        "end": 230.06,
+        "text": " Yep."
+      },
+      {
+        "start": 230.32,
+        "end": 230.78,
+        "text": " Bill Russell."
+      },
+      {
+        "start": 231.02,
+        "end": 235.0,
+        "text": " Greatest champion of North American sports."
+      },
+      {
+        "start": 235.08,
+        "end": 235.3,
+        "text": " Yep."
+      },
+      {
+        "start": 236.16,
+        "end": 238.38,
+        "text": " Kept throwing up even after..."
+      },
+      {
+        "start": 238.38,
+        "end": 239.4,
+        "text": " Yeah, right before games."
+      },
+      {
+        "start": 239.6,
+        "end": 240.28,
+        "text": " It's true, right?"
+      },
+      {
+        "start": 240.32,
+        "end": 240.52,
+        "text": " Yeah."
+      },
+      {
+        "start": 240.74,
+        "end": 240.98000000000002,
+        "text": " Yeah."
+      },
+      {
+        "start": 240.98000000000002,
+        "end": 243.38,
+        "text": " I mean, you got to have a little bit of..."
+      },
+      {
+        "start": 243.38,
+        "end": 245.4,
+        "text": " A few butterflies, otherwise..."
+      },
+      {
+        "start": 245.4,
+        "end": 245.8,
+        "text": " Did you..."
+      },
+      {
+        "start": 245.8,
+        "end": 246.5,
+        "text": " You don't get it?"
+      },
+      {
+        "start": 248.66,
+        "end": 251.54,
+        "text": " You know, not just having a conversation."
+      },
+      {
+        "start": 251.74,
+        "end": 251.98000000000002,
+        "text": " Right."
+      },
+      {
+        "start": 253.32,
+        "end": 256.5,
+        "text": " You know, if there's a big speech that I've got to give..."
+      },
+      {
+        "start": 256.5,
+        "end": 256.64,
+        "text": " Yeah."
+      },
+      {
+        "start": 257.34000000000003,
+        "end": 259.04,
+        "text": " Then there's still a little bit of..."
+      },
+      {
+        "start": 259.04,
+        "end": 259.68,
+        "text": " A little bit of fear?"
+      },
+      {
+        "start": 260.0,
+        "end": 260.76,
+        "text": " A little bit of adrenaline."
+      },
+      {
+        "start": 260.98,
+        "end": 261.18,
+        "text": " Yeah?"
+      },
+      {
+        "start": 261.42,
+        "end": 261.62,
+        "text": " Yeah."
+      },
+      {
+        "start": 261.84000000000003,
+        "end": 264.38,
+        "text": " A little bit of like, all right, let me make sure that..."
+      },
+      {
+        "start": 264.38,
+        "end": 264.64,
+        "text": " Yeah."
+      },
+      {
+        "start": 264.82,
+        "end": 266.08,
+        "text": " You know, I got..."
+      },
+      {
+        "start": 266.08,
+        "end": 266.82,
+        "text": " You're ready to go?"
+      },
+      {
+        "start": 266.92,
+        "end": 267.44,
+        "text": " You're focused?"
+      },
+      {
+        "start": 267.44,
+        "end": 268.04,
+        "text": " I'm focused."
+      },
+      {
+        "start": 268.16,
+        "end": 268.56,
+        "text": " Lit up?"
+      },
+      {
+        "start": 268.8,
+        "end": 270.8,
+        "text": " I'm pumped up."
+      },
+      {
+        "start": 270.94,
+        "end": 274.34000000000003,
+        "text": " Are we just going to dive in here?"
+      },
+      {
+        "start": 274.48,
+        "end": 275.54,
+        "text": " I think we're already doing it."
+      },
+      {
+        "start": 275.72,
+        "end": 276.40000000000003,
+        "text": " We're already doing it?"
+      },
+      {
+        "start": 276.64,
+        "end": 277.56,
+        "text": " I do want to ask you..."
+      },
+      {
+        "start": 277.56,
+        "end": 277.74,
+        "text": " Let's go."
+      },
+      {
+        "start": 277.86,
+        "end": 281.44,
+        "text": " I got a weird question I want to ask you, and I decided to start with this as opposed to"
+      },
+      {
+        "start": 281.44,
+        "end": 281.94,
+        "text": " end with it."
+      },
+      {
+        "start": 282.12,
+        "end": 282.28000000000003,
+        "text": " All right."
+      },
+      {
+        "start": 282.28000000000003,
+        "end": 283.48,
+        "text": " And it's kind of business."
+      },
+      {
+        "start": 283.76,
+        "end": 283.94,
+        "text": " Yeah."
+      },
+      {
+        "start": 284.02,
+        "end": 285.18,
+        "text": " But it's important for me."
+      },
+      {
+        "start": 285.34000000000003,
+        "end": 286.36,
+        "text": " It's important for the show."
+      },
+      {
+        "start": 286.84000000000003,
+        "end": 289.72,
+        "text": " I'm going to ask you for your signature on something."
+      },
+      {
+        "start": 289.96,
+        "end": 290.32,
+        "text": " Absolutely."
+      },
+      {
+        "start": 290.48,
+        "end": 290.84000000000003,
+        "text": " What do we got?"
+      },
+      {
+        "start": 290.84000000000003,
+        "end": 291.46,
+        "text": " Well, I'll tell you."
+      },
+      {
+        "start": 291.46,
+        "end": 292.34000000000003,
+        "text": " Is it a commutation?"
+      },
+      {
+        "start": 292.48,
+        "end": 293.28000000000003,
+        "text": " I can't do that anymore."
+      },
+      {
+        "start": 293.28000000000003,
+        "end": 293.64,
+        "text": " No."
+      },
+      {
+        "start": 293.64,
+        "end": 293.92,
+        "text": " No."
+      },
+      {
+        "start": 293.92,
+        "end": 294.84000000000003,
+        "text": " No."
+      },
+      {
+        "start": 294.92,
+        "end": 295.58,
+        "text": " This is..."
+      },
+      {
+        "start": 295.58,
+        "end": 298.82,
+        "text": " I created this pseudo-legal document to honor..."
+      },
+      {
+        "start": 298.82,
+        "end": 299.90000000000003,
+        "text": " This is our last episode."
+      },
+      {
+        "start": 300.90000000000003,
+        "end": 307.42,
+        "text": " And this is something I wrote, and it's honest, but I wanted to witness, and you're here."
+      },
+      {
+        "start": 308.12,
+        "end": 312.46,
+        "text": " So to all concerned, this is dated 10-13-25, the date of the last show."
+      },
+      {
+        "start": 312.90000000000003,
+        "end": 318.90000000000003,
+        "text": " I, Mark Maron, hereby formally release Brendan McDonald from the professional responsibility"
+      },
+      {
+        "start": 318.90000000000003,
+        "end": 322.24,
+        "text": " of listening to me talk from now and in perpetuity."
+      },
+      {
+        "start": 323.0,
+        "end": 329.62,
+        "text": " Brendan has listened to me talk no less than 10,000 hours over the last 22 years, often several"
+      },
+      {
+        "start": 329.62,
+        "end": 330.58,
+        "text": " hours in one sitting."
+      },
+      {
+        "start": 330.66,
+        "end": 331.26,
+        "text": " That's a lot."
+      },
+      {
+        "start": 331.68,
+        "end": 333.90000000000003,
+        "text": " Even more than I've listened to myself talk."
+      },
+      {
+        "start": 334.64,
+        "end": 337.96,
+        "text": " Brendan is free to talk to me socially, but that is entirely up to him."
+      },
+      {
+        "start": 338.66,
+        "end": 343.90000000000003,
+        "text": " If he chooses to do so, I will be delighted and promise not to abuse the privilege."
+      },
+      {
+        "start": 344.6,
+        "end": 349.36,
+        "text": " It has been a life-changing ride on my yammering, and I am forever grateful to Brendan for keeping"
+      },
+      {
+        "start": 349.36,
+        "end": 350.2,
+        "text": " me at my best."
+      },
+      {
+        "start": 350.2,
+        "end": 352.1,
+        "text": " I am more than happy."
+      },
+      {
+        "start": 352.34000000000003,
+        "end": 353.12,
+        "text": " I'm going to sign it?"
+      },
+      {
+        "start": 353.40000000000003,
+        "end": 354.36,
+        "text": " You sign it."
+      },
+      {
+        "start": 354.44,
+        "end": 355.28000000000003,
+        "text": " I will witness it."
+      },
+      {
+        "start": 356.08,
+        "end": 358.02,
+        "text": " And this is kind of a commutation."
+      },
+      {
+        "start": 358.28000000000003,
+        "end": 362.52,
+        "text": " I mean, essentially, Brendan is released."
+      },
+      {
+        "start": 362.72,
+        "end": 364.32,
+        "text": " Yes, it's a big day."
+      },
+      {
+        "start": 364.32,
+        "end": 365.14,
+        "text": " From me."
+      },
+      {
+        "start": 365.46,
+        "end": 366.40000000000003,
+        "text": " From you."
+      },
+      {
+        "start": 367.3,
+        "end": 372.38,
+        "text": " You know, I have a sense that he kind of liked hanging out with you."
+      },
+      {
+        "start": 372.6,
+        "end": 372.92,
+        "text": " Yeah."
+      },
+      {
+        "start": 373.08,
+        "end": 374.98,
+        "text": " It was a, it's been a hell of a partnership."
+      },
+      {
+        "start": 375.34000000000003,
+        "end": 377.42,
+        "text": " I mean, it may be a little Stockholm syndrome."
+      },
+      {
+        "start": 377.98,
+        "end": 378.58,
+        "text": " No, no."
+      },
+      {
+        "start": 378.68,
+        "end": 379.96,
+        "text": " He, he won't let that happen."
+      },
+      {
+        "start": 380.62,
+        "end": 380.82,
+        "text": " Yeah."
+      },
+      {
+        "start": 380.88,
+        "end": 386.3,
+        "text": " I'm completely aware that I have not had that impact on his brain because if I did, we'd"
+      },
+      {
+        "start": 386.3,
+        "end": 387.02,
+        "text": " both be in trouble."
+      },
+      {
+        "start": 387.46000000000004,
+        "end": 390.78000000000003,
+        "text": " He's like the better half of, he's protected me."
+      },
+      {
+        "start": 390.84000000000003,
+        "end": 391.64,
+        "text": " You know, I'll say shit."
+      },
+      {
+        "start": 393.16,
+        "end": 396.46000000000004,
+        "text": " And it'll go on, I'll record stuff."
+      },
+      {
+        "start": 396.52,
+        "end": 400.12,
+        "text": " And in the back of my head, I'll think like, Brendan's not going to, he's not going to leave"
+      },
+      {
+        "start": 400.12,
+        "end": 400.46000000000004,
+        "text": " that in."
+      },
+      {
+        "start": 400.54,
+        "end": 400.68,
+        "text": " No."
+      },
+      {
+        "start": 400.94,
+        "end": 401.16,
+        "text": " Yeah."
+      },
+      {
+        "start": 401.24,
+        "end": 401.42,
+        "text": " Probably not."
+      },
+      {
+        "start": 401.92,
+        "end": 402.12,
+        "text": " Yeah."
+      },
+      {
+        "start": 402.2,
+        "end": 402.48,
+        "text": " It's been."
+      },
+      {
+        "start": 402.48,
+        "end": 404.96000000000004,
+        "text": " Well, you gotta, you gotta have a, he's like your superego."
+      },
+      {
+        "start": 405.38,
+        "end": 406.38,
+        "text": " That's exactly right."
+      },
+      {
+        "start": 406.38,
+        "end": 408.8,
+        "text": " And he's a functioning part of my memory."
+      },
+      {
+        "start": 408.92,
+        "end": 409.1,
+        "text": " Yes."
+      },
+      {
+        "start": 409.34000000000003,
+        "end": 412.84000000000003,
+        "text": " Like, I don't remember, like, obviously I remember our conversation, but there's been"
+      },
+      {
+        "start": 412.84000000000003,
+        "end": 416.34000000000003,
+        "text": " 1600 and more, almost 1700 conversations."
+      },
+      {
+        "start": 416.52,
+        "end": 417.0,
+        "text": " That's a lot."
+      },
+      {
+        "start": 417.26,
+        "end": 417.64,
+        "text": " It's a lot."
+      },
+      {
+        "start": 417.96000000000004,
+        "end": 419.26,
+        "text": " So, so tell me how you're feeling."
+      },
+      {
+        "start": 419.40000000000003,
+        "end": 421.5,
+        "text": " Look, first of all, congratulations."
+      },
+      {
+        "start": 421.92,
+        "end": 422.12,
+        "text": " Yeah."
+      },
+      {
+        "start": 422.56,
+        "end": 426.44,
+        "text": " Second of all, I'm honored to be on your last show."
+      },
+      {
+        "start": 426.94,
+        "end": 428.42,
+        "text": " How are you feeling about this whole thing?"
+      },
+      {
+        "start": 429.08,
+        "end": 429.48,
+        "text": " Transition."
+      },
+      {
+        "start": 429.68,
+        "end": 429.88,
+        "text": " Well."
+      },
+      {
+        "start": 430.3,
+        "end": 432.90000000000003,
+        "text": " Moving on from this thing that has been."
+      },
+      {
+        "start": 433.3,
+        "end": 433.62,
+        "text": " Well."
+      },
+      {
+        "start": 434.24,
+        "end": 437.48,
+        "text": " One of the defining parts of your career and your life."
+      },
+      {
+        "start": 437.5,
+        "end": 437.86,
+        "text": " 16 years."
+      },
+      {
+        "start": 438.0,
+        "end": 438.26,
+        "text": " Yeah."
+      },
+      {
+        "start": 438.26,
+        "end": 438.72,
+        "text": " That's a long time."
+      },
+      {
+        "start": 438.8,
+        "end": 442.02,
+        "text": " I mean, well, I mean, I, I, maybe you could help me."
+      },
+      {
+        "start": 442.12,
+        "end": 443.54,
+        "text": " I feel okay."
+      },
+      {
+        "start": 443.54,
+        "end": 445.7,
+        "text": " I feel like I'm, I'm sort of ready."
+      },
+      {
+        "start": 446.08,
+        "end": 446.26,
+        "text": " Right."
+      },
+      {
+        "start": 446.3,
+        "end": 446.92,
+        "text": " For the break."
+      },
+      {
+        "start": 447.44,
+        "end": 453.04,
+        "text": " But, but there is sort of a, a fear there of, you know, what do we, what do I do now?"
+      },
+      {
+        "start": 453.1,
+        "end": 453.94,
+        "text": " I mean, I'm busy."
+      },
+      {
+        "start": 454.2,
+        "end": 454.40000000000003,
+        "text": " Right."
+      },
+      {
+        "start": 454.56,
+        "end": 456.16,
+        "text": " But not unlike your job."
+      },
+      {
+        "start": 456.22,
+        "end": 457.88,
+        "text": " I'm going to compare my job to the president."
+      },
+      {
+        "start": 458.1,
+        "end": 458.32,
+        "text": " You know."
+      },
+      {
+        "start": 458.52,
+        "end": 458.78000000000003,
+        "text": " Is that."
+      },
+      {
+        "start": 458.88,
+        "end": 459.54,
+        "text": " I think it's pretty simple."
+      },
+      {
+        "start": 459.64,
+        "end": 459.98,
+        "text": " Thank you."
+      },
+      {
+        "start": 462.54,
+        "end": 466.94,
+        "text": " I've got a lot of people who over the last 16 years have grown to rely on me."
+      },
+      {
+        "start": 466.94,
+        "end": 467.2,
+        "text": " Yes."
+      },
+      {
+        "start": 468.26,
+        "end": 468.54,
+        "text": " And."
+      },
+      {
+        "start": 468.54,
+        "end": 468.62,
+        "text": " And."
+      },
+      {
+        "start": 468.62,
+        "end": 471.16,
+        "text": " You've got a lot of fans just around."
+      },
+      {
+        "start": 471.48,
+        "end": 471.7,
+        "text": " Yeah."
+      },
+      {
+        "start": 472.08,
+        "end": 472.34000000000003,
+        "text": " And."
+      },
+      {
+        "start": 472.44,
+        "end": 473.48,
+        "text": " In unlikely places."
+      },
+      {
+        "start": 473.68,
+        "end": 474.0,
+        "text": " Oh yeah."
+      },
+      {
+        "start": 474.16,
+        "end": 474.40000000000003,
+        "text": " Yeah."
+      },
+      {
+        "start": 474.52,
+        "end": 475.8,
+        "text": " As in here."
+      },
+      {
+        "start": 476.12,
+        "end": 476.38,
+        "text": " Yeah."
+      },
+      {
+        "start": 476.52,
+        "end": 476.74,
+        "text": " Yeah."
+      },
+      {
+        "start": 477.3,
+        "end": 477.52,
+        "text": " The."
+      },
+      {
+        "start": 477.84000000000003,
+        "end": 479.90000000000003,
+        "text": " But like, you know, they, they need something."
+      },
+      {
+        "start": 480.06,
+        "end": 480.26,
+        "text": " Right."
+      },
+      {
+        "start": 480.42,
+        "end": 486.48,
+        "text": " They, that there is a, a feeling of like, how am I going to feel, you know, less alone?"
+      },
+      {
+        "start": 486.68,
+        "end": 486.78000000000003,
+        "text": " Right."
+      },
+      {
+        "start": 486.78000000000003,
+        "end": 489.36,
+        "text": " How am I going to deal with my mental this or that?"
+      },
+      {
+        "start": 489.36,
+        "end": 494.38,
+        "text": " And, and how am I going to find, you know, a way to exist in the world that we're living"
+      },
+      {
+        "start": 494.38,
+        "end": 494.64,
+        "text": " in?"
+      },
+      {
+        "start": 494.64,
+        "end": 499.44,
+        "text": " I mean, I'm not offering them solutions, but I am commiserating and it's comforting."
+      },
+      {
+        "start": 500.44,
+        "end": 501.46000000000004,
+        "text": " They trust you."
+      },
+      {
+        "start": 501.58,
+        "end": 501.82,
+        "text": " Yeah."
+      },
+      {
+        "start": 501.82,
+        "end": 501.86,
+        "text": " Yeah."
+      },
+      {
+        "start": 502.08,
+        "end": 508.96000000000004,
+        "text": " And, and, and they feel as if what you're going through and what they're going through"
+      },
+      {
+        "start": 508.96000000000004,
+        "end": 510.76,
+        "text": " occupies a similar space."
+      },
+      {
+        "start": 510.90000000000003,
+        "end": 511.08,
+        "text": " Right."
+      },
+      {
+        "start": 511.2,
+        "end": 515.74,
+        "text": " And so they don't feel like they're traveling this journey that can be frightening alone"
+      },
+      {
+        "start": 515.74,
+        "end": 516.1800000000001,
+        "text": " sometimes."
+      },
+      {
+        "start": 516.36,
+        "end": 516.72,
+        "text": " That's right."
+      },
+      {
+        "start": 516.84,
+        "end": 522.5,
+        "text": " And, and yeah, there's a power in the human voice that you, you grow attached to."
+      },
+      {
+        "start": 522.7,
+        "end": 522.98,
+        "text": " Yeah."
+      },
+      {
+        "start": 523.2,
+        "end": 523.38,
+        "text": " Yeah."
+      },
+      {
+        "start": 523.38,
+        "end": 530.6,
+        "text": " So when you left, what did you do for your mental health with the weight of?"
+      },
+      {
+        "start": 530.6,
+        "end": 532.62,
+        "text": " Well, look, how old are you now?"
+      },
+      {
+        "start": 533.1,
+        "end": 533.96,
+        "text": " I'm 62."
+      },
+      {
+        "start": 534.32,
+        "end": 534.5600000000001,
+        "text": " Right."
+      },
+      {
+        "start": 534.82,
+        "end": 545.8,
+        "text": " So, you know, you, you've still got a couple of chapters left and my theory was somebody"
+      },
+      {
+        "start": 545.8,
+        "end": 554.32,
+        "text": " gave me advice right before I was leaving office and it was don't rush into what the next thing"
+      },
+      {
+        "start": 554.32,
+        "end": 554.6,
+        "text": " is."
+      },
+      {
+        "start": 555.34,
+        "end": 562.94,
+        "text": " Take a beat and take some satisfaction looking backwards and saying, oh, you know what?"
+      },
+      {
+        "start": 563.42,
+        "end": 564.96,
+        "text": " Didn't get everything done that I wanted."
+      },
+      {
+        "start": 565.38,
+        "end": 565.7,
+        "text": " Right."
+      },
+      {
+        "start": 565.7,
+        "end": 570.94,
+        "text": " Wasn't always exactly how I planned it, but there's a body of work there that I'm proud"
+      },
+      {
+        "start": 570.94,
+        "end": 571.1800000000001,
+        "text": " of."
+      },
+      {
+        "start": 571.4,
+        "end": 571.7,
+        "text": " Right."
+      },
+      {
+        "start": 571.92,
+        "end": 573.76,
+        "text": " You know, pat yourself on the back for a second."
+      },
+      {
+        "start": 575.6,
+        "end": 577.76,
+        "text": " Just be a little brain dead for a while."
+      },
+      {
+        "start": 578.58,
+        "end": 588.66,
+        "text": " You know, I, I've read a bunch of books that had been stacked up by, I had a big deficit"
+      },
+      {
+        "start": 588.66,
+        "end": 594.08,
+        "text": " with my wife and had to kind of work my way out of."
+      },
+      {
+        "start": 594.1800000000001,
+        "end": 594.34,
+        "text": " Right."
+      },
+      {
+        "start": 594.5,
+        "end": 602.0600000000001,
+        "text": " So we went on a lot of trips and hung out and, and, you know, just had nice dinners and, and"
+      },
+      {
+        "start": 602.0600000000001,
+        "end": 602.6800000000001,
+        "text": " slept in."
+      },
+      {
+        "start": 603.08,
+        "end": 609.74,
+        "text": " And then I think, you know, what, what this is an opportunity for, for you, it was an opportunity"
+      },
+      {
+        "start": 609.74,
+        "end": 614.74,
+        "text": " for me was figuring out, all right, um, what's my next highest and best use?"
+      },
+      {
+        "start": 615.0,
+        "end": 615.14,
+        "text": " Yeah."
+      },
+      {
+        "start": 615.14,
+        "end": 621.88,
+        "text": " What's my, what, what's, what's a new purpose that, uh, scratches that itch."
+      },
+      {
+        "start": 622.12,
+        "end": 625.34,
+        "text": " And it, it may not come to you right away."
+      },
+      {
+        "start": 625.5600000000001,
+        "end": 628.22,
+        "text": " The podcast was kind of a random thing, right?"
+      },
+      {
+        "start": 628.24,
+        "end": 629.6,
+        "text": " You said, well, let's try this out."
+      },
+      {
+        "start": 630.1,
+        "end": 633.08,
+        "text": " And, and you didn't know it was going to go for 16 years."
+      },
+      {
+        "start": 633.08,
+        "end": 634.94,
+        "text": " I assume when you did the first show."
+      },
+      {
+        "start": 635.0600000000001,
+        "end": 636.42,
+        "text": " No, we didn't know anything."
+      },
+      {
+        "start": 636.6,
+        "end": 637.86,
+        "text": " You didn't know anything."
+      },
+      {
+        "start": 638.0600000000001,
+        "end": 639.26,
+        "text": " You were trying to figure it out."
+      },
+      {
+        "start": 639.26,
+        "end": 645.6800000000001,
+        "text": " And, and, and so, but, but you probably have an inkling of, you know, what you just described"
+      },
+      {
+        "start": 645.6800000000001,
+        "end": 653.44,
+        "text": " about people trusting you, you connecting partly because you're willing to be vulnerable"
+      },
+      {
+        "start": 653.44,
+        "end": 659.1,
+        "text": " in front of people and, and, and kind of let them know, uh, you know, what's going on inside"
+      },
+      {
+        "start": 659.1,
+        "end": 659.5600000000001,
+        "text": " your gut."
+      },
+      {
+        "start": 660.08,
+        "end": 662.52,
+        "text": " Um, there's a power to that."
+      },
+      {
+        "start": 664.64,
+        "end": 666.76,
+        "text": " What, what's another way of channeling it, right?"
+      },
+      {
+        "start": 666.84,
+        "end": 670.98,
+        "text": " That, that may be different than you playing a character in a movie or, you know, you,"
+      },
+      {
+        "start": 671.2,
+        "end": 677.76,
+        "text": " or even you doing standup, there's, there's something more raw, honest, exposed about what"
+      },
+      {
+        "start": 677.76,
+        "end": 680.82,
+        "text": " you do when you're just having a conversation and connecting with people."
+      },
+      {
+        "start": 680.82,
+        "end": 685.34,
+        "text": " And so the question is, well, is there another way for me to catch that?"
+      },
+      {
+        "start": 685.42,
+        "end": 685.66,
+        "text": " Yeah."
+      },
+      {
+        "start": 685.9,
+        "end": 687.5,
+        "text": " You know, but you don't have to rush into it."
+      },
+      {
+        "start": 687.5,
+        "end": 692.28,
+        "text": " I guess my main thing would be, you know, take your time unless, unless you really got some"
+      },
+      {
+        "start": 692.28,
+        "end": 692.86,
+        "text": " bills to pay."
+      },
+      {
+        "start": 693.3000000000001,
+        "end": 694.16,
+        "text": " No, no, I'm okay."
+      },
+      {
+        "start": 694.16,
+        "end": 701.8000000000001,
+        "text": " But like, it feels like the, like I remember when, uh, you left and the, you know, there"
+      },
+      {
+        "start": 701.8000000000001,
+        "end": 707.86,
+        "text": " is this sort of a, a vacuum and, and in terms of like my, obviously my responsibility to,"
+      },
+      {
+        "start": 708.12,
+        "end": 710.26,
+        "text": " to my audience is, is different."
+      },
+      {
+        "start": 711.3000000000001,
+        "end": 717.46,
+        "text": " But how do you sort of, you know, did, did you feel the weight of that responsibility?"
+      },
+      {
+        "start": 717.46,
+        "end": 717.94,
+        "text": " Yeah."
+      },
+      {
+        "start": 718.1,
+        "end": 727.92,
+        "text": " I mean, what, what was unusual for me was obviously a lot of, uh, what I represented,"
+      },
+      {
+        "start": 728.0600000000001,
+        "end": 735.32,
+        "text": " a lot of what Michelle and I had tried to project the values are thinking about America."
+      },
+      {
+        "start": 736.1,
+        "end": 743.0600000000001,
+        "text": " Um, you know, my successor seemed to represent the opposite."
+      },
+      {
+        "start": 743.36,
+        "end": 743.64,
+        "text": " Right."
+      },
+      {
+        "start": 744.36,
+        "end": 745.82,
+        "text": " Not seemed, didn't."
+      },
+      {
+        "start": 745.86,
+        "end": 746.04,
+        "text": " Yeah."
+      },
+      {
+        "start": 746.8000000000001,
+        "end": 752.58,
+        "text": " And so I think there was a lot of anger, loss, a lot of sadness."
+      },
+      {
+        "start": 753.02,
+        "end": 753.2,
+        "text": " Yeah."
+      },
+      {
+        "start": 753.24,
+        "end": 757.52,
+        "text": " Uh, some fear, uh, among a big chunk of the country."
+      },
+      {
+        "start": 757.74,
+        "end": 766.64,
+        "text": " And, and, you know, one of the problems with, uh, the American political system is, although"
+      },
+      {
+        "start": 766.64,
+        "end": 769.38,
+        "text": " we have political parties, we don't have a parliamentary system."
+      },
+      {
+        "start": 769.38,
+        "end": 777.76,
+        "text": " So, so basically the president, in my case, uh, Democrat, I leave office and there's no obvious"
+      },
+      {
+        "start": 777.76,
+        "end": 784.02,
+        "text": " person who's now the shadow prime minister, the leader of the party for the Democrats."
+      },
+      {
+        "start": 784.02,
+        "end": 784.34,
+        "text": " Right."
+      },
+      {
+        "start": 784.4,
+        "end": 789.34,
+        "text": " And so there, there were a lot of terrific people who were doing good work, but, uh, you"
+      },
+      {
+        "start": 789.34,
+        "end": 795.48,
+        "text": " know, we have this weird situation where you don't have a designated person who's speaking"
+      },
+      {
+        "start": 795.48,
+        "end": 796.74,
+        "text": " on behalf of the whole party."
+      },
+      {
+        "start": 796.86,
+        "end": 805.24,
+        "text": " So, um, I actually found myself drawn back in to, uh, day to day politics or commentary"
+      },
+      {
+        "start": 805.24,
+        "end": 807.34,
+        "text": " more than I had wanted to be."
+      },
+      {
+        "start": 807.34,
+        "end": 808.46,
+        "text": " After the second term."
+      },
+      {
+        "start": 808.66,
+        "end": 809.5600000000001,
+        "text": " After the, yeah."
+      },
+      {
+        "start": 809.66,
+        "end": 811.8000000000001,
+        "text": " Uh, in 2017, 2018."
+      },
+      {
+        "start": 812.5600000000001,
+        "end": 821.3000000000001,
+        "text": " Um, and I thought I was going to be able to remove myself more from being out there in"
+      },
+      {
+        "start": 821.3000000000001,
+        "end": 827.44,
+        "text": " public and was going to be able to concentrate on what I really wanted to do, which was coach"
+      },
+      {
+        "start": 827.44,
+        "end": 829.04,
+        "text": " the next generation of leadership."
+      },
+      {
+        "start": 829.04,
+        "end": 829.36,
+        "text": " Sure."
+      },
+      {
+        "start": 829.58,
+        "end": 831.76,
+        "text": " Um, yeah, move from player to coach essentially."
+      },
+      {
+        "start": 832.5600000000001,
+        "end": 841.4200000000001,
+        "text": " And I, I kept on being, uh, asked to, to comment on news of the day and look at this outrage"
+      },
+      {
+        "start": 841.4200000000001,
+        "end": 845.6800000000001,
+        "text": " and why aren't you out there more and, and, and that kind of thing."
+      },
+      {
+        "start": 845.6800000000001,
+        "end": 849.1800000000001,
+        "text": " Um, and look, that's flattering."
+      },
+      {
+        "start": 849.1800000000001,
+        "end": 849.74,
+        "text": " Yeah."
+      },
+      {
+        "start": 850.5600000000001,
+        "end": 854.86,
+        "text": " And, uh, you know, it's, it's an indication that you made a connection with people."
+      },
+      {
+        "start": 855.0,
+        "end": 855.38,
+        "text": " Sure."
+      },
+      {
+        "start": 855.84,
+        "end": 867.94,
+        "text": " Um, but I, I, I tried to be a little bit disciplined about recognizing that I'd, I'd"
+      },
+      {
+        "start": 867.94,
+        "end": 871.98,
+        "text": " moved on to a new phase where I, I did not have formal power."
+      },
+      {
+        "start": 871.98,
+        "end": 877.28,
+        "text": " I have some hopefully moral suasion, some, some credibility, but I didn't have formal"
+      },
+      {
+        "start": 877.28,
+        "end": 877.64,
+        "text": " power."
+      },
+      {
+        "start": 877.64,
+        "end": 884.8000000000001,
+        "text": " And, and so more than anything for the longterm, what I could do that would be most helpful"
+      },
+      {
+        "start": 884.8000000000001,
+        "end": 893.24,
+        "text": " would be to start promoting up, uh, lifting up, shining a spotlight on, you know, that next"
+      },
+      {
+        "start": 893.24,
+        "end": 899.04,
+        "text": " generation of, of leadership and talent, uh, new voices, because part of what also happens"
+      },
+      {
+        "start": 899.04,
+        "end": 905.98,
+        "text": " is, you know, um, you know, as you get older, Michelle and I joke about this, um,"
+      },
+      {
+        "start": 905.98,
+        "end": 915.48,
+        "text": " no matter how much you, you want to pretend otherwise, you're, you're starting to get a"
+      },
+      {
+        "start": 915.48,
+        "end": 916.14,
+        "text": " little out of touch."
+      },
+      {
+        "start": 916.14,
+        "end": 919.7,
+        "text": " You're, you're not completely, you know, plugged into the zeitgeist."
+      },
+      {
+        "start": 919.7,
+        "end": 920.82,
+        "text": " It happens naturally."
+      },
+      {
+        "start": 920.98,
+        "end": 921.6,
+        "text": " It just happens."
+      },
+      {
+        "start": 921.76,
+        "end": 921.88,
+        "text": " Yeah."
+      },
+      {
+        "start": 921.88,
+        "end": 922.2,
+        "text": " Yeah."
+      },
+      {
+        "start": 922.2,
+        "end": 928.78,
+        "text": " I mean, look, I, I, I don't, my brain doesn't register TikTok."
+      },
+      {
+        "start": 929.4,
+        "end": 929.6,
+        "text": " Yeah."
+      },
+      {
+        "start": 929.7,
+        "end": 930.14,
+        "text": " Mine either."
+      },
+      {
+        "start": 930.14,
+        "end": 935.12,
+        "text": " The same way that it does my 16 year old niece."
+      },
+      {
+        "start": 935.26,
+        "end": 935.48,
+        "text": " Right."
+      },
+      {
+        "start": 935.66,
+        "end": 935.9,
+        "text": " Right."
+      },
+      {
+        "start": 935.98,
+        "end": 937.84,
+        "text": " You got to get a guy to do it for you."
+      },
+      {
+        "start": 938.34,
+        "end": 942.8000000000001,
+        "text": " I, it's not just the, the, the, the technology itself."
+      },
+      {
+        "start": 942.8000000000001,
+        "end": 945.5,
+        "text": " It's that I'm not plugged in."
+      },
+      {
+        "start": 945.58,
+        "end": 953.44,
+        "text": " I'm not relating to the cultural, you know, stream in the same way that somebody who who's"
+      },
+      {
+        "start": 953.44,
+        "end": 956.94,
+        "text": " 20 or 25 or even 35 is."
+      },
+      {
+        "start": 956.94,
+        "end": 962.1800000000001,
+        "text": " But that's an interesting point is that, uh, you know, human connection, you know, TikTok"
+      },
+      {
+        "start": 962.1800000000001,
+        "end": 968.6,
+        "text": " and like when you and I did the podcast, 2015, the landscape was, was not as glutted, you"
+      },
+      {
+        "start": 968.6,
+        "end": 970.1,
+        "text": " know, Instagram didn't have the power."
+      },
+      {
+        "start": 970.2,
+        "end": 970.46,
+        "text": " It does."
+      },
+      {
+        "start": 970.5600000000001,
+        "end": 972.22,
+        "text": " TikTok, I don't even know if it was around."
+      },
+      {
+        "start": 972.32,
+        "end": 973.34,
+        "text": " No, not that I remember."
+      },
+      {
+        "start": 973.48,
+        "end": 977.46,
+        "text": " And, you know, there was a way of, of making a real connection."
+      },
+      {
+        "start": 977.46,
+        "end": 983.34,
+        "text": " And it seems like a lot of these platforms now, like TikTok is just an inundation of stuff."
+      },
+      {
+        "start": 983.66,
+        "end": 989.0400000000001,
+        "text": " Like I know when I talk to you and I can feel it and you can hear it, that there's a human"
+      },
+      {
+        "start": 989.0400000000001,
+        "end": 989.5400000000001,
+        "text": " connection."
+      },
+      {
+        "start": 989.6800000000001,
+        "end": 989.86,
+        "text": " Right."
+      },
+      {
+        "start": 990.28,
+        "end": 993.46,
+        "text": " And it seems like, you know, that's necessary."
+      },
+      {
+        "start": 994.1,
+        "end": 994.44,
+        "text": " Yeah."
+      },
+      {
+        "start": 994.6,
+        "end": 996.98,
+        "text": " It's, I, listen, I've been wrestling with this for a while."
+      },
+      {
+        "start": 997.1,
+        "end": 1003.36,
+        "text": " You know, um, people talk about me being the first digital president and that's true."
+      },
+      {
+        "start": 1003.5400000000001,
+        "end": 1010.32,
+        "text": " Obviously the internet existed before me and, but, but, you know, I will, when I came into"
+      },
+      {
+        "start": 1010.32,
+        "end": 1010.98,
+        "text": " office in 2008."
+      },
+      {
+        "start": 1010.99102,
+        "end": 1023.05102,
+        "text": " 2009, the smartphone was not yet widely around. And so the smartphone comes out around 2010."
+      },
+      {
+        "start": 1024.19102,
+        "end": 1027.85102,
+        "text": " Facebook, Twitter, a lot of social media is just taking off."
+      },
+      {
+        "start": 1029.21102,
+        "end": 1030.07102,
+        "text": " It seemed optimistic."
+      },
+      {
+        "start": 1030.37102,
+        "end": 1037.2910200000001,
+        "text": " It did, right? So there's all this sense of this is human connection. My campaign wouldn't work."
+      },
+      {
+        "start": 1037.2910200000001,
+        "end": 1047.57102,
+        "text": " I joke about the fact that I was an early adapter of all this social media, not because, by the way, I was so smart."
+      },
+      {
+        "start": 1048.23102,
+        "end": 1055.65102,
+        "text": " It was that my campaign was broke enough that I had to rely on a bunch of 20 and 25-year-olds volunteering in our office."
+      },
+      {
+        "start": 1055.95102,
+        "end": 1063.07102,
+        "text": " And they'd say like, hey, Senator, this is a website. And I said, oh, website, great."
+      },
+      {
+        "start": 1063.87102,
+        "end": 1064.67102,
+        "text": " Sounds good."
+      },
+      {
+        "start": 1064.67102,
+        "end": 1070.2910200000001,
+        "text": " Sounds good. And say, so you can have pictures and you can have even video on there and see this little box."
+      },
+      {
+        "start": 1070.43102,
+        "end": 1073.47102,
+        "text": " Like people can click it and they can contribute money."
+      },
+      {
+        "start": 1073.57102,
+        "end": 1073.83102,
+        "text": " Right."
+      },
+      {
+        "start": 1073.95102,
+        "end": 1074.55102,
+        "text": " And I'd be like, really?"
+      },
+      {
+        "start": 1074.73102,
+        "end": 1075.17102,
+        "text": " That's good."
+      },
+      {
+        "start": 1075.33102,
+        "end": 1076.65102,
+        "text": " Well, that seems useful."
+      },
+      {
+        "start": 1076.85102,
+        "end": 1079.05102,
+        "text": " And then they'd say, and this one, they can like volunteer."
+      },
+      {
+        "start": 1079.2910200000001,
+        "end": 1081.67102,
+        "text": " And I'd be like, well, that's great. Yeah, let's do that."
+      },
+      {
+        "start": 1082.73102,
+        "end": 1091.41102,
+        "text": " And so I probably, I mean, part of the reason I was elected was we were adapting all these new media."
+      },
+      {
+        "start": 1092.09102,
+        "end": 1094.85102,
+        "text": " But this dates myself when I talk to audiences."
+      },
+      {
+        "start": 1095.09102,
+        "end": 1099.55102,
+        "text": " I was like, my social media, our social media was MySpace."
+      },
+      {
+        "start": 1099.7510200000002,
+        "end": 1099.99102,
+        "text": " Yeah."
+      },
+      {
+        "start": 1100.81102,
+        "end": 1101.37102,
+        "text": " And Meetup."
+      },
+      {
+        "start": 1101.61102,
+        "end": 1105.47102,
+        "text": " Now, Meetup is the one that I always tell people is the most interesting to me."
+      },
+      {
+        "start": 1105.59102,
+        "end": 1106.57102,
+        "text": " I don't even know what it is."
+      },
+      {
+        "start": 1106.7710200000001,
+        "end": 1107.39102,
+        "text": " I missed it."
+      },
+      {
+        "start": 1107.5110200000001,
+        "end": 1111.15102,
+        "text": " So Meetup was, you know, it was a social media."
+      },
+      {
+        "start": 1111.7310200000002,
+        "end": 1112.31102,
+        "text": " Early, yeah."
+      },
+      {
+        "start": 1112.59102,
+        "end": 1114.45102,
+        "text": " Early, early application."
+      },
+      {
+        "start": 1114.63102,
+        "end": 1114.7310200000002,
+        "text": " Yeah."
+      },
+      {
+        "start": 1115.69102,
+        "end": 1118.85102,
+        "text": " And you could send basically text over."
+      },
+      {
+        "start": 1119.0310200000001,
+        "end": 1122.19102,
+        "text": " So let's say there were a bunch of volunteers up in Idaho."
+      },
+      {
+        "start": 1122.2710200000001,
+        "end": 1122.7510200000002,
+        "text": " Oh, yeah, yeah."
+      },
+      {
+        "start": 1123.59102,
+        "end": 1128.07102,
+        "text": " And, you know, Idaho is not a big blue state with a lot of delegates."
+      },
+      {
+        "start": 1128.07102,
+        "end": 1132.0310200000001,
+        "text": " So we don't have the resources to send a whole staff."
+      },
+      {
+        "start": 1132.17102,
+        "end": 1132.45102,
+        "text": " Right."
+      },
+      {
+        "start": 1132.7510200000002,
+        "end": 1134.05102,
+        "text": " Paid staff up to Idaho."
+      },
+      {
+        "start": 1134.05102,
+        "end": 1136.45102,
+        "text": " But we have, you know, a few volunteers."
+      },
+      {
+        "start": 1137.31102,
+        "end": 1142.55102,
+        "text": " Some people, some supporters, they send us a message saying, hey, we're Idahoans for Obama."
+      },
+      {
+        "start": 1142.87102,
+        "end": 1143.05102,
+        "text": " Yeah."
+      },
+      {
+        "start": 1143.15102,
+        "end": 1150.21102,
+        "text": " And we'd love to build a, we think, you know, you can win this state."
+      },
+      {
+        "start": 1150.37102,
+        "end": 1151.5110200000001,
+        "text": " And so we go, all right."
+      },
+      {
+        "start": 1151.97102,
+        "end": 1154.89102,
+        "text": " So we'd send a bunch of information through Meetup."
+      },
+      {
+        "start": 1155.2910200000001,
+        "end": 1156.61102,
+        "text": " And we'd give them the app."
+      },
+      {
+        "start": 1156.61102,
+        "end": 1163.85102,
+        "text": " And basically what the app would do is you could send out, here's Obama's positions on things."
+      },
+      {
+        "start": 1164.31102,
+        "end": 1167.71102,
+        "text": " Here's, you know, dates of debates and this and that."
+      },
+      {
+        "start": 1168.2310200000002,
+        "end": 1175.65102,
+        "text": " But the main thing it did, hence the name, was it would help these volunteers organize themselves to meet up."
+      },
+      {
+        "start": 1175.99102,
+        "end": 1176.57102,
+        "text": " In person."
+      },
+      {
+        "start": 1176.7710200000001,
+        "end": 1177.2910200000001,
+        "text": " In person."
+      },
+      {
+        "start": 1177.45102,
+        "end": 1177.65102,
+        "text": " Yeah."
+      },
+      {
+        "start": 1177.97102,
+        "end": 1179.89102,
+        "text": " In a church basement, in a bar."
+      },
+      {
+        "start": 1180.0310200000001,
+        "end": 1180.2310200000002,
+        "text": " Right."
+      },
+      {
+        "start": 1180.5310200000001,
+        "end": 1181.7510200000002,
+        "text": " In a VFW hall, whatever."
+      },
+      {
+        "start": 1182.11102,
+        "end": 1193.2310200000002,
+        "text": " And what I always tell people was wonderful about this rudimentary app was they'd show up when they actually met in person."
+      },
+      {
+        "start": 1194.17102,
+        "end": 1201.11102,
+        "text": " And maybe they were assuming that they all thought the same way and had the same positions and everything."
+      },
+      {
+        "start": 1201.33102,
+        "end": 1210.89102,
+        "text": " And they'd show up at some, you know, Obama volunteer meeting and you'd have a, you know, what looked like an ex-army sergeant with a crew cut."
+      },
+      {
+        "start": 1211.05102,
+        "end": 1211.19102,
+        "text": " Yeah."
+      },
+      {
+        "start": 1211.19102,
+        "end": 1215.47102,
+        "text": " And you'd have a black, young black woman with a nose ring."
+      },
+      {
+        "start": 1215.61102,
+        "end": 1215.7310200000002,
+        "text": " Yeah."
+      },
+      {
+        "start": 1215.7310200000002,
+        "end": 1219.91102,
+        "text": " And you'd have a suburban mom, you know, with some kids."
+      },
+      {
+        "start": 1219.91102,
+        "end": 1227.57102,
+        "text": " And it turned out that by virtue of meeting in person, you kind of realize that people are a little more complicated."
+      },
+      {
+        "start": 1227.89102,
+        "end": 1228.21102,
+        "text": " Sure."
+      },
+      {
+        "start": 1229.0310200000001,
+        "end": 1230.91102,
+        "text": " Maybe they don't agree with me on everything."
+      },
+      {
+        "start": 1231.07102,
+        "end": 1231.2510200000002,
+        "text": " Right."
+      },
+      {
+        "start": 1231.59102,
+        "end": 1233.95102,
+        "text": " Maybe they're, and that's a good thing, right?"
+      },
+      {
+        "start": 1234.21102,
+        "end": 1234.41102,
+        "text": " Sure."
+      },
+      {
+        "start": 1234.5110200000001,
+        "end": 1245.5310200000001,
+        "text": " So it creates this friction and this interest and it forced people to kind of say, all right, well, you know, it turns out that I don't have to agree with everything to work with somebody."
+      },
+      {
+        "start": 1245.63102,
+        "end": 1245.89102,
+        "text": " Right."
+      },
+      {
+        "start": 1246.05102,
+        "end": 1249.95102,
+        "text": " And then out of those meetings, they'd have to go out and start knocking on doors."
+      },
+      {
+        "start": 1250.0310200000001,
+        "end": 1256.7710200000001,
+        "text": " And that's the ultimate meetup because now you're, you're, you're, you're forcing yourself to talk to strangers who definitely don't agree with you on stuff."
+      },
+      {
+        "start": 1257.2510200000002,
+        "end": 1267.69102,
+        "text": " But there was that sense of human interaction that gave people a sense of how somebody could be a good guy, but also have blind spots."
+      },
+      {
+        "start": 1267.69102,
+        "end": 1272.65102,
+        "text": " Somebody could be, you know, seem like a real jerk."
+      },
+      {
+        "start": 1272.93102,
+        "end": 1275.39102,
+        "text": " And yet there's this redeeming quality."
+      },
+      {
+        "start": 1275.65102,
+        "end": 1281.07102,
+        "text": " They, they, they, it's the same sense that you get living in a neighborhood."
+      },
+      {
+        "start": 1281.31102,
+        "end": 1281.65102,
+        "text": " Right."
+      },
+      {
+        "start": 1281.7710200000001,
+        "end": 1281.99102,
+        "text": " Oh yeah."
+      },
+      {
+        "start": 1282.07102,
+        "end": 1296.13102,
+        "text": " Which is like you go to the soccer game and all the parents are sitting around and, you know, some guy or gal may, may not be your cup of tea, but then you see them hug their kid and you go, oh, you know what?"
+      },
+      {
+        "start": 1296.2710200000001,
+        "end": 1296.7710200000001,
+        "text": " He's all right."
+      },
+      {
+        "start": 1296.87102,
+        "end": 1297.39102,
+        "text": " He's all right."
+      },
+      {
+        "start": 1297.59102,
+        "end": 1300.01102,
+        "text": " Well, and that's foundational to democracy working."
+      },
+      {
+        "start": 1300.11102,
+        "end": 1300.37102,
+        "text": " Correct."
+      },
+      {
+        "start": 1300.37102,
+        "end": 1311.09102,
+        "text": " And, and, and what happens now is that, uh, with, you know, us and them and with, uh, all these social media platforms, you know, being individuals reality."
+      },
+      {
+        "start": 1311.09102,
+        "end": 1311.49102,
+        "text": " Right."
+      },
+      {
+        "start": 1311.89102,
+        "end": 1313.33102,
+        "text": " So there's no conversation."
+      },
+      {
+        "start": 1313.33102,
+        "end": 1316.7910200000001,
+        "text": " You just got people blasting away at your face all day."
+      },
+      {
+        "start": 1316.93102,
+        "end": 1320.47102,
+        "text": " And, and, and, and the, and the whole reeling thing, the algorithm."
+      },
+      {
+        "start": 1320.47102,
+        "end": 1321.39102,
+        "text": " Yes, yes, yes."
+      },
+      {
+        "start": 1321.39102,
+        "end": 1331.67102,
+        "text": " It does capture your mind and send you down a very narrow track in a way that, and, and it's interesting for me."
+      },
+      {
+        "start": 1331.67102,
+        "end": 1334.09102,
+        "text": " I said like my brain doesn't work that way."
+      },
+      {
+        "start": 1334.13102,
+        "end": 1334.35102,
+        "text": " Right."
+      },
+      {
+        "start": 1334.7310200000002,
+        "end": 1338.7710200000001,
+        "text": " But I'll be honest with you, with me, it's mostly like sports videos."
+      },
+      {
+        "start": 1338.99102,
+        "end": 1339.57102,
+        "text": " Yeah, sure."
+      },
+      {
+        "start": 1340.0310200000001,
+        "end": 1355.17102,
+        "text": " But I see how this mechanism works where you can just get on a track and you will suddenly be consumed by this thing for half an hour or, and you look up and you've wasted a whole bunch of time."
+      },
+      {
+        "start": 1355.17102,
+        "end": 1360.51102,
+        "text": " And, and, and, but what it's also done is it has narrowed your world significantly."
+      },
+      {
+        "start": 1360.51102,
+        "end": 1370.63102,
+        "text": " And, and if, if you get on, on a political or social track on those reels, um, it's hard to break."
+      },
+      {
+        "start": 1370.7510200000002,
+        "end": 1371.67102,
+        "text": " It'll break your brain."
+      },
+      {
+        "start": 1371.7710200000001,
+        "end": 1372.55102,
+        "text": " It'll break your brain."
+      },
+      {
+        "start": 1372.7510200000002,
+        "end": 1382.7910200000001,
+        "text": " And it's, it's so, uh, terrifying and disturbing that where you don't, and also the dopamine part of it, it's that people don't have necessarily whether they do or not."
+      },
+      {
+        "start": 1382.7910200000001,
+        "end": 1386.0310200000001,
+        "text": " It'll annihilate the, their sense of values."
+      },
+      {
+        "start": 1386.0310200000001,
+        "end": 1392.07102,
+        "text": " It'll annihilate principles, you know, in a way because it works them up by delivering this thing."
+      },
+      {
+        "start": 1392.35102,
+        "end": 1394.2710200000001,
+        "text": " Well, it, it, it is well known."
+      },
+      {
+        "start": 1394.43102,
+        "end": 1395.7310200000002,
+        "text": " I mean, this has been documented."
+      },
+      {
+        "start": 1395.95102,
+        "end": 1396.13102,
+        "text": " Right."
+      },
+      {
+        "start": 1396.43102,
+        "end": 1410.91102,
+        "text": " Uh, you know, the, the design of phones, the way social media apps are set up, a lot of that is science based, uh, that, that arose out of, you know, figuring out how to make addiction, right."
+      },
+      {
+        "start": 1411.33102,
+        "end": 1413.17102,
+        "text": " Figuring out how to make slot machines."
+      },
+      {
+        "start": 1413.59102,
+        "end": 1413.91102,
+        "text": " Sure."
+      },
+      {
+        "start": 1414.17102,
+        "end": 1414.37102,
+        "text": " Sure."
+      },
+      {
+        "start": 1414.57102,
+        "end": 1417.47102,
+        "text": " I mean, there's a reason why all these pings and lights."
+      },
+      {
+        "start": 1417.83102,
+        "end": 1418.19102,
+        "text": " Right."
+      },
+      {
+        "start": 1418.7110200000002,
+        "end": 1419.09102,
+        "text": " Right."
+      },
+      {
+        "start": 1419.2110200000002,
+        "end": 1420.7910200000001,
+        "text": " You know, stuff comes up on your phone."
+      },
+      {
+        "start": 1420.85102,
+        "end": 1421.01102,
+        "text": " Yeah."
+      },
+      {
+        "start": 1421.11102,
+        "end": 1424.59102,
+        "text": " When notifications come, if you haven't silenced it on your phone, right."
+      },
+      {
+        "start": 1424.69102,
+        "end": 1433.45102,
+        "text": " Just that sense of the only game I really play is, uh, uh, on my, my phone is word with friends with Pete Susan."
+      },
+      {
+        "start": 1433.45102,
+        "end": 1435.95102,
+        "text": " My, my old photographer from the white house."
+      },
+      {
+        "start": 1436.17102,
+        "end": 1436.2910200000001,
+        "text": " Sure."
+      },
+      {
+        "start": 1436.43102,
+        "end": 1437.07102,
+        "text": " Took our picture."
+      },
+      {
+        "start": 1437.2110200000002,
+        "end": 1437.45102,
+        "text": " Yeah."
+      },
+      {
+        "start": 1437.63102,
+        "end": 1440.31102,
+        "text": " And, um, it's just a way for us to stay in touch."
+      },
+      {
+        "start": 1440.55102,
+        "end": 1440.85102,
+        "text": " Yeah."
+      },
+      {
+        "start": 1441.33102,
+        "end": 1445.17102,
+        "text": " There's a very particular ping that comes up when he's played."
+      },
+      {
+        "start": 1445.67102,
+        "end": 1456.31102,
+        "text": " And if my, if I haven't turned my phone off, it does, I could be in the middle of negotiations on a, you know, nuclear treaty."
+      },
+      {
+        "start": 1456.43102,
+        "end": 1456.7110200000002,
+        "text": " Yeah."
+      },
+      {
+        "start": 1456.7110200000002,
+        "end": 1457.91102,
+        "text": " And that thing goes off."
+      },
+      {
+        "start": 1457.97102,
+        "end": 1459.69102,
+        "text": " There's a part of me that's like, you know what?"
+      },
+      {
+        "start": 1460.09102,
+        "end": 1462.59102,
+        "text": " I wonder what he played."
+      },
+      {
+        "start": 1463.2110200000002,
+        "end": 1463.57102,
+        "text": " Right."
+      },
+      {
+        "start": 1464.2110200000002,
+        "end": 1475.2510200000002,
+        "text": " So, so all that is shaping, um, the political environment in ways that even when you and I talked in, in, in 2015, that didn't exist."
+      },
+      {
+        "start": 1475.2510200000002,
+        "end": 1484.45102,
+        "text": " And now the interesting thing is podcasting, obviously it's gotten segmented and, and, and it's getting chopped up so that people don't listen to a whole conversation."
+      },
+      {
+        "start": 1484.7310200000002,
+        "end": 1485.2710200000001,
+        "text": " On the video."
+      },
+      {
+        "start": 1485.37102,
+        "end": 1485.43102,
+        "text": " Yeah."
+      },
+      {
+        "start": 1485.43102,
+        "end": 1486.87102,
+        "text": " On the video and all that stuff."
+      },
+      {
+        "start": 1487.47102,
+        "end": 1496.65102,
+        "text": " There is still, I think, a power in just people listening to conversations if they listen to the whole thing."
+      },
+      {
+        "start": 1496.7310200000002,
+        "end": 1497.01102,
+        "text": " Sure."
+      },
+      {
+        "start": 1497.7510200000002,
+        "end": 1502.01102,
+        "text": " That I, I think is different."
+      },
+      {
+        "start": 1502.2910200000001,
+        "end": 1502.51102,
+        "text": " Yeah."
+      },
+      {
+        "start": 1502.61102,
+        "end": 1505.2510200000002,
+        "text": " You know, I, I, you, you and Rogan, I guess came up."
+      },
+      {
+        "start": 1505.65102,
+        "end": 1505.87102,
+        "text": " Yeah."
+      },
+      {
+        "start": 1506.0110200000001,
+        "end": 1507.63102,
+        "text": " Started right around the same time."
+      },
+      {
+        "start": 1507.63102,
+        "end": 1507.81102,
+        "text": " Right."
+      },
+      {
+        "start": 1507.87102,
+        "end": 1518.95102,
+        "text": " And it, it was interesting to me when, you know, people started criticizing, I don't know, Bernie or somebody else for going on Rogan."
+      },
+      {
+        "start": 1519.15102,
+        "end": 1519.37102,
+        "text": " Right."
+      },
+      {
+        "start": 1519.55102,
+        "end": 1521.13102,
+        "text": " It's like, well, why wouldn't you?"
+      },
+      {
+        "start": 1522.05102,
+        "end": 1523.15102,
+        "text": " Yeah, of course, go, go."
+      },
+      {
+        "start": 1523.15102,
+        "end": 1534.53102,
+        "text": " If, if you have time to go have a conversation with somebody, you know, then that is consistent with democracy."
+      },
+      {
+        "start": 1535.15102,
+        "end": 1546.37102,
+        "text": " To, to, to me, engaging in a honest conversation that's not just yelling, not just trying to score points, but, all right, I'm going to take time to listen and then I'm going to."
+      },
+      {
+        "start": 1546.37102,
+        "end": 1546.51102,
+        "text": " Sure."
+      },
+      {
+        "start": 1546.93102,
+        "end": 1549.03102,
+        "text": " Kind of share how I'm, I'm thinking about things."
+      },
+      {
+        "start": 1549.85102,
+        "end": 1550.7310200000002,
+        "text": " Still valuable."
+      },
+      {
+        "start": 1551.13102,
+        "end": 1552.97102,
+        "text": " That, that part of it is valuable."
+      },
+      {
+        "start": 1552.97102,
+        "end": 1559.57102,
+        "text": " And, and the fact that we can have access to that, we can, in some ways, participate in that conversation."
+      },
+      {
+        "start": 1560.1710200000002,
+        "end": 1566.39102,
+        "text": " I, I, I think is, is actually not the big, the, the big problem."
+      },
+      {
+        "start": 1566.39102,
+        "end": 1570.37102,
+        "text": " The problem that happens with podcasts is that they get all chopped up."
+      },
+      {
+        "start": 1571.2510200000002,
+        "end": 1571.2710200000001,
+        "text": " And."
+      },
+      {
+        "start": 1571.39102,
+        "end": 1571.85102,
+        "text": " Well, that's the."
+      },
+      {
+        "start": 1571.85102,
+        "end": 1575.33102,
+        "text": " Then it, it, it gets put up on the, on the, the video stream."
+      },
+      {
+        "start": 1575.55102,
+        "end": 1575.7310200000002,
+        "text": " Yeah."
+      },
+      {
+        "start": 1575.85102,
+        "end": 1575.97102,
+        "text": " And."
+      },
+      {
+        "start": 1576.61102,
+        "end": 1578.15102,
+        "text": " The content economy."
+      },
+      {
+        "start": 1578.31102,
+        "end": 1578.49102,
+        "text": " Yeah."
+      },
+      {
+        "start": 1578.57102,
+        "end": 1581.2910200000001,
+        "text": " The one thing that we did was always keep it audio."
+      },
+      {
+        "start": 1581.59102,
+        "end": 1585.31102,
+        "text": " So then we were kind of, it's harder to, to clip audio."
+      },
+      {
+        "start": 1585.6710200000002,
+        "end": 1585.85102,
+        "text": " Correct."
+      },
+      {
+        "start": 1585.85102,
+        "end": 1588.51102,
+        "text": " And, and full, and the people that listen to my show."
+      },
+      {
+        "start": 1588.7310200000002,
+        "end": 1588.91102,
+        "text": " Yeah."
+      },
+      {
+        "start": 1589.11102,
+        "end": 1590.61102,
+        "text": " Are in for the whole conversation."
+      },
+      {
+        "start": 1591.1910200000002,
+        "end": 1591.2910200000001,
+        "text": " Correct."
+      },
+      {
+        "start": 1591.2910200000001,
+        "end": 1599.7110200000002,
+        "text": " And I, and I think what you're talking about, which, you know, I try to kind of under, understand or wrap my brain around is that there's a tribalization happening."
+      },
+      {
+        "start": 1600.57102,
+        "end": 1607.37102,
+        "text": " In terms of even if Bernie, you know, goes on Joe, you know, that, you know, Bernie is focused and he knows what he wants to say."
+      },
+      {
+        "start": 1607.41102,
+        "end": 1607.57102,
+        "text": " Yeah."
+      },
+      {
+        "start": 1608.01102,
+        "end": 1616.07102,
+        "text": " But, you know, in, when it's taken out of context or it's, or it's, you know, solely looked at by a bubble of people."
+      },
+      {
+        "start": 1616.07102,
+        "end": 1616.2710200000001,
+        "text": " Yes."
+      },
+      {
+        "start": 1616.85102,
+        "end": 1619.87102,
+        "text": " That the, the message can become obscured, right."
+      },
+      {
+        "start": 1619.95102,
+        "end": 1620.89102,
+        "text": " And diminished."
+      },
+      {
+        "start": 1621.1910200000002,
+        "end": 1621.41102,
+        "text": " Yeah."
+      },
+      {
+        "start": 1621.57102,
+        "end": 1626.85102,
+        "text": " But, but look, there's this young state rep, James Tirico, who was on there a while back out of Texas."
+      },
+      {
+        "start": 1626.97102,
+        "end": 1627.89102,
+        "text": " Oh, that guy's good, right?"
+      },
+      {
+        "start": 1627.93102,
+        "end": 1628.45102,
+        "text": " He's terrific."
+      },
+      {
+        "start": 1628.7710200000001,
+        "end": 1629.95102,
+        "text": " Really talented young man."
+      },
+      {
+        "start": 1630.1710200000002,
+        "end": 1645.01102,
+        "text": " And, and, you know, it, it does require a certain confidence in your actual convictions to debate and have a conversation with somebody who disagrees with you on a whole bunch of stuff."
+      },
+      {
+        "start": 1645.01102,
+        "end": 1646.31102,
+        "text": " What makes him so good though?"
+      },
+      {
+        "start": 1646.31102,
+        "end": 1649.2510200000002,
+        "text": " Because there is something grounded about him that you had it too."
+      },
+      {
+        "start": 1649.49102,
+        "end": 1650.65102,
+        "text": " I, I, you know what?"
+      },
+      {
+        "start": 1651.83102,
+        "end": 1666.39102,
+        "text": " So, so in our foundation, a lot of the work that, that I do is, is, is working with young civic leaders, political leaders, journalists, human rights lawyers, not just here in the United States, but around the world."
+      },
+      {
+        "start": 1667.03102,
+        "end": 1671.43102,
+        "text": " And one of the first things I say to him is know what you really believe."
+      },
+      {
+        "start": 1672.09102,
+        "end": 1672.53102,
+        "text": " Right."
+      },
+      {
+        "start": 1672.97102,
+        "end": 1674.2110200000002,
+        "text": " Like that's your starting point."
+      },
+      {
+        "start": 1674.2110200000002,
+        "end": 1674.61102,
+        "text": " Right."
+      },
+      {
+        "start": 1675.01102,
+        "end": 1686.91102,
+        "text": " And first of all, if, if, if you understand your convictions, you got a moral compass, you got a code, you've, you've spent time wrestling with what it is that you care about and what you believe."
+      },
+      {
+        "start": 1687.03102,
+        "end": 1687.2910200000001,
+        "text": " Yeah."
+      },
+      {
+        "start": 1687.7510200000002,
+        "end": 1697.2510200000002,
+        "text": " And then it's a lot easier now to be open and actually listen to other people as opposed to constantly trying to beat off anybody who might contradict."
+      },
+      {
+        "start": 1697.6710200000002,
+        "end": 1697.97102,
+        "text": " Right."
+      },
+      {
+        "start": 1698.7710200000001,
+        "end": 1701.81102,
+        "text": " You know, your, your, your current perspective."
+      },
+      {
+        "start": 1702.05102,
+        "end": 1708.2910200000001,
+        "text": " And I think a guy like him, his starting point is, let me, let me, let me say what I believe."
+      },
+      {
+        "start": 1708.7310200000002,
+        "end": 1712.55102,
+        "text": " And, and it doesn't mean that anybody in public life."
+      },
+      {
+        "start": 1712.7310200000002,
+        "end": 1721.15102,
+        "text": " And, and by the way, anybody who's married, anybody who's in a relationship, you know, it doesn't mean that you, you, you, you can't practice the art of diplomacy."
+      },
+      {
+        "start": 1721.7310200000002,
+        "end": 1721.95102,
+        "text": " Sure."
+      },
+      {
+        "start": 1721.95102,
+        "end": 1722.49102,
+        "text": " That you can't say it."
+      },
+      {
+        "start": 1722.63102,
+        "end": 1723.05102,
+        "text": " Compromise."
+      },
+      {
+        "start": 1723.1910200000002,
+        "end": 1726.97102,
+        "text": " In ways that are more likely to be received."
+      },
+      {
+        "start": 1727.13102,
+        "end": 1727.39102,
+        "text": " Right."
+      },
+      {
+        "start": 1728.1910200000002,
+        "end": 1738.2510200000002,
+        "text": " But I think now more than ever, what people long for, and, and the word authenticity gets overused, I think."
+      },
+      {
+        "start": 1738.57102,
+        "end": 1743.99102,
+        "text": " What people long for is some core integrity that, that seems absent."
+      },
+      {
+        "start": 1744.31102,
+        "end": 1751.41102,
+        "text": " Just a sense that, ah, you know, the, the, the, the person seems to, um, walk the walk."
+      },
+      {
+        "start": 1751.61102,
+        "end": 1752.7310200000002,
+        "text": " Doesn't just talk the talk."
+      },
+      {
+        "start": 1752.87102,
+        "end": 1754.11102,
+        "text": " Well, there's a vulnerability to that."
+      },
+      {
+        "start": 1754.1910200000002,
+        "end": 1754.45102,
+        "text": " Yes."
+      },
+      {
+        "start": 1754.45102,
+        "end": 1762.93102,
+        "text": " And there's a vulnerability to, you know, having that integrity and having those principles where if you're going to do it, you know, straight."
+      },
+      {
+        "start": 1763.15102,
+        "end": 1763.39102,
+        "text": " Yeah."
+      },
+      {
+        "start": 1764.01102,
+        "end": 1770.65102,
+        "text": " That you have to leave yourself open to what's going to come back at you and still stand strong."
+      },
+      {
+        "start": 1770.7110200000002,
+        "end": 1770.93102,
+        "text": " Correct."
+      },
+      {
+        "start": 1771.1910200000002,
+        "end": 1773.41102,
+        "text": " And, and, and, and sometimes it's going to be uncomfortable."
+      },
+      {
+        "start": 1774.07102,
+        "end": 1774.2910200000001,
+        "text": " And, and."
+      },
+      {
+        "start": 1774.37102,
+        "end": 1774.6710200000002,
+        "text": " Painful."
+      },
+      {
+        "start": 1774.83102,
+        "end": 1775.1710200000002,
+        "text": " Yeah."
+      },
+      {
+        "start": 1775.33102,
+        "end": 1783.6710200000002,
+        "text": " Look, and, and, and I, and I think that that's, um, you know, there's been a lot of postmortem about Democrats."
+      },
+      {
+        "start": 1783.6710200000002,
+        "end": 1784.2310200000002,
+        "text": " Yeah."
+      },
+      {
+        "start": 1784.2310200000002,
+        "end": 1785.47102,
+        "text": " And progressives."
+      },
+      {
+        "start": 1785.61102,
+        "end": 1794.61102,
+        "text": " And, you know, I saw, you know, your, your standup where you said, you know, uh, you know, we figured out how to be so annoying."
+      },
+      {
+        "start": 1794.7710200000001,
+        "end": 1797.09102,
+        "text": " We annoyed the average American into fascism."
+      },
+      {
+        "start": 1797.09102,
+        "end": 1797.41102,
+        "text": " Yeah."
+      },
+      {
+        "start": 1798.89102,
+        "end": 1813.37102,
+        "text": " Which, which cracked, cracked me up because there, I wasn't as funny about saying this, but even, you know, four or five, six years ago, I'd say, you know, you can't just be a scold."
+      },
+      {
+        "start": 1813.37102,
+        "end": 1823.99102,
+        "text": " You can't constantly lecture people without acknowledging that you've got some blind spots too, and that life's messy."
+      },
+      {
+        "start": 1823.99102,
+        "end": 1830.97102,
+        "text": " And, and so the, the vulnerability I think comes in and saying, all right, I've got some core convictions."
+      },
+      {
+        "start": 1831.2710200000001,
+        "end": 1851.83102,
+        "text": " I've got beliefs that I'm not going to compromise, but I'm also not going to assert that I am so righteous and so pure and, and, and, and, and so insightful that there's not the possibility that maybe I'm wrong on this."
+      },
+      {
+        "start": 1851.83102,
+        "end": 1852.2310200000002,
+        "text": " Sure."
+      },
+      {
+        "start": 1852.2310200000002,
+        "end": 1852.2310200000002,
+        "text": " Sure."
+      },
+      {
+        "start": 1852.49102,
+        "end": 1862.41102,
+        "text": " Or that, you know, other people, if they don't say things exactly the way I say them or see things exactly the way I do, that somehow they're bad people."
+      },
+      {
+        "start": 1862.41102,
+        "end": 1883.41102,
+        "text": " And, and, and, and, and, and so there was this weird, what, what I saw in, and, and, and I think this was a fault of, of some progressive language was almost asserting a, a, a holier than thou superiority."
+      },
+      {
+        "start": 1883.41102,
+        "end": 1893.37102,
+        "text": " That's not that different from what we used to joke about coming from, you know, the right, the, the moral majority and, you know, right."
+      },
+      {
+        "start": 1893.37102,
+        "end": 1898.03102,
+        "text": " With a certain fundamentalism about how to think about stuff that I think was dangerous."
+      },
+      {
+        "start": 1898.03102,
+        "end": 1901.01102,
+        "text": " But because it was also a single issue."
+      },
+      {
+        "start": 1901.1910200000002,
+        "end": 1901.39102,
+        "text": " Yeah."
+      },
+      {
+        "start": 1901.55102,
+        "end": 1911.43102,
+        "text": " That if you have progressives, like, you know, and how you straddled this stuff in general with being, you know, constantly trolled and attacked by the right."
+      },
+      {
+        "start": 1911.63102,
+        "end": 1916.07102,
+        "text": " And then you have the left who are like, well, he droned a lot of people and then it never goes away."
+      },
+      {
+        "start": 1916.07102,
+        "end": 1917.07102,
+        "text": " I'd get my ass kicked."
+      },
+      {
+        "start": 1917.2510200000002,
+        "end": 1917.41102,
+        "text": " Right."
+      },
+      {
+        "start": 1918.49102,
+        "end": 1922.57102,
+        "text": " But, but it seemed like the intention on, on your behalf."
+      },
+      {
+        "start": 1922.57102,
+        "end": 1924.7110200000002,
+        "text": " And I noticed this is something that happened to me recently."
+      },
+      {
+        "start": 1924.7110200000002,
+        "end": 1935.7310200000002,
+        "text": " I was in Canada, you know, for a couple of days and, and I was talking to somebody up there and, and, and I said, the, the best thing that, that, that Trump has done is bring your country together."
+      },
+      {
+        "start": 1938.53102,
+        "end": 1942.93102,
+        "text": " They, they, they, they do seem to be rallying around the, the maple leaf."
+      },
+      {
+        "start": 1942.93102,
+        "end": 1954.93102,
+        "text": " But, but, but it was, it was fundamentally like, you know, despite whatever differences they have, and it is a parliamentary system up there, but as individuals that, however they were leaning culturally right or left."
+      },
+      {
+        "start": 1954.93102,
+        "end": 1955.09102,
+        "text": " Yeah."
+      },
+      {
+        "start": 1955.09102,
+        "end": 1955.2110200000002,
+        "text": " Yeah."
+      },
+      {
+        "start": 1955.2110200000002,
+        "end": 1965.1910200000002,
+        "text": " That when, you know, the bullying started and the tariffs started and the threats started, they were able to, to go down to their core beliefs of what their country meant."
+      },
+      {
+        "start": 1965.31102,
+        "end": 1965.53102,
+        "text": " Yes."
+      },
+      {
+        "start": 1965.7710200000001,
+        "end": 1967.7510200000002,
+        "text": " And, and what it, what it meant to them."
+      },
+      {
+        "start": 1967.81102,
+        "end": 1968.05102,
+        "text": " Correct."
+      },
+      {
+        "start": 1968.05102,
+        "end": 1973.7710200000001,
+        "text": " And, and how they were, you know, going to come together and, and, you know, rebuild from the inside."
+      },
+      {
+        "start": 1973.91102,
+        "end": 1974.03102,
+        "text": " Right."
+      },
+      {
+        "start": 1974.31102,
+        "end": 1976.09102,
+        "text": " So we don't have to deal with this."
+      },
+      {
+        "start": 1976.09102,
+        "end": 1976.2310200000002,
+        "text": " Yeah."
+      },
+      {
+        "start": 1976.51102,
+        "end": 1984.43102,
+        "text": " But it struck me as to like, you know, well, how, how are, and I know the answer to some level, how are we not capable of it?"
+      },
+      {
+        "start": 1984.43102,
+        "end": 1994.83102,
+        "text": " How is it that most people don't understand the civic responsibility or the civic structure of how this country is supposed to work outside of the people that are shamelessly against it?"
+      },
+      {
+        "start": 1995.11102,
+        "end": 1995.35102,
+        "text": " Yeah."
+      },
+      {
+        "start": 1995.5310200000001,
+        "end": 2006.11102,
+        "text": " Look, I, I mean, I think the, the, the way I describe it, America has always had warring narratives."
+      },
+      {
+        "start": 2007.31102,
+        "end": 2010.43102,
+        "text": " A lot of American history is, is a war of ideas."
+      },
+      {
+        "start": 2011.07102,
+        "end": 2011.41102,
+        "text": " Right."
+      },
+      {
+        "start": 2011.6710200000002,
+        "end": 2021.95102,
+        "text": " And, and, and, you know, I, I gave a speech, probably my, the, the, the speech that is closest to my heart that I gave throughout my presidency was the,"
+      },
+      {
+        "start": 2021.955918,
+        "end": 2028.5959180000002,
+        "text": " speech I gave on the 50th anniversary of Selma, the march on Selma over the Edmund Pettus Bridge."
+      },
+      {
+        "start": 2029.9159180000001,
+        "end": 2040.235918,
+        "text": " And I talked about that clash being as important as Gettysburg or Appomattox."
+      },
+      {
+        "start": 2041.1359180000002,
+        "end": 2051.075918,
+        "text": " You've got on one side, John Lewis and a ragtag band of Pullman porters and maids and clergy"
+      },
+      {
+        "start": 2051.075918,
+        "end": 2054.095918,
+        "text": " and a couple rabbis and college kids."
+      },
+      {
+        "start": 2055.135918,
+        "end": 2057.835918,
+        "text": " And they're marching from one side."
+      },
+      {
+        "start": 2057.935918,
+        "end": 2065.3159180000002,
+        "text": " And on the other side, you've got folks with billy clubs on horseback and fire hoses and dogs and all that."
+      },
+      {
+        "start": 2067.695918,
+        "end": 2075.575918,
+        "text": " And what John Lewis represented was the narrative that says, we the people means just what it says."
+      },
+      {
+        "start": 2076.7959180000003,
+        "end": 2079.7559180000003,
+        "text": " That we hold these truths to be self-evident."
+      },
+      {
+        "start": 2079.7559180000003,
+        "end": 2082.115918,
+        "text": " That all men are created equal."
+      },
+      {
+        "start": 2083.855918,
+        "end": 2093.895918,
+        "text": " And on the other side was the fact of slavery and conquest and hierarchy and domination."
+      },
+      {
+        "start": 2094.135918,
+        "end": 2096.115918,
+        "text": " And if you didn't have property, you didn't vote."
+      },
+      {
+        "start": 2096.2559180000003,
+        "end": 2097.7959180000003,
+        "text": " And women weren't involved."
+      },
+      {
+        "start": 2098.535918,
+        "end": 2101.655918,
+        "text": " And that was always part of America too."
+      },
+      {
+        "start": 2101.915918,
+        "end": 2102.535918,
+        "text": " Right."
+      },
+      {
+        "start": 2103.195918,
+        "end": 2116.2959180000003,
+        "text": " And the question has always been, can we pull off this experiment in which people are showing up from all over the place?"
+      },
+      {
+        "start": 2116.395918,
+        "end": 2118.095918,
+        "text": " They're not tied together by blood."
+      },
+      {
+        "start": 2119.095918,
+        "end": 2124.055918,
+        "text": " They don't necessarily worship God in the same way or worship God at all."
+      },
+      {
+        "start": 2124.375918,
+        "end": 2126.2759180000003,
+        "text": " They speak different languages."
+      },
+      {
+        "start": 2126.475918,
+        "end": 2128.7559180000003,
+        "text": " They have all these weird foods."
+      },
+      {
+        "start": 2128.955918,
+        "end": 2130.975918,
+        "text": " They show up with these odd customs."
+      },
+      {
+        "start": 2132.095918,
+        "end": 2134.975918,
+        "text": " And some of them were dragged here in chains."
+      },
+      {
+        "start": 2135.7559180000003,
+        "end": 2140.395918,
+        "text": " And some of them had their land taken from them and their culture destroyed."
+      },
+      {
+        "start": 2141.435918,
+        "end": 2153.2559180000003,
+        "text": " And out of all that, can we create a shared creed that allows us to live peacefully together and get stuff done?"
+      },
+      {
+        "start": 2153.655918,
+        "end": 2159.7959180000003,
+        "text": " And on the other side, there has always been the idea that, no, no, we the people means something very particular."
+      },
+      {
+        "start": 2160.335918,
+        "end": 2160.515918,
+        "text": " Yeah."
+      },
+      {
+        "start": 2160.715918,
+        "end": 2170.635918,
+        "text": " And so at each stage, and look, this led to ultimately Civil War, but even after Civil War, you got Jim Crow and Reconstruction and the Klan."
+      },
+      {
+        "start": 2171.675918,
+        "end": 2177.095918,
+        "text": " There's always been this fight over what is the true story of America."
+      },
+      {
+        "start": 2177.095918,
+        "end": 2192.135918,
+        "text": " And I believe deeply in this story that, yeah, if we can pull this off, if we can actually treat everybody with decency and respect and compromise and make democracy work, it shines a light for the entire world."
+      },
+      {
+        "start": 2192.215918,
+        "end": 2192.475918,
+        "text": " Right."
+      },
+      {
+        "start": 2193.835918,
+        "end": 2205.935918,
+        "text": " And the other path of tribe and a zero-sum game and everything's dog-eat-dog and a competition and you try to take advantage of the other person because they're going to try to take advantage of you."
+      },
+      {
+        "start": 2206.215918,
+        "end": 2216.6959180000003,
+        "text": " And if they don't look like you and they don't believe what you do and they have a different faith in you that they're a threat to you, that is the path that leads to things like World War II and the Holocaust."
+      },
+      {
+        "start": 2216.6959180000003,
+        "end": 2225.855918,
+        "text": " And, you know, slavery and Pol Pot and Rwanda."
+      },
+      {
+        "start": 2226.375918,
+        "end": 2229.055918,
+        "text": " And, you know, we see how that plays out."
+      },
+      {
+        "start": 2229.115918,
+        "end": 2229.2759180000003,
+        "text": " Yeah."
+      },
+      {
+        "start": 2229.475918,
+        "end": 2238.395918,
+        "text": " And so the question is, you know, can we \u2013 can the better \u2013 in my mind, can that better story win?"
+      },
+      {
+        "start": 2238.395918,
+        "end": 2243.7359180000003,
+        "text": " And I think that after World War II, you and I are basically the same generation."
+      },
+      {
+        "start": 2244.075918,
+        "end": 2247.215918,
+        "text": " We grew up in a monoculture."
+      },
+      {
+        "start": 2248.135918,
+        "end": 2254.335918,
+        "text": " And as flawed as it was, you know, with TV and Walter Cronkite, we were all watching the same things."
+      },
+      {
+        "start": 2254.415918,
+        "end": 2255.495918,
+        "text": " We were seeing the same things."
+      },
+      {
+        "start": 2255.555918,
+        "end": 2256.615918,
+        "text": " We were listening to the same things."
+      },
+      {
+        "start": 2257.395918,
+        "end": 2258.975918,
+        "text": " There were groups that weren't represented."
+      },
+      {
+        "start": 2259.835918,
+        "end": 2262.455918,
+        "text": " There was, you know, bias in it."
+      },
+      {
+        "start": 2262.7759180000003,
+        "end": 2266.835918,
+        "text": " Women didn't have power and were stereotyped in all kinds of awful ways."
+      },
+      {
+        "start": 2267.135918,
+        "end": 2270.455918,
+        "text": " The LGBT community was just invisible and forced into the closet."
+      },
+      {
+        "start": 2271.7959180000003,
+        "end": 2273.375918,
+        "text": " There was all kinds of flaws to it."
+      },
+      {
+        "start": 2273.435918,
+        "end": 2281.955918,
+        "text": " But there was a common narrative that said, yeah, you know, we can all pledge allegiance to the flag."
+      },
+      {
+        "start": 2282.375918,
+        "end": 2297.135918,
+        "text": " We can all feel that we are full-fledged, you know, true-blooded Americans because we believe in these ideals."
+      },
+      {
+        "start": 2297.615918,
+        "end": 2309.2959180000003,
+        "text": " And what you're seeing right now is a reassertion of this idea of like, nope, if you don't look a certain way, you don't think a certain way, you don't practice a certain faith."
+      },
+      {
+        "start": 2309.955918,
+        "end": 2311.595918,
+        "text": " You know, you're not a real American."
+      },
+      {
+        "start": 2311.595918,
+        "end": 2315.115918,
+        "text": " And I started to see this during my \u2013 that's what birtherism was about, right?"
+      },
+      {
+        "start": 2315.115918,
+        "end": 2315.455918,
+        "text": " Yeah, yeah."
+      },
+      {
+        "start": 2315.7959180000003,
+        "end": 2320.335918,
+        "text": " That's what when Sarah Palin was talking about real Americans versus \u2013"
+      },
+      {
+        "start": 2320.335918,
+        "end": 2320.7759180000003,
+        "text": " Right."
+      },
+      {
+        "start": 2321.615918,
+        "end": 2323.175918,
+        "text": " I guess the unreal Americans."
+      },
+      {
+        "start": 2323.395918,
+        "end": 2326.055918,
+        "text": " It was that that was already boiling over."
+      },
+      {
+        "start": 2326.055918,
+        "end": 2344.495918,
+        "text": " And I say all that because I think that \u2013 I think the majority, the vast majority of Americans, I still \u2013 I think still believe in that creed, that sense of unity, that sense of a shared narrative."
+      },
+      {
+        "start": 2345.3159180000002,
+        "end": 2348.2959180000003,
+        "text": " But it's not reinforced a lot in the media."
+      },
+      {
+        "start": 2348.6959180000003,
+        "end": 2351.335918,
+        "text": " And that's where we get back to this whole issue of social media."
+      },
+      {
+        "start": 2351.835918,
+        "end": 2360.995918,
+        "text": " You don't hear that sense of what we have in common except during the Super Bowl and a couple other \u2013 yeah, maybe during the Olympics."
+      },
+      {
+        "start": 2361.355918,
+        "end": 2364.875918,
+        "text": " A sense of unity, a sense of like people helping each other."
+      },
+      {
+        "start": 2364.995918,
+        "end": 2374.615918,
+        "text": " Like I believe that what you're talking about politically in terms of what we spoke about earlier, that people are different and some may have different beliefs."
+      },
+      {
+        "start": 2374.615918,
+        "end": 2382.7959180000003,
+        "text": " But there was a compromise that could be met and that tolerance in and of itself was \u2013 is conditional to democracy working."
+      },
+      {
+        "start": 2382.955918,
+        "end": 2382.995918,
+        "text": " Yeah."
+      },
+      {
+        "start": 2383.3159180000002,
+        "end": 2386.855918,
+        "text": " Forbearance, I think, is the formal term that political science used."
+      },
+      {
+        "start": 2387.2559180000003,
+        "end": 2388.335918,
+        "text": " You have to put up with folks."
+      },
+      {
+        "start": 2388.455918,
+        "end": 2388.875918,
+        "text": " That's right."
+      },
+      {
+        "start": 2388.895918,
+        "end": 2391.7359180000003,
+        "text": " If they \u2013 as long as they're not actively hurting you."
+      },
+      {
+        "start": 2391.915918,
+        "end": 2392.2359180000003,
+        "text": " Right."
+      },
+      {
+        "start": 2392.575918,
+        "end": 2393.615918,
+        "text": " You've got to put up with them."
+      },
+      {
+        "start": 2393.615918,
+        "end": 2405.115918,
+        "text": " And you can battle them and ultimately it gets sorted out in politics and the winners get to move their agenda forward and the losers lick their wounds and come back later."
+      },
+      {
+        "start": 2405.375918,
+        "end": 2410.055918,
+        "text": " But there's always that sense of, yeah, but we're not going to call each other vermin."
+      },
+      {
+        "start": 2410.455918,
+        "end": 2410.635918,
+        "text": " Right."
+      },
+      {
+        "start": 2411.035918,
+        "end": 2413.895918,
+        "text": " And we're not going to try to crush you if you lose."
+      },
+      {
+        "start": 2414.2359180000003,
+        "end": 2415.335918,
+        "text": " We're not going to target you."
+      },
+      {
+        "start": 2415.335918,
+        "end": 2420.675918,
+        "text": " But the brains have been broken through exploiting grievance and anger."
+      },
+      {
+        "start": 2421.455918,
+        "end": 2440.075918,
+        "text": " And, you know, in talking about the left, the fact that so many decided to not vote at a protest because they didn't feel that the situation in Israel, the ethnic cleansing of Gaza and whatnot was not going to be dealt with by Kamala or however that goes."
+      },
+      {
+        "start": 2440.075918,
+        "end": 2446.7559180000003,
+        "text": " So you get this protest vote of people not willing to make a compromise for what you used to talk about as the incremental progress."
+      },
+      {
+        "start": 2447.095918,
+        "end": 2447.135918,
+        "text": " Yeah."
+      },
+      {
+        "start": 2447.475918,
+        "end": 2454.175918,
+        "text": " Well, and look, that's the thing that I spent a lot of time talking to younger leaders about this."
+      },
+      {
+        "start": 2454.515918,
+        "end": 2457.415918,
+        "text": " And there's no simple solution to it."
+      },
+      {
+        "start": 2457.435918,
+        "end": 2472.035918,
+        "text": " But I will say that part of what a liberal democracy requires is an acceptance of partial victory."
+      },
+      {
+        "start": 2472.535918,
+        "end": 2472.895918,
+        "text": " Right."
+      },
+      {
+        "start": 2473.2559180000003,
+        "end": 2476.015918,
+        "text": " And not perfection."
+      },
+      {
+        "start": 2476.6959180000003,
+        "end": 2487.3159180000002,
+        "text": " You know, when I was in the White House, I'd sit around on any issue with my cabinet or my staff, senior staff, and we'd go around analyzing everything."
+      },
+      {
+        "start": 2487.515918,
+        "end": 2490.2959180000003,
+        "text": " And at some point I'd say, all right, I think I've got all the information."
+      },
+      {
+        "start": 2491.095918,
+        "end": 2495.1959180000003,
+        "text": " If we do X, is this going to make things better?"
+      },
+      {
+        "start": 2496.575918,
+        "end": 2499.955918,
+        "text": " Because, and I'd say, I'd tell them, better is good."
+      },
+      {
+        "start": 2500.2559180000003,
+        "end": 2500.475918,
+        "text": " Yeah."
+      },
+      {
+        "start": 2500.655918,
+        "end": 2501.955918,
+        "text": " We're not going to get to perfect."
+      },
+      {
+        "start": 2502.335918,
+        "end": 2502.615918,
+        "text": " Right."
+      },
+      {
+        "start": 2503.335918,
+        "end": 2526.175918,
+        "text": " If you're telling me that the Affordable Care Act is going to insure 50 million people, do I think that's better than if we had a, if we were starting from scratch and I can get a single payer plan instituted and get that through Congress and suddenly we had universal health care and we had taken the profit motive out of, do I think that would probably be a smarter way to do it?"
+      },
+      {
+        "start": 2526.175918,
+        "end": 2526.615918,
+        "text": " Absolutely."
+      },
+      {
+        "start": 2526.615918,
+        "end": 2526.7559180000003,
+        "text": " Absolutely."
+      },
+      {
+        "start": 2526.955918,
+        "end": 2527.135918,
+        "text": " Right."
+      },
+      {
+        "start": 2527.375918,
+        "end": 2528.635918,
+        "text": " But since I can't do that."
+      },
+      {
+        "start": 2528.7959180000003,
+        "end": 2528.995918,
+        "text": " Yeah."
+      },
+      {
+        "start": 2529.155918,
+        "end": 2530.675918,
+        "text": " I don't have the votes for that."
+      },
+      {
+        "start": 2530.995918,
+        "end": 2531.995918,
+        "text": " How about this?"
+      },
+      {
+        "start": 2532.1959180000003,
+        "end": 2532.415918,
+        "text": " Yeah."
+      },
+      {
+        "start": 2532.495918,
+        "end": 2533.395918,
+        "text": " We can make it better."
+      },
+      {
+        "start": 2533.6959180000003,
+        "end": 2534.595918,
+        "text": " We can make it better."
+      },
+      {
+        "start": 2534.715918,
+        "end": 2534.895918,
+        "text": " Right."
+      },
+      {
+        "start": 2534.895918,
+        "end": 2560.595918,
+        "text": " And, you know, this sense that things aren't worth it unless we get everything we want, I think, is either a recipe for disappointment in a democracy, but also maybe in life."
+      },
+      {
+        "start": 2561.335918,
+        "end": 2566.335918,
+        "text": " Or it leads to this weird cynicism where you just withdraw entirely."
+      },
+      {
+        "start": 2566.335918,
+        "end": 2566.955918,
+        "text": " That's, that's."
+      },
+      {
+        "start": 2566.955918,
+        "end": 2571.215918,
+        "text": " And that's part of what happened to too many of our folks."
+      },
+      {
+        "start": 2572.355918,
+        "end": 2583.495918,
+        "text": " We, we, I think we were, we decided, all right, if I'm not going to get everything, then that justifies doing nothing."
+      },
+      {
+        "start": 2583.6559180000004,
+        "end": 2585.215918,
+        "text": " I, it's interesting."
+      },
+      {
+        "start": 2585.215918,
+        "end": 2590.135918,
+        "text": " I had a conversation with Malia, my daughter, this was probably three, four years ago."
+      },
+      {
+        "start": 2590.2359180000003,
+        "end": 2597.7559180000003,
+        "text": " And she was saying to me, dad, you know, I'm talking to a bunch of my friends and, and this climate change thing."
+      },
+      {
+        "start": 2597.875918,
+        "end": 2598.015918,
+        "text": " Yeah."
+      },
+      {
+        "start": 2598.075918,
+        "end": 2600.675918,
+        "text": " You know, they're just, everybody just feels like it's hopeless now."
+      },
+      {
+        "start": 2600.675918,
+        "end": 2606.595918,
+        "text": " It looks like, you know, we just keep on throwing this crud into the air."
+      },
+      {
+        "start": 2608.135918,
+        "end": 2609.675918,
+        "text": " People aren't listening to science."
+      },
+      {
+        "start": 2610.875918,
+        "end": 2622.675918,
+        "text": " And we're going to blow through these targets that the scientists tell us, you know, if we don't keep it at 2% Celsius increase, you know, we're going to have these catastrophes."
+      },
+      {
+        "start": 2623.375918,
+        "end": 2626.075918,
+        "text": " And it doesn't seem like there's any chance for us to do it."
+      },
+      {
+        "start": 2626.095918,
+        "end": 2628.875918,
+        "text": " So a bunch of my friends now say, you know, what's the point?"
+      },
+      {
+        "start": 2629.015918,
+        "end": 2629.3159180000002,
+        "text": " Right."
+      },
+      {
+        "start": 2629.515918,
+        "end": 2631.995918,
+        "text": " Like, you know, it's too late."
+      },
+      {
+        "start": 2632.6959180000003,
+        "end": 2633.875918,
+        "text": " So what should I tell them?"
+      },
+      {
+        "start": 2634.495918,
+        "end": 2636.115918,
+        "text": " And I said, well, you know what?"
+      },
+      {
+        "start": 2636.2559180000003,
+        "end": 2645.975918,
+        "text": " It's true that we probably will blow through this target because it's really hard for humans."
+      },
+      {
+        "start": 2646.015918,
+        "end": 2650.7959180000003,
+        "text": " It's never been done before to completely re-engineer our energy sources in one generation."
+      },
+      {
+        "start": 2651.035918,
+        "end": 2651.215918,
+        "text": " Yeah."
+      },
+      {
+        "start": 2651.6959180000003,
+        "end": 2657.055918,
+        "text": " And there's greed and profit motives and just getting people organized and legacy systems."
+      },
+      {
+        "start": 2657.175918,
+        "end": 2657.8159180000002,
+        "text": " It's hard."
+      },
+      {
+        "start": 2658.355918,
+        "end": 2661.175918,
+        "text": " But actually, we're making some progress."
+      },
+      {
+        "start": 2661.7759180000003,
+        "end": 2677.375918,
+        "text": " I said, you know, if we're able to stop the increase at 2.5 instead of 3, there will still be a lot of disruptions and flooding and drought and wildfires."
+      },
+      {
+        "start": 2677.635918,
+        "end": 2680.015918,
+        "text": " And some bad stuff will happen."
+      },
+      {
+        "start": 2680.095918,
+        "end": 2680.595918,
+        "text": " But you know what?"
+      },
+      {
+        "start": 2680.595918,
+        "end": 2690.015918,
+        "text": " That half a centigrade difference, that could make a difference in a billion people's lives."
+      },
+      {
+        "start": 2690.175918,
+        "end": 2690.3159180000002,
+        "text": " Right."
+      },
+      {
+        "start": 2690.675918,
+        "end": 2690.975918,
+        "text": " Totally."
+      },
+      {
+        "start": 2692.1559180000004,
+        "end": 2698.095918,
+        "text": " And so I told her, I said, you tell your friends, well, that's worth working for."
+      },
+      {
+        "start": 2698.215918,
+        "end": 2698.415918,
+        "text": " Yeah."
+      },
+      {
+        "start": 2699.415918,
+        "end": 2706.475918,
+        "text": " You know, it doesn't mean that we won't have some really serious problems because of climate change."
+      },
+      {
+        "start": 2706.495918,
+        "end": 2707.3159180000002,
+        "text": " But that's the reality."
+      },
+      {
+        "start": 2707.435918,
+        "end": 2708.035918,
+        "text": " But that's the reality."
+      },
+      {
+        "start": 2708.2559180000003,
+        "end": 2708.7959180000003,
+        "text": " But you know what?"
+      },
+      {
+        "start": 2708.8159180000002,
+        "end": 2714.435918,
+        "text": " That half percent difference, that could be entire coastal villages."
+      },
+      {
+        "start": 2714.435918,
+        "end": 2714.875918,
+        "text": " Sure."
+      },
+      {
+        "start": 2714.875918,
+        "end": 2724.495918,
+        "text": " It could be what happens in Bangladesh where hundreds of thousands or millions of people can eat instead of not eat."
+      },
+      {
+        "start": 2724.6559180000004,
+        "end": 2724.855918,
+        "text": " Yeah."
+      },
+      {
+        "start": 2724.855918,
+        "end": 2734.7959180000003,
+        "text": " It could affect whether or not people can make a living where they live as opposed to trying to cross the oceans to migrate to places where they can and all the political conflicts that come with that."
+      },
+      {
+        "start": 2736.135918,
+        "end": 2741.415918,
+        "text": " That mentality of understanding we should be doing better than we're doing."
+      },
+      {
+        "start": 2741.415918,
+        "end": 2741.855918,
+        "text": " Yeah."
+      },
+      {
+        "start": 2742.215918,
+        "end": 2750.7759180000003,
+        "text": " It's a shame that we're stuck with this crazy, you know, short-sighted approach to climate."
+      },
+      {
+        "start": 2751.175918,
+        "end": 2753.955918,
+        "text": " But let's see what we can get done."
+      },
+      {
+        "start": 2754.555918,
+        "end": 2760.095918,
+        "text": " That, I think, is the mentality that all of us have to carry with us."
+      },
+      {
+        "start": 2760.2959180000003,
+        "end": 2768.615918,
+        "text": " Well, I think what you were talking about cynicism and disengagement is now there's a level of fear that is real."
+      },
+      {
+        "start": 2768.8159180000002,
+        "end": 2769.035918,
+        "text": " Right."
+      },
+      {
+        "start": 2769.515918,
+        "end": 2770.635918,
+        "text": " And justified."
+      },
+      {
+        "start": 2771.135918,
+        "end": 2771.575918,
+        "text": " Totally."
+      },
+      {
+        "start": 2771.575918,
+        "end": 2772.575918,
+        "text": " Totally."
+      },
+      {
+        "start": 2772.575918,
+        "end": 2784.015918,
+        "text": " So, you know, what happens, you know, in terms of what we're talking about, all the things that you live through and we live through, whether we were kids or not, the progress that was made."
+      },
+      {
+        "start": 2784.015918,
+        "end": 2784.215918,
+        "text": " Yeah."
+      },
+      {
+        "start": 2785.555918,
+        "end": 2787.7559180000003,
+        "text": " Civil rights, gay rights, women's rights."
+      },
+      {
+        "start": 2787.7559180000003,
+        "end": 2787.895918,
+        "text": " Right."
+      },
+      {
+        "start": 2788.7559180000003,
+        "end": 2796.7559180000003,
+        "text": " You know, things, policies that were meant to, you know, make an attempt at sort of expanding democratic ideas."
+      },
+      {
+        "start": 2796.7559180000003,
+        "end": 2797.115918,
+        "text": " Yeah."
+      },
+      {
+        "start": 2797.115918,
+        "end": 2804.635918,
+        "text": " And you always had this core group of the other side that have been, you know, trying to dismantle this from, you know, since the New Deal."
+      },
+      {
+        "start": 2804.915918,
+        "end": 2805.055918,
+        "text": " Sure."
+      },
+      {
+        "start": 2805.1559180000004,
+        "end": 2818.1959180000003,
+        "text": " But now, you know, and look, the left and people like me, you know, you throw around the words, you know, fascism in relation to authority just willy-nilly."
+      },
+      {
+        "start": 2818.415918,
+        "end": 2818.575918,
+        "text": " Right."
+      },
+      {
+        "start": 2818.935918,
+        "end": 2824.495918,
+        "text": " And you talk about authoritarianism as if it's something that happens everywhere else."
+      },
+      {
+        "start": 2824.675918,
+        "end": 2829.2759180000003,
+        "text": " And I think right now you have a lot of people who are still locked into this like it could never happen here."
+      },
+      {
+        "start": 2829.355918,
+        "end": 2833.715918,
+        "text": " But at some point, don't we have to wake up and say it's happening?"
+      },
+      {
+        "start": 2833.715918,
+        "end": 2860.595918,
+        "text": " I think there is no doubt that a lot of the norms, civic habits, expectations, institutional guardrails that we had, that we took for granted for our democracy, have been weakened deliberately."
+      },
+      {
+        "start": 2861.595918,
+        "end": 2865.935918,
+        "text": " I don't think they're destroyed, but I think they have been damaged."
+      },
+      {
+        "start": 2866.955918,
+        "end": 2870.015918,
+        "text": " And they've been systematic about it."
+      },
+      {
+        "start": 2871.2759180000003,
+        "end": 2879.575918,
+        "text": " You know, when I used to travel around the world, you know, this is back when democracy promotion was still bipartisan."
+      },
+      {
+        "start": 2880.495918,
+        "end": 2880.615918,
+        "text": " Yeah."
+      },
+      {
+        "start": 2880.835918,
+        "end": 2882.335918,
+        "text": " You know, George Bush was for it."
+      },
+      {
+        "start": 2883.075918,
+        "end": 2884.1959180000003,
+        "text": " Bill Clinton was for it."
+      },
+      {
+        "start": 2884.3159180000002,
+        "end": 2884.475918,
+        "text": " Yeah."
+      },
+      {
+        "start": 2884.555918,
+        "end": 2885.3159180000002,
+        "text": " I was for it."
+      },
+      {
+        "start": 2886.215918,
+        "end": 2887.995918,
+        "text": " Marco Rubio apparently was for it."
+      },
+      {
+        "start": 2888.075918,
+        "end": 2888.2759180000003,
+        "text": " Right."
+      },
+      {
+        "start": 2888.515918,
+        "end": 2895.575918,
+        "text": " So it wasn't controversial for me to go to other countries and say, you know what?"
+      },
+      {
+        "start": 2896.515918,
+        "end": 2901.215918,
+        "text": " It's a good idea for militaries to be under civilian control."
+      },
+      {
+        "start": 2901.995918,
+        "end": 2902.715918,
+        "text": " You know?"
+      },
+      {
+        "start": 2902.895918,
+        "end": 2903.075918,
+        "text": " Yeah."
+      },
+      {
+        "start": 2903.075918,
+        "end": 2903.415918,
+        "text": " Yeah."
+      },
+      {
+        "start": 2903.415918,
+        "end": 2918.2959180000003,
+        "text": " Because when you have militaries that can direct force against their own people, that is inherently corrupting."
+      },
+      {
+        "start": 2919.115918,
+        "end": 2927.095918,
+        "text": " And so when you now start seeing the politicization of the military deliberately, right?"
+      },
+      {
+        "start": 2927.515918,
+        "end": 2928.7559180000003,
+        "text": " They just landed in Chicago."
+      },
+      {
+        "start": 2928.7559180000003,
+        "end": 2928.935918,
+        "text": " Yeah."
+      },
+      {
+        "start": 2928.935918,
+        "end": 2928.955918,
+        "text": " Yeah."
+      },
+      {
+        "start": 2932.395918,
+        "end": 2945.135918,
+        "text": " When you have what looks like a deliberate end run around not just a concept, but a law that's been around for a long time,"
+      },
+      {
+        "start": 2945.135918,
+        "end": 2957.435918,
+        "text": " posse comitatus, that says, you know, you don't use our military on domestic soil unless there is an extraordinary emergency of some sort."
+      },
+      {
+        "start": 2959.055918,
+        "end": 2969.435918,
+        "text": " That when you see an administration suggest that ordinary street crime is an insurrection or-"
+      },
+      {
+        "start": 2969.435918,
+        "end": 2970.1959180000003,
+        "text": " Or a terrorist act."
+      },
+      {
+        "start": 2970.1959180000003,
+        "end": 2971.215918,
+        "text": " Or a terrorist act."
+      },
+      {
+        "start": 2971.215918,
+        "end": 2983.6559180000004,
+        "text": " That is a genuine effort to weaken how we have understood democracy."
+      },
+      {
+        "start": 2984.6959180000003,
+        "end": 2988.535918,
+        "text": " And that was understood by Democrats and Republicans."
+      },
+      {
+        "start": 2990.495918,
+        "end": 2993.535918,
+        "text": " I always try to-"
+      },
+      {
+        "start": 2993.535918,
+        "end": 2997.075918,
+        "text": " I mean, it's almost too easy of a thought experiment."
+      },
+      {
+        "start": 2998.355918,
+        "end": 3006.2559180000003,
+        "text": " If I had sent in the National Guard into Texas and just said, you know what?"
+      },
+      {
+        "start": 3007.1559180000004,
+        "end": 3008.7759180000003,
+        "text": " A lot of problems in Dallas."
+      },
+      {
+        "start": 3010.215918,
+        "end": 3011.355918,
+        "text": " You know, a lot of crime there."
+      },
+      {
+        "start": 3012.675918,
+        "end": 3015.6959180000003,
+        "text": " And I don't care what Governor Abbott says."
+      },
+      {
+        "start": 3017.2559180000003,
+        "end": 3020.895918,
+        "text": " I'm going to kind of take over law enforcement because I think things are out of control."
+      },
+      {
+        "start": 3021.475918,
+        "end": 3024.475918,
+        "text": " It is mind boggling to me how-"
+      },
+      {
+        "start": 3024.475918,
+        "end": 3025.355918,
+        "text": " Oh, yeah."
+      },
+      {
+        "start": 3025.475918,
+        "end": 3026.635918,
+        "text": " Fox News would have responded."
+      },
+      {
+        "start": 3026.935918,
+        "end": 3027.115918,
+        "text": " Yeah."
+      },
+      {
+        "start": 3027.115918,
+        "end": 3030.115918,
+        "text": " I mean, there were times where-"
+      },
+      {
+        "start": 3030.115918,
+        "end": 3032.915918,
+        "text": " I remember there was-"
+      },
+      {
+        "start": 3032.920816,
+        "end": 3041.700816,
+        "text": " I don't remember what year this was, where the military just had regular exercises in Texas, out of one of the bases, Fort Hood."
+      },
+      {
+        "start": 3043.0208159999997,
+        "end": 3058.220816,
+        "text": " And Ted Cruz and a number of other folks were out there lending credence to the fact that I was preparing for the whole black helicopter, one world government."
+      },
+      {
+        "start": 3058.400816,
+        "end": 3059.820816,
+        "text": " I was about to take over Texas."
+      },
+      {
+        "start": 3060.180816,
+        "end": 3062.0008159999998,
+        "text": " This is like a sitting U.S. senator."
+      },
+      {
+        "start": 3062.6008159999997,
+        "end": 3067.5208159999997,
+        "text": " It's like kind of retweeting about what's going on with these exercises."
+      },
+      {
+        "start": 3067.6608159999996,
+        "end": 3068.240816,
+        "text": " Secret ops."
+      },
+      {
+        "start": 3068.240816,
+        "end": 3069.440816,
+        "text": " I didn't even have any."
+      },
+      {
+        "start": 3069.780816,
+        "end": 3073.840816,
+        "text": " I didn't monitor military exercises because you know what?"
+      },
+      {
+        "start": 3074.1608159999996,
+        "end": 3075.5408159999997,
+        "text": " That was the Pentagon's job."
+      },
+      {
+        "start": 3075.680816,
+        "end": 3082.280816,
+        "text": " That was the Secretary of Defense and the Joint Chiefs of Staff and the COCOMs."
+      },
+      {
+        "start": 3082.5808159999997,
+        "end": 3087.320816,
+        "text": " That was their job to prepare and focus on military readiness."
+      },
+      {
+        "start": 3087.480816,
+        "end": 3088.5808159999997,
+        "text": " And they made a report to me."
+      },
+      {
+        "start": 3089.680816,
+        "end": 3104.1008159999997,
+        "text": " The point is that we have blown through just in the last six months a whole range of not simply assumptions, but rules and laws and practices."
+      },
+      {
+        "start": 3106.320816,
+        "end": 3114.1008159999997,
+        "text": " That were put in place to ensure that nobody's above the law."
+      },
+      {
+        "start": 3114.1008159999997,
+        "end": 3123.300816,
+        "text": " And that we don't use the federal government to simply reward our friends and punish our enemies."
+      },
+      {
+        "start": 3123.5808159999997,
+        "end": 3126.380816,
+        "text": " And the same thing is obviously happening in the Justice Department."
+      },
+      {
+        "start": 3126.980816,
+        "end": 3128.980816,
+        "text": " So people are right to be concerned."
+      },
+      {
+        "start": 3130.220816,
+        "end": 3145.800816,
+        "text": " The interesting thing and what I've been trying to do when I've been speaking about this publicly is just to remind folks, you know, just as was true during the McCarthy era and has been true throughout our history."
+      },
+      {
+        "start": 3147.480816,
+        "end": 3159.180816,
+        "text": " What's required in these situations is a few folks standing up and giving courage to other folks and then more people stand up and kind of go like, yeah, no, that's not who we are."
+      },
+      {
+        "start": 3159.400816,
+        "end": 3162.6008159999997,
+        "text": " That's not our idea of America."
+      },
+      {
+        "start": 3163.400816,
+        "end": 3164.400816,
+        "text": " We don't want."
+      },
+      {
+        "start": 3164.400816,
+        "end": 3164.6008159999997,
+        "text": " We don't want."
+      },
+      {
+        "start": 3164.6008159999997,
+        "end": 3164.6008159999997,
+        "text": " We don't want."
+      },
+      {
+        "start": 3164.6008159999997,
+        "end": 3164.6008159999997,
+        "text": " We don't want."
+      },
+      {
+        "start": 3164.6008159999997,
+        "end": 3164.6008159999997,
+        "text": " We don't want."
+      },
+      {
+        "start": 3164.6008159999997,
+        "end": 3164.6008159999997,
+        "text": " We don't want."
+      },
+      {
+        "start": 3164.6008159999997,
+        "end": 3164.6008159999997,
+        "text": " We want."
+      },
+      {
+        "start": 3164.6008159999997,
+        "end": 3164.6008159999997,
+        "text": " We want."
+      },
+      {
+        "start": 3164.6008159999997,
+        "end": 3164.6008159999997,
+        "text": " We want."
+      },
+      {
+        "start": 3164.6008159999997,
+        "end": 3182.440816,
+        "text": " We want cops on the beat who know the neighborhood neighborhood and the kids around."
+      },
+      {
+        "start": 3182.700816,
+        "end": 3184.800816,
+        "text": " And that's how we keep the peace around here."
+      },
+      {
+        "start": 3185.440816,
+        "end": 3186.6008159999997,
+        "text": " You know, we don't want."
+      },
+      {
+        "start": 3187.6408159999996,
+        "end": 3190.5608159999997,
+        "text": " You know, kangaroo courts and trumped up charges."
+      },
+      {
+        "start": 3191.0408159999997,
+        "end": 3194.6408159999996,
+        "text": " That's what happens in other places that we used to scold."
+      },
+      {
+        "start": 3195.0408159999997,
+        "end": 3195.320816,
+        "text": " Yeah."
+      },
+      {
+        "start": 3195.5808159999997,
+        "end": 3196.420816,
+        "text": " For doing that."
+      },
+      {
+        "start": 3196.920816,
+        "end": 3212.820816,
+        "text": " You know, we want like our court system and our Justice Department and our prosecutors to be and our FBI to be just playing things straight and looking at the facts and not meddling in politics the way the way we've seen lately."
+      },
+      {
+        "start": 3212.820816,
+        "end": 3224.480816,
+        "text": " And I think if enough people start not being in a fetal position, but also not being just not worrying about it."
+      },
+      {
+        "start": 3224.920816,
+        "end": 3225.360816,
+        "text": " Detached."
+      },
+      {
+        "start": 3225.460816,
+        "end": 3226.5608159999997,
+        "text": " And detached from it."
+      },
+      {
+        "start": 3226.700816,
+        "end": 3229.720816,
+        "text": " But being vigilant, but also saying, you know what?"
+      },
+      {
+        "start": 3230.1408159999996,
+        "end": 3230.800816,
+        "text": " Enough of this shit."
+      },
+      {
+        "start": 3230.820816,
+        "end": 3231.280816,
+        "text": " Yeah."
+      },
+      {
+        "start": 3231.420816,
+        "end": 3232.5208159999997,
+        "text": " We can stand up to this."
+      },
+      {
+        "start": 3232.720816,
+        "end": 3232.840816,
+        "text": " Yeah."
+      },
+      {
+        "start": 3232.940816,
+        "end": 3233.180816,
+        "text": " You know."
+      },
+      {
+        "start": 3234.420816,
+        "end": 3236.280816,
+        "text": " We can call it like we see it."
+      },
+      {
+        "start": 3236.280816,
+        "end": 3247.1208159999996,
+        "text": " You know, we need people who have whatever platforms they have to be able to say, no, that's not who we are."
+      },
+      {
+        "start": 3247.200816,
+        "end": 3256.380816,
+        "text": " And to be willing to get attacked on X by whoever for doing that."
+      },
+      {
+        "start": 3256.440816,
+        "end": 3257.320816,
+        "text": " And it's not easy."
+      },
+      {
+        "start": 3257.840816,
+        "end": 3258.0208159999997,
+        "text": " Yeah."
+      },
+      {
+        "start": 3258.0208159999997,
+        "end": 3259.6008159999997,
+        "text": " Because sometimes you fear for your life."
+      },
+      {
+        "start": 3259.760816,
+        "end": 3260.180816,
+        "text": " Yeah."
+      },
+      {
+        "start": 3260.180816,
+        "end": 3263.780816,
+        "text": " And, you know, there's this whole process of doxing."
+      },
+      {
+        "start": 3264.0408159999997,
+        "end": 3274.380816,
+        "text": " And, you know, I always used to, Michelle and I talk about the fact that a lot of our friends, we used to call them civilians."
+      },
+      {
+        "start": 3274.380816,
+        "end": 3279.720816,
+        "text": " Because if they got criticized, you know, on the comment page about something, they'd be freaked out."
+      },
+      {
+        "start": 3279.860816,
+        "end": 3280.0008159999998,
+        "text": " Right."
+      },
+      {
+        "start": 3280.420816,
+        "end": 3282.0808159999997,
+        "text": " And we're like, you know what?"
+      },
+      {
+        "start": 3282.220816,
+        "end": 3287.940816,
+        "text": " I mean, we've had so much, you know, incoming over the course of 10 years."
+      },
+      {
+        "start": 3288.0008159999998,
+        "end": 3291.220816,
+        "text": " Now we chose it, or at least I chose it, as Michelle will point out."
+      },
+      {
+        "start": 3291.5208159999997,
+        "end": 3293.440816,
+        "text": " And then she was subjected to it."
+      },
+      {
+        "start": 3295.300816,
+        "end": 3297.800816,
+        "text": " That, yeah, you do get a tougher skin."
+      },
+      {
+        "start": 3297.800816,
+        "end": 3306.840816,
+        "text": " But I understand how it's hard when suddenly your email or your phone is filled up with hostile, nasty."
+      },
+      {
+        "start": 3307.1008159999997,
+        "end": 3307.720816,
+        "text": " Trolling garbage."
+      },
+      {
+        "start": 3307.740816,
+        "end": 3308.760816,
+        "text": " Trolling garbage, right?"
+      },
+      {
+        "start": 3308.960816,
+        "end": 3310.300816,
+        "text": " And you've gotten used to it, too."
+      },
+      {
+        "start": 3311.420816,
+        "end": 3324.0808159999997,
+        "text": " But I tell you, you know, it's not like we're not at the stage where you have to be like Nelson Mandela and be in a 10 by 12 jail cell for 27 years."
+      },
+      {
+        "start": 3324.280816,
+        "end": 3324.840816,
+        "text": " Not yet."
+      },
+      {
+        "start": 3324.900816,
+        "end": 3325.820816,
+        "text": " And break rocks."
+      },
+      {
+        "start": 3325.940816,
+        "end": 3326.0808159999997,
+        "text": " Yeah."
+      },
+      {
+        "start": 3326.140816,
+        "end": 3327.0408159999997,
+        "text": " We're not at that point."
+      },
+      {
+        "start": 3327.5008159999998,
+        "end": 3329.860816,
+        "text": " Right now, there's just a little discomfort."
+      },
+      {
+        "start": 3330.180816,
+        "end": 3345.840816,
+        "text": " And so when I say, for example, if you're a law firm, you know, you saying to, we're going to represent who we want and we're going to stand up for what we think is our core mission of upholding the law."
+      },
+      {
+        "start": 3347.1208159999996,
+        "end": 3349.1608159999996,
+        "text": " And maybe we'll lose some business for that."
+      },
+      {
+        "start": 3349.320816,
+        "end": 3350.900816,
+        "text": " But that's what we believe."
+      },
+      {
+        "start": 3351.380816,
+        "end": 3352.1008159999997,
+        "text": " That's what's needed."
+      },
+      {
+        "start": 3352.460816,
+        "end": 3355.5808159999997,
+        "text": " If you're a university president, say, well, you know what?"
+      },
+      {
+        "start": 3356.0608159999997,
+        "end": 3360.0808159999997,
+        "text": " This will hurt if we lose some grant money from the federal government."
+      },
+      {
+        "start": 3360.280816,
+        "end": 3362.960816,
+        "text": " But that's what endowments are for."
+      },
+      {
+        "start": 3363.1008159999997,
+        "end": 3369.0408159999997,
+        "text": " Let's see if we can ride this up because what we're not going to do is compromise our basic academic independence."
+      },
+      {
+        "start": 3369.680816,
+        "end": 3372.360816,
+        "text": " If you're a business, you say, you know what?"
+      },
+      {
+        "start": 3372.780816,
+        "end": 3379.840816,
+        "text": " We think it's important because of what this country is to hire people from different backgrounds."
+      },
+      {
+        "start": 3380.360816,
+        "end": 3390.820816,
+        "text": " And we're not going to be bullied into saying that we can only hire people or promote people based on some criteria that's been cooked up by Steve Miller."
+      },
+      {
+        "start": 3390.820816,
+        "end": 3391.200816,
+        "text": " Yeah."
+      },
+      {
+        "start": 3392.5608159999997,
+        "end": 3397.960816,
+        "text": " We all have this capacity, I think, to take a stand."
+      },
+      {
+        "start": 3398.640816,
+        "end": 3403.6008159999997,
+        "text": " And ultimately, this goes back to something I said earlier about convictions, you know."
+      },
+      {
+        "start": 3404.300816,
+        "end": 3409.220816,
+        "text": " If convictions don't cost anything, then they're really just kind of fashion."
+      },
+      {
+        "start": 3409.960816,
+        "end": 3411.220816,
+        "text": " They're not really conviction."
+      },
+      {
+        "start": 3411.220816,
+        "end": 3422.220816,
+        "text": " And I do think that our generation, yours and mine, Mark, because, again, we're about the same age, we were so accustomed to things kind of getting better consistently over our lifetimes."
+      },
+      {
+        "start": 3422.5608159999997,
+        "end": 3431.0208159999997,
+        "text": " A little less racist, a little less sexist, less homophobic, a little more generous."
+      },
+      {
+        "start": 3431.780816,
+        "end": 3437.1008159999997,
+        "text": " That it was easy, I think, to say, well, yeah, I'm a progressive."
+      },
+      {
+        "start": 3438.480816,
+        "end": 3440.0408159999997,
+        "text": " But it didn't really cost us anything."
+      },
+      {
+        "start": 3440.640816,
+        "end": 3447.440816,
+        "text": " You know, we could take positions on things that we thought were correct."
+      },
+      {
+        "start": 3448.300816,
+        "end": 3448.5208159999997,
+        "text": " Yeah."
+      },
+      {
+        "start": 3448.780816,
+        "end": 3450.0608159999997,
+        "text": " But they were never really tested."
+      },
+      {
+        "start": 3450.440816,
+        "end": 3450.6208159999996,
+        "text": " Right."
+      },
+      {
+        "start": 3450.6208159999996,
+        "end": 3452.840816,
+        "text": " So, well, here's the test."
+      },
+      {
+        "start": 3454.360816,
+        "end": 3459.420816,
+        "text": " And I think ultimately a lot of people will pass."
+      },
+      {
+        "start": 3459.5408159999997,
+        "end": 3464.480816,
+        "text": " But I think they haven't realized yet, no, we're being tested right now."
+      },
+      {
+        "start": 3464.920816,
+        "end": 3467.5808159999997,
+        "text": " I think people, and that includes young people, right?"
+      },
+      {
+        "start": 3468.140816,
+        "end": 3474.300816,
+        "text": " Like, understand there are consequences to the choices that we're making."
+      },
+      {
+        "start": 3474.400816,
+        "end": 3476.5608159999997,
+        "text": " If you decide not to vote, that's a consequence."
+      },
+      {
+        "start": 3476.5608159999997,
+        "end": 3486.340816,
+        "text": " If you are a Hispanic man and you're frustrated about inflation and so you decided, eh, you know what, all that rhetoric about Trump doesn't matter."
+      },
+      {
+        "start": 3486.400816,
+        "end": 3487.6008159999997,
+        "text": " I'm just mad about inflation."
+      },
+      {
+        "start": 3487.980816,
+        "end": 3495.0208159999997,
+        "text": " And now, you know, your sons are being stopped in L.A. because they look Latino."
+      },
+      {
+        "start": 3495.440816,
+        "end": 3496.920816,
+        "text": " Maybe incarcerated for a few days."
+      },
+      {
+        "start": 3496.940816,
+        "end": 3501.220816,
+        "text": " And maybe, you know, without the ability to call anybody."
+      },
+      {
+        "start": 3501.320816,
+        "end": 3501.5008159999998,
+        "text": " Yeah."
+      },
+      {
+        "start": 3501.5808159999997,
+        "end": 3502.740816,
+        "text": " Might just be locked up."
+      },
+      {
+        "start": 3503.340816,
+        "end": 3505.260816,
+        "text": " Well, that's a test."
+      },
+      {
+        "start": 3505.800816,
+        "end": 3515.320816,
+        "text": " There's some clarity that's coming about right now that I wish, you know, it'd be great if we weren't tested this way."
+      },
+      {
+        "start": 3515.320816,
+        "end": 3521.420816,
+        "text": " But, you know what, it's, we probably need to be shaken out of our complacency anyway."
+      },
+      {
+        "start": 3521.860816,
+        "end": 3522.0208159999997,
+        "text": " Yeah."
+      },
+      {
+        "start": 3522.0808159999997,
+        "end": 3538.200816,
+        "text": " And what's interesting about the test and standing up and what you said, the difference between fashion and, you know, standing up, is that people, if people are comfortable in their own lives and they can convince themselves that it doesn't affect them."
+      },
+      {
+        "start": 3538.280816,
+        "end": 3538.440816,
+        "text": " Yeah."
+      },
+      {
+        "start": 3538.6608159999996,
+        "end": 3540.340816,
+        "text": " I mean, that's the biggest challenge."
+      },
+      {
+        "start": 3540.5808159999997,
+        "end": 3540.740816,
+        "text": " Yeah."
+      },
+      {
+        "start": 3540.740816,
+        "end": 3559.400816,
+        "text": " And also, on the list of, you know, universities and law firms and businesses is that, you know, corporations are a different animal in relation to the bottom line and to whatever, which way the wind blows politically."
+      },
+      {
+        "start": 3559.840816,
+        "end": 3563.480816,
+        "text": " And that's certainly with the destruction of DEI policy."
+      },
+      {
+        "start": 3563.640816,
+        "end": 3567.440816,
+        "text": " They're not beholden to tow a democratic line."
+      },
+      {
+        "start": 3567.440816,
+        "end": 3571.940816,
+        "text": " And that becomes the biggest fear in terms of certain freedoms."
+      },
+      {
+        "start": 3571.940816,
+        "end": 3575.680816,
+        "text": " Well, look, I mean, you saw what happened with Kimmel."
+      },
+      {
+        "start": 3575.680816,
+        "end": 3576.0608159999997,
+        "text": " With Jimmy, yeah, yeah."
+      },
+      {
+        "start": 3576.0808159999997,
+        "end": 3580.640816,
+        "text": " And, I mean, the consolidation of media, it's interesting."
+      },
+      {
+        "start": 3580.740816,
+        "end": 3583.740816,
+        "text": " We were talking about there used to be sort of a monoculture."
+      },
+      {
+        "start": 3583.860816,
+        "end": 3583.920816,
+        "text": " Yeah."
+      },
+      {
+        "start": 3584.1208159999996,
+        "end": 3585.5408159999997,
+        "text": " Yeah, three TV stations."
+      },
+      {
+        "start": 3585.600816,
+        "end": 3585.800816,
+        "text": " Sure."
+      },
+      {
+        "start": 3586.240816,
+        "end": 3586.960816,
+        "text": " And PBS."
+      },
+      {
+        "start": 3587.6608159999996,
+        "end": 3600.400816,
+        "text": " But partly because it was coming out of World War II and I think people had been sufficiently scared and traumatized by what had happened in terms of propaganda and Hitler and all this."
+      },
+      {
+        "start": 3600.960816,
+        "end": 3612.260816,
+        "text": " We set up a bunch of structures that created journalistic standards and fact checking and clear lines between opinion and fact."
+      },
+      {
+        "start": 3612.260816,
+        "end": 3620.400816,
+        "text": " And now we've got media is just as concentrated but none of the rules, right?"
+      },
+      {
+        "start": 3620.5408159999997,
+        "end": 3620.720816,
+        "text": " Right."
+      },
+      {
+        "start": 3620.960816,
+        "end": 3634.0208159999997,
+        "text": " And it can feed some of our worst impulses and tell each segment of people out there, you know, just feed back their own biases and prejudices back to them and make money on it."
+      },
+      {
+        "start": 3634.5608159999997,
+        "end": 3658.0608159999997,
+        "text": " This whole point about corporations, this is something I've been thinking a lot about also is that I do think so much of what's been driving political instability everywhere is this widening massive gulf in opportunity, wealth, income, right?"
+      },
+      {
+        "start": 3659.760816,
+        "end": 3662.0208159999997,
+        "text": " Within countries, within countries, between countries."
+      },
+      {
+        "start": 3664.0808159999997,
+        "end": 3678.860816,
+        "text": " I mean the idea that some people now have three, four hundred billion dollars on their way to a trillion dollars and you've got ordinary people still trying to figure out how to eat and pay the rent."
+      },
+      {
+        "start": 3680.0008159999998,
+        "end": 3683.680816,
+        "text": " And that is driving a lot of this, right?"
+      },
+      {
+        "start": 3683.680816,
+        "end": 3706.680816,
+        "text": " And part of what I think we have to spend more time thinking about is some old-fashioned values that aren't based just on money and how much you've got and material concerns."
+      },
+      {
+        "start": 3706.680816,
+        "end": 3723.820816,
+        "text": " And I am somebody who believes that market-based economics is actually not only the best way to create enough stuff for everybody to be okay, but I also think it's tied to freedom."
+      },
+      {
+        "start": 3724.5808159999997,
+        "end": 3728.400816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3730.720816,
+        "end": 3731.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3731.720816,
+        "end": 3731.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3731.720816,
+        "end": 3732.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3732.720816,
+        "end": 3733.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3733.720816,
+        "end": 3734.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3734.720816,
+        "end": 3735.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3735.720816,
+        "end": 3736.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3736.720816,
+        "end": 3737.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3737.720816,
+        "end": 3738.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3738.720816,
+        "end": 3739.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3739.720816,
+        "end": 3740.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3740.720816,
+        "end": 3741.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3741.720816,
+        "end": 3742.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3742.720816,
+        "end": 3743.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3743.720816,
+        "end": 3744.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3744.720816,
+        "end": 3745.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3745.720816,
+        "end": 3746.720816,
+        "text": " State-run economics."
+      },
+      {
+        "start": 3746.720816,
+        "end": 3747.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3747.720816,
+        "end": 3748.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3748.720816,
+        "end": 3749.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3749.720816,
+        "end": 3750.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3750.720816,
+        "end": 3751.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3751.720816,
+        "end": 3752.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3752.720816,
+        "end": 3753.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3753.720816,
+        "end": 3754.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3754.720816,
+        "end": 3755.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3755.720816,
+        "end": 3756.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3756.720816,
+        "end": 3757.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3757.720816,
+        "end": 3758.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3758.720816,
+        "end": 3759.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3759.720816,
+        "end": 3760.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3760.720816,
+        "end": 3761.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3761.720816,
+        "end": 3762.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3762.720816,
+        "end": 3763.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3763.720816,
+        "end": 3764.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3764.720816,
+        "end": 3765.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3765.720816,
+        "end": 3766.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3766.720816,
+        "end": 3767.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3767.720816,
+        "end": 3768.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3768.720816,
+        "end": 3769.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3769.720816,
+        "end": 3770.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3770.720816,
+        "end": 3771.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3771.720816,
+        "end": 3772.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3772.720816,
+        "end": 3773.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3773.720816,
+        "end": 3774.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3774.720816,
+        "end": 3775.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3775.720816,
+        "end": 3776.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3776.720816,
+        "end": 3777.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3777.720816,
+        "end": 3778.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3778.720816,
+        "end": 3779.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3779.720816,
+        "end": 3780.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3780.720816,
+        "end": 3781.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3781.720816,
+        "end": 3782.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3782.720816,
+        "end": 3783.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3783.720816,
+        "end": 3784.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3784.720816,
+        "end": 3785.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3785.720816,
+        "end": 3786.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3786.720816,
+        "end": 3787.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3787.720816,
+        "end": 3788.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3788.720816,
+        "end": 3789.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3789.720816,
+        "end": 3790.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3790.720816,
+        "end": 3791.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3791.720816,
+        "end": 3792.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3792.720816,
+        "end": 3793.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3793.720816,
+        "end": 3794.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3794.720816,
+        "end": 3795.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3795.720816,
+        "end": 3796.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3796.720816,
+        "end": 3797.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3797.720816,
+        "end": 3798.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3798.720816,
+        "end": 3799.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3799.720816,
+        "end": 3800.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3800.720816,
+        "end": 3801.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3801.720816,
+        "end": 3802.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3802.720816,
+        "end": 3803.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3803.720816,
+        "end": 3804.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3804.720816,
+        "end": 3805.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3805.720816,
+        "end": 3806.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3806.720816,
+        "end": 3807.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3807.720816,
+        "end": 3808.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3808.720816,
+        "end": 3809.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3809.720816,
+        "end": 3810.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3810.720816,
+        "end": 3811.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3811.720816,
+        "end": 3812.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3812.720816,
+        "end": 3813.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3813.720816,
+        "end": 3814.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3814.720816,
+        "end": 3815.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3815.720816,
+        "end": 3816.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3816.720816,
+        "end": 3817.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3817.720816,
+        "end": 3818.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3818.720816,
+        "end": 3819.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3819.720816,
+        "end": 3820.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3820.720816,
+        "end": 3821.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3821.720816,
+        "end": 3822.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3822.720816,
+        "end": 3823.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3823.720816,
+        "end": 3824.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3824.720816,
+        "end": 3825.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3825.720816,
+        "end": 3826.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3826.720816,
+        "end": 3827.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3827.720816,
+        "end": 3828.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3828.720816,
+        "end": 3829.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3829.720816,
+        "end": 3830.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3830.720816,
+        "end": 3831.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3831.720816,
+        "end": 3832.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3832.720816,
+        "end": 3833.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3833.720816,
+        "end": 3834.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3834.720816,
+        "end": 3835.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3835.720816,
+        "end": 3836.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3836.720816,
+        "end": 3837.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3837.720816,
+        "end": 3838.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3838.720816,
+        "end": 3839.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3839.720816,
+        "end": 3840.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3840.720816,
+        "end": 3841.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3841.720816,
+        "end": 3842.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3842.720816,
+        "end": 3843.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3843.720816,
+        "end": 3844.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3844.720816,
+        "end": 3845.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3845.720816,
+        "end": 3846.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3846.720816,
+        "end": 3847.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3847.720816,
+        "end": 3848.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3848.720816,
+        "end": 3849.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3849.720816,
+        "end": 3850.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3850.720816,
+        "end": 3851.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3851.720816,
+        "end": 3852.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3852.720816,
+        "end": 3853.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3853.720816,
+        "end": 3854.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3854.720816,
+        "end": 3855.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3855.720816,
+        "end": 3856.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3856.720816,
+        "end": 3857.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3857.720816,
+        "end": 3858.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3858.720816,
+        "end": 3859.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3859.720816,
+        "end": 3860.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3860.720816,
+        "end": 3861.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3861.720816,
+        "end": 3862.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3862.720816,
+        "end": 3863.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3863.720816,
+        "end": 3864.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3864.720816,
+        "end": 3865.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3865.720816,
+        "end": 3866.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3866.720816,
+        "end": 3867.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3867.720816,
+        "end": 3868.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3868.720816,
+        "end": 3869.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3869.720816,
+        "end": 3870.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3870.720816,
+        "end": 3871.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3871.720816,
+        "end": 3872.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3872.720816,
+        "end": 3873.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3873.720816,
+        "end": 3874.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3874.720816,
+        "end": 3875.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3875.720816,
+        "end": 3876.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3876.720816,
+        "end": 3877.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3877.720816,
+        "end": 3878.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3878.720816,
+        "end": 3879.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3879.720816,
+        "end": 3880.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3880.720816,
+        "end": 3881.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3881.720816,
+        "end": 3882.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3882.720816,
+        "end": 3883.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3883.720816,
+        "end": 3884.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3884.720816,
+        "end": 3885.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3885.720816,
+        "end": 3886.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3886.720816,
+        "end": 3887.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3887.720816,
+        "end": 3888.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3888.720816,
+        "end": 3889.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3889.720816,
+        "end": 3890.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3890.720816,
+        "end": 3891.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3891.720816,
+        "end": 3892.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3892.720816,
+        "end": 3893.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3893.720816,
+        "end": 3894.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3894.720816,
+        "end": 3895.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3895.720816,
+        "end": 3896.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3896.720816,
+        "end": 3897.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3897.720816,
+        "end": 3898.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3898.720816,
+        "end": 3899.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3899.720816,
+        "end": 3900.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3900.720816,
+        "end": 3901.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3901.720816,
+        "end": 3902.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3902.720816,
+        "end": 3903.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3903.720816,
+        "end": 3904.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3904.720816,
+        "end": 3905.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3905.720816,
+        "end": 3906.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3906.720816,
+        "end": 3907.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3907.720816,
+        "end": 3908.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3908.720816,
+        "end": 3909.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3909.720816,
+        "end": 3910.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3910.720816,
+        "end": 3911.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3911.720816,
+        "end": 3912.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3912.720816,
+        "end": 3913.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3913.720816,
+        "end": 3914.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3914.720816,
+        "end": 3915.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3915.720816,
+        "end": 3916.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3916.720816,
+        "end": 3917.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3917.720816,
+        "end": 3918.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3918.720816,
+        "end": 3919.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3919.720816,
+        "end": 3920.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3920.720816,
+        "end": 3921.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3921.720816,
+        "end": 3922.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3922.720816,
+        "end": 3923.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3923.720816,
+        "end": 3924.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3924.720816,
+        "end": 3925.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3925.720816,
+        "end": 3926.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3926.720816,
+        "end": 3927.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3927.720816,
+        "end": 3928.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3928.720816,
+        "end": 3929.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3929.720816,
+        "end": 3930.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3930.720816,
+        "end": 3931.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3931.720816,
+        "end": 3932.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3932.720816,
+        "end": 3933.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3933.720816,
+        "end": 3934.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3934.720816,
+        "end": 3935.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3935.720816,
+        "end": 3936.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3936.720816,
+        "end": 3937.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3937.720816,
+        "end": 3938.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3938.720816,
+        "end": 3939.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3939.720816,
+        "end": 3940.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3940.720816,
+        "end": 3941.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3941.720816,
+        "end": 3942.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3942.720816,
+        "end": 3943.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3943.720816,
+        "end": 3944.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3944.720816,
+        "end": 3945.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3945.720816,
+        "end": 3946.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3946.720816,
+        "end": 3947.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3947.720816,
+        "end": 3948.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3948.720816,
+        "end": 3949.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3949.720816,
+        "end": 3950.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3950.720816,
+        "end": 3951.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3951.720816,
+        "end": 3952.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3952.720816,
+        "end": 3953.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3953.720816,
+        "end": 3954.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3954.720816,
+        "end": 3955.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3955.720816,
+        "end": 3956.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3956.720816,
+        "end": 3957.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3957.720816,
+        "end": 3958.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3958.720816,
+        "end": 3959.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3959.720816,
+        "end": 3960.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3960.720816,
+        "end": 3961.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3961.720816,
+        "end": 3962.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3962.720816,
+        "end": 3963.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3963.720816,
+        "end": 3964.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3964.720816,
+        "end": 3965.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3965.720816,
+        "end": 3966.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3966.720816,
+        "end": 3967.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3967.720816,
+        "end": 3968.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3968.720816,
+        "end": 3969.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3969.720816,
+        "end": 3970.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3970.720816,
+        "end": 3971.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3971.720816,
+        "end": 3972.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3972.720816,
+        "end": 3973.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3973.720816,
+        "end": 3974.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3974.720816,
+        "end": 3975.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3975.720816,
+        "end": 3976.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3976.720816,
+        "end": 3977.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3977.720816,
+        "end": 3978.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3978.720816,
+        "end": 3979.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3979.720816,
+        "end": 3980.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3980.720816,
+        "end": 3981.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3981.720816,
+        "end": 3982.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3982.720816,
+        "end": 3983.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3983.720816,
+        "end": 3984.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3984.720816,
+        "end": 3985.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3985.720816,
+        "end": 3986.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3986.720816,
+        "end": 3987.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3987.720816,
+        "end": 3988.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3988.720816,
+        "end": 3989.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3989.720816,
+        "end": 3990.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3990.720816,
+        "end": 3991.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3991.720816,
+        "end": 3992.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3992.720816,
+        "end": 3993.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3993.720816,
+        "end": 3994.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3994.720816,
+        "end": 3995.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3995.720816,
+        "end": 3996.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3996.720816,
+        "end": 3997.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3997.720816,
+        "end": 3998.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3998.720816,
+        "end": 3999.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 3999.720816,
+        "end": 4000.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4000.720816,
+        "end": 4001.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4001.720816,
+        "end": 4002.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4002.720816,
+        "end": 4003.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4003.720816,
+        "end": 4004.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4004.720816,
+        "end": 4005.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4005.720816,
+        "end": 4006.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4006.720816,
+        "end": 4007.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4007.720816,
+        "end": 4008.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4008.720816,
+        "end": 4009.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4009.720816,
+        "end": 4010.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4010.720816,
+        "end": 4011.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4011.720816,
+        "end": 4012.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4012.720816,
+        "end": 4013.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4013.720816,
+        "end": 4014.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4014.720816,
+        "end": 4015.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4015.720816,
+        "end": 4016.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4016.720816,
+        "end": 4017.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4017.720816,
+        "end": 4018.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4018.720816,
+        "end": 4019.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4019.720816,
+        "end": 4020.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4020.720816,
+        "end": 4021.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4021.720816,
+        "end": 4022.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4022.720816,
+        "end": 4023.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4023.720816,
+        "end": 4024.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4024.720816,
+        "end": 4025.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4025.720816,
+        "end": 4026.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4026.720816,
+        "end": 4027.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4027.720816,
+        "end": 4028.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4028.720816,
+        "end": 4029.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4029.720816,
+        "end": 4030.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4030.720816,
+        "end": 4031.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4031.720816,
+        "end": 4032.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4032.720816,
+        "end": 4033.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4033.720816,
+        "end": 4034.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4034.720816,
+        "end": 4035.720816,
+        "text": " State-run economics."
+      },
+      {
+        "start": 4035.720816,
+        "end": 4036.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4036.720816,
+        "end": 4037.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4037.720816,
+        "end": 4038.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4038.720816,
+        "end": 4039.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4039.720816,
+        "end": 4040.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4040.720816,
+        "end": 4041.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4041.720816,
+        "end": 4042.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4042.720816,
+        "end": 4043.720816,
+        "text": " State-run economics generally don't work very well."
+      },
+      {
+        "start": 4043.720816,
+        "end": 4044.720816,
+        "text": " State-run economics generally don't work very well."
+      }
+    ]
+  }
+}

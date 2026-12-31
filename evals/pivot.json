@@ -1,0 +1,5824 @@
+{
+  "name": "pivot",
+  "podcast_title": "Pivot",
+  "title": "The Case for Federal AI Regulation, Big Tech\u2019s Likeability Gap, and Eldercare Startups",
+  "duration_secs": 2576.588,
+  "expected_ad_ranges": [
+    {
+      "start": 0.5,
+      "end": 114.8
+    },
+    {
+      "start": 702.3,
+      "end": 820.1
+    },
+    {
+      "start": 1076.4,
+      "end": 1227.9
+    },
+    {
+      "start": 1637.8,
+      "end": 1792.7
+    },
+    {
+      "start": 2483.7,
+      "end": 2575.7
+    }
+  ],
+  "notes": "Multiple ad breaks: Appian/Atlassian/Odoo, CoreWeave/Brex, Sprite, Granola/Jira, Odoo/Quince/Tanium, and outro Simply/Blinds/Carvana. The Inside Blackstone cross-promo line is excluded.",
+  "transcript": {
+    "language": "english",
+    "segments": [
+      {
+        "start": 0.52,
+        "end": 2.2600000000000002,
+        "text": " Support for the show comes from Appian."
+      },
+      {
+        "start": 2.82,
+        "end": 6.76,
+        "text": " There's a big question mark when it comes to AI being reliable enough for the most critical work."
+      },
+      {
+        "start": 7.12,
+        "end": 10.86,
+        "text": " For most business and government leaders, the answer to that question is not yet."
+      },
+      {
+        "start": 11.120000000000001,
+        "end": 12.780000000000001,
+        "text": " But Appian's answer is now."
+      },
+      {
+        "start": 13.0,
+        "end": 15.26,
+        "text": " Appian technology makes enterprise AI reliable."
+      },
+      {
+        "start": 15.52,
+        "end": 19.98,
+        "text": " With Appian, you can put agents directly in your processes where they have the right data and guardrails."
+      },
+      {
+        "start": 20.3,
+        "end": 23.46,
+        "text": " Appian is proven in the most demanding, highly regulated environments."
+      },
+      {
+        "start": 23.82,
+        "end": 29.060000000000002,
+        "text": " It's time to connect the world's most important technology to the world's most important work, yours."
+      },
+      {
+        "start": 29.72,
+        "end": 31.400000000000002,
+        "text": " Appian, serious AI."
+      },
+      {
+        "start": 31.84,
+        "end": 34.5,
+        "text": " Learn more at appian.com slash pivot."
+      },
+      {
+        "start": 59.44,
+        "end": 60.88,
+        "text": " Atlassian's teamwork graph."
+      },
+      {
+        "start": 61.0,
+        "end": 63.54,
+        "text": " Your AI agents don't just give an answer to a prompt."
+      },
+      {
+        "start": 63.660000000000004,
+        "end": 65.72,
+        "text": " They bring together your work across Jira."
+      },
+      {
+        "start": 66.0,
+        "end": 70.82000000000001,
+        "text": " Jira by Atlassian gives your teams the context, visibility, and control to move work forward."
+      },
+      {
+        "start": 71.08,
+        "end": 73.22,
+        "text": " Try it for free at jira.com."
+      },
+      {
+        "start": 73.3,
+        "end": 75.9,
+        "text": " That's J-I-R-A dot com."
+      },
+      {
+        "start": 80.06,
+        "end": 81.8,
+        "text": " Support for the show comes from Odoo."
+      },
+      {
+        "start": 81.8,
+        "end": 85.16,
+        "text": " Running a business shouldn't feel like surviving a software group project."
+      },
+      {
+        "start": 85.16,
+        "end": 88.12,
+        "text": " One app for accounting, another for inventory, another for sales."
+      },
+      {
+        "start": 88.28,
+        "end": 90.36,
+        "text": " And somehow, none of them speak to each other."
+      },
+      {
+        "start": 90.58,
+        "end": 91.92,
+        "text": " That's where Odoo comes in."
+      },
+      {
+        "start": 92.08,
+        "end": 95.3,
+        "text": " An all-in-one business management software that brings every part of your business together."
+      },
+      {
+        "start": 95.5,
+        "end": 97.54,
+        "text": " From sales and accounting to inventory and marketing."
+      },
+      {
+        "start": 97.68,
+        "end": 99.02,
+        "text": " All in one powerful platform."
+      },
+      {
+        "start": 99.38,
+        "end": 100.42,
+        "text": " No messy integrations."
+      },
+      {
+        "start": 100.56,
+        "end": 101.84,
+        "text": " No bouncing between tabs."
+      },
+      {
+        "start": 101.94,
+        "end": 103.54,
+        "text": " And best of all, no spreadsheets."
+      },
+      {
+        "start": 103.54,
+        "end": 107.74000000000001,
+        "text": " Stop managing software and start managing your business with one unified system."
+      },
+      {
+        "start": 107.96000000000001,
+        "end": 111.18,
+        "text": " Try for free today at odoo.com slash pivot."
+      },
+      {
+        "start": 111.5,
+        "end": 114.76,
+        "text": " That's odoo.com slash pivot."
+      },
+      {
+        "start": 119.54,
+        "end": 121.76,
+        "text": " I was already doing pretty well when I met you, but thank you."
+      },
+      {
+        "start": 121.78,
+        "end": 122.52,
+        "text": " I know, but come on."
+      },
+      {
+        "start": 122.68,
+        "end": 124.7,
+        "text": " Yes, you were the wind beneath my sails."
+      },
+      {
+        "start": 130.38,
+        "end": 131.04,
+        "text": " Hi, everyone."
+      },
+      {
+        "start": 131.16,
+        "end": 134.14000000000001,
+        "text": " This is Pivot from New York Magazine and the Vox Media Podcast Network."
+      },
+      {
+        "start": 134.26,
+        "end": 135.04,
+        "text": " I'm Kara Swisher."
+      },
+      {
+        "start": 135.36,
+        "end": 136.3,
+        "text": " And I'm Scott Galloway."
+      },
+      {
+        "start": 136.68,
+        "end": 139.84,
+        "text": " And Scott, this is our end-of-year listener mail episode."
+      },
+      {
+        "start": 139.94,
+        "end": 140.70000000000002,
+        "text": " One of our favorites."
+      },
+      {
+        "start": 140.82,
+        "end": 142.5,
+        "text": " Are you ready to hear from the people?"
+      },
+      {
+        "start": 142.78,
+        "end": 143.34,
+        "text": " So ready."
+      },
+      {
+        "start": 143.72,
+        "end": 147.14000000000001,
+        "text": " Okay, Scott, let's kick off with a blunt question from a listener in Michigan."
+      },
+      {
+        "start": 147.3,
+        "end": 147.82,
+        "text": " Let's listen."
+      },
+      {
+        "start": 148.62,
+        "end": 150.72,
+        "text": " I'm Chris Bidlack from Ann Arbor, Michigan."
+      },
+      {
+        "start": 150.72,
+        "end": 151.78,
+        "text": " And here's my question."
+      },
+      {
+        "start": 152.6,
+        "end": 157.52,
+        "text": " Why do so many brilliant and successful individuals tend to be assholes?"
+      },
+      {
+        "start": 159.46,
+        "end": 162.64000000000001,
+        "text": " Chris, Michiganers are supposed to be nice."
+      },
+      {
+        "start": 162.64000000000001,
+        "end": 163.86,
+        "text": " What in the heck it is?"
+      },
+      {
+        "start": 163.86,
+        "end": 164.3,
+        "text": " Scott, do you have some thoughts?"
+      },
+      {
+        "start": 165.98,
+        "end": 167.96,
+        "text": " Scott, do you have some thoughts?"
+      },
+      {
+        "start": 168.06,
+        "end": 168.70000000000002,
+        "text": " Very quickly."
+      },
+      {
+        "start": 168.96,
+        "end": 169.38,
+        "text": " Go ahead."
+      },
+      {
+        "start": 169.48,
+        "end": 170.52,
+        "text": " Tell Chris why."
+      },
+      {
+        "start": 170.64000000000001,
+        "end": 172.72,
+        "text": " I don't agree with that, Chris."
+      },
+      {
+        "start": 172.82,
+        "end": 173.16,
+        "text": " I'm sorry."
+      },
+      {
+        "start": 173.26,
+        "end": 176.26,
+        "text": " I think there's a lot of wonderful people who are brilliant and successful."
+      },
+      {
+        "start": 176.52,
+        "end": 177.42000000000002,
+        "text": " But I agree."
+      },
+      {
+        "start": 177.6,
+        "end": 181.70000000000002,
+        "text": " The tech people have not exactly bade themselves in glory this year."
+      },
+      {
+        "start": 181.76,
+        "end": 182.86,
+        "text": " And they look like assholes."
+      },
+      {
+        "start": 183.0,
+        "end": 185.08,
+        "text": " But there's quite a few really good ones, too."
+      },
+      {
+        "start": 185.20000000000002,
+        "end": 186.14000000000001,
+        "text": " But go ahead, Scott."
+      },
+      {
+        "start": 186.22,
+        "end": 187.34,
+        "text": " You answer this one quickly."
+      },
+      {
+        "start": 187.74,
+        "end": 187.84,
+        "text": " Yeah."
+      },
+      {
+        "start": 187.92000000000002,
+        "end": 192.26,
+        "text": " Look, in general, I think successful people are successful because they are put in a room"
+      },
+      {
+        "start": 192.26,
+        "end": 195.3,
+        "text": " full of opportunities because they develop a lot of allies along the way."
+      },
+      {
+        "start": 195.36,
+        "end": 197.38,
+        "text": " So I'm not sure I agree with the underlying premise."
+      },
+      {
+        "start": 197.38,
+        "end": 204.32,
+        "text": " I think what he's probably referring to is a group of people mostly in tech that have become,"
+      },
+      {
+        "start": 204.44,
+        "end": 206.74,
+        "text": " they've separated themselves from America."
+      },
+      {
+        "start": 206.74,
+        "end": 211.22,
+        "text": " And they don't feel, it doesn't feel as if they feel they have a vested interest in the"
+      },
+      {
+        "start": 211.22,
+        "end": 212.66,
+        "text": " commonwealth and the well-being."
+      },
+      {
+        "start": 212.66,
+        "end": 215.32,
+        "text": " And I think some of that's true because they have their own health care, they have their"
+      },
+      {
+        "start": 215.32,
+        "end": 217.34,
+        "text": " own transportation, they have their own security."
+      },
+      {
+        "start": 217.6,
+        "end": 223.36,
+        "text": " And also, I think you have to surround yourself with people who keep you in check and don't"
+      },
+      {
+        "start": 223.36,
+        "end": 226.66,
+        "text": " make sure that you don't believe your own press."
+      },
+      {
+        "start": 226.8,
+        "end": 231.48000000000002,
+        "text": " And it's easy as you get more and more successful to start thinking anything you say, anything"
+      },
+      {
+        "start": 231.48000000000002,
+        "end": 234.0,
+        "text": " you think is appropriate and correct."
+      },
+      {
+        "start": 234.26,
+        "end": 238.18,
+        "text": " And you have to have the discipline to surround yourself with people or you have to have a"
+      },
+      {
+        "start": 238.18,
+        "end": 242.16,
+        "text": " code, whether it's morality, humility, grace, religion, whatever your code is."
+      },
+      {
+        "start": 242.8,
+        "end": 246.74,
+        "text": " But I would argue the vast majority of successful people are good people."
+      },
+      {
+        "start": 246.74,
+        "end": 249.28,
+        "text": " And that's a key component or pillar of their success."
+      },
+      {
+        "start": 249.48000000000002,
+        "end": 250.26000000000002,
+        "text": " I would agree."
+      },
+      {
+        "start": 250.36,
+        "end": 255.64000000000001,
+        "text": " I think the problem is these tech bro, some of them, like Elon Musk or others, even Dario,"
+      },
+      {
+        "start": 255.88,
+        "end": 257.5,
+        "text": " they've got to just sit down and shut up."
+      },
+      {
+        "start": 257.62,
+        "end": 260.52,
+        "text": " They're really, they're not doing themselves any good."
+      },
+      {
+        "start": 260.68,
+        "end": 263.06,
+        "text": " We find them irritating and weird and scary."
+      },
+      {
+        "start": 263.5,
+        "end": 264.82,
+        "text": " And they need to stop talking."
+      },
+      {
+        "start": 264.96,
+        "end": 265.74,
+        "text": " They talk too much."
+      },
+      {
+        "start": 265.82,
+        "end": 267.52,
+        "text": " They talk about too many things too much."
+      },
+      {
+        "start": 267.9,
+        "end": 269.12,
+        "text": " They have to stop having opinions."
+      },
+      {
+        "start": 269.22,
+        "end": 273.82,
+        "text": " The same thing with a lot like, I'm thinking of someone who really irritates me, Sean Duffy,"
+      },
+      {
+        "start": 274.06,
+        "end": 275.44,
+        "text": " the transportation secretary."
+      },
+      {
+        "start": 275.58,
+        "end": 277.52,
+        "text": " I'm like, you don't have expertise, stop talking."
+      },
+      {
+        "start": 278.0,
+        "end": 278.62,
+        "text": " And I think that's-"
+      },
+      {
+        "start": 278.62,
+        "end": 279.46,
+        "text": " That's just incompetent."
+      },
+      {
+        "start": 279.48,
+        "end": 280.7,
+        "text": " I agree with you."
+      },
+      {
+        "start": 280.78000000000003,
+        "end": 283.74,
+        "text": " But I think it used to be successful people would keep it to themselves."
+      },
+      {
+        "start": 284.06,
+        "end": 285.62,
+        "text": " Now they will not keep it to themselves."
+      },
+      {
+        "start": 286.06,
+        "end": 288.78000000000003,
+        "text": " But there's also the media rewards being an asshole."
+      },
+      {
+        "start": 289.12,
+        "end": 289.88,
+        "text": " Yeah, I guess."
+      },
+      {
+        "start": 290.04,
+        "end": 295.82,
+        "text": " Donald Trump and the media, they've sort of said, no, the algorithm is to double down,"
+      },
+      {
+        "start": 296.12,
+        "end": 301.16,
+        "text": " be obnoxious, be heard, be famous, even if it's famous for the wrong reasons."
+      },
+      {
+        "start": 301.42,
+        "end": 306.6,
+        "text": " So the media ecosystem, the algorithms kind of promote and reward asshole-ish behavior."
+      },
+      {
+        "start": 307.18,
+        "end": 308.52,
+        "text": " But we don't agree with you."
+      },
+      {
+        "start": 308.52,
+        "end": 312.58,
+        "text": " I think to be successful, you do have to have a team of people and you have to have a lot of people around you."
+      },
+      {
+        "start": 312.66,
+        "end": 317.6,
+        "text": " And like, I think the downfall of Jensen Wong is very clearly something's happening."
+      },
+      {
+        "start": 317.74,
+        "end": 319.48,
+        "text": " You know, he had to make himself the center of attention."
+      },
+      {
+        "start": 319.94,
+        "end": 325.0,
+        "text": " And kind of there's stories of him being a real asshole to people, which isn't a surprise to most people."
+      },
+      {
+        "start": 325.12,
+        "end": 328.08,
+        "text": " But I think long-term, be Warren Buffett."
+      },
+      {
+        "start": 328.24,
+        "end": 329.28000000000003,
+        "text": " Don't be Jensen Wong."
+      },
+      {
+        "start": 329.28000000000003,
+        "end": 330.14,
+        "text": " I was just going to bring him up."
+      },
+      {
+        "start": 330.26,
+        "end": 331.1,
+        "text": " Did you see his will?"
+      },
+      {
+        "start": 331.44,
+        "end": 331.66,
+        "text": " Yeah."
+      },
+      {
+        "start": 331.88,
+        "end": 338.62,
+        "text": " He's given $100 million to his wife, $3 million to his assistant, $100 grand, which is money, but it's not a ton of money to the long-term employees."
+      },
+      {
+        "start": 338.82,
+        "end": 340.66,
+        "text": " So if it's $160 billion in wealth."
+      },
+      {
+        "start": 340.92,
+        "end": 342.38,
+        "text": " $20 million to his kids, that's all."
+      },
+      {
+        "start": 342.5,
+        "end": 343.48,
+        "text": " And then everything else goes."
+      },
+      {
+        "start": 343.74,
+        "end": 349.18,
+        "text": " And he's giving, so basically he's giving like $159.7 or $159.5 to charity."
+      },
+      {
+        "start": 349.56,
+        "end": 349.74,
+        "text": " Yeah."
+      },
+      {
+        "start": 350.22,
+        "end": 350.76,
+        "text": " Be it, Warren."
+      },
+      {
+        "start": 350.96,
+        "end": 353.0,
+        "text": " He's more of a lot of the people I run into."
+      },
+      {
+        "start": 353.1,
+        "end": 356.42,
+        "text": " We just happen to be running with a crowd that really needs to sit down and shut up."
+      },
+      {
+        "start": 356.6,
+        "end": 357.22,
+        "text": " Okay, Scott."
+      },
+      {
+        "start": 357.3,
+        "end": 357.84000000000003,
+        "text": " Next question."
+      },
+      {
+        "start": 357.94,
+        "end": 359.12,
+        "text": " Something we talk about a lot."
+      },
+      {
+        "start": 359.32,
+        "end": 360.26,
+        "text": " Regulating big tech."
+      },
+      {
+        "start": 360.36,
+        "end": 360.8,
+        "text": " Let's listen."
+      },
+      {
+        "start": 361.52,
+        "end": 364.6,
+        "text": " I'm Denise Duffy from Hillsborough, North Carolina."
+      },
+      {
+        "start": 365.66,
+        "end": 376.44,
+        "text": " And what I'd like to know from Kara and Scott is if you think we need an FTA, a Federal Technology Administration."
+      },
+      {
+        "start": 377.0,
+        "end": 388.42,
+        "text": " We don't allow the drug companies or food producers or the airline industry to have unfettered access to our health, our safety."
+      },
+      {
+        "start": 389.04,
+        "end": 393.42,
+        "text": " How much longer are we going to let these tech guys run around like wild dogs?"
+      },
+      {
+        "start": 394.06,
+        "end": 395.36,
+        "text": " Wild dogs, Denise."
+      },
+      {
+        "start": 395.62,
+        "end": 396.96000000000004,
+        "text": " God, we have such smart listeners."
+      },
+      {
+        "start": 397.46000000000004,
+        "end": 399.1,
+        "text": " I have not thought we needed one."
+      },
+      {
+        "start": 399.18,
+        "end": 399.58,
+        "text": " Now I do."
+      },
+      {
+        "start": 399.88,
+        "end": 401.26,
+        "text": " I have to say I've come around to it."
+      },
+      {
+        "start": 401.3,
+        "end": 406.2,
+        "text": " If there is an organized way to deal it, it's just a question of what it encompasses, right?"
+      },
+      {
+        "start": 406.52,
+        "end": 408.12,
+        "text": " Is it an AI, a Federal AI?"
+      },
+      {
+        "start": 408.54,
+        "end": 417.98,
+        "text": " There certainly needs to be some sort of more standard agency that looks at the safety of AI platforms and the versions they're putting out."
+      },
+      {
+        "start": 417.98,
+        "end": 420.06,
+        "text": " Because these things can be very dangerous."
+      },
+      {
+        "start": 420.06,
+        "end": 432.90000000000003,
+        "text": " So there has to be some mechanism in place, independent from the president, independent from these tech companies, independent from a lot of things that will allow them to have some oversight over it."
+      },
+      {
+        "start": 432.96000000000004,
+        "end": 435.42,
+        "text": " So it's so dispersed over the federal government."
+      },
+      {
+        "start": 435.56,
+        "end": 441.68,
+        "text": " It's a problem because these guys can get around it because it's so dispersed and then they can manipulate various parts of it."
+      },
+      {
+        "start": 441.68,
+        "end": 443.76,
+        "text": " And I do think some of the power should."
+      },
+      {
+        "start": 443.76,
+        "end": 453.66,
+        "text": " One of the things I do think, speaking of the FCC, which is an agency that monitors, I don't think if streamers are not regulated, neither should broadcast networks anymore."
+      },
+      {
+        "start": 453.84000000000003,
+        "end": 454.6,
+        "text": " It's just ridiculous."
+      },
+      {
+        "start": 455.22,
+        "end": 460.28000000000003,
+        "text": " I think the power that Brandon Carr has tried to assert is he looks like a fool."
+      },
+      {
+        "start": 460.36,
+        "end": 461.44,
+        "text": " He loses all the time."
+      },
+      {
+        "start": 461.58,
+        "end": 463.36,
+        "text": " He should get his dirty mitts out of it."
+      },
+      {
+        "start": 463.74,
+        "end": 466.42,
+        "text": " And so you should remove certain powers from others."
+      },
+      {
+        "start": 466.68,
+        "end": 471.6,
+        "text": " Either you regulate them all or you don't regulate at all in that regard."
+      },
+      {
+        "start": 471.74,
+        "end": 473.72,
+        "text": " So I kind of think so in some form."
+      },
+      {
+        "start": 473.8,
+        "end": 476.46000000000004,
+        "text": " I'm not sure it should be a whole stand-up, a whole agency with a building."
+      },
+      {
+        "start": 477.22,
+        "end": 478.04,
+        "text": " Your thoughts, Scott?"
+      },
+      {
+        "start": 478.36,
+        "end": 480.58,
+        "text": " You answered it perfectly and she answered her own question."
+      },
+      {
+        "start": 480.88,
+        "end": 484.7,
+        "text": " I think even tech has come to the realization that they're like, I feel a little bit for Dario."
+      },
+      {
+        "start": 484.7,
+        "end": 490.6,
+        "text": " I think some of them are like, Jesus Christ, just give us a rule book such that we know that if we play by the rules, we won't get shit posted."
+      },
+      {
+        "start": 490.76,
+        "end": 495.36,
+        "text": " At this point, they're ready for an agency to deflect where it's like, okay, we're playing by the rules."
+      },
+      {
+        "start": 495.48,
+        "end": 498.56,
+        "text": " So if you think that this is out of control, go after the regulatory body."
+      },
+      {
+        "start": 498.90000000000003,
+        "end": 501.06,
+        "text": " We cooperate on nuclear weapons."
+      },
+      {
+        "start": 501.42,
+        "end": 503.68,
+        "text": " It takes 10 years to get a drug through the FDA."
+      },
+      {
+        "start": 503.68,
+        "end": 512.84,
+        "text": " And yet OpenAI or Anthropic can just release a model or a Chinese open weight model can come in and you can start asking the questions about making bioweapons with kitchen supplies."
+      },
+      {
+        "start": 513.34,
+        "end": 515.8,
+        "text": " And also it presents a huge opportunity."
+      },
+      {
+        "start": 516.38,
+        "end": 521.92,
+        "text": " We've got to dispel the myth that regulation hamstrings or dampens economic growth."
+      },
+      {
+        "start": 522.12,
+        "end": 523.86,
+        "text": " It is key to economic growth."
+      },
+      {
+        "start": 523.96,
+        "end": 528.14,
+        "text": " So everyone knows the rules are playing by and can help scale an industry."
+      },
+      {
+        "start": 528.14,
+        "end": 532.2,
+        "text": " It's also an enormous opportunity for multilateral cooperation."
+      },
+      {
+        "start": 532.64,
+        "end": 535.4,
+        "text": " China doesn't want people mixing up bioweapons."
+      },
+      {
+        "start": 535.9,
+        "end": 539.26,
+        "text": " Even Russia has a vested interest in reducing terrorism."
+      },
+      {
+        "start": 539.5600000000001,
+        "end": 551.5,
+        "text": " So this is an opportunity for us to create a regulatory body similar to the International Atomic Energy Association where we say, look, we may have different interests economically, even politically, maybe militarily, but there's so much overlap."
+      },
+      {
+        "start": 551.82,
+        "end": 551.92,
+        "text": " Yeah."
+      },
+      {
+        "start": 551.98,
+        "end": 553.3000000000001,
+        "text": " There's a global element here."
+      },
+      {
+        "start": 553.66,
+        "end": 558.24,
+        "text": " That's why we need an agency where a person that they can look to, someone who is independent."
+      },
+      {
+        "start": 558.24,
+        "end": 573.98,
+        "text": " But let's just start with a blue urban panel that says before any of these frontier models can release anything, a group of very smart people bang on the thing for 90 days and ask it the worst and ugliest questions and see what comes back and then say, OK, we don't approve this until you do X, Y and Z."
+      },
+      {
+        "start": 574.44,
+        "end": 579.1800000000001,
+        "text": " Yeah, we have standards bureaus all over the federal government that have been protective of us."
+      },
+      {
+        "start": 579.62,
+        "end": 581.14,
+        "text": " Inspectors, generals, all kinds of things."
+      },
+      {
+        "start": 581.3000000000001,
+        "end": 590.26,
+        "text": " Yeah, we have to make them safer, the inspector generals from presidential meddling, because even though it's like, oh, there won't be one like Trump, now we see what he did."
+      },
+      {
+        "start": 590.42,
+        "end": 593.38,
+        "text": " And so we have to put in some sort of safety measures in that regard."
+      },
+      {
+        "start": 593.52,
+        "end": 595.0600000000001,
+        "text": " That kind of stuff where he can't meddle."
+      },
+      {
+        "start": 595.12,
+        "end": 596.94,
+        "text": " He's now meddling with a copyright office."
+      },
+      {
+        "start": 597.16,
+        "end": 601.0600000000001,
+        "text": " He's meddling all over the place in ways that he shouldn't be able to."
+      },
+      {
+        "start": 601.28,
+        "end": 604.36,
+        "text": " And that's the kind of stuff that needs to stay independent."
+      },
+      {
+        "start": 604.6,
+        "end": 607.88,
+        "text": " And how to do that is obviously difficult, but we're smart people."
+      },
+      {
+        "start": 607.9,
+        "end": 608.58,
+        "text": " We can figure it out."
+      },
+      {
+        "start": 608.58,
+        "end": 614.12,
+        "text": " But I do think a federal technology administration, you know, you hate to say let's have another one, but it makes sense."
+      },
+      {
+        "start": 614.16,
+        "end": 617.88,
+        "text": " And we have some agencies that maybe are talking about an era long past."
+      },
+      {
+        "start": 618.12,
+        "end": 630.62,
+        "text": " And so we really do need to have some centralized situation here, including regular legislation around privacy, algorithm, transparency, AI safety, child safety, etc."
+      },
+      {
+        "start": 630.8000000000001,
+        "end": 634.38,
+        "text": " So it's got to coalesce instead of they benefit from it being everywhere."
+      },
+      {
+        "start": 634.46,
+        "end": 635.94,
+        "text": " And now I think they're not benefiting."
+      },
+      {
+        "start": 635.94,
+        "end": 638.2,
+        "text": " All right, Scott, let's take a quick break."
+      },
+      {
+        "start": 638.44,
+        "end": 640.46,
+        "text": " And we'll be back with more listener questions."
+      },
+      {
+        "start": 668.3000000000001,
+        "end": 670.3000000000001,
+        "text": " Thank you."
+      },
+      {
+        "start": 670.3000000000001,
+        "end": 670.3000000000001,
+        "text": " Thank you."
+      },
+      {
+        "start": 670.3000000000001,
+        "end": 670.3000000000001,
+        "text": " Thank you."
+      },
+      {
+        "start": 698.3000000000001,
+        "end": 700.3000000000001,
+        "text": " Thank you."
+      },
+      {
+        "start": 700.3000000000001,
+        "end": 702.3000000000001,
+        "text": " Thank you."
+      },
+      {
+        "start": 702.3000000000001,
+        "end": 705.82,
+        "text": " And subscribe to Inside Blackstone wherever you get your podcasts."
+      },
+      {
+        "start": 705.82,
+        "end": 710.1800000000001,
+        "text": " Support for this show comes from CoreWeave."
+      },
+      {
+        "start": 710.1800000000001,
+        "end": 712.6800000000001,
+        "text": " AI breakthroughs don't happen in a vacuum."
+      },
+      {
+        "start": 713.02,
+        "end": 715.88,
+        "text": " They require infrastructure that can keep pace with ambition."
+      },
+      {
+        "start": 716.38,
+        "end": 718.84,
+        "text": " The companies that win won't simply have the best ideas,"
+      },
+      {
+        "start": 718.94,
+        "end": 721.5,
+        "text": " they'll have the performance and partnerships to execute them."
+      },
+      {
+        "start": 721.7,
+        "end": 723.0600000000001,
+        "text": " That's where CoreWeave comes in."
+      },
+      {
+        "start": 723.26,
+        "end": 726.84,
+        "text": " CoreWeave provides specialized cloud infrastructure for AI workloads,"
+      },
+      {
+        "start": 727.0,
+        "end": 729.0,
+        "text": " enabling faster model training and deployment."
+      },
+      {
+        "start": 729.4,
+        "end": 733.6800000000001,
+        "text": " Consider Hudson River Trading, one of the world's leading quantitative trading firms."
+      },
+      {
+        "start": 733.9,
+        "end": 738.22,
+        "text": " HRT has signed a multi-year agreement with CoreWeave to power its AI research."
+      },
+      {
+        "start": 738.22,
+        "end": 743.48,
+        "text": " The partnership with CoreWeave allows the company the capacity to tackle increasingly complex models"
+      },
+      {
+        "start": 743.48,
+        "end": 745.88,
+        "text": " with CoreWeave direct-to-expect support."
+      },
+      {
+        "start": 746.14,
+        "end": 751.8000000000001,
+        "text": " Now, HRT has fewer bottlenecks and less turnaround time between ambitious ideas and tangible advantages."
+      },
+      {
+        "start": 752.12,
+        "end": 752.9,
+        "text": " Then there's Cohere."
+      },
+      {
+        "start": 753.1,
+        "end": 756.94,
+        "text": " They build AI models that businesses can securely customize and control."
+      },
+      {
+        "start": 757.28,
+        "end": 763.04,
+        "text": " Working with CoreWeave, Cohere trained models up to three times faster than on previous GPUs."
+      },
+      {
+        "start": 763.34,
+        "end": 766.9200000000001,
+        "text": " Cohere gives pioneers the pace, performance, and partnership they need"
+      },
+      {
+        "start": 766.9200000000001,
+        "end": 768.9,
+        "text": " to accelerate breakthroughs with AI."
+      },
+      {
+        "start": 769.24,
+        "end": 770.94,
+        "text": " Discovery is a human pursuit."
+      },
+      {
+        "start": 771.1800000000001,
+        "end": 772.84,
+        "text": " CoreWeave is built for yours."
+      },
+      {
+        "start": 773.1800000000001,
+        "end": 778.52,
+        "text": " To learn more about the essential cloud for AI, go to coreweave.com slash discovery."
+      },
+      {
+        "start": 780.74,
+        "end": 782.4,
+        "text": " Support for the show comes from Brex."
+      },
+      {
+        "start": 782.5,
+        "end": 784.04,
+        "text": " When someone asks, how's business?"
+      },
+      {
+        "start": 784.24,
+        "end": 786.4200000000001,
+        "text": " What they're really asking is, how are your finances?"
+      },
+      {
+        "start": 786.88,
+        "end": 789.94,
+        "text": " Brex knows that every single decision your company makes is a financial one,"
+      },
+      {
+        "start": 790.16,
+        "end": 793.2,
+        "text": " so your finance team can't afford to be stuck reporting on the past."
+      },
+      {
+        "start": 793.4200000000001,
+        "end": 796.6800000000001,
+        "text": " Brex is the intelligent finance platform that combines global corporate cards,"
+      },
+      {
+        "start": 796.84,
+        "end": 801.3000000000001,
+        "text": " expense management, banking, bill pay, and travel, giving you real-time visibility over every dollar."
+      },
+      {
+        "start": 801.66,
+        "end": 804.72,
+        "text": " And because Brex automates manual work from expenses to monthly close,"
+      },
+      {
+        "start": 804.8000000000001,
+        "end": 806.72,
+        "text": " you can chase opportunities instead of receipts."
+      },
+      {
+        "start": 807.04,
+        "end": 811.0,
+        "text": " Take control of your time and money with Brex and make sure every dollar moves you forward."
+      },
+      {
+        "start": 811.34,
+        "end": 815.24,
+        "text": " Thousands of companies, including Anthropik, Coinbase, and DoorDash, already run on Brex."
+      },
+      {
+        "start": 815.44,
+        "end": 817.96,
+        "text": " Head to brex.com slash forward to join them."
+      },
+      {
+        "start": 818.1800000000001,
+        "end": 820.1,
+        "text": " That's brex.com slash forward."
+      },
+      {
+        "start": 828.5,
+        "end": 829.52,
+        "text": " Scott, we're back."
+      },
+      {
+        "start": 829.6,
+        "end": 833.02,
+        "text": " We've got a ton of questions about AI and the workforce, which makes sense."
+      },
+      {
+        "start": 833.1800000000001,
+        "end": 836.5600000000001,
+        "text": " Let's find out what this listener in North Carolina had to say."
+      },
+      {
+        "start": 836.88,
+        "end": 837.76,
+        "text": " Hello, everyone."
+      },
+      {
+        "start": 837.9,
+        "end": 839.86,
+        "text": " Dr. Richardson here out of North Carolina."
+      },
+      {
+        "start": 839.86,
+        "end": 845.54,
+        "text": " Listen, my question is, what advice would you give young professionals such as myself"
+      },
+      {
+        "start": 845.54,
+        "end": 851.7,
+        "text": " that is living in this digital world where AI is reshaping the future, everything is changing,"
+      },
+      {
+        "start": 851.7,
+        "end": 858.86,
+        "text": " and we are trying to stay financially stable and also trying to make sure that we stay"
+      },
+      {
+        "start": 858.88,
+        "end": 861.36,
+        "text": " you'll have a place in the workforce."
+      },
+      {
+        "start": 861.52,
+        "end": 862.62,
+        "text": " What advice would you give?"
+      },
+      {
+        "start": 863.22,
+        "end": 864.26,
+        "text": " Scott, why don't you go first?"
+      },
+      {
+        "start": 864.54,
+        "end": 865.64,
+        "text": " I have a second screen,"
+      },
+      {
+        "start": 865.96,
+        "end": 867.74,
+        "text": " and that is anytime you get something digital,"
+      },
+      {
+        "start": 868.02,
+        "end": 870.86,
+        "text": " throw it into AI and ask it to analyze it,"
+      },
+      {
+        "start": 870.9399999999999,
+        "end": 872.78,
+        "text": " see what it finds that you may be missing."
+      },
+      {
+        "start": 873.0,
+        "end": 874.02,
+        "text": " Get AI competent."
+      },
+      {
+        "start": 874.4,
+        "end": 875.9,
+        "text": " I remember when I first moved to New York"
+      },
+      {
+        "start": 875.9,
+        "end": 876.8,
+        "text": " and I hired an assistant"
+      },
+      {
+        "start": 876.8,
+        "end": 878.4399999999999,
+        "text": " or was interviewing an assistant,"
+      },
+      {
+        "start": 878.7,
+        "end": 880.82,
+        "text": " and one said, I just don't like computers."
+      },
+      {
+        "start": 880.96,
+        "end": 881.82,
+        "text": " I'm like, well, okay,"
+      },
+      {
+        "start": 881.82,
+        "end": 883.24,
+        "text": " you can't be in a workplace"
+      },
+      {
+        "start": 883.24,
+        "end": 884.66,
+        "text": " if you don't like computers."
+      },
+      {
+        "start": 884.94,
+        "end": 885.88,
+        "text": " You need to understand AI."
+      },
+      {
+        "start": 886.32,
+        "end": 888.1,
+        "text": " And, you know, as I often say,"
+      },
+      {
+        "start": 888.26,
+        "end": 889.62,
+        "text": " it's not that AI is going to take your job."
+      },
+      {
+        "start": 889.7,
+        "end": 891.72,
+        "text": " Somebody who understands AI is going to take your job."
+      },
+      {
+        "start": 891.9,
+        "end": 893.46,
+        "text": " So just get AI competent, literate."
+      },
+      {
+        "start": 893.62,
+        "end": 896.42,
+        "text": " Also, I think this is a young man."
+      },
+      {
+        "start": 896.84,
+        "end": 898.72,
+        "text": " Be as supportive of your colleagues as possible"
+      },
+      {
+        "start": 898.72,
+        "end": 901.46,
+        "text": " and also be as social as possible."
+      },
+      {
+        "start": 901.92,
+        "end": 904.02,
+        "text": " And relationships have always been"
+      },
+      {
+        "start": 904.02,
+        "end": 905.06,
+        "text": " a key point of differentiation."
+      },
+      {
+        "start": 905.54,
+        "end": 907.5,
+        "text": " They're going to be the point of differentiation"
+      },
+      {
+        "start": 907.5,
+        "end": 910.02,
+        "text": " because people are going to be able to AI"
+      },
+      {
+        "start": 910.02,
+        "end": 911.52,
+        "text": " the shit out of their LinkedIn profile"
+      },
+      {
+        "start": 911.52,
+        "end": 912.58,
+        "text": " to make it look good."
+      },
+      {
+        "start": 912.68,
+        "end": 915.54,
+        "text": " You're going to have AI scanning thousands of LinkedIn."
+      },
+      {
+        "start": 915.8199999999999,
+        "end": 917.08,
+        "text": " The person who's going to get the job"
+      },
+      {
+        "start": 917.08,
+        "end": 918.74,
+        "text": " is someone who's going to have an internal advocate"
+      },
+      {
+        "start": 918.74,
+        "end": 919.68,
+        "text": " at the company."
+      },
+      {
+        "start": 920.02,
+        "end": 921.76,
+        "text": " So when someone says to me,"
+      },
+      {
+        "start": 921.8,
+        "end": 922.72,
+        "text": " I'm out of work, what do I do?"
+      },
+      {
+        "start": 922.76,
+        "end": 924.4,
+        "text": " I'm like, go out every night and be social."
+      },
+      {
+        "start": 924.8199999999999,
+        "end": 926.28,
+        "text": " Meet as many people as possible."
+      },
+      {
+        "start": 926.5,
+        "end": 927.2,
+        "text": " Ask them for help."
+      },
+      {
+        "start": 927.26,
+        "end": 927.8199999999999,
+        "text": " Be vulnerable."
+      },
+      {
+        "start": 928.04,
+        "end": 928.98,
+        "text": " Beyond the obvious stuff,"
+      },
+      {
+        "start": 929.04,
+        "end": 929.8199999999999,
+        "text": " investing in yourself,"
+      },
+      {
+        "start": 929.96,
+        "end": 930.8199999999999,
+        "text": " additional certification,"
+      },
+      {
+        "start": 931.0,
+        "end": 931.74,
+        "text": " additional training."
+      },
+      {
+        "start": 932.1,
+        "end": 933.4,
+        "text": " Become AI literate"
+      },
+      {
+        "start": 933.4,
+        "end": 934.8,
+        "text": " and be as social as possible."
+      },
+      {
+        "start": 935.22,
+        "end": 936.62,
+        "text": " Anytime you have the opportunity,"
+      },
+      {
+        "start": 936.76,
+        "end": 937.78,
+        "text": " you hear about a job"
+      },
+      {
+        "start": 937.78,
+        "end": 939.3199999999999,
+        "text": " opening at your company."
+      },
+      {
+        "start": 939.72,
+        "end": 941.8199999999999,
+        "text": " Scan your horizon of people you know"
+      },
+      {
+        "start": 941.8199999999999,
+        "end": 942.04,
+        "text": " and think,"
+      },
+      {
+        "start": 942.12,
+        "end": 943.6,
+        "text": " is there anyone I could do a solid for"
+      },
+      {
+        "start": 943.6,
+        "end": 944.78,
+        "text": " on any level?"
+      },
+      {
+        "start": 944.94,
+        "end": 947.12,
+        "text": " And start building a bank of goodwill and trust"
+      },
+      {
+        "start": 947.12,
+        "end": 950.94,
+        "text": " when you need a little bit of a hand up."
+      },
+      {
+        "start": 951.3199999999999,
+        "end": 951.48,
+        "text": " Anyway,"
+      },
+      {
+        "start": 951.62,
+        "end": 951.9,
+        "text": " and some,"
+      },
+      {
+        "start": 952.3199999999999,
+        "end": 953.54,
+        "text": " become AI literate"
+      },
+      {
+        "start": 953.54,
+        "end": 955.5,
+        "text": " and invest in relationships"
+      },
+      {
+        "start": 955.5,
+        "end": 956.66,
+        "text": " and try and,"
+      },
+      {
+        "start": 956.7,
+        "end": 957.62,
+        "text": " as often as you can,"
+      },
+      {
+        "start": 957.66,
+        "end": 958.4,
+        "text": " do people a solid,"
+      },
+      {
+        "start": 958.56,
+        "end": 959.94,
+        "text": " especially when you're his age"
+      },
+      {
+        "start": 959.94,
+        "end": 960.66,
+        "text": " as a young man."
+      },
+      {
+        "start": 961.04,
+        "end": 962.02,
+        "text": " I think that's excellent advice."
+      },
+      {
+        "start": 962.14,
+        "end": 962.62,
+        "text": " I think this,"
+      },
+      {
+        "start": 962.7,
+        "end": 964.06,
+        "text": " this thing we talked about previously,"
+      },
+      {
+        "start": 964.22,
+        "end": 965.72,
+        "text": " this FOBO fear of being obsolete"
+      },
+      {
+        "start": 965.72,
+        "end": 966.88,
+        "text": " is real for people"
+      },
+      {
+        "start": 966.88,
+        "end": 967.94,
+        "text": " up and down the chain"
+      },
+      {
+        "start": 967.94,
+        "end": 969.16,
+        "text": " from the very top"
+      },
+      {
+        "start": 969.16,
+        "end": 969.88,
+        "text": " to the very bottom."
+      },
+      {
+        "start": 970.04,
+        "end": 971.86,
+        "text": " And we've talked about this quite a bit."
+      },
+      {
+        "start": 971.98,
+        "end": 973.16,
+        "text": " And I think one of the,"
+      },
+      {
+        "start": 973.3,
+        "end": 974.16,
+        "text": " this has been a thing"
+      },
+      {
+        "start": 974.16,
+        "end": 975.3199999999999,
+        "text": " that's happened in our history"
+      },
+      {
+        "start": 975.3199999999999,
+        "end": 976.2,
+        "text": " many, many times."
+      },
+      {
+        "start": 976.36,
+        "end": 977.52,
+        "text": " This idea of what skills"
+      },
+      {
+        "start": 977.52,
+        "end": 977.94,
+        "text": " you're going to use."
+      },
+      {
+        "start": 978.12,
+        "end": 978.84,
+        "text": " Scott was pointing out"
+      },
+      {
+        "start": 978.84,
+        "end": 979.8199999999999,
+        "text": " the computer shift."
+      },
+      {
+        "start": 980.28,
+        "end": 981.44,
+        "text": " You kind of had to know it."
+      },
+      {
+        "start": 981.46,
+        "end": 982.34,
+        "text": " And I do say that people"
+      },
+      {
+        "start": 982.34,
+        "end": 982.96,
+        "text": " are always surprised."
+      },
+      {
+        "start": 983.06,
+        "end": 983.24,
+        "text": " I'm like,"
+      },
+      {
+        "start": 983.26,
+        "end": 984.58,
+        "text": " you need to learn to use AI."
+      },
+      {
+        "start": 984.74,
+        "end": 985.52,
+        "text": " You just have to."
+      },
+      {
+        "start": 985.58,
+        "end": 986.9,
+        "text": " You have to understand it at least."
+      },
+      {
+        "start": 987.2,
+        "end": 988.4,
+        "text": " I don't use it as much as Scott."
+      },
+      {
+        "start": 988.56,
+        "end": 989.62,
+        "text": " I don't find it useful,"
+      },
+      {
+        "start": 989.78,
+        "end": 990.74,
+        "text": " but I know that"
+      },
+      {
+        "start": 990.74,
+        "end": 992.3199999999999,
+        "text": " I probably should be using it more"
+      },
+      {
+        "start": 992.3199999999999,
+        "end": 993.4,
+        "text": " in some fashion."
+      },
+      {
+        "start": 993.54,
+        "end": 994.12,
+        "text": " But one of the things"
+      },
+      {
+        "start": 994.12,
+        "end": 995.0799999999999,
+        "text": " that I do think is important"
+      },
+      {
+        "start": 995.0799999999999,
+        "end": 996.66,
+        "text": " is to invest in human intelligence"
+      },
+      {
+        "start": 996.66,
+        "end": 997.6,
+        "text": " and to,"
+      },
+      {
+        "start": 997.78,
+        "end": 998.96,
+        "text": " and human interaction."
+      },
+      {
+        "start": 999.28,
+        "end": 1001.06,
+        "text": " I think Scott is absolutely right."
+      },
+      {
+        "start": 1001.1,
+        "end": 1002.26,
+        "text": " It matters a great deal"
+      },
+      {
+        "start": 1002.26,
+        "end": 1003.34,
+        "text": " how you get breaks."
+      },
+      {
+        "start": 1003.34,
+        "end": 1003.6800000000001,
+        "text": " I can,"
+      },
+      {
+        "start": 1003.9,
+        "end": 1004.4,
+        "text": " I mean,"
+      },
+      {
+        "start": 1004.46,
+        "end": 1005.28,
+        "text": " I know we're older,"
+      },
+      {
+        "start": 1005.42,
+        "end": 1006.86,
+        "text": " but pretty much every break I get now"
+      },
+      {
+        "start": 1006.86,
+        "end": 1008.42,
+        "text": " has to do with human interaction"
+      },
+      {
+        "start": 1008.42,
+        "end": 1008.96,
+        "text": " and,"
+      },
+      {
+        "start": 1009.0,
+        "end": 1009.8,
+        "text": " and things like that."
+      },
+      {
+        "start": 1009.86,
+        "end": 1010.8199999999999,
+        "text": " It's not the technology."
+      },
+      {
+        "start": 1010.98,
+        "end": 1012.3,
+        "text": " The ability to use technology"
+      },
+      {
+        "start": 1012.3,
+        "end": 1013.0,
+        "text": " as a tool"
+      },
+      {
+        "start": 1013.0,
+        "end": 1014.46,
+        "text": " rather than a replacement"
+      },
+      {
+        "start": 1014.46,
+        "end": 1016.06,
+        "text": " is really important."
+      },
+      {
+        "start": 1016.24,
+        "end": 1017.44,
+        "text": " You have to think of it like that."
+      },
+      {
+        "start": 1017.54,
+        "end": 1018.36,
+        "text": " There's a lot of,"
+      },
+      {
+        "start": 1018.44,
+        "end": 1019.46,
+        "text": " you can avail yourself"
+      },
+      {
+        "start": 1019.46,
+        "end": 1020.44,
+        "text": " to whether it's social media"
+      },
+      {
+        "start": 1020.44,
+        "end": 1021.24,
+        "text": " or other things"
+      },
+      {
+        "start": 1021.24,
+        "end": 1022.0,
+        "text": " to market yourself."
+      },
+      {
+        "start": 1022.16,
+        "end": 1023.48,
+        "text": " There's a lot of tools out there"
+      },
+      {
+        "start": 1023.48,
+        "end": 1024.28,
+        "text": " that we didn't have"
+      },
+      {
+        "start": 1024.28,
+        "end": 1024.96,
+        "text": " back in the day"
+      },
+      {
+        "start": 1024.96,
+        "end": 1025.48,
+        "text": " and those,"
+      },
+      {
+        "start": 1025.66,
+        "end": 1026.86,
+        "text": " you should use them as that."
+      },
+      {
+        "start": 1026.96,
+        "end": 1027.92,
+        "text": " The other thing I would say"
+      },
+      {
+        "start": 1027.92,
+        "end": 1029.92,
+        "text": " is don't become so frustrated."
+      },
+      {
+        "start": 1030.06,
+        "end": 1032.06,
+        "text": " You can irrelevant proof yourself"
+      },
+      {
+        "start": 1032.06,
+        "end": 1033.02,
+        "text": " in a lot of ways."
+      },
+      {
+        "start": 1033.2,
+        "end": 1034.44,
+        "text": " I think of my own sons."
+      },
+      {
+        "start": 1034.56,
+        "end": 1036.7,
+        "text": " They have kind of irrelevant proof jobs"
+      },
+      {
+        "start": 1036.7,
+        "end": 1037.44,
+        "text": " in a lot of ways"
+      },
+      {
+        "start": 1037.44,
+        "end": 1038.4,
+        "text": " and they thought about it"
+      },
+      {
+        "start": 1038.4,
+        "end": 1039.02,
+        "text": " very carefully"
+      },
+      {
+        "start": 1039.02,
+        "end": 1040.02,
+        "text": " and there's tons and tons"
+      },
+      {
+        "start": 1040.02,
+        "end": 1040.66,
+        "text": " of them out there."
+      },
+      {
+        "start": 1040.78,
+        "end": 1042.1,
+        "text": " If you want to go into certain things,"
+      },
+      {
+        "start": 1042.18,
+        "end": 1043.3,
+        "text": " there is more of a risk"
+      },
+      {
+        "start": 1043.3,
+        "end": 1045.0,
+        "text": " of AI supplanting you"
+      },
+      {
+        "start": 1045.0,
+        "end": 1045.86,
+        "text": " or replacing you"
+      },
+      {
+        "start": 1045.86,
+        "end": 1047.7,
+        "text": " or making your industry smaller."
+      },
+      {
+        "start": 1047.7,
+        "end": 1048.82,
+        "text": " But there's a lot,"
+      },
+      {
+        "start": 1048.94,
+        "end": 1049.94,
+        "text": " if you use your brain,"
+      },
+      {
+        "start": 1050.02,
+        "end": 1050.62,
+        "text": " you can really think"
+      },
+      {
+        "start": 1050.62,
+        "end": 1051.32,
+        "text": " of a lot of things"
+      },
+      {
+        "start": 1051.32,
+        "end": 1052.24,
+        "text": " where a person"
+      },
+      {
+        "start": 1052.24,
+        "end": 1053.32,
+        "text": " is the most useful."
+      },
+      {
+        "start": 1053.62,
+        "end": 1054.74,
+        "text": " And so I do think"
+      },
+      {
+        "start": 1054.74,
+        "end": 1055.1399999999999,
+        "text": " there's going to be"
+      },
+      {
+        "start": 1055.1399999999999,
+        "end": 1055.74,
+        "text": " a resurgence"
+      },
+      {
+        "start": 1055.74,
+        "end": 1057.0,
+        "text": " in human intelligence."
+      },
+      {
+        "start": 1057.18,
+        "end": 1058.3,
+        "text": " Maybe it's our last stand,"
+      },
+      {
+        "start": 1058.42,
+        "end": 1059.1,
+        "text": " but I do think"
+      },
+      {
+        "start": 1059.1,
+        "end": 1060.82,
+        "text": " it's always more valuable"
+      },
+      {
+        "start": 1060.82,
+        "end": 1061.42,
+        "text": " and these things"
+      },
+      {
+        "start": 1061.42,
+        "end": 1062.6,
+        "text": " have happened in our history."
+      },
+      {
+        "start": 1062.76,
+        "end": 1063.5,
+        "text": " And I think we demand"
+      },
+      {
+        "start": 1063.5,
+        "end": 1064.3,
+        "text": " from the federal government"
+      },
+      {
+        "start": 1064.3,
+        "end": 1065.3600000000001,
+        "text": " more training programs"
+      },
+      {
+        "start": 1065.3600000000001,
+        "end": 1066.4,
+        "text": " for future jobs"
+      },
+      {
+        "start": 1066.4,
+        "end": 1067.32,
+        "text": " where the jobs are,"
+      },
+      {
+        "start": 1067.42,
+        "end": 1068.3600000000001,
+        "text": " whether they be in healthcare"
+      },
+      {
+        "start": 1068.3600000000001,
+        "end": 1069.72,
+        "text": " or other areas,"
+      },
+      {
+        "start": 1069.8600000000001,
+        "end": 1070.5,
+        "text": " the trades"
+      },
+      {
+        "start": 1070.5,
+        "end": 1071.1399999999999,
+        "text": " and things like that."
+      },
+      {
+        "start": 1071.18,
+        "end": 1071.94,
+        "text": " We have to demand more"
+      },
+      {
+        "start": 1071.94,
+        "end": 1072.6,
+        "text": " for our government"
+      },
+      {
+        "start": 1072.6,
+        "end": 1074.3600000000001,
+        "text": " to help us retrain"
+      },
+      {
+        "start": 1074.3600000000001,
+        "end": 1075.04,
+        "text": " our population"
+      },
+      {
+        "start": 1075.04,
+        "end": 1076.18,
+        "text": " and where things are going."
+      },
+      {
+        "start": 1076.42,
+        "end": 1077.04,
+        "text": " All right, Scott,"
+      },
+      {
+        "start": 1077.1399999999999,
+        "end": 1078.2,
+        "text": " let's take a quick break"
+      },
+      {
+        "start": 1078.2,
+        "end": 1079.02,
+        "text": " and we'll be back"
+      },
+      {
+        "start": 1079.02,
+        "end": 1080.6,
+        "text": " with more listener questions."
+      },
+      {
+        "start": 1086.3600000000001,
+        "end": 1090.02,
+        "text": " When the holidays"
+      },
+      {
+        "start": 1090.02,
+        "end": 1091.78,
+        "text": " start to feel a bit repetitive,"
+      },
+      {
+        "start": 1092.28,
+        "end": 1093.4,
+        "text": " reach for a Sprite"
+      },
+      {
+        "start": 1093.4,
+        "end": 1094.74,
+        "text": " Winter Spiced Cranberry"
+      },
+      {
+        "start": 1094.74,
+        "end": 1096.7,
+        "text": " and put your twist"
+      },
+      {
+        "start": 1096.7,
+        "end": 1097.44,
+        "text": " on tradition."
+      },
+      {
+        "start": 1098.2,
+        "end": 1099.3,
+        "text": " A bold cranberry"
+      },
+      {
+        "start": 1099.3,
+        "end": 1100.94,
+        "text": " and winter spice flavor fusion,"
+      },
+      {
+        "start": 1101.4,
+        "end": 1102.88,
+        "text": " Sprite Winter Spiced Cranberry"
+      },
+      {
+        "start": 1102.88,
+        "end": 1104.0,
+        "text": " is a refreshing way"
+      },
+      {
+        "start": 1104.0,
+        "end": 1104.96,
+        "text": " to shake things up"
+      },
+      {
+        "start": 1104.96,
+        "end": 1106.04,
+        "text": " this sipping season"
+      },
+      {
+        "start": 1106.04,
+        "end": 1108.08,
+        "text": " and only for a limited time."
+      },
+      {
+        "start": 1108.58,
+        "end": 1108.96,
+        "text": " Sprite,"
+      },
+      {
+        "start": 1109.3,
+        "end": 1110.42,
+        "text": " obey your thirst."
+      },
+      {
+        "start": 1112.8600000000001,
+        "end": 1114.06,
+        "text": " Support for this show"
+      },
+      {
+        "start": 1114.06,
+        "end": 1115.2,
+        "text": " comes from Granola."
+      },
+      {
+        "start": 1115.54,
+        "end": 1116.6,
+        "text": " Have you ever left a meeting"
+      },
+      {
+        "start": 1116.6,
+        "end": 1117.98,
+        "text": " with a vague sense of dread"
+      },
+      {
+        "start": 1117.98,
+        "end": 1118.62,
+        "text": " that you've forgotten"
+      },
+      {
+        "start": 1118.62,
+        "end": 1119.44,
+        "text": " something important?"
+      },
+      {
+        "start": 1119.68,
+        "end": 1120.56,
+        "text": " You were scribbling notes"
+      },
+      {
+        "start": 1120.56,
+        "end": 1121.7,
+        "text": " frantically the whole time"
+      },
+      {
+        "start": 1121.7,
+        "end": 1123.12,
+        "text": " but maybe got distracted"
+      },
+      {
+        "start": 1123.12,
+        "end": 1124.56,
+        "text": " when the most essential point"
+      },
+      {
+        "start": 1124.56,
+        "end": 1125.46,
+        "text": " was being discussed."
+      },
+      {
+        "start": 1125.66,
+        "end": 1126.38,
+        "text": " Well, with Granola,"
+      },
+      {
+        "start": 1126.5,
+        "end": 1127.4,
+        "text": " you don't have to live"
+      },
+      {
+        "start": 1127.4,
+        "end": 1128.28,
+        "text": " in fear anymore."
+      },
+      {
+        "start": 1128.58,
+        "end": 1130.5,
+        "text": " Granola is an AI-powered notepad"
+      },
+      {
+        "start": 1130.5,
+        "end": 1132.1399999999999,
+        "text": " that makes your meeting notes useful."
+      },
+      {
+        "start": 1132.42,
+        "end": 1133.58,
+        "text": " It captures what happens"
+      },
+      {
+        "start": 1133.58,
+        "end": 1134.1399999999999,
+        "text": " in your meetings"
+      },
+      {
+        "start": 1134.1399999999999,
+        "end": 1134.98,
+        "text": " and turns it into"
+      },
+      {
+        "start": 1134.98,
+        "end": 1136.06,
+        "text": " a clean, structured notes"
+      },
+      {
+        "start": 1136.06,
+        "end": 1136.82,
+        "text": " with decisions"
+      },
+      {
+        "start": 1136.82,
+        "end": 1137.66,
+        "text": " and action items"
+      },
+      {
+        "start": 1137.66,
+        "end": 1138.24,
+        "text": " pulled out"
+      },
+      {
+        "start": 1138.24,
+        "end": 1139.44,
+        "text": " and made easy to find."
+      },
+      {
+        "start": 1139.56,
+        "end": 1140.22,
+        "text": " It transforms"
+      },
+      {
+        "start": 1140.22,
+        "end": 1141.32,
+        "text": " messy meeting calls"
+      },
+      {
+        "start": 1141.32,
+        "end": 1141.88,
+        "text": " into something"
+      },
+      {
+        "start": 1141.88,
+        "end": 1143.0,
+        "text": " you can actually reference"
+      },
+      {
+        "start": 1143.0,
+        "end": 1143.72,
+        "text": " weeks later."
+      },
+      {
+        "start": 1143.94,
+        "end": 1144.6399999999999,
+        "text": " Your notes become"
+      },
+      {
+        "start": 1144.6399999999999,
+        "end": 1145.7,
+        "text": " searchable, organized"
+      },
+      {
+        "start": 1145.7,
+        "end": 1146.4,
+        "text": " and actionable."
+      },
+      {
+        "start": 1146.76,
+        "end": 1147.74,
+        "text": " It gives you better notes"
+      },
+      {
+        "start": 1147.74,
+        "end": 1148.66,
+        "text": " in a central place"
+      },
+      {
+        "start": 1148.66,
+        "end": 1150.12,
+        "text": " while you get to stay present"
+      },
+      {
+        "start": 1150.12,
+        "end": 1150.8,
+        "text": " in your meetings."
+      },
+      {
+        "start": 1150.98,
+        "end": 1151.7,
+        "text": " And the best part"
+      },
+      {
+        "start": 1151.7,
+        "end": 1152.34,
+        "text": " is that Granola"
+      },
+      {
+        "start": 1152.34,
+        "end": 1153.46,
+        "text": " integrates seamlessly"
+      },
+      {
+        "start": 1153.46,
+        "end": 1154.98,
+        "text": " with how you already work."
+      },
+      {
+        "start": 1155.1399999999999,
+        "end": 1155.82,
+        "text": " There's no setup,"
+      },
+      {
+        "start": 1155.96,
+        "end": 1156.56,
+        "text": " no configuration"
+      },
+      {
+        "start": 1156.56,
+        "end": 1157.66,
+        "text": " and no friction."
+      },
+      {
+        "start": 1157.96,
+        "end": 1158.66,
+        "text": " Once you try it"
+      },
+      {
+        "start": 1158.66,
+        "end": 1159.52,
+        "text": " on a first meeting,"
+      },
+      {
+        "start": 1159.58,
+        "end": 1160.44,
+        "text": " it's hard to go without."
+      },
+      {
+        "start": 1160.76,
+        "end": 1162.08,
+        "text": " You can try it totally free."
+      },
+      {
+        "start": 1162.32,
+        "end": 1163.84,
+        "text": " Head to granola.ai"
+      },
+      {
+        "start": 1163.84,
+        "end": 1164.72,
+        "text": " slash pivot."
+      },
+      {
+        "start": 1164.96,
+        "end": 1166.6399999999999,
+        "text": " That's granola.ai"
+      },
+      {
+        "start": 1166.6399999999999,
+        "end": 1167.42,
+        "text": " slash pivot"
+      },
+      {
+        "start": 1167.42,
+        "end": 1168.58,
+        "text": " to get your time back."
+      },
+      {
+        "start": 1168.58,
+        "end": 1170.3,
+        "text": " Go to granola.ai"
+      },
+      {
+        "start": 1170.3,
+        "end": 1171.24,
+        "text": " slash pivot"
+      },
+      {
+        "start": 1171.24,
+        "end": 1172.1,
+        "text": " and try it"
+      },
+      {
+        "start": 1172.1,
+        "end": 1173.08,
+        "text": " on your next call."
+      },
+      {
+        "start": 1176.2,
+        "end": 1177.04,
+        "text": " Support for the show"
+      },
+      {
+        "start": 1177.04,
+        "end": 1177.8,
+        "text": " comes from Jira"
+      },
+      {
+        "start": 1177.8,
+        "end": 1178.82,
+        "text": " by Atlassian."
+      },
+      {
+        "start": 1179.26,
+        "end": 1180.08,
+        "text": " Your team has a chat"
+      },
+      {
+        "start": 1180.08,
+        "end": 1180.84,
+        "text": " about the project,"
+      },
+      {
+        "start": 1180.98,
+        "end": 1182.12,
+        "text": " a doc about the project"
+      },
+      {
+        "start": 1182.12,
+        "end": 1182.66,
+        "text": " and a meeting"
+      },
+      {
+        "start": 1182.66,
+        "end": 1183.92,
+        "text": " to discuss the project."
+      },
+      {
+        "start": 1184.24,
+        "end": 1185.22,
+        "text": " But what if you could"
+      },
+      {
+        "start": 1185.22,
+        "end": 1186.68,
+        "text": " just work on the project?"
+      },
+      {
+        "start": 1187.08,
+        "end": 1187.66,
+        "text": " Jira gives teams"
+      },
+      {
+        "start": 1187.66,
+        "end": 1188.62,
+        "text": " a single place"
+      },
+      {
+        "start": 1188.62,
+        "end": 1189.34,
+        "text": " to see what needs"
+      },
+      {
+        "start": 1189.34,
+        "end": 1189.84,
+        "text": " to happen,"
+      },
+      {
+        "start": 1189.98,
+        "end": 1191.08,
+        "text": " who owns each task"
+      },
+      {
+        "start": 1191.08,
+        "end": 1191.94,
+        "text": " and when it's due."
+      },
+      {
+        "start": 1192.28,
+        "end": 1192.96,
+        "text": " Jira makes it easy"
+      },
+      {
+        "start": 1192.96,
+        "end": 1193.88,
+        "text": " to track your progress"
+      },
+      {
+        "start": 1193.88,
+        "end": 1194.74,
+        "text": " and focuses you"
+      },
+      {
+        "start": 1194.74,
+        "end": 1195.5,
+        "text": " towards the team's"
+      },
+      {
+        "start": 1195.5,
+        "end": 1196.28,
+        "text": " top priorities."
+      },
+      {
+        "start": 1196.28,
+        "end": 1196.78,
+        "text": " That way,"
+      },
+      {
+        "start": 1196.78,
+        "end": 1197.54,
+        "text": " you can reflect"
+      },
+      {
+        "start": 1197.54,
+        "end": 1198.6399999999999,
+        "text": " on how far you've come"
+      },
+      {
+        "start": 1198.6399999999999,
+        "end": 1199.52,
+        "text": " and celebrate the wins"
+      },
+      {
+        "start": 1199.52,
+        "end": 1200.2,
+        "text": " along the way."
+      },
+      {
+        "start": 1200.48,
+        "end": 1201.52,
+        "text": " No matter your department,"
+      },
+      {
+        "start": 1201.78,
+        "end": 1202.54,
+        "text": " Jira lets you customize"
+      },
+      {
+        "start": 1202.54,
+        "end": 1203.1,
+        "text": " your workflow"
+      },
+      {
+        "start": 1203.1,
+        "end": 1203.72,
+        "text": " with the boards,"
+      },
+      {
+        "start": 1203.8600000000001,
+        "end": 1204.0,
+        "text": " lists,"
+      },
+      {
+        "start": 1204.1399999999999,
+        "end": 1204.74,
+        "text": " and timelines"
+      },
+      {
+        "start": 1204.74,
+        "end": 1205.3600000000001,
+        "text": " that work best"
+      },
+      {
+        "start": 1205.3600000000001,
+        "end": 1206.52,
+        "text": " for you and your team."
+      },
+      {
+        "start": 1206.8,
+        "end": 1207.56,
+        "text": " And you don't have"
+      },
+      {
+        "start": 1207.56,
+        "end": 1208.52,
+        "text": " to start from scratch."
+      },
+      {
+        "start": 1208.66,
+        "end": 1209.26,
+        "text": " Jira is connected"
+      },
+      {
+        "start": 1209.26,
+        "end": 1210.08,
+        "text": " to Atlassian's"
+      },
+      {
+        "start": 1210.08,
+        "end": 1210.78,
+        "text": " teamwork graph,"
+      },
+      {
+        "start": 1210.88,
+        "end": 1211.56,
+        "text": " which brings your work"
+      },
+      {
+        "start": 1211.56,
+        "end": 1212.26,
+        "text": " together across"
+      },
+      {
+        "start": 1212.26,
+        "end": 1213.26,
+        "text": " your most used tools"
+      },
+      {
+        "start": 1213.26,
+        "end": 1213.7,
+        "text": " and apps"
+      },
+      {
+        "start": 1213.7,
+        "end": 1214.6399999999999,
+        "text": " and AI agents."
+      },
+      {
+        "start": 1214.84,
+        "end": 1215.6,
+        "text": " That means your agents"
+      },
+      {
+        "start": 1215.6,
+        "end": 1216.34,
+        "text": " get the context"
+      },
+      {
+        "start": 1216.34,
+        "end": 1217.3,
+        "text": " your team works from"
+      },
+      {
+        "start": 1217.3,
+        "end": 1218.46,
+        "text": " so no one is left guessing."
+      },
+      {
+        "start": 1218.8600000000001,
+        "end": 1219.94,
+        "text": " Jira by Atlassian"
+      },
+      {
+        "start": 1219.94,
+        "end": 1220.44,
+        "text": " gives teams"
+      },
+      {
+        "start": 1220.44,
+        "end": 1221.12,
+        "text": " the context,"
+      },
+      {
+        "start": 1221.26,
+        "end": 1221.66,
+        "text": " visibility,"
+      },
+      {
+        "start": 1221.66,
+        "end": 1222.58,
+        "text": " and control"
+      },
+      {
+        "start": 1222.58,
+        "end": 1223.44,
+        "text": " to move work forward."
+      },
+      {
+        "start": 1223.62,
+        "end": 1224.32,
+        "text": " Try it for free"
+      },
+      {
+        "start": 1224.32,
+        "end": 1225.48,
+        "text": " at Jira.com."
+      },
+      {
+        "start": 1225.6399999999999,
+        "end": 1227.88,
+        "text": " That's J-I-R-A dot com."
+      },
+      {
+        "start": 1233.8,
+        "end": 1234.7,
+        "text": " Okay, Scott,"
+      },
+      {
+        "start": 1234.8,
+        "end": 1236.1399999999999,
+        "text": " now let's get to a question"
+      },
+      {
+        "start": 1236.1399999999999,
+        "end": 1237.8600000000001,
+        "text": " about midlife career change."
+      },
+      {
+        "start": 1238.02,
+        "end": 1238.5,
+        "text": " Let's listen."
+      },
+      {
+        "start": 1239.28,
+        "end": 1240.1399999999999,
+        "text": " Hi, Karen, Scott."
+      },
+      {
+        "start": 1240.3,
+        "end": 1241.68,
+        "text": " I'm Jennifer from Colorado."
+      },
+      {
+        "start": 1242.42,
+        "end": 1243.82,
+        "text": " So after 16 years"
+      },
+      {
+        "start": 1243.82,
+        "end": 1244.6399999999999,
+        "text": " of federal service,"
+      },
+      {
+        "start": 1244.7,
+        "end": 1245.76,
+        "text": " I resigned from my position"
+      },
+      {
+        "start": 1245.76,
+        "end": 1246.3,
+        "text": " in October."
+      },
+      {
+        "start": 1246.76,
+        "end": 1247.98,
+        "text": " It has been a challenging stretch"
+      },
+      {
+        "start": 1247.98,
+        "end": 1249.16,
+        "text": " with so much institutional"
+      },
+      {
+        "start": 1249.16,
+        "end": 1250.04,
+        "text": " knowledge lost."
+      },
+      {
+        "start": 1250.58,
+        "end": 1251.06,
+        "text": " The pressure"
+      },
+      {
+        "start": 1251.06,
+        "end": 1251.88,
+        "text": " and harassment culture"
+      },
+      {
+        "start": 1251.88,
+        "end": 1252.72,
+        "text": " became too much,"
+      },
+      {
+        "start": 1252.8400000000001,
+        "end": 1253.76,
+        "text": " and as a mom of two,"
+      },
+      {
+        "start": 1254.18,
+        "end": 1254.9,
+        "text": " the final straw"
+      },
+      {
+        "start": 1254.9,
+        "end": 1255.94,
+        "text": " was losing the workplace"
+      },
+      {
+        "start": 1255.94,
+        "end": 1257.38,
+        "text": " flexibility I was hired with."
+      },
+      {
+        "start": 1257.6399999999999,
+        "end": 1258.94,
+        "text": " So I decided to step away"
+      },
+      {
+        "start": 1258.94,
+        "end": 1260.08,
+        "text": " and figure out what's next."
+      },
+      {
+        "start": 1260.5,
+        "end": 1261.8600000000001,
+        "text": " I'm turning 40 this month,"
+      },
+      {
+        "start": 1261.98,
+        "end": 1262.6399999999999,
+        "text": " and while unemployment"
+      },
+      {
+        "start": 1262.6399999999999,
+        "end": 1263.76,
+        "text": " is my choice right now,"
+      },
+      {
+        "start": 1263.82,
+        "end": 1265.28,
+        "text": " I'm anxious about the stigma"
+      },
+      {
+        "start": 1265.28,
+        "end": 1266.76,
+        "text": " of a mid-career pivot."
+      },
+      {
+        "start": 1267.24,
+        "end": 1268.42,
+        "text": " How do you reposition yourself"
+      },
+      {
+        "start": 1268.42,
+        "end": 1269.18,
+        "text": " for a new career"
+      },
+      {
+        "start": 1269.18,
+        "end": 1269.98,
+        "text": " in your 40s?"
+      },
+      {
+        "start": 1270.3,
+        "end": 1270.94,
+        "text": " Thanks so much."
+      },
+      {
+        "start": 1271.66,
+        "end": 1273.06,
+        "text": " Scott, answer that question."
+      },
+      {
+        "start": 1273.26,
+        "end": 1274.08,
+        "text": " I'm not here to be"
+      },
+      {
+        "start": 1274.08,
+        "end": 1274.82,
+        "text": " a Hallmark commercial."
+      },
+      {
+        "start": 1275.22,
+        "end": 1276.08,
+        "text": " If you're going to really"
+      },
+      {
+        "start": 1276.08,
+        "end": 1277.18,
+        "text": " pivot into something else,"
+      },
+      {
+        "start": 1277.22,
+        "end": 1278.04,
+        "text": " you have to be prepared"
+      },
+      {
+        "start": 1278.04,
+        "end": 1279.24,
+        "text": " to take a cut in salary"
+      },
+      {
+        "start": 1279.24,
+        "end": 1280.42,
+        "text": " because you're losing"
+      },
+      {
+        "start": 1280.42,
+        "end": 1280.98,
+        "text": " the momentum"
+      },
+      {
+        "start": 1280.98,
+        "end": 1282.8600000000001,
+        "text": " of your domain expertise."
+      },
+      {
+        "start": 1283.68,
+        "end": 1285.0,
+        "text": " And you just have to do"
+      },
+      {
+        "start": 1285.0,
+        "end": 1286.42,
+        "text": " an honest assessment"
+      },
+      {
+        "start": 1286.42,
+        "end": 1287.6399999999999,
+        "text": " of where the marketplace is."
+      },
+      {
+        "start": 1287.76,
+        "end": 1288.3600000000001,
+        "text": " What I would suggest"
+      },
+      {
+        "start": 1288.3600000000001,
+        "end": 1289.12,
+        "text": " is the following,"
+      },
+      {
+        "start": 1289.28,
+        "end": 1289.76,
+        "text": " and that is"
+      },
+      {
+        "start": 1289.76,
+        "end": 1290.32,
+        "text": " meet with,"
+      },
+      {
+        "start": 1290.44,
+        "end": 1291.24,
+        "text": " have a kind of a personal"
+      },
+      {
+        "start": 1291.24,
+        "end": 1291.98,
+        "text": " board of directors,"
+      },
+      {
+        "start": 1292.42,
+        "end": 1293.08,
+        "text": " meet with people,"
+      },
+      {
+        "start": 1293.38,
+        "end": 1294.02,
+        "text": " tell them your skills,"
+      },
+      {
+        "start": 1294.1,
+        "end": 1294.56,
+        "text": " what you're thinking,"
+      },
+      {
+        "start": 1294.66,
+        "end": 1295.02,
+        "text": " what you're interested,"
+      },
+      {
+        "start": 1295.1399999999999,
+        "end": 1295.72,
+        "text": " get their advice."
+      },
+      {
+        "start": 1295.8400000000001,
+        "end": 1296.26,
+        "text": " And the great thing"
+      },
+      {
+        "start": 1296.26,
+        "end": 1296.78,
+        "text": " about doing that"
+      },
+      {
+        "start": 1296.78,
+        "end": 1297.52,
+        "text": " is you get a twofer,"
+      },
+      {
+        "start": 1297.6,
+        "end": 1298.1399999999999,
+        "text": " and that is you not only"
+      },
+      {
+        "start": 1298.1399999999999,
+        "end": 1298.8,
+        "text": " get good advice,"
+      },
+      {
+        "start": 1298.8,
+        "end": 1299.76,
+        "text": " but they become invested"
+      },
+      {
+        "start": 1299.76,
+        "end": 1300.5,
+        "text": " in your success,"
+      },
+      {
+        "start": 1300.58,
+        "end": 1301.12,
+        "text": " and once they hear"
+      },
+      {
+        "start": 1301.12,
+        "end": 1301.8,
+        "text": " of opportunities,"
+      },
+      {
+        "start": 1301.94,
+        "end": 1302.48,
+        "text": " they come to you."
+      },
+      {
+        "start": 1302.68,
+        "end": 1303.3,
+        "text": " One of the nicest,"
+      },
+      {
+        "start": 1303.48,
+        "end": 1304.48,
+        "text": " most complimentary things"
+      },
+      {
+        "start": 1304.48,
+        "end": 1305.1399999999999,
+        "text": " you can do"
+      },
+      {
+        "start": 1305.1399999999999,
+        "end": 1306.08,
+        "text": " is to ask people"
+      },
+      {
+        "start": 1306.08,
+        "end": 1306.98,
+        "text": " for advice and help."
+      },
+      {
+        "start": 1307.16,
+        "end": 1307.82,
+        "text": " Because what you're saying"
+      },
+      {
+        "start": 1307.82,
+        "end": 1308.38,
+        "text": " is I think you're"
+      },
+      {
+        "start": 1308.38,
+        "end": 1308.98,
+        "text": " really smart,"
+      },
+      {
+        "start": 1309.28,
+        "end": 1310.18,
+        "text": " and people love"
+      },
+      {
+        "start": 1310.18,
+        "end": 1311.06,
+        "text": " to give advice."
+      },
+      {
+        "start": 1311.16,
+        "end": 1311.78,
+        "text": " They love to talk."
+      },
+      {
+        "start": 1311.94,
+        "end": 1312.6399999999999,
+        "text": " They love to say,"
+      },
+      {
+        "start": 1312.74,
+        "end": 1313.8,
+        "text": " well, I think you should do this."
+      },
+      {
+        "start": 1313.9,
+        "end": 1314.78,
+        "text": " But what I would suggest"
+      },
+      {
+        "start": 1314.78,
+        "end": 1315.48,
+        "text": " is the following."
+      },
+      {
+        "start": 1315.96,
+        "end": 1316.9,
+        "text": " Don't immediately"
+      },
+      {
+        "start": 1316.9,
+        "end": 1318.88,
+        "text": " write off the notion"
+      },
+      {
+        "start": 1318.88,
+        "end": 1320.28,
+        "text": " of doing something"
+      },
+      {
+        "start": 1320.28,
+        "end": 1320.88,
+        "text": " very similar"
+      },
+      {
+        "start": 1320.88,
+        "end": 1321.96,
+        "text": " to what you are doing"
+      },
+      {
+        "start": 1321.96,
+        "end": 1322.6399999999999,
+        "text": " right now."
+      },
+      {
+        "start": 1322.9,
+        "end": 1324.08,
+        "text": " Also explore pivots,"
+      },
+      {
+        "start": 1324.32,
+        "end": 1325.8,
+        "text": " but let the market decide."
+      },
+      {
+        "start": 1326.18,
+        "end": 1327.22,
+        "text": " Go for everything."
+      },
+      {
+        "start": 1328.0,
+        "end": 1329.0,
+        "text": " Apply for jobs."
+      },
+      {
+        "start": 1329.12,
+        "end": 1329.98,
+        "text": " Go and meet people."
+      },
+      {
+        "start": 1330.3600000000001,
+        "end": 1331.28,
+        "text": " Oh, it's not perfect."
+      },
+      {
+        "start": 1331.52,
+        "end": 1332.4,
+        "text": " Fuck that interview."
+      },
+      {
+        "start": 1332.66,
+        "end": 1333.12,
+        "text": " It's like when people"
+      },
+      {
+        "start": 1333.12,
+        "end": 1333.82,
+        "text": " call me and say,"
+      },
+      {
+        "start": 1333.92,
+        "end": 1334.8600000000001,
+        "text": " should I go to,"
+      },
+      {
+        "start": 1334.98,
+        "end": 1335.44,
+        "text": " you know,"
+      },
+      {
+        "start": 1335.48,
+        "end": 1336.88,
+        "text": " should I go to Syracuse"
+      },
+      {
+        "start": 1336.88,
+        "end": 1337.32,
+        "text": " or Temple?"
+      },
+      {
+        "start": 1337.44,
+        "end": 1337.74,
+        "text": " I'm like,"
+      },
+      {
+        "start": 1337.96,
+        "end": 1338.78,
+        "text": " well, which one"
+      },
+      {
+        "start": 1338.78,
+        "end": 1339.32,
+        "text": " did you get into?"
+      },
+      {
+        "start": 1339.38,
+        "end": 1339.66,
+        "text": " And they're like,"
+      },
+      {
+        "start": 1339.74,
+        "end": 1340.56,
+        "text": " well, I haven't heard back."
+      },
+      {
+        "start": 1340.6,
+        "end": 1340.76,
+        "text": " I'm like,"
+      },
+      {
+        "start": 1340.8,
+        "end": 1341.32,
+        "text": " well, call me"
+      },
+      {
+        "start": 1341.32,
+        "end": 1342.04,
+        "text": " when you get into both"
+      },
+      {
+        "start": 1342.04,
+        "end": 1342.48,
+        "text": " and then we'll have"
+      },
+      {
+        "start": 1342.48,
+        "end": 1343.08,
+        "text": " the discussion."
+      },
+      {
+        "start": 1343.8400000000001,
+        "end": 1343.88,
+        "text": " Yeah."
+      },
+      {
+        "start": 1343.96,
+        "end": 1344.8,
+        "text": " My sense is"
+      },
+      {
+        "start": 1344.8,
+        "end": 1346.06,
+        "text": " meet with as many people"
+      },
+      {
+        "start": 1346.06,
+        "end": 1346.7,
+        "text": " as possible."
+      },
+      {
+        "start": 1347.1399999999999,
+        "end": 1347.78,
+        "text": " Think about what"
+      },
+      {
+        "start": 1347.78,
+        "end": 1348.44,
+        "text": " you're good at,"
+      },
+      {
+        "start": 1348.5,
+        "end": 1349.42,
+        "text": " but have an honest"
+      },
+      {
+        "start": 1349.42,
+        "end": 1350.0,
+        "text": " conversation."
+      },
+      {
+        "start": 1350.0,
+        "end": 1351.58,
+        "text": " If you have 15 years"
+      },
+      {
+        "start": 1351.58,
+        "end": 1353.3,
+        "text": " experience in compliance"
+      },
+      {
+        "start": 1353.3,
+        "end": 1354.24,
+        "text": " for, you know,"
+      },
+      {
+        "start": 1354.28,
+        "end": 1355.96,
+        "text": " the Colorado school system,"
+      },
+      {
+        "start": 1356.72,
+        "end": 1357.18,
+        "text": " all right,"
+      },
+      {
+        "start": 1357.4,
+        "end": 1358.52,
+        "text": " could you also apply"
+      },
+      {
+        "start": 1358.52,
+        "end": 1359.62,
+        "text": " that area to another"
+      },
+      {
+        "start": 1359.62,
+        "end": 1361.02,
+        "text": " portion of government?"
+      },
+      {
+        "start": 1361.66,
+        "end": 1362.62,
+        "text": " Apply for those jobs."
+      },
+      {
+        "start": 1362.72,
+        "end": 1363.44,
+        "text": " And also think about"
+      },
+      {
+        "start": 1363.44,
+        "end": 1364.02,
+        "text": " what might be an"
+      },
+      {
+        "start": 1364.02,
+        "end": 1365.12,
+        "text": " interesting career switch."
+      },
+      {
+        "start": 1365.58,
+        "end": 1366.5,
+        "text": " Apply for those jobs"
+      },
+      {
+        "start": 1366.5,
+        "end": 1367.76,
+        "text": " and then let the market decide"
+      },
+      {
+        "start": 1367.76,
+        "end": 1368.66,
+        "text": " because you might find"
+      },
+      {
+        "start": 1368.66,
+        "end": 1369.78,
+        "text": " time clicks fast."
+      },
+      {
+        "start": 1369.9,
+        "end": 1370.92,
+        "text": " And if you have two kids,"
+      },
+      {
+        "start": 1371.38,
+        "end": 1372.1399999999999,
+        "text": " you have real"
+      },
+      {
+        "start": 1372.1399999999999,
+        "end": 1373.3200000000002,
+        "text": " economic responsibilities"
+      },
+      {
+        "start": 1373.3200000000002,
+        "end": 1374.28,
+        "text": " and what you don't"
+      },
+      {
+        "start": 1374.28,
+        "end": 1374.88,
+        "text": " want to wake up"
+      },
+      {
+        "start": 1374.88,
+        "end": 1375.92,
+        "text": " is in 12 or 18 months"
+      },
+      {
+        "start": 1375.92,
+        "end": 1376.8200000000002,
+        "text": " and just be panicked"
+      },
+      {
+        "start": 1376.8200000000002,
+        "end": 1377.3200000000002,
+        "text": " and anxious."
+      },
+      {
+        "start": 1377.74,
+        "end": 1378.1,
+        "text": " So yeah,"
+      },
+      {
+        "start": 1378.1,
+        "end": 1379.0,
+        "text": " think about a pivot,"
+      },
+      {
+        "start": 1379.1,
+        "end": 1379.8400000000001,
+        "text": " get some advice,"
+      },
+      {
+        "start": 1380.1,
+        "end": 1380.96,
+        "text": " go for those jobs"
+      },
+      {
+        "start": 1380.96,
+        "end": 1381.92,
+        "text": " or go for those interviews"
+      },
+      {
+        "start": 1381.92,
+        "end": 1383.02,
+        "text": " or try and get those interviews,"
+      },
+      {
+        "start": 1383.2,
+        "end": 1384.76,
+        "text": " but also see what might"
+      },
+      {
+        "start": 1384.76,
+        "end": 1386.7,
+        "text": " offer the same sort of"
+      },
+      {
+        "start": 1386.7,
+        "end": 1387.3600000000001,
+        "text": " leverage or scale"
+      },
+      {
+        "start": 1387.3600000000001,
+        "end": 1388.44,
+        "text": " of your existing domain,"
+      },
+      {
+        "start": 1388.52,
+        "end": 1389.28,
+        "text": " but maybe with the"
+      },
+      {
+        "start": 1389.28,
+        "end": 1390.3400000000001,
+        "text": " remote work you want"
+      },
+      {
+        "start": 1390.3400000000001,
+        "end": 1392.48,
+        "text": " or a different atmosphere."
+      },
+      {
+        "start": 1392.6599999999999,
+        "end": 1394.08,
+        "text": " And then let the market decide."
+      },
+      {
+        "start": 1394.28,
+        "end": 1394.92,
+        "text": " Choose the cards"
+      },
+      {
+        "start": 1394.92,
+        "end": 1395.8200000000002,
+        "text": " presented to you."
+      },
+      {
+        "start": 1396.12,
+        "end": 1397.1399999999999,
+        "text": " I'm going to put something else."
+      },
+      {
+        "start": 1397.26,
+        "end": 1398.56,
+        "text": " I've never been more successful"
+      },
+      {
+        "start": 1398.56,
+        "end": 1399.8200000000002,
+        "text": " since I was in my 40s."
+      },
+      {
+        "start": 1399.88,
+        "end": 1401.3200000000002,
+        "text": " I changed rather dramatically."
+      },
+      {
+        "start": 1401.56,
+        "end": 1402.78,
+        "text": " I was just your basic reporter"
+      },
+      {
+        "start": 1402.78,
+        "end": 1403.6,
+        "text": " on my way up"
+      },
+      {
+        "start": 1403.6,
+        "end": 1405.26,
+        "text": " and I decided to be"
+      },
+      {
+        "start": 1405.26,
+        "end": 1405.94,
+        "text": " more entrepreneurial"
+      },
+      {
+        "start": 1405.94,
+        "end": 1407.24,
+        "text": " and really took a risk"
+      },
+      {
+        "start": 1407.24,
+        "end": 1408.12,
+        "text": " on doing the,"
+      },
+      {
+        "start": 1408.24,
+        "end": 1409.76,
+        "text": " I didn't do the original"
+      },
+      {
+        "start": 1409.76,
+        "end": 1410.74,
+        "text": " All Things Deconference"
+      },
+      {
+        "start": 1410.74,
+        "end": 1412.06,
+        "text": " until I had a baby."
+      },
+      {
+        "start": 1412.18,
+        "end": 1413.06,
+        "text": " I was in my 40s,"
+      },
+      {
+        "start": 1413.1,
+        "end": 1414.06,
+        "text": " my early 40s,"
+      },
+      {
+        "start": 1414.12,
+        "end": 1415.3400000000001,
+        "text": " and I just kept changing"
+      },
+      {
+        "start": 1415.3400000000001,
+        "end": 1416.38,
+        "text": " and changing and changing."
+      },
+      {
+        "start": 1416.38,
+        "end": 1417.52,
+        "text": " So I do think"
+      },
+      {
+        "start": 1417.52,
+        "end": 1418.9,
+        "text": " you can have a massive pivot"
+      },
+      {
+        "start": 1418.9,
+        "end": 1419.96,
+        "text": " because I was,"
+      },
+      {
+        "start": 1420.18,
+        "end": 1421.1399999999999,
+        "text": " again, I was, you know,"
+      },
+      {
+        "start": 1421.3,
+        "end": 1421.9,
+        "text": " I would have been"
+      },
+      {
+        "start": 1421.9,
+        "end": 1422.72,
+        "text": " in a lot more trouble"
+      },
+      {
+        "start": 1422.72,
+        "end": 1423.8400000000001,
+        "text": " had I stayed on the trajectory"
+      },
+      {
+        "start": 1423.8400000000001,
+        "end": 1424.46,
+        "text": " I was in,"
+      },
+      {
+        "start": 1424.54,
+        "end": 1425.8200000000002,
+        "text": " which was just a basic reporter"
+      },
+      {
+        "start": 1425.8200000000002,
+        "end": 1428.0,
+        "text": " and a newspaper essentially."
+      },
+      {
+        "start": 1428.26,
+        "end": 1429.6599999999999,
+        "text": " And I changed drastically."
+      },
+      {
+        "start": 1429.92,
+        "end": 1431.6399999999999,
+        "text": " So you can take a big risk."
+      },
+      {
+        "start": 1432.1399999999999,
+        "end": 1433.18,
+        "text": " I actually didn't have"
+      },
+      {
+        "start": 1433.18,
+        "end": 1434.62,
+        "text": " the money I have now"
+      },
+      {
+        "start": 1434.62,
+        "end": 1436.04,
+        "text": " through the pivot."
+      },
+      {
+        "start": 1436.3600000000001,
+        "end": 1438.04,
+        "text": " And so I sometimes"
+      },
+      {
+        "start": 1438.04,
+        "end": 1439.06,
+        "text": " just didn't like"
+      },
+      {
+        "start": 1439.06,
+        "end": 1439.7,
+        "text": " what I was doing"
+      },
+      {
+        "start": 1439.7,
+        "end": 1440.72,
+        "text": " or the trajectory I was on."
+      },
+      {
+        "start": 1440.78,
+        "end": 1442.04,
+        "text": " So I really did take a risk."
+      },
+      {
+        "start": 1442.12,
+        "end": 1443.08,
+        "text": " I had just had a baby."
+      },
+      {
+        "start": 1443.42,
+        "end": 1444.6,
+        "text": " I do think there's a bit of"
+      },
+      {
+        "start": 1444.6,
+        "end": 1445.3,
+        "text": " if you find something"
+      },
+      {
+        "start": 1445.3,
+        "end": 1446.1399999999999,
+        "text": " you really love,"
+      },
+      {
+        "start": 1446.2,
+        "end": 1447.42,
+        "text": " like I ended up loving"
+      },
+      {
+        "start": 1447.42,
+        "end": 1448.3,
+        "text": " doing the conferences"
+      },
+      {
+        "start": 1448.3,
+        "end": 1449.18,
+        "text": " and then it moved"
+      },
+      {
+        "start": 1449.18,
+        "end": 1450.1599999999999,
+        "text": " into the blogs"
+      },
+      {
+        "start": 1450.1599999999999,
+        "end": 1451.96,
+        "text": " and et cetera, et cetera,"
+      },
+      {
+        "start": 1452.02,
+        "end": 1453.3,
+        "text": " and then into the podcasts."
+      },
+      {
+        "start": 1453.68,
+        "end": 1454.26,
+        "text": " You should,"
+      },
+      {
+        "start": 1454.4,
+        "end": 1454.96,
+        "text": " if you have something"
+      },
+      {
+        "start": 1454.96,
+        "end": 1456.6,
+        "text": " you really are moving towards,"
+      },
+      {
+        "start": 1456.68,
+        "end": 1457.42,
+        "text": " I would do it."
+      },
+      {
+        "start": 1457.5,
+        "end": 1459.74,
+        "text": " And I'm sort of a perfect example"
+      },
+      {
+        "start": 1459.74,
+        "end": 1461.3600000000001,
+        "text": " who's more successful"
+      },
+      {
+        "start": 1461.3600000000001,
+        "end": 1462.7,
+        "text": " after I turn 40."
+      },
+      {
+        "start": 1463.0,
+        "end": 1463.78,
+        "text": " And you can do that."
+      },
+      {
+        "start": 1463.8400000000001,
+        "end": 1465.02,
+        "text": " There's lots of stories like that."
+      },
+      {
+        "start": 1465.06,
+        "end": 1465.8400000000001,
+        "text": " But you really have to have"
+      },
+      {
+        "start": 1465.8400000000001,
+        "end": 1466.42,
+        "text": " a good idea"
+      },
+      {
+        "start": 1466.42,
+        "end": 1467.24,
+        "text": " and a good direction"
+      },
+      {
+        "start": 1467.24,
+        "end": 1468.6,
+        "text": " if you're going to do that."
+      },
+      {
+        "start": 1468.74,
+        "end": 1469.4,
+        "text": " But I just was,"
+      },
+      {
+        "start": 1469.6,
+        "end": 1470.4,
+        "text": " as you were talking about it,"
+      },
+      {
+        "start": 1470.4,
+        "end": 1470.76,
+        "text": " I was like,"
+      },
+      {
+        "start": 1470.8200000000002,
+        "end": 1471.76,
+        "text": " I was not successful"
+      },
+      {
+        "start": 1471.76,
+        "end": 1473.0,
+        "text": " until my 40s."
+      },
+      {
+        "start": 1473.42,
+        "end": 1475.7,
+        "text": " And I had a drastic change"
+      },
+      {
+        "start": 1475.7,
+        "end": 1476.48,
+        "text": " in my career."
+      },
+      {
+        "start": 1477.24,
+        "end": 1478.68,
+        "text": " The arc can be really bent."
+      },
+      {
+        "start": 1478.78,
+        "end": 1479.44,
+        "text": " I think it's important"
+      },
+      {
+        "start": 1479.44,
+        "end": 1480.3400000000001,
+        "text": " not to lose your sense"
+      },
+      {
+        "start": 1480.3400000000001,
+        "end": 1481.08,
+        "text": " of enthusiasm."
+      },
+      {
+        "start": 1481.44,
+        "end": 1482.3200000000002,
+        "text": " Always work hard."
+      },
+      {
+        "start": 1482.6599999999999,
+        "end": 1482.8200000000002,
+        "text": " I mean,"
+      },
+      {
+        "start": 1483.0,
+        "end": 1484.3,
+        "text": " I came out of the gates"
+      },
+      {
+        "start": 1484.3,
+        "end": 1485.26,
+        "text": " very strong."
+      },
+      {
+        "start": 1485.42,
+        "end": 1486.4,
+        "text": " I was raising tens"
+      },
+      {
+        "start": 1486.4,
+        "end": 1487.88,
+        "text": " of millions of dollars"
+      },
+      {
+        "start": 1487.88,
+        "end": 1489.3600000000001,
+        "text": " in my late 20s,"
+      },
+      {
+        "start": 1489.38,
+        "end": 1490.02,
+        "text": " early 30s"
+      },
+      {
+        "start": 1490.02,
+        "end": 1491.18,
+        "text": " and was looking at jets"
+      },
+      {
+        "start": 1491.18,
+        "end": 1492.02,
+        "text": " when I was 34."
+      },
+      {
+        "start": 1492.6,
+        "end": 1494.0,
+        "text": " And then things changed"
+      },
+      {
+        "start": 1494.0,
+        "end": 1494.8,
+        "text": " dramatically."
+      },
+      {
+        "start": 1495.28,
+        "end": 1495.94,
+        "text": " You got whacked."
+      },
+      {
+        "start": 1496.12,
+        "end": 1496.92,
+        "text": " And here's the thing."
+      },
+      {
+        "start": 1497.0,
+        "end": 1497.9,
+        "text": " I wasn't as smart"
+      },
+      {
+        "start": 1497.9,
+        "end": 1499.94,
+        "text": " as I thought I was then."
+      },
+      {
+        "start": 1500.02,
+        "end": 1500.88,
+        "text": " And I wasn't as dumb"
+      },
+      {
+        "start": 1500.88,
+        "end": 1501.54,
+        "text": " as everyone else"
+      },
+      {
+        "start": 1501.54,
+        "end": 1502.12,
+        "text": " thought I was"
+      },
+      {
+        "start": 1502.12,
+        "end": 1503.44,
+        "text": " after the market crashed."
+      },
+      {
+        "start": 1503.56,
+        "end": 1504.6,
+        "text": " And what you need to do"
+      },
+      {
+        "start": 1504.6,
+        "end": 1505.98,
+        "text": " is establish a set"
+      },
+      {
+        "start": 1505.98,
+        "end": 1506.56,
+        "text": " of practices"
+      },
+      {
+        "start": 1506.56,
+        "end": 1507.3200000000002,
+        "text": " and principles"
+      },
+      {
+        "start": 1507.3200000000002,
+        "end": 1508.22,
+        "text": " such that you don't"
+      },
+      {
+        "start": 1508.22,
+        "end": 1508.94,
+        "text": " get stuck."
+      },
+      {
+        "start": 1509.42,
+        "end": 1510.42,
+        "text": " Because what I've noticed"
+      },
+      {
+        "start": 1510.42,
+        "end": 1511.22,
+        "text": " amongst a lot"
+      },
+      {
+        "start": 1511.22,
+        "end": 1512.1599999999999,
+        "text": " of people I know,"
+      },
+      {
+        "start": 1512.5,
+        "end": 1513.1,
+        "text": " they know nothing"
+      },
+      {
+        "start": 1513.1,
+        "end": 1513.88,
+        "text": " but success."
+      },
+      {
+        "start": 1514.02,
+        "end": 1514.78,
+        "text": " They get an MBA"
+      },
+      {
+        "start": 1514.78,
+        "end": 1515.6599999999999,
+        "text": " from a top school."
+      },
+      {
+        "start": 1516.1599999999999,
+        "end": 1517.4,
+        "text": " They started a hedge fund"
+      },
+      {
+        "start": 1517.4,
+        "end": 1518.3,
+        "text": " or they start a business"
+      },
+      {
+        "start": 1518.3,
+        "end": 1519.1,
+        "text": " up, up, up."
+      },
+      {
+        "start": 1519.3,
+        "end": 1520.04,
+        "text": " They hit a wall"
+      },
+      {
+        "start": 1520.04,
+        "end": 1521.88,
+        "text": " and then they can't"
+      },
+      {
+        "start": 1522.42,
+        "end": 1523.68,
+        "text": " quite get unstuck."
+      },
+      {
+        "start": 1523.8,
+        "end": 1524.1399999999999,
+        "text": " They won't go"
+      },
+      {
+        "start": 1524.1399999999999,
+        "end": 1524.8,
+        "text": " to the next thing"
+      },
+      {
+        "start": 1524.8,
+        "end": 1526.02,
+        "text": " because it's not perfect"
+      },
+      {
+        "start": 1526.02,
+        "end": 1528.1599999999999,
+        "text": " or is not"
+      },
+      {
+        "start": 1528.1599999999999,
+        "end": 1530.22,
+        "text": " at the level"
+      },
+      {
+        "start": 1530.22,
+        "end": 1531.44,
+        "text": " they think they should be at."
+      },
+      {
+        "start": 1531.6399999999999,
+        "end": 1532.74,
+        "text": " They get down,"
+      },
+      {
+        "start": 1532.88,
+        "end": 1533.28,
+        "text": " depressed,"
+      },
+      {
+        "start": 1533.3400000000001,
+        "end": 1533.8200000000002,
+        "text": " and they wake up"
+      },
+      {
+        "start": 1533.8200000000002,
+        "end": 1534.56,
+        "text": " five years later"
+      },
+      {
+        "start": 1534.56,
+        "end": 1535.38,
+        "text": " and they've lost"
+      },
+      {
+        "start": 1535.38,
+        "end": 1536.92,
+        "text": " their skills of atrophied."
+      },
+      {
+        "start": 1537.4,
+        "end": 1538.5,
+        "text": " Get to the next thing"
+      },
+      {
+        "start": 1538.5,
+        "end": 1539.44,
+        "text": " as quickly as possible."
+      },
+      {
+        "start": 1540.58,
+        "end": 1541.26,
+        "text": " Surround yourself"
+      },
+      {
+        "start": 1541.26,
+        "end": 1541.62,
+        "text": " with people"
+      },
+      {
+        "start": 1541.62,
+        "end": 1542.24,
+        "text": " to make you feel good"
+      },
+      {
+        "start": 1542.24,
+        "end": 1542.96,
+        "text": " about yourself."
+      },
+      {
+        "start": 1543.48,
+        "end": 1544.1599999999999,
+        "text": " Work out."
+      },
+      {
+        "start": 1544.3400000000001,
+        "end": 1545.1599999999999,
+        "text": " Forgive yourself."
+      },
+      {
+        "start": 1545.62,
+        "end": 1546.4,
+        "text": " Forgive yourself."
+      },
+      {
+        "start": 1546.52,
+        "end": 1547.3,
+        "text": " If you need to downside"
+      },
+      {
+        "start": 1547.3,
+        "end": 1547.8200000000002,
+        "text": " a little bit,"
+      },
+      {
+        "start": 1547.8600000000001,
+        "end": 1548.54,
+        "text": " that's okay."
+      },
+      {
+        "start": 1548.8,
+        "end": 1549.22,
+        "text": " I would agree."
+      },
+      {
+        "start": 1549.3,
+        "end": 1549.8200000000002,
+        "text": " Take a lesser."
+      },
+      {
+        "start": 1550.1,
+        "end": 1551.0,
+        "text": " I took a lesser job"
+      },
+      {
+        "start": 1551.0,
+        "end": 1552.1399999999999,
+        "text": " after I went to graduate school."
+      },
+      {
+        "start": 1552.4,
+        "end": 1552.88,
+        "text": " It was okay."
+      },
+      {
+        "start": 1553.18,
+        "end": 1553.4,
+        "text": " Kara,"
+      },
+      {
+        "start": 1553.98,
+        "end": 1554.8200000000002,
+        "text": " I was raising,"
+      },
+      {
+        "start": 1555.24,
+        "end": 1556.24,
+        "text": " I thought Red Envelope"
+      },
+      {
+        "start": 1556.24,
+        "end": 1557.8200000000002,
+        "text": " was going to go public"
+      },
+      {
+        "start": 1557.8200000000002,
+        "end": 1558.98,
+        "text": " and I was going to be worth,"
+      },
+      {
+        "start": 1559.22,
+        "end": 1560.52,
+        "text": " you know,"
+      },
+      {
+        "start": 1560.78,
+        "end": 1561.8400000000001,
+        "text": " $30 or $50 million"
+      },
+      {
+        "start": 1561.8400000000001,
+        "end": 1563.3200000000002,
+        "text": " which was a lot of money"
+      },
+      {
+        "start": 1563.3200000000002,
+        "end": 1564.4,
+        "text": " for a 34-year-old."
+      },
+      {
+        "start": 1565.68,
+        "end": 1567.1599999999999,
+        "text": " And then the dot bomb came"
+      },
+      {
+        "start": 1567.1599999999999,
+        "end": 1568.7,
+        "text": " and I made the mistake"
+      },
+      {
+        "start": 1568.7,
+        "end": 1569.52,
+        "text": " of calling my accountant"
+      },
+      {
+        "start": 1569.52,
+        "end": 1569.96,
+        "text": " and he said,"
+      },
+      {
+        "start": 1570.02,
+        "end": 1570.58,
+        "text": " with your mortgage,"
+      },
+      {
+        "start": 1570.7,
+        "end": 1572.1,
+        "text": " you're worth negative $400,000."
+      },
+      {
+        "start": 1573.42,
+        "end": 1574.68,
+        "text": " Poor little Scott."
+      },
+      {
+        "start": 1575.1,
+        "end": 1576.6599999999999,
+        "text": " And I just got through a divorce."
+      },
+      {
+        "start": 1576.96,
+        "end": 1577.88,
+        "text": " I knew no one."
+      },
+      {
+        "start": 1577.98,
+        "end": 1578.7,
+        "text": " I was in New York"
+      },
+      {
+        "start": 1578.7,
+        "end": 1581.02,
+        "text": " and my next career move,"
+      },
+      {
+        "start": 1581.2,
+        "end": 1582.62,
+        "text": " I took a job at NYU"
+      },
+      {
+        "start": 1582.62,
+        "end": 1584.8200000000002,
+        "text": " as an adjunct professor"
+      },
+      {
+        "start": 1584.8200000000002,
+        "end": 1586.24,
+        "text": " paying $12,000 a year."
+      },
+      {
+        "start": 1586.46,
+        "end": 1587.06,
+        "text": " And here we are."
+      },
+      {
+        "start": 1587.3,
+        "end": 1587.9,
+        "text": " That's what I did."
+      },
+      {
+        "start": 1588.04,
+        "end": 1588.8,
+        "text": " My next job"
+      },
+      {
+        "start": 1588.8,
+        "end": 1590.44,
+        "text": " was $12,000 a year"
+      },
+      {
+        "start": 1590.44,
+        "end": 1592.1599999999999,
+        "text": " and I downsized"
+      },
+      {
+        "start": 1592.1599999999999,
+        "end": 1593.4,
+        "text": " and I got,"
+      },
+      {
+        "start": 1593.62,
+        "end": 1594.78,
+        "text": " I started for the first time"
+      },
+      {
+        "start": 1594.78,
+        "end": 1595.18,
+        "text": " in my life,"
+      },
+      {
+        "start": 1595.22,
+        "end": 1595.72,
+        "text": " had a budget"
+      },
+      {
+        "start": 1595.72,
+        "end": 1596.96,
+        "text": " and I said,"
+      },
+      {
+        "start": 1597.04,
+        "end": 1597.3,
+        "text": " okay,"
+      },
+      {
+        "start": 1597.46,
+        "end": 1599.12,
+        "text": " and I started working hard again"
+      },
+      {
+        "start": 1599.12,
+        "end": 1601.24,
+        "text": " and I had more stubbed toes."
+      },
+      {
+        "start": 1601.42,
+        "end": 1602.52,
+        "text": " You found your way."
+      },
+      {
+        "start": 1602.72,
+        "end": 1603.8200000000002,
+        "text": " I was an activist investor"
+      },
+      {
+        "start": 1603.8200000000002,
+        "end": 1605.22,
+        "text": " and that started going really well"
+      },
+      {
+        "start": 1605.22,
+        "end": 1605.92,
+        "text": " until 08"
+      },
+      {
+        "start": 1605.92,
+        "end": 1606.8600000000001,
+        "text": " and I got fucking shot"
+      },
+      {
+        "start": 1606.8600000000001,
+        "end": 1607.56,
+        "text": " in the face again."
+      },
+      {
+        "start": 1607.6399999999999,
+        "end": 1607.8200000000002,
+        "text": " Yeah."
+      },
+      {
+        "start": 1608.08,
+        "end": 1609.4,
+        "text": " And then you met me."
+      },
+      {
+        "start": 1610.08,
+        "end": 1611.3200000000002,
+        "text": " That happened a little bit later."
+      },
+      {
+        "start": 1612.1,
+        "end": 1612.78,
+        "text": " I was already,"
+      },
+      {
+        "start": 1612.8400000000001,
+        "end": 1613.94,
+        "text": " I was already doing pretty well"
+      },
+      {
+        "start": 1613.94,
+        "end": 1614.3600000000001,
+        "text": " when I met you,"
+      },
+      {
+        "start": 1614.42,
+        "end": 1614.8400000000001,
+        "text": " but thank you."
+      },
+      {
+        "start": 1614.8400000000001,
+        "end": 1614.94,
+        "text": " I know,"
+      },
+      {
+        "start": 1615.02,
+        "end": 1615.56,
+        "text": " but come on."
+      },
+      {
+        "start": 1615.56,
+        "end": 1615.8400000000001,
+        "text": " Anyways,"
+      },
+      {
+        "start": 1616.76,
+        "end": 1617.04,
+        "text": " yes,"
+      },
+      {
+        "start": 1617.12,
+        "end": 1617.44,
+        "text": " you were the,"
+      },
+      {
+        "start": 1617.44,
+        "end": 1619.3200000000002,
+        "text": " you were the wind beneath my sails."
+      },
+      {
+        "start": 1619.5,
+        "end": 1620.58,
+        "text": " I am your rocket fuel."
+      },
+      {
+        "start": 1620.78,
+        "end": 1621.3200000000002,
+        "text": " You know what I mean?"
+      },
+      {
+        "start": 1621.48,
+        "end": 1622.98,
+        "text": " You've always done stuff like that."
+      },
+      {
+        "start": 1623.18,
+        "end": 1624.3200000000002,
+        "text": " It was an unusual thing"
+      },
+      {
+        "start": 1624.3200000000002,
+        "end": 1625.78,
+        "text": " for you to accept my invitation"
+      },
+      {
+        "start": 1625.78,
+        "end": 1626.56,
+        "text": " to do the podcast."
+      },
+      {
+        "start": 1626.8000000000002,
+        "end": 1627.08,
+        "text": " It was,"
+      },
+      {
+        "start": 1627.1399999999999,
+        "end": 1627.96,
+        "text": " and you did it anyway,"
+      },
+      {
+        "start": 1628.12,
+        "end": 1628.4,
+        "text": " right?"
+      },
+      {
+        "start": 1628.6,
+        "end": 1628.74,
+        "text": " Well,"
+      },
+      {
+        "start": 1628.74,
+        "end": 1629.68,
+        "text": " I was wearing a book."
+      },
+      {
+        "start": 1629.94,
+        "end": 1630.56,
+        "text": " I know."
+      },
+      {
+        "start": 1631.02,
+        "end": 1631.24,
+        "text": " See,"
+      },
+      {
+        "start": 1631.96,
+        "end": 1633.06,
+        "text": " Scott and I took a risk."
+      },
+      {
+        "start": 1633.06,
+        "end": 1633.8600000000001,
+        "text": " We took a risk"
+      },
+      {
+        "start": 1633.8600000000001,
+        "end": 1634.72,
+        "text": " and we came together."
+      },
+      {
+        "start": 1634.8600000000001,
+        "end": 1635.08,
+        "text": " Anyway,"
+      },
+      {
+        "start": 1635.28,
+        "end": 1635.78,
+        "text": " good luck."
+      },
+      {
+        "start": 1636.02,
+        "end": 1636.62,
+        "text": " You'll be fine."
+      },
+      {
+        "start": 1636.7,
+        "end": 1637.2,
+        "text": " You'll be fine."
+      },
+      {
+        "start": 1637.54,
+        "end": 1637.72,
+        "text": " Okay,"
+      },
+      {
+        "start": 1637.8000000000002,
+        "end": 1638.0,
+        "text": " Scott,"
+      },
+      {
+        "start": 1638.12,
+        "end": 1639.22,
+        "text": " one more quick break."
+      },
+      {
+        "start": 1639.3400000000001,
+        "end": 1639.94,
+        "text": " We'll be back"
+      },
+      {
+        "start": 1639.94,
+        "end": 1641.12,
+        "text": " with another question"
+      },
+      {
+        "start": 1641.12,
+        "end": 1641.8600000000001,
+        "text": " from a listener."
+      },
+      {
+        "start": 1649.68,
+        "end": 1650.5,
+        "text": " Support for the show"
+      },
+      {
+        "start": 1650.5,
+        "end": 1651.3400000000001,
+        "text": " comes from Odoo."
+      },
+      {
+        "start": 1651.76,
+        "end": 1652.3400000000001,
+        "text": " Running a business"
+      },
+      {
+        "start": 1652.3400000000001,
+        "end": 1652.96,
+        "text": " shouldn't feel like"
+      },
+      {
+        "start": 1652.96,
+        "end": 1654.6,
+        "text": " surviving a software group project."
+      },
+      {
+        "start": 1654.76,
+        "end": 1655.6399999999999,
+        "text": " One app for accounting,"
+      },
+      {
+        "start": 1655.8600000000001,
+        "end": 1656.6599999999999,
+        "text": " another for inventory,"
+      },
+      {
+        "start": 1656.8200000000002,
+        "end": 1657.58,
+        "text": " another for sales,"
+      },
+      {
+        "start": 1657.72,
+        "end": 1658.3200000000002,
+        "text": " and somehow"
+      },
+      {
+        "start": 1658.3200000000002,
+        "end": 1659.8200000000002,
+        "text": " none of them speak to each other."
+      },
+      {
+        "start": 1659.98,
+        "end": 1661.38,
+        "text": " That's where Odoo comes in,"
+      },
+      {
+        "start": 1661.54,
+        "end": 1661.98,
+        "text": " an all-in-one"
+      },
+      {
+        "start": 1661.98,
+        "end": 1663.02,
+        "text": " business management software"
+      },
+      {
+        "start": 1663.02,
+        "end": 1663.94,
+        "text": " that brings every part"
+      },
+      {
+        "start": 1663.94,
+        "end": 1664.78,
+        "text": " of your business together,"
+      },
+      {
+        "start": 1664.92,
+        "end": 1665.9,
+        "text": " from sales and accounting"
+      },
+      {
+        "start": 1665.9,
+        "end": 1667.0,
+        "text": " to inventory and marketing,"
+      },
+      {
+        "start": 1667.1599999999999,
+        "end": 1668.56,
+        "text": " all in one powerful platform."
+      },
+      {
+        "start": 1668.8400000000001,
+        "end": 1669.88,
+        "text": " No messy integrations,"
+      },
+      {
+        "start": 1670.04,
+        "end": 1671.3000000000002,
+        "text": " no bouncing between tabs,"
+      },
+      {
+        "start": 1671.38,
+        "end": 1672.06,
+        "text": " and best of all,"
+      },
+      {
+        "start": 1672.18,
+        "end": 1673.0,
+        "text": " no spreadsheets."
+      },
+      {
+        "start": 1673.1599999999999,
+        "end": 1674.26,
+        "text": " Stop managing software"
+      },
+      {
+        "start": 1674.26,
+        "end": 1675.52,
+        "text": " and start managing your business"
+      },
+      {
+        "start": 1675.52,
+        "end": 1677.18,
+        "text": " with one unified system."
+      },
+      {
+        "start": 1677.42,
+        "end": 1678.7,
+        "text": " Try for free today"
+      },
+      {
+        "start": 1678.7,
+        "end": 1680.6399999999999,
+        "text": " at odoo.com slash pivot."
+      },
+      {
+        "start": 1680.96,
+        "end": 1684.22,
+        "text": " That's O-D-O-O dot com slash pivot."
+      },
+      {
+        "start": 1690.22,
+        "end": 1691.3200000000002,
+        "text": " Support for this show"
+      },
+      {
+        "start": 1691.3200000000002,
+        "end": 1692.42,
+        "text": " comes from Quince."
+      },
+      {
+        "start": 1692.8400000000001,
+        "end": 1694.3600000000001,
+        "text": " We can all remember a time"
+      },
+      {
+        "start": 1694.3600000000001,
+        "end": 1695.26,
+        "text": " and we weren't properly"
+      },
+      {
+        "start": 1695.26,
+        "end": 1696.1,
+        "text": " dressed for the weather."
+      },
+      {
+        "start": 1696.4,
+        "end": 1697.2,
+        "text": " Without the right code,"
+      },
+      {
+        "start": 1697.28,
+        "end": 1698.74,
+        "text": " a December day sightseeing"
+      },
+      {
+        "start": 1698.74,
+        "end": 1700.22,
+        "text": " can turn into hours and hours"
+      },
+      {
+        "start": 1700.22,
+        "end": 1701.26,
+        "text": " stuck in a hotel room"
+      },
+      {
+        "start": 1701.26,
+        "end": 1702.52,
+        "text": " scared to face the elements."
+      },
+      {
+        "start": 1702.8000000000002,
+        "end": 1703.76,
+        "text": " But the good news is that"
+      },
+      {
+        "start": 1703.76,
+        "end": 1705.18,
+        "text": " Quince has got your outerwear"
+      },
+      {
+        "start": 1705.18,
+        "end": 1706.42,
+        "text": " covered this holiday season"
+      },
+      {
+        "start": 1706.42,
+        "end": 1707.3200000000002,
+        "text": " so you can prioritize"
+      },
+      {
+        "start": 1707.3200000000002,
+        "end": 1708.42,
+        "text": " the things that matter."
+      },
+      {
+        "start": 1708.78,
+        "end": 1709.6599999999999,
+        "text": " Quince makes elevated"
+      },
+      {
+        "start": 1709.6599999999999,
+        "end": 1710.5,
+        "text": " everyday essentials"
+      },
+      {
+        "start": 1710.5,
+        "end": 1711.74,
+        "text": " using premium materials"
+      },
+      {
+        "start": 1711.74,
+        "end": 1713.18,
+        "text": " like their responsibly sourced"
+      },
+      {
+        "start": 1713.18,
+        "end": 1715.42,
+        "text": " 700 plus fill power down"
+      },
+      {
+        "start": 1715.42,
+        "end": 1717.56,
+        "text": " outerwear and warm cashmere gloves"
+      },
+      {
+        "start": 1717.56,
+        "end": 1717.72,
+        "text": " and warm cashmere gloves."
+      },
+      {
+        "start": 1717.733878,
+        "end": 1723.013878,
+        "text": " and scarves. The best part is everything at Quince is priced 50 to 80% less than similar brands,"
+      },
+      {
+        "start": 1723.013878,
+        "end": 1729.213878,
+        "text": " so you can get luxury quality pieces without the luxury price tag. I wear lots of Quince stuff when"
+      },
+      {
+        "start": 1729.213878,
+        "end": 1735.073878,
+        "text": " I'm cold. I have this great cashmere sweater, of course, that I wear out, and I also have a cardigan"
+      },
+      {
+        "start": 1735.073878,
+        "end": 1739.773878,
+        "text": " that I love. I have a bunch of things, and I wear it over and over again, almost to the point where"
+      },
+      {
+        "start": 1739.773878,
+        "end": 1744.113878,
+        "text": " people are starting to notice. Stock up on quality that'll carry you through the winter."
+      },
+      {
+        "start": 1744.313878,
+        "end": 1749.733878,
+        "text": " Download the Quince app for app-exclusive offers or go to quince.com. Get free shipping on your order"
+      },
+      {
+        "start": 1749.733878,
+        "end": 1755.193878,
+        "text": " and 365-day returns now available in Canada and the UK, too. And when Quince asks where you heard"
+      },
+      {
+        "start": 1755.193878,
+        "end": 1758.933878,
+        "text": " about them, let them know it was Pivot, the best way to support the show."
+      },
+      {
+        "start": 1761.373878,
+        "end": 1766.653878,
+        "text": " Support for the show comes from Tanium, genetic defense and machine speed. IT and security operators"
+      },
+      {
+        "start": 1766.653878,
+        "end": 1771.393878,
+        "text": " can't protect what they can't see, and they can't fix what they haven't found. Tanium closes that gap"
+      },
+      {
+        "start": 1771.393878,
+        "end": 1775.773878,
+        "text": " with real-time visibility and machine speed control of endpoints, bringing security operations,"
+      },
+      {
+        "start": 1775.973878,
+        "end": 1780.373878,
+        "text": " exposure management, and endpoint management together on a single unified agentic platform."
+      },
+      {
+        "start": 1780.733878,
+        "end": 1784.933878,
+        "text": " Tanium Atlas, the agentic intelligence layer, turns real-time truth into governed action,"
+      },
+      {
+        "start": 1784.933878,
+        "end": 1789.473878,
+        "text": " with a single operator controlling millions of devices in seconds. To learn how Tanium delivers"
+      },
+      {
+        "start": 1789.473878,
+        "end": 1792.733878,
+        "text": " real-time visibility agentic defense, visit Tanium.com."
+      },
+      {
+        "start": 1800.273878,
+        "end": 1804.853878,
+        "text": " Okay, Scott, we're back. The final question is about aging parents, something we both know a little"
+      },
+      {
+        "start": 1804.853878,
+        "end": 1806.473878,
+        "text": " something about. Let's listen."
+      },
+      {
+        "start": 1807.253878,
+        "end": 1812.193878,
+        "text": " Hi, Kara and Scott. This is Zach from Redwood City, California. My question is on elder tech."
+      },
+      {
+        "start": 1812.773878,
+        "end": 1818.093878,
+        "text": " You've both been open about how you've either helped or are helping your aging parents and caring"
+      },
+      {
+        "start": 1818.093878,
+        "end": 1824.533878,
+        "text": " for them as they get older. What are some recent advances in technology for improving the lives of"
+      },
+      {
+        "start": 1824.533878,
+        "end": 1829.133878,
+        "text": " seniors that you're most excited about? And are there any technologies on the horizon that you think"
+      },
+      {
+        "start": 1829.133878,
+        "end": 1833.853878,
+        "text": " will be particularly meaningful? Thanks for the podcast. I love listening to you guys every week."
+      },
+      {
+        "start": 1834.313878,
+        "end": 1840.393878,
+        "text": " Thank you so much, Zach from Redwood City. I have to say, I don't think there's... Look,"
+      },
+      {
+        "start": 1840.513878,
+        "end": 1845.513878,
+        "text": " there's ectoskeletons. There's all this really interesting research being done about dementia"
+      },
+      {
+        "start": 1845.513878,
+        "end": 1850.293878,
+        "text": " that is really great. I think we'll probably solve some of those problems around cancer going forward."
+      },
+      {
+        "start": 1850.453878,
+        "end": 1856.213878,
+        "text": " But I got to tell you, technology is not very helpful when you have an elderly parent. I'll go"
+      },
+      {
+        "start": 1856.213878,
+        "end": 1862.713878,
+        "text": " first. People live too long. They live too long and they become incapacitated. And I'm not sure you can..."
+      },
+      {
+        "start": 1863.273878,
+        "end": 1868.553878,
+        "text": " As Scott says, biology is undefeated and the decline is real. I mean, my mom is still living."
+      },
+      {
+        "start": 1868.673878,
+        "end": 1875.913878,
+        "text": " Scott's are not. But it's long and expensive and time-consuming and sad in a lot of ways. I hate to be a"
+      },
+      {
+        "start": 1875.913878,
+        "end": 1880.713878,
+        "text": " bummer. And sometimes it's funny. My mother, for some reason, thinks I'm dead all the time. She goes,"
+      },
+      {
+        "start": 1880.753878,
+        "end": 1885.853878,
+        "text": " I can't believe you're still living. The other day she said, how is the cancer going? I don't have"
+      },
+      {
+        "start": 1885.853878,
+        "end": 1892.513878,
+        "text": " cancer. And she requires a lot of real people care. We have two amazing people working for her. She's"
+      },
+      {
+        "start": 1892.513878,
+        "end": 1899.633878,
+        "text": " also in a facility. But boy, is it one long decline. And I don't see any technology that has made it better"
+      },
+      {
+        "start": 1899.633878,
+        "end": 1904.313878,
+        "text": " at all. And I think we need to reform the way we take care of older people, especially with these longer"
+      },
+      {
+        "start": 1904.313878,
+        "end": 1911.273878,
+        "text": " lifespans that in which you're, you have a period of sick care that is far too long and too expensive and"
+      },
+      {
+        "start": 1911.273878,
+        "end": 1918.133878,
+        "text": " draining for the people who are younger, taking care of them. And the last thing I would say is watch the SNL"
+      },
+      {
+        "start": 1918.133878,
+        "end": 1918.853878,
+        "text": " skit, Sister."
+      },
+      {
+        "start": 1919.113878,
+        "end": 1926.193878,
+        "text": " Because that's what it's all about. I'm sister. And my brothers are great and they've done their best. But boy,"
+      },
+      {
+        "start": 1926.193878,
+        "end": 1931.393878,
+        "text": " has it been a toll on all of us. And we have money and we have means and it still is really,"
+      },
+      {
+        "start": 1931.633878,
+        "end": 1932.533878,
+        "text": " really hard. Scott?"
+      },
+      {
+        "start": 1932.753878,
+        "end": 1936.513878,
+        "text": " I think what you said was really insightful there. I'm not sure technology has been a good thing."
+      },
+      {
+        "start": 1937.153878,
+        "end": 1941.453878,
+        "text": " And that is, I don't want to say people, you know, it's difficult to say people are living too long,"
+      },
+      {
+        "start": 1941.873878,
+        "end": 1944.573878,
+        "text": " but there's a difference between lifespan and healthspan."
+      },
+      {
+        "start": 1944.913878,
+        "end": 1945.133878,
+        "text": " Yep."
+      },
+      {
+        "start": 1945.353878,
+        "end": 1950.173878,
+        "text": " And a lot of the advances in medicine have kept people alive, but it hasn't kept them happy or"
+      },
+      {
+        "start": 1950.173878,
+        "end": 1950.613878,
+        "text": " prosperous."
+      },
+      {
+        "start": 1950.933878,
+        "end": 1951.173878,
+        "text": " No."
+      },
+      {
+        "start": 1952.613878,
+        "end": 1958.993878,
+        "text": " I've said this towards the end of my dad's life, he got very attached to a companion who took care of"
+      },
+      {
+        "start": 1958.993878,
+        "end": 1964.173878,
+        "text": " him. And then we had to move him into memory care. It was costing us a quarter of a million dollars a"
+      },
+      {
+        "start": 1964.173878,
+        "end": 1964.413878,
+        "text": " year."
+      },
+      {
+        "start": 1964.933878,
+        "end": 1965.133878,
+        "text": " Yeah."
+      },
+      {
+        "start": 1965.373878,
+        "end": 1972.493878,
+        "text": " And I think the two things that we need are relationships and public policy. What do I mean by"
+      },
+      {
+        "start": 1972.493878,
+        "end": 1980.893878,
+        "text": " that? I've drilled into my son's head that, okay, you know, I think I'll be fine, but your mom is going"
+      },
+      {
+        "start": 1980.893878,
+        "end": 1988.353878,
+        "text": " to live a long time. And the two of you have to come together. And if for whatever reason,"
+      },
+      {
+        "start": 1988.893878,
+        "end": 1995.773878,
+        "text": " there's anxiety or dissent or agita or jealousy in between the two of you, you have to promise me"
+      },
+      {
+        "start": 1995.773878,
+        "end": 1999.5938780000001,
+        "text": " you're going to put all of that aside and you're going to come together and you're going to be a"
+      },
+      {
+        "start": 1999.5938780000001,
+        "end": 2003.653878,
+        "text": " team taking care of your mom. Because it takes a team. Because your mom could live to 120."
+      },
+      {
+        "start": 2004.393878,
+        "end": 2004.653878,
+        "text": " Right."
+      },
+      {
+        "start": 2004.973878,
+        "end": 2007.773878,
+        "text": " And she might not be able to take care of herself for 30 years."
+      },
+      {
+        "start": 2008.193878,
+        "end": 2009.313878,
+        "text": " Yeah. Agreed."
+      },
+      {
+        "start": 2009.313878,
+        "end": 2015.013878,
+        "text": " And then the other thing is public policy. When my dad, the last year of his life, I don't know if"
+      },
+      {
+        "start": 2015.013878,
+        "end": 2020.0738780000001,
+        "text": " it was the state legislature or Governor Newsom, but they put in place this amazing program where"
+      },
+      {
+        "start": 2020.0738780000001,
+        "end": 2024.8738779999999,
+        "text": " they let nurses qualify, I think, for low interest mortgages, where they could buy a home in a"
+      },
+      {
+        "start": 2024.8738779999999,
+        "end": 2030.993878,
+        "text": " middle-class neighborhood. And they turned the bedrooms into basically hospice care. And my dad"
+      },
+      {
+        "start": 2030.993878,
+        "end": 2036.393878,
+        "text": " lived in a house with four other people who were very old. And this Filipino couple, both nurses,"
+      },
+      {
+        "start": 2037.393878,
+        "end": 2039.153878,
+        "text": " took fantastic care of him."
+      },
+      {
+        "start": 2039.153878,
+        "end": 2040.0938780000001,
+        "text": " Yeah. It's the people."
+      },
+      {
+        "start": 2040.0938780000001,
+        "end": 2044.153878,
+        "text": " And it was a lot less expensive than having him in memory care. It was a lot less, God,"
+      },
+      {
+        "start": 2044.293878,
+        "end": 2051.173878,
+        "text": " a lot less expensive than having him in a hospital. But to think that like FaceTime and technology and"
+      },
+      {
+        "start": 2051.173878,
+        "end": 2052.933878,
+        "text": " robots, no, I don't."
+      },
+      {
+        "start": 2052.933878,
+        "end": 2054.333878,
+        "text": " Yeah. No, nothing. Nothing helps."
+      },
+      {
+        "start": 2054.393878,
+        "end": 2054.833878,
+        "text": " Unfortunately."
+      },
+      {
+        "start": 2055.053878,
+        "end": 2055.233878,
+        "text": " I agree."
+      },
+      {
+        "start": 2055.493878,
+        "end": 2058.693878,
+        "text": " I think technology, to your point, and I think it was brave of you to say this,"
+      },
+      {
+        "start": 2058.853878,
+        "end": 2061.073878,
+        "text": " I'm not sure technology has been additive here."
+      },
+      {
+        "start": 2061.313878,
+        "end": 2065.153878,
+        "text": " Yeah. I just think some of it, like hip replacement stuff that's happening, all this stuff."
+      },
+      {
+        "start": 2065.153878,
+        "end": 2070.013878,
+        "text": " I think people will have better elderly lives going forward, but not the ones that exist now."
+      },
+      {
+        "start": 2070.153878,
+        "end": 2075.273878,
+        "text": " And I got to say, if I had to say the most important thing, their names are Gloria and"
+      },
+      {
+        "start": 2075.273878,
+        "end": 2081.493878,
+        "text": " Marcia. They have, the people have made the difference, but there's no technological solution"
+      },
+      {
+        "start": 2081.493878,
+        "end": 2087.473878,
+        "text": " to people aging. And, you know, my mom has declined really precipitously. And I'll tell you,"
+      },
+      {
+        "start": 2087.613878,
+        "end": 2092.753878,
+        "text": " a lot of what she has on now is she can't move from her chair really pretty much. And she's in a lot"
+      },
+      {
+        "start": 2092.753878,
+        "end": 2099.913878,
+        "text": " of hallucinations and most around my death, which are now funny. Lately, my older, my younger brother"
+      },
+      {
+        "start": 2099.913878,
+        "end": 2104.4538780000003,
+        "text": " now has a baby she's taken care of. She has all these sort of fantasies, which are, which we're"
+      },
+      {
+        "start": 2104.4538780000003,
+        "end": 2110.333878,
+        "text": " enjoying. They're funny. Some of them are not very nice, but there's no fixing it. And, and it's like"
+      },
+      {
+        "start": 2110.333878,
+        "end": 2117.4538780000003,
+        "text": " moving around a large baby, except they're, it's the end of their lives. And you feel, you feel bad"
+      },
+      {
+        "start": 2117.4538780000003,
+        "end": 2120.853878,
+        "text": " because they've had these great lives. And one of the things I did do, I'll tell you, here's the"
+      },
+      {
+        "start": 2120.853878,
+        "end": 2125.933878,
+        "text": " technology. I turned off Fox News for good because my mom can't change the channel anymore. She can't,"
+      },
+      {
+        "start": 2125.9538780000003,
+        "end": 2130.873878,
+        "text": " she can't actually manipulate the remote. And thank God they're so complex. And I put, you know what I"
+      },
+      {
+        "start": 2130.873878,
+        "end": 2135.713878,
+        "text": " put on? The Golden Girls. That's what she watches. And let me tell you, she's a hundred percent"
+      },
+      {
+        "start": 2135.713878,
+        "end": 2140.033878,
+        "text": " more pleasant. And that doesn't mean she's pleasant, but she's a hundred percent more pleasant. So"
+      },
+      {
+        "start": 2140.033878,
+        "end": 2145.633878,
+        "text": " there is no fixes. I mean, eventually there will be healthcare stuff, but boy, it's a people thing."
+      },
+      {
+        "start": 2145.773878,
+        "end": 2151.993878,
+        "text": " And thank God for angels like healthcare aides in this, in my case, Gloria and Marcia. I couldn't,"
+      },
+      {
+        "start": 2152.073878,
+        "end": 2154.993878,
+        "text": " there's not enough money in the world that I would give them for the care they were,"
+      },
+      {
+        "start": 2155.113878,
+        "end": 2157.713878,
+        "text": " they're giving my mom and she's lucky for it."
+      },
+      {
+        "start": 2158.293878,
+        "end": 2164.933878,
+        "text": " There's gotta be something to address. One, a zeitgeist right away. Siblings, no matter what"
+      },
+      {
+        "start": 2164.933878,
+        "end": 2167.9538780000003,
+        "text": " happens, no matter who's successful, who isn't, whether you like each other or not,"
+      },
+      {
+        "start": 2168.693878,
+        "end": 2174.493878,
+        "text": " a general cultural norm that you come together when your parents get older and cooperate. And"
+      },
+      {
+        "start": 2174.493878,
+        "end": 2183.873878,
+        "text": " also, how do you, that we need to address a disproportionate burden that is falling on 30"
+      },
+      {
+        "start": 2183.873878,
+        "end": 2190.273878,
+        "text": " and 40 and 50 something year old women, because I'm a sexist. I think women will always have a more"
+      },
+      {
+        "start": 2190.273878,
+        "end": 2196.753878,
+        "text": " maternal gene gene and be more inclined to show up for parents. I'm not saying that's fair. I'm not"
+      },
+      {
+        "start": 2196.753878,
+        "end": 2202.893878,
+        "text": " saying it should be the expectation. I don't care what happens. You're always going to have more women"
+      },
+      {
+        "start": 2202.893878,
+        "end": 2209.353878,
+        "text": " likely. I took care of my mom. I walked the walk, but I do think there needs to be something that helps"
+      },
+      {
+        "start": 2209.353878,
+        "end": 2218.333878,
+        "text": " take some pressure off women mid-career who are in the sandwich generation raising teenagers and then dad"
+      },
+      {
+        "start": 2218.333878,
+        "end": 2223.833878,
+        "text": " slips and has to move in. And I don't care how many subscriptions to the Atlantic, the New York Times"
+      },
+      {
+        "start": 2223.833878,
+        "end": 2228.553878,
+        "text": " you have, and there will always be exceptions. It always feels like there's a disproportionate burden"
+      },
+      {
+        "start": 2228.553878,
+        "end": 2230.273878,
+        "text": " placed on women of this age."
+      },
+      {
+        "start": 2230.4138780000003,
+        "end": 2235.233878,
+        "text": " 100%. Yeah, it is. It is. And let me tell you, my brothers have been great. And by the way, my nieces"
+      },
+      {
+        "start": 2235.233878,
+        "end": 2239.613878,
+        "text": " and nephews have also been great. I mean, they're not part of the care necessarily, but they call in"
+      },
+      {
+        "start": 2239.613878,
+        "end": 2245.053878,
+        "text": " and we have a very good situation and it's still extraordinary hard. I can't imagine if you had"
+      },
+      {
+        "start": 2245.053878,
+        "end": 2250.553878,
+        "text": " problems with your siblings or people didn't show up and then all these older people just warehoused"
+      },
+      {
+        "start": 2250.553878,
+        "end": 2257.273878,
+        "text": " and in places that are just so undignified toward the end of their lives. I just, I think about my own"
+      },
+      {
+        "start": 2257.273878,
+        "end": 2263.093878,
+        "text": " elderly time now quite a bit and I'm going to plan it. Um, of course, uh, Scott, I will be taking care"
+      },
+      {
+        "start": 2263.093878,
+        "end": 2266.133878,
+        "text": " of obviously. Can I just share a real homework moment around taking care of my mom? Sure, very quick."
+      },
+      {
+        "start": 2266.133878,
+        "end": 2273.373878,
+        "text": " Yeah, yeah. So my mom, you know, third time with cancer, metastasized in her stomach, it's time to go"
+      },
+      {
+        "start": 2273.373878,
+        "end": 2279.133878,
+        "text": " home and make preps. And one of the many unfortunate things about death is that it's persnickety."
+      },
+      {
+        "start": 2279.353878,
+        "end": 2285.853878,
+        "text": " And that is every, you know, 10 or 12 times during the weekend, the nurse would say to me,"
+      },
+      {
+        "start": 2285.853878,
+        "end": 2292.233878,
+        "text": " this is probably it. And this isn't very admirable. Every Thursday night I would leave"
+      },
+      {
+        "start": 2292.233878,
+        "end": 2296.193878,
+        "text": " and I come back Sunday cause I wanted my own life and my mom wanted me to do this."
+      },
+      {
+        "start": 2296.713878,
+        "end": 2301.733878,
+        "text": " Uh huh. And I see, but right after she got sick and word got out that she was at home dying,"
+      },
+      {
+        "start": 2301.933878,
+        "end": 2309.233878,
+        "text": " her friend, Carson showed up. I said, Carson had a real substance abuse problem. And so I didn't think"
+      },
+      {
+        "start": 2309.233878,
+        "end": 2314.4138780000003,
+        "text": " that was a good idea. And I said, Carson, thanks for, we got this, this canary yellow Corvette shows up"
+      },
+      {
+        "start": 2314.4138780000003,
+        "end": 2322.473878,
+        "text": " with a Scottish terrier and 12 bottles of Johnny Walker red and moved in and said, Nope, I'm here to"
+      },
+      {
+        "start": 2322.473878,
+        "end": 2327.573878,
+        "text": " take care of your mother. And she was such a godsend. And my second day there, cause there's just certain"
+      },
+      {
+        "start": 2327.573878,
+        "end": 2332.4138780000003,
+        "text": " things you can't do for your mom and the nurses around. And my second day there, I went out, I went to"
+      },
+      {
+        "start": 2332.4138780000003,
+        "end": 2338.433878,
+        "text": " go work out and I came home and we lived on a golf course and there was Carson on the couch with a"
+      },
+      {
+        "start": 2338.433878,
+        "end": 2345.233878,
+        "text": " maintenance worker. And I remember his name tag said Manny topless on her back with the most enormous"
+      },
+      {
+        "start": 2345.233878,
+        "end": 2352.813878,
+        "text": " enhanced breasts and a maintenance worker, you know, on top of her. And this is the weird part. It"
+      },
+      {
+        "start": 2352.813878,
+        "end": 2358.733878,
+        "text": " seemed normal. It didn't even faze me. You've told the Carson story, but not the sex on the couch."
+      },
+      {
+        "start": 2358.893878,
+        "end": 2361.353878,
+        "text": " I don't know if they were having sex, but they were definitely having a good time."
+      },
+      {
+        "start": 2361.873878,
+        "end": 2369.073878,
+        "text": " It took Carson 48 hours to rope in a maintenance worker, a greenskeeper named Manny into the house"
+      },
+      {
+        "start": 2369.073878,
+        "end": 2373.693878,
+        "text": " to fool around with her on the couch. Oh my God. And that's not the strange part. The strange part"
+      },
+      {
+        "start": 2373.693878,
+        "end": 2379.9538780000003,
+        "text": " is like, I literally thought, Oh, this fits. And I just went back to my room and just like."
+      },
+      {
+        "start": 2379.9538780000003,
+        "end": 2384.753878,
+        "text": " Scott, every little nugget explained so much going forward."
+      },
+      {
+        "start": 2384.753878,
+        "end": 2387.813878,
+        "text": " I'm like, yeah, this fits. This doesn't even feel weird."
+      },
+      {
+        "start": 2388.033878,
+        "end": 2389.813878,
+        "text": " Taking care of my mom with a whore is drunk."
+      },
+      {
+        "start": 2390.613878,
+        "end": 2393.433878,
+        "text": " And then that night I would go out and party with entrepreneurs and strippers,"
+      },
+      {
+        "start": 2393.873878,
+        "end": 2398.073878,
+        "text": " get shitty fucked up and then come back in the morning and watch. Everyone loves Raymond,"
+      },
+      {
+        "start": 2398.233878,
+        "end": 2399.673878,
+        "text": " Jeopardy and friends with my mom."
+      },
+      {
+        "start": 2399.893878,
+        "end": 2404.9538780000003,
+        "text": " Oh, well, there you have it. It's a struggle. It's a journey. Anyway, thank you for your question."
+      },
+      {
+        "start": 2405.093878,
+        "end": 2409.273878,
+        "text": " Zach, we have no answers for you, but eventually you'll have your knee injected with some sort of gel"
+      },
+      {
+        "start": 2409.273878,
+        "end": 2414.573878,
+        "text": " and you won't have knee and hip problems. All right, Scott, that's the show. Thank you to all"
+      },
+      {
+        "start": 2414.573878,
+        "end": 2419.073878,
+        "text": " our listeners. We love our listeners. We love our fans. People have come up to us. I get approached"
+      },
+      {
+        "start": 2419.073878,
+        "end": 2422.253878,
+        "text": " every single day and there are always wonderful stories from people."
+      },
+      {
+        "start": 2422.373878,
+        "end": 2428.633878,
+        "text": " They always say, hi to Kara. Hi to Kara. Or my favorite is, we like Kara more, but we like you too."
+      },
+      {
+        "start": 2429.113878,
+        "end": 2431.833878,
+        "text": " Okay. Yes, that is what I, I get the opposite."
+      },
+      {
+        "start": 2432.153878,
+        "end": 2434.133878,
+        "text": " We're fans of Kara, but we like you too."
+      },
+      {
+        "start": 2434.373878,
+        "end": 2438.593878,
+        "text": " No, I don't get the opposite. I get the same. We love you. How are you with that man? Well,"
+      },
+      {
+        "start": 2438.633878,
+        "end": 2443.733878,
+        "text": " I'm with that man because that's the way life goes. We all, it's a, it's a journey as they say. And we,"
+      },
+      {
+        "start": 2443.733878,
+        "end": 2446.093878,
+        "text": " we do love our listeners. We love our audience."
+      },
+      {
+        "start": 2446.173878,
+        "end": 2447.433878,
+        "text": " That journey is called ka-ching."
+      },
+      {
+        "start": 2447.893878,
+        "end": 2452.573878,
+        "text": " Yeah, it's not, that is not why we're doing it. Anyway, I think we're improving each other's life."
+      },
+      {
+        "start": 2452.673878,
+        "end": 2453.613878,
+        "text": " I'm looking for the emotional reward."
+      },
+      {
+        "start": 2453.733878,
+        "end": 2455.9138780000003,
+        "text": " Oh my God. Please stop. Please read us out."
+      },
+      {
+        "start": 2456.4138780000003,
+        "end": 2460.293878,
+        "text": " Today's show is produced by Lara Neyman, Zoe Marcus, Todd Wiseman, and Madeline LaPlante-Duby."
+      },
+      {
+        "start": 2460.773878,
+        "end": 2463.893878,
+        "text": " Mike Rotuna edited this episode and engineered it. Thanks also to Drew Burrows,"
+      },
+      {
+        "start": 2463.973878,
+        "end": 2467.753878,
+        "text": " Mew Saveria, and Dan Chalon, and Shaq Kroas, Vox Media's executive producer podcast."
+      },
+      {
+        "start": 2468.113878,
+        "end": 2471.693878,
+        "text": " Make sure to follow Pivot on your favorite podcast platform. Thanks for listening to Pivot from"
+      },
+      {
+        "start": 2471.693878,
+        "end": 2476.0138779999997,
+        "text": " New York Magazine and Vox Media. You can subscribe to the magazine at nymag.com slash pod."
+      },
+      {
+        "start": 2476.373878,
+        "end": 2480.493878,
+        "text": " We'll be back next week for another breakdown of all things tech and business. Kara,"
+      },
+      {
+        "start": 2480.593878,
+        "end": 2482.293878,
+        "text": " what a great year. Thanks so much."
+      },
+      {
+        "start": 2482.393878,
+        "end": 2482.973878,
+        "text": " Here's to another."
+      },
+      {
+        "start": 2483.733878,
+        "end": 2491.853878,
+        "text": " What's the secret to being a great host during the holidays? Keeping things deliciously simple,"
+      },
+      {
+        "start": 2492.033878,
+        "end": 2495.553878,
+        "text": " like mixing Simply Cranberry into a festive drink as guests arrive,"
+      },
+      {
+        "start": 2495.733878,
+        "end": 2501.093878,
+        "text": " or serving up a warm mug of Simply Apple on a chilly night. That means less time behind the scenes"
+      },
+      {
+        "start": 2501.093878,
+        "end": 2506.853878,
+        "text": " and more time in the moment with everyone. Crafted with real fruit, Simply juices and fruit drinks"
+      },
+      {
+        "start": 2506.853878,
+        "end": 2511.613878,
+        "text": " make any holiday drink effortless, inviting, and completely delicious."
+      },
+      {
+        "start": 2512.4138780000003,
+        "end": 2514.493878,
+        "text": " Simply say yes to simple."
+      },
+      {
+        "start": 2516.493878,
+        "end": 2521.273878,
+        "text": " We just moved into our new house and I didn't realize just how close we were to the neighbors."
+      },
+      {
+        "start": 2522.153878,
+        "end": 2524.5138779999997,
+        "text": " That's when my friend told me about Blinds.com."
+      },
+      {
+        "start": 2525.0138779999997,
+        "end": 2529.213878,
+        "text": " Blinds.com isn't a medication, but it can improve how you feel about your home."
+      },
+      {
+        "start": 2529.793878,
+        "end": 2533.533878,
+        "text": " Customers who shop at Blinds.com experience excellent customer service,"
+      },
+      {
+        "start": 2533.713878,
+        "end": 2535.793878,
+        "text": " from consultation to installation."
+      },
+      {
+        "start": 2535.793878,
+        "end": 2538.433878,
+        "text": " Side effects include increased privacy and better sleep."
+      },
+      {
+        "start": 2538.813878,
+        "end": 2542.293878,
+        "text": " Talk to your partner today and see if Blinds.com is right for you."
+      },
+      {
+        "start": 2542.573878,
+        "end": 2544.773878,
+        "text": " Visit Blinds.com to order your free samples."
+      },
+      {
+        "start": 2546.4538780000003,
+        "end": 2548.573878,
+        "text": " So, I just sold my car to Carvana."
+      },
+      {
+        "start": 2549.053878,
+        "end": 2549.9138780000003,
+        "text": " It was great."
+      },
+      {
+        "start": 2549.993878,
+        "end": 2550.533878,
+        "text": " Wait, wait, wait."
+      },
+      {
+        "start": 2550.613878,
+        "end": 2551.533878,
+        "text": " I'm about to sell mine."
+      },
+      {
+        "start": 2551.873878,
+        "end": 2552.753878,
+        "text": " No spoilers, please."
+      },
+      {
+        "start": 2553.113878,
+        "end": 2554.253878,
+        "text": " But it's not a spoiler."
+      },
+      {
+        "start": 2554.833878,
+        "end": 2556.333878,
+        "text": " Carvana tells you everything up front."
+      },
+      {
+        "start": 2556.5138779999997,
+        "end": 2558.373878,
+        "text": " Like the real offer you get online is..."
+      },
+      {
+        "start": 2558.373878,
+        "end": 2558.893878,
+        "text": " La, la, la, la, la."
+      },
+      {
+        "start": 2558.9538780000003,
+        "end": 2559.473878,
+        "text": " Can't hear you."
+      },
+      {
+        "start": 2559.853878,
+        "end": 2562.993878,
+        "text": " ...is exactly what they pay you at pickup or drop-off."
+      },
+      {
+        "start": 2563.113878,
+        "end": 2564.553878,
+        "text": " And you just gave away the ending."
+      },
+      {
+        "start": 2565.033878,
+        "end": 2567.393878,
+        "text": " You want surprises when you sell your car?"
+      },
+      {
+        "start": 2567.9138780000003,
+        "end": 2568.993878,
+        "text": " No, not particularly."
+      },
+      {
+        "start": 2569.753878,
+        "end": 2570.433878,
+        "text": " Spoiler alert."
+      },
+      {
+        "start": 2570.793878,
+        "end": 2572.993878,
+        "text": " There are no surprises when you sell your car to Carvana."
+      },
+      {
+        "start": 2573.4138780000003,
+        "end": 2574.433878,
+        "text": " Get a real offer today."
+      },
+      {
+        "start": 2574.533878,
+        "end": 2575.733878,
+        "text": " Pickup fee may apply."
+      }
+    ]
+  }
+}

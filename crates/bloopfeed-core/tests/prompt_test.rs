@@ -6,6 +6,8 @@ fn system_prompt_defines_strict_json_contract() {
     assert!(SYSTEM_PROMPT.contains("segment_offset"));
     assert!(SYSTEM_PROMPT.contains("confidence"));
     assert!(SYSTEM_PROMPT.to_lowercase().contains("advertisement"));
+    assert!(SYSTEM_PROMPT.contains("EVERY transcript line"));
+    assert!(SYSTEM_PROMPT.contains("verbatim"));
 }
 
 #[test]
