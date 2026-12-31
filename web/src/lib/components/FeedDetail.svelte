@@ -4,8 +4,7 @@
     createPrivateLink,
     deleteFeed,
     processEpisode,
-    refreshFeed,
-    setEpisodeWhitelisted
+    refreshFeed
   } from '$lib/apiClient';
   import {
     episodeFilterCounts,
@@ -118,13 +117,6 @@
     void runFeedAction('delete', async () => {
       await deleteFeed(feed.id);
       await goto('/');
-    });
-  }
-
-  function onToggleWhitelist(episode: EpisodeView) {
-    void runEpisodeAction(episode.id, async () => {
-      await setEpisodeWhitelisted(episode.id, !episode.whitelisted);
-      toast(episode.whitelisted ? 'Episode will be cleaned again' : 'Ads will be kept in this episode');
     });
   }
 
@@ -319,16 +311,6 @@
               </div>
             </div>
             <div class="ep-actions">
-              <button
-                class="btn btn-ghost btn-compact keep-btn {row.episode.whitelisted ? 'active' : ''}"
-                type="button"
-                title="Keep the ads in this episode"
-                aria-pressed={row.episode.whitelisted}
-                onclick={() => onToggleWhitelist(row.episode)}
-                disabled={episodeBusy(row.episode.id)}
-              >
-                <Icon name="shield" /> Keep ads
-              </button>
               <button
                 class="btn {row.action.primary ? 'btn-primary' : ''} btn-compact"
                 type="button"
@@ -815,16 +797,6 @@
     gap: 6px;
     flex: none;
     padding-top: 1px;
-  }
-
-  .keep-btn {
-    color: var(--muted);
-  }
-
-  .keep-btn.active {
-    color: var(--accent-bright);
-    background: var(--accent-soft);
-    border-color: rgba(37, 99, 235, 0.35);
   }
 
   @media (max-width: 1023px) {

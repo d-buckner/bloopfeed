@@ -34,7 +34,7 @@ pub struct NewFeed {
     pub image_url: Option<String>,
     pub language: Option<String>,
     pub title_exclude: Option<String>,
-    pub auto_whitelist_new_episodes: Option<bool>,
+    pub auto_clean_new_episodes: Option<bool>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -48,7 +48,7 @@ pub struct FeedRecord {
     pub image_url: Option<String>,
     pub language: Option<String>,
     pub title_exclude: Option<String>,
-    pub auto_whitelist_new_episodes: Option<bool>,
+    pub auto_clean_new_episodes: Option<bool>,
     pub last_fetched_at: Option<DateTime<Utc>>,
     pub last_changed_at: DateTime<Utc>,
     pub etag: Option<String>,
@@ -80,7 +80,6 @@ pub struct EpisodeRecord {
     pub release_date: Option<DateTime<Utc>>,
     pub duration_secs: Option<f64>,
     pub image_url: Option<String>,
-    pub whitelisted: bool,
     pub status: EpisodeStatus,
     pub processing_failed: bool,
     pub audio_path: Option<String>,
@@ -104,7 +103,6 @@ impl From<&EpisodeRecord> for ExistingEpisode {
             release_date: value.release_date,
             duration_secs: value.duration_secs,
             image_url: value.image_url.clone(),
-            whitelisted: value.whitelisted,
             has_processed_audio: value.processed_audio_path.is_some(),
             status: value.status,
         }
@@ -402,7 +400,7 @@ impl Store {
         let now_s = fmt_ts(now);
         sqlx::query(
             "INSERT INTO feeds (uuid, title, description, author, rss_url, image_url, language, \
-             title_exclude, auto_whitelist_new_episodes, last_changed_at, created_at) \
+             title_exclude, auto_clean_new_episodes, last_changed_at, created_at) \
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         )
         .bind(&uuid)
@@ -413,7 +411,7 @@ impl Store {
         .bind(&feed.image_url)
         .bind(&feed.language)
         .bind(&feed.title_exclude)
-        .bind(feed.auto_whitelist_new_episodes.map(|b| b as i64))
+        .bind(feed.auto_clean_new_episodes.map(|b| b as i64))
         .bind(&now_s)
         .bind(&now_s)
         .execute(&self.pool)
@@ -542,13 +540,12 @@ impl Store {
         feed_id: i64,
         uuid: &str,
         episode: &EpisodeInput,
-        whitelisted: bool,
     ) -> Result<EpisodeRecord, StoreError> {
         let now = fmt_ts(Utc::now());
         let result = sqlx::query(
             "INSERT INTO episodes (uuid, feed_id, guid, download_url, title, description, \
-             release_date, duration_secs, image_url, whitelisted, status, created_at, updated_at) \
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'idle', ?, ?)",
+             release_date, duration_secs, image_url, status, created_at, updated_at) \
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'idle', ?, ?)",
         )
         .bind(uuid)
         .bind(feed_id)
@@ -559,7 +556,6 @@ impl Store {
         .bind(episode.release_date.map(fmt_ts))
         .bind(episode.duration_secs)
         .bind(&episode.image_url)
-        .bind(whitelisted as i64)
         .bind(&now)
         .bind(&now)
         .execute(&self.pool)
@@ -616,16 +612,6 @@ impl Store {
         .bind(id)
         .execute(&self.pool)
         .await?;
-        Ok(())
-    }
-
-    pub async fn set_whitelisted(&self, id: i64, whitelisted: bool) -> Result<(), StoreError> {
-        sqlx::query("UPDATE episodes SET whitelisted = ?, updated_at = ? WHERE id = ?")
-            .bind(whitelisted as i64)
-            .bind(fmt_ts(Utc::now()))
-            .bind(id)
-            .execute(&self.pool)
-            .await?;
         Ok(())
     }
 
@@ -913,35 +899,16 @@ impl Store {
         .bind(job_id)
         .execute(&mut *tx)
         .await?;
-        sqlx::query("UPDATE episodes SET status = 'idle', updated_at = ? WHERE id = ?")
-            .bind(&now_s)
-            .bind(episode_id)
-            .execute(&mut *tx)
-            .await?;
+        sqlx::query(
+            "UPDATE episodes SET status = CASE WHEN processed_audio_path IS NOT NULL \
+             THEN 'ready' ELSE 'idle' END, updated_at = ? WHERE id = ?",
+        )
+        .bind(&now_s)
+        .bind(episode_id)
+        .execute(&mut *tx)
+        .await?;
         tx.commit().await?;
         Ok(true)
-    }
-
-    pub async fn cancel_active_job_for_episode(
-        &self,
-        episode_id: i64,
-        now: DateTime<Utc>,
-    ) -> Result<Option<String>, StoreError> {
-        let row = sqlx::query(
-            "SELECT id FROM jobs WHERE episode_id = ? AND status IN ('queued', 'running') LIMIT 1",
-        )
-        .bind(episode_id)
-        .fetch_optional(&self.pool)
-        .await?;
-        let Some(row) = row else {
-            return Ok(None);
-        };
-        let id: String = row.get("id");
-        if self.cancel_job(&id, now).await? {
-            Ok(Some(id))
-        } else {
-            Ok(None)
-        }
     }
 
     pub async fn get_job(&self, id: &str) -> Result<Option<JobRecord>, StoreError> {
@@ -1155,7 +1122,7 @@ struct FeedRow {
     image_url: Option<String>,
     language: Option<String>,
     title_exclude: Option<String>,
-    auto_whitelist_new_episodes: Option<i64>,
+    auto_clean_new_episodes: Option<i64>,
     last_fetched_at: Option<String>,
     last_changed_at: String,
     etag: Option<String>,
@@ -1177,7 +1144,7 @@ impl TryFrom<FeedRow> for FeedRecord {
             image_url: row.image_url,
             language: row.language,
             title_exclude: row.title_exclude,
-            auto_whitelist_new_episodes: row.auto_whitelist_new_episodes.map(|v| v != 0),
+            auto_clean_new_episodes: row.auto_clean_new_episodes.map(|v| v != 0),
             last_fetched_at: parse_opt_ts(row.last_fetched_at)?,
             last_changed_at: parse_ts(&row.last_changed_at)?,
             etag: row.etag,
@@ -1199,7 +1166,6 @@ struct EpisodeRow {
     release_date: Option<String>,
     duration_secs: Option<f64>,
     image_url: Option<String>,
-    whitelisted: i64,
     status: String,
     processing_failed: i64,
     audio_path: Option<String>,
@@ -1238,7 +1204,6 @@ impl TryFrom<EpisodeRow> for EpisodeRecord {
             release_date: parse_opt_ts(row.release_date)?,
             duration_secs: row.duration_secs,
             image_url: row.image_url,
-            whitelisted: row.whitelisted != 0,
             status,
             processing_failed: row.processing_failed != 0,
             audio_path: row.audio_path,

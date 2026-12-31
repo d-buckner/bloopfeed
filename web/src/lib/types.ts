@@ -22,7 +22,6 @@ export interface EpisodeView {
   release_date: string | null;
   duration_secs: number | null;
   image_url: string | null;
-  whitelisted: boolean;
   status: EpisodeStatus;
   processing_failed: boolean;
   ad_count: number;

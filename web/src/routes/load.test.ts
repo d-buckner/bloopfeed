@@ -26,7 +26,6 @@ const episode: EpisodeView = {
   release_date: '2026-04-01T00:00:00Z',
   duration_secs: 1800,
   image_url: null,
-  whitelisted: true,
   status: 'ready',
   processing_failed: false,
   ad_count: 1,

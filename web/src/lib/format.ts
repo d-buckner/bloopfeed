@@ -101,7 +101,6 @@ export function episodeDisplayStatus(episode: EpisodeView): {
   label: string;
   tone: StatusTone;
 } {
-  if (episode.whitelisted) return { label: 'Ads kept', tone: 'neutral' };
   if (episode.status === 'ready') return { label: 'Ads removed', tone: 'success' };
   if (episode.status === 'failed') return { label: 'Failed', tone: 'danger' };
   if (episode.status === 'queued') return { label: 'Queued', tone: 'warning' };

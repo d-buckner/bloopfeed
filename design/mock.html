@@ -410,7 +410,9 @@
     inset: 0;
     z-index: 30;
     display: grid;
-    place-items: start center;
+    grid-template-columns: minmax(0, 620px);
+    justify-content: center;
+    place-items: start stretch;
     padding: 9vh 16px 24px;
     background: rgba(2, 6, 16, 0.66);
     backdrop-filter: blur(8px);
@@ -422,6 +424,7 @@
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
   .modal {
     width: min(100%, 620px);
+    max-width: 100%;
     padding: 22px;
     display: flex;
     flex-direction: column;
@@ -487,6 +490,88 @@
   .discover-next[hidden] { display: none; }
   .discover-next .icon { width: 13px; height: 13px; vertical-align: -2px; }
   .discover-next .btn { flex: none; }
+
+  /* ---------- Backfill step ---------- */
+  .pick-podcast {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--surface-muted);
+    border: 1px solid var(--hairline);
+  }
+  .pick-podcast .art { width: 44px; height: 44px; flex: none; }
+  .pick-podcast .discover-info { min-width: 0; }
+  .pick-podcast .chip { flex: none; }
+  .pick-card .pick-title,
+  .pick-card .pick-sub { overflow-wrap: anywhere; }
+  .backfill-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pick-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 14px;
+    text-align: left;
+    border-radius: 8px;
+    border: 1px solid var(--hairline-strong);
+    background: var(--surface);
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+  }
+  .pick-card:hover { border-color: var(--accent-bright); background: var(--surface-muted); }
+  .pick-card:focus-visible { outline: none; box-shadow: var(--shadow-ring); }
+  .pick-card[aria-checked="true"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  .radio-dot {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    border-radius: 50%;
+    border: 1.5px solid var(--hairline-strong);
+    display: grid;
+    place-items: center;
+    transition: border-color 140ms ease;
+  }
+  .pick-card[aria-checked="true"] .radio-dot { border-color: var(--accent); }
+  .radio-dot::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: scale(0);
+    transition: transform 160ms cubic-bezier(0.2, 0.9, 0.25, 1.2);
+  }
+  .pick-card[aria-checked="true"] .radio-dot::after { transform: scale(1); }
+  .pick-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .pick-title { font-size: 13.5px; font-weight: 600; }
+  .pick-sub { font-size: 12px; line-height: 17px; color: var(--muted); }
+  .pick-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--faint);
+    padding: 0 2px;
+  }
+  .pick-hint .icon { width: 13px; height: 13px; margin-top: 2px; color: var(--accent-bright); flex: none; }
+  .backfill-foot {
+    border-top: 1px solid var(--hairline);
+    padding-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .backfill-foot .btn-primary { margin-left: auto; min-width: 148px; }
   .modal-foot {
     border-top: 1px solid var(--hairline);
     padding-top: 12px;
@@ -1345,6 +1430,7 @@
   <symbol id="i-rss" viewBox="0 0 24 24"><path d="M5 11a8 8 0 0 1 8 8"/><path d="M5 5a14 14 0 0 1 14 14"/><circle cx="5.5" cy="18.5" r="1.2" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.6-6.8a1 1 0 0 0 0-1.7L9.6 4.3A1 1 0 0 0 8 5.2Z" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="3.6" height="14" rx="1.1" fill="currentColor" stroke="none"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.1" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-skip-back" viewBox="0 0 24 24"><path d="M6 5v14" stroke-width="2.2"/><path d="M19 5.8v12.4c0 .8-.9 1.3-1.6.9L8.4 12.9a1 1 0 0 1 0-1.8l9-6.2c.7-.4 1.6.1 1.6.9Z" fill="currentColor" stroke="none"/></symbol>
@@ -1575,7 +1661,7 @@
                   <strong>Monument to a Missing City</strong>
                 </div>
                 <div class="job-cell col-show">99% Invisible</div>
-                <div><span class="chip tone-neutral">Whitelisted</span></div>
+                <div><span class="chip tone-neutral">Not cleaned</span></div>
                 <div class="job-cell col-duration mono">41m</div>
                 <div class="job-cell col-when">3d ago</div>
               </div>
@@ -1705,10 +1791,10 @@
               </label>
               <label class="switch-row">
                 <span>
-                  <span class="field-label">Auto-whitelist new episodes</span>
-                  <span class="field-hint">Fetch episodes without queueing them for cleaning.</span>
+                  <span class="field-label">Clean new episodes automatically</span>
+                  <span class="field-hint">Queue every new episode for ad removal as soon as it appears.</span>
                 </span>
-                <input type="checkbox">
+                <input type="checkbox" checked>
                 <span class="switch" aria-hidden="true"></span>
               </label>
             </section>
@@ -1803,28 +1889,60 @@
 <!-- Discover podcast modal -->
 <div class="modal-backdrop" id="discoverModal" hidden>
   <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="discoverTitle">
-    <div class="modal-head">
-      <div>
-        <div class="eyebrow">Discover</div>
-        <h2 id="discoverTitle">Add a podcast</h2>
-        <p class="muted">Search by show name, author, or topic. No RSS URL needed.</p>
+    <div id="discoverStep">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">Discover</div>
+          <h2 id="discoverTitle">Add a podcast</h2>
+          <p class="muted">Search by show name, author, or topic. No RSS URL needed.</p>
+        </div>
+        <button class="icon-btn" id="closeDiscover" type="button" aria-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
       </div>
-      <button class="icon-btn" id="closeDiscover" type="button" aria-label="Close">
-        <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
-      </button>
+      <div class="search-wrap modal-search">
+        <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        <input class="input search-input" id="discoverSearch" type="search" placeholder="Search podcasts…" autocomplete="off" aria-label="Search podcasts to add">
+      </div>
+      <div class="discover-meta"><span class="mono" id="discoverLabel">Trending now</span><span>Podcast Index catalog</span></div>
+      <div class="discover-list" id="discoverList"></div>
+      <div class="discover-next" id="discoverNext" hidden></div>
+      <form class="add-form" id="rssFallback" hidden>
+        <input class="input" type="url" placeholder="https://example.com/feed.xml" aria-label="Podcast RSS URL" required>
+        <button class="btn btn-primary" type="submit">Next</button>
+      </form>
+      <div class="modal-foot muted">Can't find a show? <button class="link-btn" id="pasteUrl" type="button">Add with an RSS URL</button></div>
     </div>
-    <div class="search-wrap modal-search">
-      <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
-      <input class="input search-input" id="discoverSearch" type="search" placeholder="Search podcasts…" autocomplete="off" aria-label="Search podcasts to add">
+
+    <div id="backfillStep" hidden>
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">Almost there</div>
+          <h2 id="backfillTitle">Clean past episodes too?</h2>
+          <p class="muted">New episodes are always cleaned automatically. Pick how many past episodes to clean now.</p>
+        </div>
+        <button class="icon-btn" id="closeBackfill" type="button" aria-label="Close">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <div class="pick-podcast">
+        <div class="art" id="backfillArt" aria-hidden="true"></div>
+        <div class="discover-info">
+          <div class="discover-title" id="backfillName"></div>
+          <div class="discover-author" id="backfillAuthor"></div>
+        </div>
+        <span class="chip tone-neutral mono" id="backfillCount"></span>
+      </div>
+      <div class="backfill-options" id="backfillOptions" role="radiogroup" aria-label="Past episodes to clean"></div>
+      <p class="pick-hint">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        You can clean any past episode later from the feed's episode list.
+      </p>
+      <div class="backfill-foot">
+        <button class="btn" id="backfillBack" type="button">Back</button>
+        <button class="btn btn-primary" id="backfillConfirm" type="button">Add podcast</button>
+      </div>
     </div>
-    <div class="discover-meta"><span class="mono" id="discoverLabel">Trending now</span><span>Podcast Index catalog</span></div>
-    <div class="discover-list" id="discoverList"></div>
-    <div class="discover-next" id="discoverNext" hidden></div>
-    <form class="add-form" id="rssFallback" hidden>
-      <input class="input" type="url" placeholder="https://example.com/feed.xml" aria-label="Podcast RSS URL" required>
-      <button class="btn btn-primary" type="submit">Add</button>
-    </form>
-    <div class="modal-foot muted">Can't find a show? <button class="link-btn" id="pasteUrl" type="button">Add with an RSS URL</button></div>
   </div>
 </div>
 
@@ -1861,7 +1979,7 @@
         { title: "The AI Bubble, the Sora Slop, and the Year Ahead", date: "Dec 29", duration: "1h 04m", status: "clean", summary: "Removed 2 ads · 3:42 saved" },
         { title: "Our Predictions for 2026, Revisited", date: "Dec 22", duration: "58m", status: "clean", summary: "Removed 3 ads · 4:10 saved" },
         { title: "Why Everyone Is Suddenly Talking About TPUs", date: "Dec 15", duration: "1h 11m", status: "processing", summary: "Making a transcript · about a minute left", progress: 64 },
-        { title: "Kevin Roose's Year of Living With AI", date: "Dec 8", duration: "1h 02m", status: "whitelisted", summary: "Keeping ads · excluded from cleaning" },
+        { title: "Kevin Roose's Year of Living With AI", date: "Dec 8", duration: "1h 02m", status: "idle", summary: "Not cleaned yet" },
         { title: "The Great Data Center Gold Rush", date: "Dec 1", duration: "55m", status: "failed", summary: "Could not finish — retrying soon" }
       ]
     },
@@ -1879,7 +1997,7 @@
         { title: "The Sunday Read: The Case for Staying", date: "Dec 28", duration: "29m", status: "clean", summary: "Removed 1 ad · 1:18 saved" },
         { title: "A Year of Elections, and What Comes Next", date: "Dec 27", duration: "26m", status: "clean", summary: "Removed 2 ads · 2:04 saved" },
         { title: "Inside the Winter Storm Response", date: "Dec 26", duration: "24m", status: "clean", summary: "Removed 1 ad · 0:58 saved" },
-        { title: "What the Fed's Latest Move Means", date: "Dec 24", duration: "28m", status: "whitelisted", summary: "Keeping ads · excluded from cleaning" },
+        { title: "What the Fed's Latest Move Means", date: "Dec 24", duration: "28m", status: "idle", summary: "Not cleaned yet" },
         { title: "The Fight Over the Next Supreme Court Term", date: "23 Dec", duration: "31m", status: "queued", summary: "Queued · waiting for worker" }
       ]
     },
@@ -1913,7 +2031,7 @@
         { title: "The Secret Life of the Parking Meter", date: "Dec 29", duration: "32m", status: "clean", summary: "Removed 2 ads · 2:10 saved" },
         { title: "A Bridge Too Far", date: "Dec 22", duration: "35m", status: "clean", summary: "Removed 2 ads · 2:32 saved" },
         { title: "The Color of Safety", date: "Dec 15", duration: "29m", status: "failed", summary: "Transcription failed: upstream timed out" },
-        { title: "Monument to a Missing City", date: "Dec 8", duration: "41m", status: "whitelisted", summary: "Keeping ads · excluded from cleaning" },
+        { title: "Monument to a Missing City", date: "Dec 8", duration: "41m", status: "idle", summary: "Not cleaned yet" },
         { title: "The Sound of a City That Is Not There", date: "Dec 1", duration: "37m", status: "clean", summary: "Removed 2 ads · 2:48 saved" }
       ]
     },
@@ -1939,7 +2057,7 @@
   const statuses = {
     clean: { label: "Ads removed", tone: "success", icon: "check" },
     processing: { label: "Processing", tone: "sky", icon: "refresh" },
-    whitelisted: { label: "Ads kept", tone: "neutral", icon: "shield" },
+    idle: { label: "Not cleaned", tone: "neutral", icon: "clock" },
     failed: { label: "Failed", tone: "danger", icon: "alert" },
     queued: { label: "Queued", tone: "warning", icon: "clock" },
     ready: { label: "Ready", tone: "sky", icon: "check" }
@@ -2032,7 +2150,6 @@
       : ep.status === "clean" ? "Re-clean"
       : "Clean now";
     const primaryAction = ep.status === "failed";
-    const kept = ep.status === "whitelisted";
     return `
       <article class="episode">
         <button class="ep-play" type="button" aria-label="Preview clean audio: ${esc(ep.title)}" title="Preview clean audio" data-play data-feed="${feed.id}" data-index="${index}">
@@ -2054,9 +2171,6 @@
           ${ep.status === "processing" ? `<div class="progress" role="progressbar" aria-valuenow="${ep.progress}" aria-valuemin="0" aria-valuemax="100"><span style="width:${ep.progress}%"></span></div>` : ""}
         </div>
         <div class="ep-actions">
-          <button class="btn btn-ghost btn-compact keep-btn ${kept ? "active" : ""}" type="button" title="Keep the ads in this episode" aria-pressed="${kept}" data-whitelist>
-            ${icon("shield")} Keep ads
-          </button>
           <button class="btn ${primaryAction ? "btn-primary" : ""} btn-compact" type="button" data-process>${actionLabel}</button>
         </div>
       </article>`;
@@ -2320,8 +2434,126 @@
     }).join("");
   };
 
+  let pendingAdd = null;
+  let backfillChoice = "0";
+
+  const backfillOptionsFor = (count) => {
+    const options = [
+      { value: "0", title: "New episodes only", sub: "Start clean from today. Older episodes stay as they are." }
+    ];
+    if (count === null) {
+      options.push({ value: "10", title: "Latest 10 episodes", sub: "Clean the 10 most recent past episodes." });
+      options.push({ value: "all", title: "All episodes", sub: "Clean the full back catalogue. This takes longer." });
+      return options;
+    }
+    if (count <= 0) return options;
+    if (count === 1) {
+      options.push({ value: "all", title: "Latest episode", sub: "Clean the most recent past episode." });
+    } else if (count <= 10) {
+      options.push({ value: "all", title: `All ${count} episodes`, sub: "Clean the full back catalogue. This takes longer." });
+    } else {
+      options.push({ value: "10", title: "Latest 10 episodes", sub: "Clean the 10 most recent past episodes." });
+      options.push({ value: "all", title: `All ${count} episodes`, sub: "Clean the full back catalogue. This takes longer." });
+    }
+    return options;
+  };
+
+  const confirmLabelFor = (choice, count) => {
+    if (choice === "0") return "Add podcast";
+    if (choice === "all") return count === null ? "Add & clean all" : (count === 1 ? "Add & clean episode" : `Add & clean all ${count}`);
+    return `Add & clean ${choice}`;
+  };
+
+  const renderBackfill = () => {
+    if (!pendingAdd) return;
+    const { title, author, count, colors, glyph } = pendingAdd;
+    const art = $("#backfillArt");
+    art.style.setProperty("--a", colors[0]);
+    art.style.setProperty("--b", colors[1]);
+    art.style.setProperty("--c", colors[2]);
+    art.innerHTML = `<svg viewBox="0 0 48 48" fill="currentColor">${glyphs[glyph] || glyphs.wave}</svg>`;
+    $("#backfillName").textContent = title;
+    $("#backfillAuthor").textContent = author;
+    const countChip = $("#backfillCount");
+    countChip.hidden = count === null;
+    countChip.textContent = count === null ? "" : `${count} episode${count === 1 ? "" : "s"}`;
+    const options = backfillOptionsFor(count);
+    if (!options.some((o) => o.value === backfillChoice)) backfillChoice = "0";
+    $("#backfillOptions").innerHTML = options.map((option) => `
+      <button class="pick-card" type="button" role="radio" aria-checked="${option.value === backfillChoice}" data-backfill="${option.value}">
+        <span class="radio-dot" aria-hidden="true"></span>
+        <span class="pick-copy">
+          <span class="pick-title">${esc(option.title)}</span>
+          <span class="pick-sub">${esc(option.sub)}</span>
+        </span>
+      </button>`).join("");
+    $("#backfillConfirm").textContent = confirmLabelFor(backfillChoice, count);
+  };
+
+  const openBackfill = (payload) => {
+    pendingAdd = payload;
+    backfillChoice = "0";
+    $("#discoverStep").hidden = true;
+    $("#backfillStep").hidden = false;
+    renderBackfill();
+    setTimeout(() => {
+      const first = $("#backfillOptions .pick-card");
+      if (first) first.focus();
+    }, 30);
+  };
+
+  const closeBackfill = () => {
+    pendingAdd = null;
+    $("#backfillStep").hidden = true;
+    $("#discoverStep").hidden = false;
+  };
+
+  const backfillSummary = (title, choice, count) => {
+    if (choice === "0") return `<strong>${esc(title)}</strong> added. New episodes will be cleaned automatically.`;
+    if (choice === "all") return `<strong>${esc(title)}</strong> added — cleaning ${count === null ? "all past episodes" : (count === 1 ? "the latest episode" : `all ${count} episodes`)}.`;
+    return `<strong>${esc(title)}</strong> added — cleaning the ${choice} latest episodes.`;
+  };
+
+  const confirmBackfill = () => {
+    if (!pendingAdd) return;
+    const payload = pendingAdd;
+    const choice = backfillChoice;
+    const item = payload.kind === "catalog" ? payload.item : null;
+    const id = item ? item.id : `rss-${Date.now()}`;
+    const title = payload.title;
+    if (!feeds.some((f) => f.id === id)) {
+      const hex = Array.from(id).map((c) => c.charCodeAt(0).toString(16)).join("").slice(0, 8).padEnd(8, "a");
+      feeds.unshift({
+        id,
+        title,
+        author: payload.author,
+        desc: item ? (item.desc || `A podcast from ${item.author}.`) : "Added from an RSS URL.",
+        rss: payload.kind === "rss" ? payload.url : `https://podcasts.example.com/feeds/${hex}-3d7b-4c2a-b8e1-0f6d5a2c9b11/rss.xml`,
+        colors: item?.colors || ["#60a5fa", "#2563eb", "#1e3a8a"],
+        glyph: item?.glyph || "wave",
+        stats: { total: 0, cleaned: 0, ads: 0, saved: "0m", savedMins: 0, updated: "just now" },
+        episodes: []
+      });
+      renderFeedList();
+    }
+    const next = $("#discoverNext");
+    next.hidden = false;
+    next.innerHTML = `<span>${icon("check")} ${backfillSummary(title, choice, payload.count)}</span><button class="btn btn-compact" type="button" data-open-feed="${id}">Open feed ${icon("chevron")}</button>`;
+    const cleanText = choice === "0"
+      ? "new episodes will be cleaned automatically"
+      : choice === "all"
+        ? payload.count === null ? "cleaning all past episodes" : `cleaning all ${payload.count} episodes`
+        : `cleaning the ${choice} latest episodes`;
+    closeBackfill();
+    renderDiscover();
+    toast(`${title} added — ${cleanText}`);
+  };
+
   const openDiscover = () => {
     $("#discoverModal").hidden = false;
+    $("#discoverStep").hidden = false;
+    $("#backfillStep").hidden = true;
+    pendingAdd = null;
     $("#discoverSearch").value = "";
     $("#rssFallback").hidden = true;
     $("#discoverNext").hidden = true;
@@ -2338,7 +2570,18 @@
   document.addEventListener("click", (e) => {
     if (e.target.closest("#openDiscover, [data-open-discover]")) { openDiscover(); return; }
     if (e.target.closest("#closeDiscover")) { closeDiscover(); return; }
+    if (e.target.closest("#closeBackfill")) { closeDiscover(); return; }
     if (e.target === $("#discoverModal")) { closeDiscover(); return; }
+
+    if (e.target.closest("#backfillBack")) { closeBackfill(); return; }
+    if (e.target.closest("#backfillConfirm")) { confirmBackfill(); return; }
+
+    const backfillBtn = e.target.closest("[data-backfill]");
+    if (backfillBtn) {
+      backfillChoice = backfillBtn.dataset.backfill;
+      renderBackfill();
+      return;
+    }
 
     const openFeedBtn = e.target.closest("[data-open-feed]");
     if (openFeedBtn) {
@@ -2353,26 +2596,15 @@
     if (addBtn) {
       const item = discoverCatalog.find((p) => p.id === addBtn.dataset.addPodcast);
       if (!item) return;
-      if (!feeds.some((f) => f.id === item.id)) {
-        const hex = Array.from(item.id).map((c) => c.charCodeAt(0).toString(16)).join("").slice(0, 8).padEnd(8, "a");
-        feeds.unshift({
-          id: item.id,
-          title: item.title,
-          author: item.author,
-          desc: item.desc || `A podcast from ${item.author}.`,
-          rss: `https://podcasts.example.com/feeds/${hex}-3d7b-4c2a-b8e1-0f6d5a2c9b11/rss.xml`,
-          colors: item.colors || ["#60a5fa", "#2563eb", "#1e3a8a"],
-          glyph: item.glyph || "wave",
-          stats: { total: 0, cleaned: 0, ads: 0, saved: "0m", savedMins: 0, updated: "just now" },
-          episodes: []
-        });
-        renderFeedList();
-      }
-      renderDiscover();
-      const next = $("#discoverNext");
-      next.hidden = false;
-      next.innerHTML = `<span>${icon("check")} <strong>${esc(item.title)}</strong> added. Episodes will be cleaned automatically.</span><button class="btn btn-compact" type="button" data-open-feed="${item.id}">Open feed ${icon("chevron")}</button>`;
-      toast(`${item.title} added — syncing episodes…`);
+      openBackfill({
+        kind: "catalog",
+        item,
+        title: item.title,
+        author: item.author,
+        count: item.episodes,
+        colors: item.colors || ["#60a5fa", "#2563eb", "#1e3a8a"],
+        glyph: item.glyph || "wave"
+      });
       return;
     }
 
@@ -2403,14 +2635,6 @@
     const playBtn = e.target.closest("[data-play]");
     if (playBtn) {
       loadPlayer(playBtn.dataset.feed, Number(playBtn.dataset.index), true);
-      return;
-    }
-
-    const wlBtn = e.target.closest("[data-whitelist]");
-    if (wlBtn) {
-      const on = wlBtn.classList.toggle("active");
-      wlBtn.setAttribute("aria-pressed", String(on));
-      toast(on ? "Ads will be kept in this episode" : "Episode will be cleaned again");
       return;
     }
 
@@ -2468,10 +2692,14 @@
 
   $("#rssFallback").addEventListener("submit", (e) => {
     e.preventDefault();
-    toast("Feed added — syncing episodes…");
+    const input = e.currentTarget.querySelector("input");
+    const url = input.value.trim();
+    if (!url) return;
+    let host = "RSS feed";
+    try { host = new URL(url).hostname.replace(/^www\./, ""); } catch {}
     e.currentTarget.reset();
     e.currentTarget.hidden = true;
-    closeDiscover();
+    openBackfill({ kind: "rss", url, title: host, author: "RSS feed", count: null, colors: ["#60a5fa", "#2563eb", "#1e3a8a"], glyph: "wave" });
   });
 
   document.addEventListener("keydown", (e) => {
