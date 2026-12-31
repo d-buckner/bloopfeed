@@ -57,6 +57,8 @@ async fn db_with_episode(max_attempts: u32) -> (TestDb, EpisodeRecord) {
                 release_date: Some(ts(0)),
                 duration_secs: Some(60.0),
                 image_url: None,
+                season: None,
+                episode_number: None,
             },
         )
         .await
@@ -320,6 +322,8 @@ async fn worker_processes_one_job_per_call() {
                 release_date: Some(ts(1)),
                 duration_secs: Some(60.0),
                 image_url: None,
+                season: None,
+                episode_number: None,
             },
         )
         .await

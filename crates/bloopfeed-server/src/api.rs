@@ -769,6 +769,8 @@ async fn rss_route(
                 episode.uuid
             ),
             enclosure_length,
+            season: episode.season,
+            episode_number: episode.episode_number,
         });
     }
     let render_feed = RenderFeed {

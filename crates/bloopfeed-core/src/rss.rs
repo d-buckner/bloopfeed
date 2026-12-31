@@ -1,7 +1,8 @@
 use chrono::{DateTime, Utc};
 use quick_xml::events::{BytesCData, BytesDecl, BytesEnd, BytesStart, BytesText, Event};
-use quick_xml::Writer;
+use quick_xml::{Reader, Writer};
 use sha2::{Digest, Sha256};
+use std::collections::HashMap;
 use std::io::Cursor;
 use thiserror::Error;
 
@@ -43,6 +44,8 @@ pub struct RenderEpisode {
     pub image_url: Option<String>,
     pub enclosure_url: String,
     pub enclosure_length: u64,
+    pub season: Option<u32>,
+    pub episode_number: Option<u32>,
 }
 
 pub fn parse_feed(bytes: &[u8]) -> Result<ParsedFeed, FeedParseError> {
@@ -67,6 +70,7 @@ pub fn parse_feed(bytes: &[u8]) -> Result<ParsedFeed, FeedParseError> {
     let language = feed.language;
 
     let mut episodes = Vec::new();
+    let numbering = parse_itunes_numbering(bytes);
     for entry in feed.entries {
         let download_url = entry
             .links
@@ -127,6 +131,11 @@ pub fn parse_feed(bytes: &[u8]) -> Result<ParsedFeed, FeedParseError> {
             .next()
             .or_else(|| image_url.clone());
 
+        let (season, episode_number) = numbering
+            .get(&guid)
+            .copied()
+            .unwrap_or((None, None));
+
         episodes.push(EpisodeInput {
             guid,
             download_url,
@@ -135,6 +144,8 @@ pub fn parse_feed(bytes: &[u8]) -> Result<ParsedFeed, FeedParseError> {
             release_date,
             duration_secs,
             image_url,
+            season,
+            episode_number,
         });
     }
 
@@ -146,6 +157,76 @@ pub fn parse_feed(bytes: &[u8]) -> Result<ParsedFeed, FeedParseError> {
         language,
         episodes,
     })
+}
+
+/// feed-rs drops the iTunes numbering tags, so read them in a second pass.
+/// Maps episode guid to (season, episode).
+fn parse_itunes_numbering(bytes: &[u8]) -> HashMap<String, (Option<u32>, Option<u32>)> {
+    let mut reader = Reader::from_reader(bytes);
+    let mut buf = Vec::new();
+    let mut numbering = HashMap::new();
+    let mut in_item = false;
+    let mut guid: Option<String> = None;
+    let mut enclosure_url: Option<String> = None;
+    let mut season: Option<u32> = None;
+    let mut episode: Option<u32> = None;
+    let mut field: Option<&'static str> = None;
+
+    loop {
+        match reader.read_event_into(&mut buf) {
+            Ok(Event::Start(e)) => match e.name().as_ref() {
+                b"item" => {
+                    in_item = true;
+                    guid = None;
+                    enclosure_url = None;
+                    season = None;
+                    episode = None;
+                }
+                b"guid" if in_item => field = Some("guid"),
+                b"enclosure" if in_item => {
+                    enclosure_url = e
+                        .try_get_attribute("url")
+                        .ok()
+                        .flatten()
+                        .and_then(|a| String::from_utf8(a.value.to_vec()).ok());
+                }
+                b"itunes:season" if in_item => field = Some("season"),
+                b"itunes:episode" if in_item => field = Some("episode"),
+                _ => {}
+            },
+            Ok(Event::Text(t)) => {
+                let Some(name) = field else { continue };
+                let Ok(text) = t.unescape() else { continue };
+                let text = text.trim().to_string();
+                match name {
+                    "guid" => guid = Some(text),
+                    "season" => season = text.parse().ok(),
+                    "episode" => episode = text.parse().ok(),
+                    _ => {}
+                }
+            }
+            Ok(Event::End(e)) if e.name().as_ref() == b"guid"
+                || e.name().as_ref() == b"itunes:season"
+                || e.name().as_ref() == b"itunes:episode" => field = None,
+            Ok(Event::End(e)) if e.name().as_ref() == b"item" => {
+                in_item = false;
+                let key = guid
+                    .take()
+                    .filter(|g| !g.is_empty())
+                    .or(enclosure_url.take());
+                if let Some(key) = key {
+                    if season.is_some() || episode.is_some() {
+                        numbering.insert(key, (season, episode));
+                    }
+                }
+            }
+            Ok(Event::Eof) | Err(_) => break,
+            _ => {}
+        }
+        buf.clear();
+    }
+
+    numbering
 }
 
 pub fn format_itunes_duration(seconds: u64) -> String {
@@ -234,6 +315,12 @@ pub fn render_feed_xml(base_url: &str, feed: &RenderFeed, episodes: &[RenderEpis
         if let Some(duration) = episode.duration_secs {
             let secs = duration.max(0.0).round() as u64;
             write_element(&mut writer, "itunes:duration", &format_itunes_duration(secs));
+        }
+        if let Some(season) = episode.season {
+            write_element(&mut writer, "itunes:season", &season.to_string());
+        }
+        if let Some(number) = episode.episode_number {
+            write_element(&mut writer, "itunes:episode", &number.to_string());
         }
         if let Some(image) = &episode.image_url {
             write_empty_with_href(&mut writer, "itunes:image", image);

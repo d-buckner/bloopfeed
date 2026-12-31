@@ -28,6 +28,8 @@ fn input(guid: &str, title: &str, day: Option<u32>) -> EpisodeInput {
         release_date: day.map(dt),
         duration_secs: Some(100.0),
         image_url: Some("https://img/ep.png".to_string()),
+        season: None,
+        episode_number: None,
     }
 }
 
@@ -42,6 +44,8 @@ fn existing(guid: &str, title: &str, day: Option<u32>) -> ExistingEpisode {
         release_date: day.map(dt),
         duration_secs: Some(100.0),
         image_url: Some("https://img/ep.png".to_string()),
+        season: None,
+        episode_number: None,
         has_processed_audio: false,
         status: EpisodeStatus::Idle,
     }
@@ -189,6 +193,19 @@ fn refresh_respects_auto_clean_off_and_title_excludes() {
         .collect();
     assert_eq!(by_guid.get("g2"), Some(&true));
     assert_eq!(by_guid.get("g3"), Some(&false));
+}
+
+#[test]
+fn refresh_updates_episode_season_and_number() {
+    let feed = meta("Show");
+    let old = existing("g1", "one", Some(1));
+    let mut new_ep = input("g1", "one", Some(1));
+    new_ep.season = Some(2);
+    new_ep.episode_number = Some(9);
+    let plan = plan_feed_sync(Some(&feed), &feed, &[old], &[new_ep.clone()], &policy());
+    assert_eq!(plan.updated_episodes.len(), 1);
+    assert_eq!(plan.updated_episodes[0].episode.season, Some(2));
+    assert_eq!(plan.updated_episodes[0].episode.episode_number, Some(9));
 }
 
 #[test]

@@ -80,6 +80,8 @@ pub struct EpisodeRecord {
     pub release_date: Option<DateTime<Utc>>,
     pub duration_secs: Option<f64>,
     pub image_url: Option<String>,
+    pub season: Option<u32>,
+    pub episode_number: Option<u32>,
     pub status: EpisodeStatus,
     pub processing_failed: bool,
     pub audio_path: Option<String>,
@@ -103,6 +105,8 @@ impl From<&EpisodeRecord> for ExistingEpisode {
             release_date: value.release_date,
             duration_secs: value.duration_secs,
             image_url: value.image_url.clone(),
+            season: value.season,
+            episode_number: value.episode_number,
             has_processed_audio: value.processed_audio_path.is_some(),
             status: value.status,
         }
@@ -544,8 +548,9 @@ impl Store {
         let now = fmt_ts(Utc::now());
         let result = sqlx::query(
             "INSERT INTO episodes (uuid, feed_id, guid, download_url, title, description, \
-             release_date, duration_secs, image_url, status, created_at, updated_at) \
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'idle', ?, ?)",
+             release_date, duration_secs, image_url, season, episode_number, status, created_at, \
+             updated_at) \
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'idle', ?, ?)",
         )
         .bind(uuid)
         .bind(feed_id)
@@ -556,6 +561,8 @@ impl Store {
         .bind(episode.release_date.map(fmt_ts))
         .bind(episode.duration_secs)
         .bind(&episode.image_url)
+        .bind(episode.season)
+        .bind(episode.episode_number)
         .bind(&now)
         .bind(&now)
         .execute(&self.pool)
@@ -599,7 +606,8 @@ impl Store {
     ) -> Result<(), StoreError> {
         sqlx::query(
             "UPDATE episodes SET guid = ?, download_url = ?, title = ?, description = ?, \
-             release_date = ?, duration_secs = ?, image_url = ?, updated_at = ? WHERE id = ?",
+             release_date = ?, duration_secs = ?, image_url = ?, season = ?, episode_number = ?, \
+             updated_at = ? WHERE id = ?",
         )
         .bind(&episode.guid)
         .bind(&episode.download_url)
@@ -608,6 +616,8 @@ impl Store {
         .bind(episode.release_date.map(fmt_ts))
         .bind(episode.duration_secs)
         .bind(&episode.image_url)
+        .bind(episode.season)
+        .bind(episode.episode_number)
         .bind(fmt_ts(Utc::now()))
         .bind(id)
         .execute(&self.pool)
@@ -1166,6 +1176,8 @@ struct EpisodeRow {
     release_date: Option<String>,
     duration_secs: Option<f64>,
     image_url: Option<String>,
+    season: Option<i64>,
+    episode_number: Option<i64>,
     status: String,
     processing_failed: i64,
     audio_path: Option<String>,
@@ -1204,6 +1216,8 @@ impl TryFrom<EpisodeRow> for EpisodeRecord {
             release_date: parse_opt_ts(row.release_date)?,
             duration_secs: row.duration_secs,
             image_url: row.image_url,
+            season: row.season.and_then(|v| u32::try_from(v).ok()),
+            episode_number: row.episode_number.and_then(|v| u32::try_from(v).ok()),
             status,
             processing_failed: row.processing_failed != 0,
             audio_path: row.audio_path,
