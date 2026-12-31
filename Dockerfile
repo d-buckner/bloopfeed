@@ -17,9 +17,7 @@ FROM debian:bookworm-slim
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ffmpeg ca-certificates curl \
     && rm -rf /var/lib/apt/lists/* \
-    && useradd --create-home --uid 1000 bloopfeed \
-    && mkdir -p /data /app/web \
-    && chown -R bloopfeed:bloopfeed /data /app
+    && mkdir -p /data /app/web
 
 WORKDIR /app
 COPY --from=rust /build/target/release/bloopfeed /app/bloopfeed
@@ -29,7 +27,6 @@ ENV BLOOPFEED_BIND=0.0.0.0:8080 \
     BLOOPFEED_DATA_DIR=/data \
     BLOOPFEED_WEB_DIR=/app/web/build
 
-USER bloopfeed
 VOLUME ["/data"]
 EXPOSE 8080
 ENTRYPOINT ["/app/bloopfeed"]
