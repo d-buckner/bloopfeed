@@ -4,7 +4,7 @@ bloopfeed is an ad-free RSS proxy for podcasts. Add a podcast RSS URL. bloopfeed
 fetches the feed, transcribes new episodes, finds advertisement segments with an
 LLM, removes them with FFmpeg, and serves a new RSS feed with the clean audio.
 
-This is a fresh Rust rewrite of Podly Pure Podcasts. It uses SQLite, a SvelteKit
+This began as a fresh Rust rewrite of Podly Pure Podcasts. It uses SQLite, a SvelteKit
 SSR UI, and OpenAI-compatible LLM and transcription endpoints. Any local
 `llama.cpp`, Ollama, or `whisper.cpp` server that speaks the OpenAI API works.
 
