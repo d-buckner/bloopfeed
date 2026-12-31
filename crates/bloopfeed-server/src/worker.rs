@@ -36,7 +36,7 @@ fn stage_order(stage: PipelineStage) -> usize {
     }
 }
 
-fn overall_progress(stage: PipelineStage, fraction: f64, skipped: &[PipelineStage]) -> f64 {
+fn overall_progress(stage: PipelineStage, fraction: f64) -> f64 {
     let fraction = if fraction.is_finite() {
         fraction.clamp(0.0, 1.0)
     } else {
@@ -45,10 +45,6 @@ fn overall_progress(stage: PipelineStage, fraction: f64, skipped: &[PipelineStag
     let current_order = stage_order(stage);
     let mut total = 0.0;
     for (candidate, weight) in STAGE_WEIGHTS {
-        if skipped.contains(&candidate) {
-            total += weight;
-            continue;
-        }
         let order = stage_order(candidate);
         if order < current_order {
             total += weight;
@@ -62,28 +58,20 @@ fn overall_progress(stage: PipelineStage, fraction: f64, skipped: &[PipelineStag
 struct JobProgressReporter {
     store: Store,
     job_id: String,
-    skipped: Vec<PipelineStage>,
-    skipped_names: Vec<String>,
     last: std::sync::Mutex<Option<(i64, String)>>,
 }
 
 impl JobProgressReporter {
-    fn new(store: Store, job_id: String, skipped: Vec<PipelineStage>) -> Self {
-        let skipped_names = skipped
-            .iter()
-            .map(|stage| stage.as_str().to_string())
-            .collect();
+    fn new(store: Store, job_id: String) -> Self {
         Self {
             store,
             job_id,
-            skipped,
-            skipped_names,
             last: std::sync::Mutex::new(None),
         }
     }
 
     async fn persist(&self, stage: PipelineStage, fraction: f64) {
-        let overall = overall_progress(stage, fraction, &self.skipped);
+        let overall = overall_progress(stage, fraction);
         let step = stage.as_str();
         let rounded = overall.round() as i64;
         let should_write = {
@@ -106,7 +94,7 @@ impl JobProgressReporter {
                 overall,
                 step,
                 fraction.clamp(0.0, 1.0) * 100.0,
-                &self.skipped_names,
+                &[],
                 Utc::now(),
             )
             .await
@@ -186,26 +174,17 @@ impl Worker {
 
         let config = self.config.read().unwrap().clone();
         let io = self.io_factory.for_job(&job, &episode, &feed);
-        let skipped = if episode.transcript.is_some() {
-            vec![PipelineStage::Transcribe]
-        } else {
-            Vec::new()
-        };
-        let skipped_names: Vec<String> = skipped
-            .iter()
-            .map(|stage| stage.as_str().to_string())
-            .collect();
         self.store
             .update_job_stage(
                 &job.id,
                 0.0,
                 PipelineStage::Download.as_str(),
                 0.0,
-                &skipped_names,
+                &[],
                 Utc::now(),
             )
             .await?;
-        let reporter = JobProgressReporter::new(self.store.clone(), job.id.clone(), skipped);
+        let reporter = JobProgressReporter::new(self.store.clone(), job.id.clone());
 
         let input = PipelineInput {
             episode_id: episode.id,
@@ -254,17 +233,9 @@ mod tests {
 
     #[test]
     fn overall_progress_uses_stage_weights_and_skipped_transcription() {
-        assert!((overall_progress(PipelineStage::Download, 0.5, &[]) - 5.0).abs() < 1e-6);
-        assert!((overall_progress(PipelineStage::Transcribe, 0.4, &[]) - 26.0).abs() < 1e-6);
-        assert!(
-            (overall_progress(
-                PipelineStage::Detect,
-                0.5,
-                &[PipelineStage::Transcribe]
-            ) - 67.5)
-                .abs()
-                < 1e-6
-        );
-        assert!((overall_progress(PipelineStage::Cut, 0.75, &[]) - 96.25).abs() < 1e-6);
+        assert!((overall_progress(PipelineStage::Download, 0.5) - 5.0).abs() < 1e-6);
+        assert!((overall_progress(PipelineStage::Transcribe, 0.4) - 26.0).abs() < 1e-6);
+        assert!((overall_progress(PipelineStage::Detect, 0.5) - 67.5).abs() < 1e-6);
+        assert!((overall_progress(PipelineStage::Cut, 0.75) - 96.25).abs() < 1e-6);
     }
 }

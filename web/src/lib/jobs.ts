@@ -1,7 +1,7 @@
 import type { JobView } from './types';
 
 export type JobStageKey = 'download' | 'transcribe' | 'detect' | 'cut';
-export type JobStageState = 'done' | 'current' | 'pending' | 'skipped';
+export type JobStageState = 'done' | 'current' | 'pending';
 
 export interface JobStageView {
   key: JobStageKey;
@@ -40,7 +40,6 @@ export function jobTitle(job: JobView): string {
 }
 
 export function jobStages(job: JobView): JobStageView[] {
-  const skipped = new Set(job.skipped_stages ?? []);
   const done = job.status === 'succeeded' || job.step === 'done';
   const currentIndex = STAGES.findIndex((stage) => stage.key === job.step);
   const stageProgress = Number.isFinite(job.stage_progress)
@@ -48,15 +47,7 @@ export function jobStages(job: JobView): JobStageView[] {
     : 0;
   return STAGES.map((stage, index) => {
     if (done) {
-      return {
-        key: stage.key,
-        label: stage.label,
-        state: skipped.has(stage.key) ? 'skipped' : 'done',
-        fill: 100
-      };
-    }
-    if (skipped.has(stage.key) && index < currentIndex) {
-      return { key: stage.key, label: stage.label, state: 'skipped', fill: 100 };
+      return { key: stage.key, label: stage.label, state: 'done', fill: 100 };
     }
     if (index === currentIndex) {
       return { key: stage.key, label: stage.label, state: 'current', fill: stageProgress };

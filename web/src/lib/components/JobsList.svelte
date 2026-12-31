@@ -342,11 +342,6 @@
     opacity: 0.8;
   }
 
-  .rail-seg.skipped .rail-track > span {
-    background: var(--hairline-strong);
-    opacity: 1;
-  }
-
   .rail-seg.pending .rail-track {
     opacity: 0.65;
   }
@@ -377,8 +372,7 @@
     text-overflow: ellipsis;
   }
 
-  .rail-seg.done .rail-label,
-  .rail-seg.skipped .rail-label {
+  .rail-seg.done .rail-label {
     color: var(--muted);
   }
 
