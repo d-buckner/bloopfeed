@@ -15,7 +15,7 @@ SSR UI, and OpenAI-compatible LLM and transcription endpoints. Any local
 - Processing pipeline: download, OpenAI-compatible transcription, chunked LLM ad
   detection with strict JSON repair, ad merge and cut planning, FFmpeg MP3 cut.
 - Feed sync: conditional GET, ETag and Last-Modified support, episode title
-  filters, whitelist rules, and per-feed job enqueue.
+  filters, backfill selection, and per-feed job enqueue.
 - Auth: optional local admin login with Argon2id, hashed sessions, feed tokens,
   and native OIDC SSO with PKCE.
 - UI: SvelteKit 2 with Svelte 5, adapter-node, server-side rendering, and a
@@ -117,7 +117,7 @@ Common settings:
 | `BLOOPFEED_MERGE_GAP_SECS` | Maximum gap between ads before merge |
 | `BLOOPFEED_FADE_MS` | Fade length at cut points |
 | `BLOOPFEED_INCLUDE_UNPROCESSED` | Show unprocessed episodes in the RSS feed |
-| `BLOOPFEED_AUTO_WHITELIST_NEW_EPISODES` | Queue new episodes automatically |
+| `BLOOPFEED_AUTO_CLEAN_NEW_EPISODES` | Queue new episodes automatically |
 | `BLOOPFEED_FEED_REFRESH_MINUTES` | Background refresh period |
 | `BLOOPFEED_REQUIRE_AUTH` | Require login for API, RSS, and audio |
 | `BLOOPFEED_ADMIN_USERNAME` | Local admin username |

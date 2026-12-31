@@ -57,7 +57,6 @@ pub struct ExistingEpisode {
     pub release_date: Option<DateTime<Utc>>,
     pub duration_secs: Option<f64>,
     pub image_url: Option<String>,
-    pub whitelisted: bool,
     pub has_processed_audio: bool,
     pub status: EpisodeStatus,
 }
@@ -73,15 +72,78 @@ pub struct FeedMeta {
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct SyncPolicy {
-    pub auto_whitelist_new: bool,
-    pub archive_episodes_to_whitelist: usize,
+    pub auto_clean_new: bool,
     pub title_excludes: String,
 }
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct NewEpisode {
     pub episode: EpisodeInput,
-    pub whitelisted: bool,
+    pub clean: bool,
+}
+
+/// How many past episodes to clean when a feed is added.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Backfill {
+    #[default]
+    None,
+    Latest(usize),
+    All,
+}
+
+impl Backfill {
+    pub fn parse(raw: &str) -> Result<Self, String> {
+        let trimmed = raw.trim().to_ascii_lowercase();
+        if trimmed.is_empty() || trimmed == "0" || trimmed == "none" {
+            return Ok(Self::None);
+        }
+        if trimmed == "all" {
+            return Ok(Self::All);
+        }
+        let count: usize = trimmed
+            .parse()
+            .map_err(|_| format!("invalid backfill value: {raw:?}; use a number or \"all\""))?;
+        Ok(if count == 0 { Self::None } else { Self::Latest(count) })
+    }
+}
+
+impl<'de> Deserialize<'de> for Backfill {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        #[derive(Deserialize)]
+        #[serde(untagged)]
+        enum Raw {
+            Count(u64),
+            Text(String),
+        }
+        match Option::<Raw>::deserialize(deserializer)? {
+            None => Ok(Self::None),
+            Some(Raw::Count(0)) => Ok(Self::None),
+            Some(Raw::Count(count)) => usize::try_from(count)
+                .map(Self::Latest)
+                .map_err(serde::de::Error::custom),
+            Some(Raw::Text(text)) => Self::parse(&text).map_err(serde::de::Error::custom),
+        }
+    }
+}
+
+/// Picks episode ids to clean now. The caller passes episodes newest first.
+/// Skips title-excluded episodes, episodes with clean audio, and episodes
+/// that already have an active job.
+pub fn select_backfill(
+    episodes: &[ExistingEpisode],
+    backfill: Backfill,
+    title_excludes: &str,
+) -> Vec<i64> {
+    let eligible = episodes.iter().filter(|episode| {
+        !is_title_excluded(title_excludes, &episode.title)
+            && !episode.has_processed_audio
+            && !matches!(episode.status, EpisodeStatus::Queued | EpisodeStatus::Processing)
+    });
+    match backfill {
+        Backfill::None => Vec::new(),
+        Backfill::All => eligible.map(|episode| episode.id).collect(),
+        Backfill::Latest(count) => eligible.take(count).map(|episode| episode.id).collect(),
+    }
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -232,21 +294,8 @@ pub fn plan_feed_sync(
         }
     }
 
-    let mut whitelisted_flags: Vec<bool> = vec![false; new_candidates.len()];
-    if is_add {
-        let mut order: Vec<usize> = (0..new_candidates.len()).collect();
-        order.sort_by(|&a, &b| {
-            let da = new_candidates[a].1.release_date;
-            let db = new_candidates[b].1.release_date;
-            db.cmp(&da).then(a.cmp(&b))
-        });
-        for &candidate_idx in order.iter().take(policy.archive_episodes_to_whitelist) {
-            let ep = &new_candidates[candidate_idx].1;
-            if !is_title_excluded(&policy.title_excludes, &ep.title) {
-                whitelisted_flags[candidate_idx] = true;
-            }
-        }
-    } else if policy.auto_whitelist_new {
+    let mut clean_flags: Vec<bool> = vec![false; new_candidates.len()];
+    if !is_add && policy.auto_clean_new {
         for (idx, (_, ep)) in new_candidates.iter().enumerate() {
             if is_title_excluded(&policy.title_excludes, &ep.title) {
                 continue;
@@ -256,18 +305,15 @@ pub fn plan_feed_sync(
                 None => true,
             };
             if recent_enough {
-                whitelisted_flags[idx] = true;
+                clean_flags[idx] = true;
             }
         }
     }
 
     let new_episodes = new_candidates
         .into_iter()
-        .zip(whitelisted_flags)
-        .map(|((_, episode), whitelisted)| NewEpisode {
-            episode,
-            whitelisted,
-        })
+        .zip(clean_flags)
+        .map(|((_, episode), clean)| NewEpisode { episode, clean })
         .collect();
 
     FeedSyncPlan {

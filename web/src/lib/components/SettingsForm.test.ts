@@ -28,8 +28,7 @@ const config = {
     merge_gap_secs: 60,
     fade_ms: 3000,
     include_unprocessed: false,
-    auto_whitelist_new_episodes: true,
-    archive_episodes_to_whitelist: 1,
+    auto_clean_new_episodes: true,
     feed_refresh_minutes: 30,
     cleanup_retention_days: null
   }

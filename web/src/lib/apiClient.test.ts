@@ -34,6 +34,27 @@ describe('apiClient', () => {
     expect(init?.body).toBe(JSON.stringify({ rss_url: 'https://example.com/feed.xml' }));
   });
 
+  it('sends the backfill choice when one is selected', async () => {
+    const fetchMock = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) =>
+      jsonResponse({ id: 8, title: 'Show' }, 201)
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    await addFeed('https://example.com/feed.xml', 10);
+    expect(JSON.parse(String(fetchMock.mock.calls[0]![1]?.body))).toEqual({
+      rss_url: 'https://example.com/feed.xml',
+      backfill: 10
+    });
+    await addFeed('https://example.com/feed.xml', 'all');
+    expect(JSON.parse(String(fetchMock.mock.calls[1]![1]?.body))).toEqual({
+      rss_url: 'https://example.com/feed.xml',
+      backfill: 'all'
+    });
+    await addFeed('https://example.com/feed.xml', 0);
+    expect(JSON.parse(String(fetchMock.mock.calls[2]![1]?.body))).toEqual({
+      rss_url: 'https://example.com/feed.xml'
+    });
+  });
+
   it('surfaces the server error message', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => jsonResponse({ error: 'feed exists' }, 409)));
     await expect(addFeed('https://example.com/feed.xml')).rejects.toThrow('feed exists');

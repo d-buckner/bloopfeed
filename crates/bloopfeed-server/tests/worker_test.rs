@@ -39,7 +39,7 @@ async fn db_with_episode(max_attempts: u32) -> (TestDb, EpisodeRecord) {
                 image_url: None,
                 language: None,
                 title_exclude: None,
-                auto_whitelist_new_episodes: None,
+                auto_clean_new_episodes: None,
             },
             ts(0),
         )
@@ -58,7 +58,6 @@ async fn db_with_episode(max_attempts: u32) -> (TestDb, EpisodeRecord) {
                 duration_secs: Some(60.0),
                 image_url: None,
             },
-            true,
         )
         .await
         .unwrap();
@@ -322,7 +321,6 @@ async fn worker_processes_one_job_per_call() {
                 duration_secs: Some(60.0),
                 image_url: None,
             },
-            true,
         )
         .await
         .unwrap();

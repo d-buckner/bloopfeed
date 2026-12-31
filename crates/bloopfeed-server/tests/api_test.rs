@@ -262,12 +262,12 @@ async fn json_body(resp: axum::response::Response) -> serde_json::Value {
 }
 
 async fn add_feed(h: &Harness, feed: ParsedFeed) -> serde_json::Value {
+    add_feed_with(h, feed, serde_json::json!({"rss_url": "https://up/rss"})).await
+}
+
+async fn add_feed_with(h: &Harness, feed: ParsedFeed, body: serde_json::Value) -> serde_json::Value {
     h.fetcher.push_ok(feed, Some("etag-1"), Some("LM-1"));
-    let resp = send(
-        &h.app,
-        json_request("POST", "/api/feeds", serde_json::json!({"rss_url": "https://up/rss"})),
-    )
-    .await;
+    let resp = send(&h.app, json_request("POST", "/api/feeds", body)).await;
     assert_eq!(resp.status(), StatusCode::CREATED);
     json_body(resp).await
 }
@@ -294,7 +294,7 @@ async fn health_and_me_work_without_auth() {
 }
 
 #[tokio::test]
-async fn add_feed_syncs_episodes_and_enqueues_newest_job() {
+async fn add_feed_syncs_episodes_without_cleaning_past_ones_by_default() {
     let h = harness().await;
     let feed = add_feed(
         &h,
@@ -325,10 +325,8 @@ async fn add_feed_syncs_episodes_and_enqueues_newest_job() {
     let list = episodes["episodes"].as_array().unwrap();
     assert_eq!(list.len(), 2);
     assert_eq!(list[0]["title"], "New");
-    assert_eq!(list[0]["whitelisted"], true);
-    assert_eq!(list[0]["status"], "queued");
+    assert_eq!(list[0]["status"], "idle");
     assert_eq!(list[1]["title"], "Old");
-    assert_eq!(list[1]["whitelisted"], false);
     assert_eq!(list[1]["status"], "idle");
 
     let jobs = {
@@ -340,10 +338,7 @@ async fn add_feed_syncs_episodes_and_enqueues_newest_job() {
         json_body(resp).await
     };
     let jobs = jobs["jobs"].as_array().unwrap();
-    assert_eq!(jobs.len(), 1);
-    assert_eq!(jobs[0]["episode_title"], "New");
-    assert_eq!(jobs[0]["status"], "queued");
-    assert_eq!(jobs[0]["attempts"], 0);
+    assert!(jobs.is_empty());
 
     let feeds = {
         let resp = send(
@@ -354,6 +349,49 @@ async fn add_feed_syncs_episodes_and_enqueues_newest_job() {
         json_body(resp).await
     };
     assert_eq!(feeds["feeds"].as_array().unwrap().len(), 1);
+}
+
+#[tokio::test]
+async fn add_feed_backfill_enqueues_selected_past_episodes() {
+    let h = harness().await;
+    let feed = add_feed_with(
+        &h,
+        parsed_feed(
+            "Test Show",
+            vec![ep("g1", "Old", 1), ep("g2", "Middle", 2), ep("g3", "New", 3)],
+        ),
+        serde_json::json!({"rss_url": "https://up/rss", "backfill": 2}),
+    )
+    .await;
+    let feed_id = feed["id"].as_i64().unwrap();
+    let episodes = {
+        let resp = send(
+            &h.app,
+            Request::builder()
+                .uri(format!("/api/feeds/{feed_id}/episodes"))
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await;
+        json_body(resp).await
+    };
+    let list = episodes["episodes"].as_array().unwrap();
+    assert_eq!(list[0]["title"], "New");
+    assert_eq!(list[0]["status"], "queued");
+    assert_eq!(list[1]["title"], "Middle");
+    assert_eq!(list[1]["status"], "queued");
+    assert_eq!(list[2]["title"], "Old");
+    assert_eq!(list[2]["status"], "idle");
+
+    let jobs = {
+        let resp = send(
+            &h.app,
+            Request::builder().uri("/api/jobs").body(Body::empty()).unwrap(),
+        )
+        .await;
+        json_body(resp).await
+    };
+    assert_eq!(jobs["jobs"].as_array().unwrap().len(), 2);
 }
 
 #[tokio::test]
@@ -465,12 +503,11 @@ async fn refresh_feed_handles_not_modified_and_new_episodes() {
         .iter()
         .filter_map(|j| j["episode_title"].as_str())
         .collect();
-    assert!(titles.contains(&"Two"));
-    assert!(titles.contains(&"One"));
+    assert_eq!(titles, vec!["Two"]);
 }
 
 #[tokio::test]
-async fn episode_whitelist_toggle_and_process_route() {
+async fn episode_process_route_enqueues_jobs() {
     let h = harness().await;
     let feed = add_feed(
         &h,
@@ -490,28 +527,6 @@ async fn episode_whitelist_toggle_and_process_route() {
         json_body(resp).await
     };
     let old_id = episodes["episodes"][1]["id"].as_i64().unwrap();
-    let old_uuid = episodes["episodes"][1]["uuid"].as_str().unwrap().to_string();
-
-    let resp = send(
-        &h.app,
-        json_request("PATCH", &format!("/api/episodes/{old_id}"), serde_json::json!({"whitelisted": true})),
-    )
-    .await;
-    assert_eq!(resp.status(), StatusCode::OK);
-    let updated = json_body(resp).await;
-    assert_eq!(updated["whitelisted"], true);
-    assert_eq!(updated["status"], "queued");
-    assert_eq!(updated["uuid"], old_uuid);
-
-    let resp = send(
-        &h.app,
-        json_request("PATCH", &format!("/api/episodes/{old_id}"), serde_json::json!({"whitelisted": false})),
-    )
-    .await;
-    assert_eq!(resp.status(), StatusCode::OK);
-    let updated = json_body(resp).await;
-    assert_eq!(updated["whitelisted"], false);
-    assert_eq!(updated["status"], "idle");
 
     let resp = send(
         &h.app,
@@ -529,7 +544,11 @@ async fn episode_whitelist_toggle_and_process_route() {
 
     let missing = send(
         &h.app,
-        json_request("PATCH", "/api/episodes/9999", serde_json::json!({"whitelisted": true})),
+        Request::builder()
+            .method("POST")
+            .uri("/api/episodes/9999/process")
+            .body(Body::empty())
+            .unwrap(),
     )
     .await;
     assert_eq!(missing.status(), StatusCode::NOT_FOUND);
@@ -538,7 +557,12 @@ async fn episode_whitelist_toggle_and_process_route() {
 #[tokio::test]
 async fn jobs_can_be_listed_and_cancelled() {
     let h = harness().await;
-    add_feed(&h, parsed_feed("Show", vec![ep("g1", "One", 1)])).await;
+    add_feed_with(
+        &h,
+        parsed_feed("Show", vec![ep("g1", "One", 1)]),
+        serde_json::json!({"rss_url": "https://up/rss", "backfill": "all"}),
+    )
+    .await;
     let jobs = {
         let resp = send(
             &h.app,
@@ -698,8 +722,23 @@ async fn rss_route_renders_feed_and_supports_etag_304() {
         .await;
         json_body(resp).await
     };
+    let new_id = episodes["episodes"][0]["id"].as_i64().unwrap();
     let new_uuid = episodes["episodes"][0]["uuid"].as_str().unwrap().to_string();
     let old_uuid = episodes["episodes"][1]["uuid"].as_str().unwrap().to_string();
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("new.mp3");
+    tokio::fs::write(&path, b"ID3fake-mp3").await.unwrap();
+    h.state
+        .store
+        .save_episode_result(
+            new_id,
+            path.to_str().unwrap(),
+            42.0,
+            &Transcript::new(vec![]),
+            &[],
+        )
+        .await
+        .unwrap();
 
     let resp = send(
         &h.app,
@@ -785,7 +824,6 @@ async fn rss_route_includes_episodes_once_processing_finishes() {
         .await;
         json_body(resp).await
     };
-    // "New" is whitelisted by the archive policy, "Old" is not.
     let old_id = episodes["episodes"][1]["id"].as_i64().unwrap();
     assert_eq!(episodes["episodes"][1]["title"], "Old");
 
@@ -805,10 +843,10 @@ async fn rss_route_includes_episodes_once_processing_finishes() {
     };
 
     let xml = fetch_rss().await;
-    assert!(xml.contains(">New<"));
+    assert!(!xml.contains("<item>"));
     assert!(!xml.contains(">Old<"));
 
-    // The worker finishes "Old": the feed must include it without a whitelist.
+    // The worker finishes "Old": the feed must include it.
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("old.mp3");
     tokio::fs::write(&path, b"ID3fake-mp3").await.unwrap();
@@ -825,8 +863,8 @@ async fn rss_route_includes_episodes_once_processing_finishes() {
         .unwrap();
 
     let xml = fetch_rss().await;
-    assert!(xml.contains(">New<"));
     assert!(xml.contains(">Old<"));
+    assert!(!xml.contains(">New<"));
 }
 
 #[tokio::test]
@@ -933,8 +971,6 @@ async fn auth_protects_api_and_keeps_feed_public() {
     let mut config = Config::default();
     config.auth.required = true;
     config.processing.include_unprocessed = true;
-    config.processing.auto_whitelist_new_episodes = false;
-    config.processing.archive_episodes_to_whitelist = 0;
     let h = harness_with(config, BTreeMap::new()).await;
     h.state
         .store

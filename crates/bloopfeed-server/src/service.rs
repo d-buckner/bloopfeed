@@ -17,7 +17,7 @@ use thiserror::Error;
 use bloopfeed_core::auth::{generate_token, hash_token};
 use bloopfeed_core::config::{Config, ProcessingConfig};
 use bloopfeed_core::feed::{
-    plan_feed_sync, EpisodeInput, ExistingEpisode, FeedMeta, SyncPolicy,
+    plan_feed_sync, select_backfill, Backfill, EpisodeInput, ExistingEpisode, FeedMeta, SyncPolicy,
 };
 use bloopfeed_store::{
     EpisodeRecord, FeedRecord, JobRecord, NewFeedToken, Store, StoreError,
@@ -111,12 +111,18 @@ impl Service {
 
     /// Adds a feed and syncs its episodes. Returns the feed record and
     /// whether it was created (an existing URL refreshes instead).
-    pub async fn add_feed(&self, rss_url: &str) -> Result<(FeedRecord, bool), ServiceError> {
+    /// `backfill` selects which past episodes to clean now.
+    pub async fn add_feed(
+        &self,
+        rss_url: &str,
+        backfill: Backfill,
+    ) -> Result<(FeedRecord, bool), ServiceError> {
         let trimmed = rss_url.trim();
         validate_url(trimmed)?;
 
         if let Some(existing) = self.store.get_feed_by_url(trimmed).await? {
             let feed = self.refresh_feed(existing.id).await?;
+            self.enqueue_backfill(feed.id, backfill).await?;
             return Ok((feed, false));
         }
 
@@ -142,15 +148,14 @@ impl Service {
             image_url: parsed.image_url.clone(),
             language: parsed.language.clone(),
             title_exclude: None,
-            auto_whitelist_new_episodes: None,
+            auto_clean_new_episodes: None,
         };
         let feed = self.store.insert_feed(&new_feed, now).await?;
         let config = self.config.read().unwrap().processing.clone();
         let policy = policy_for(&feed, &config);
         let plan = plan_feed_sync(None, &feed.meta(), &[], &parsed.episodes, &policy);
         for new_episode in plan.new_episodes {
-            self.insert_new_episode(feed.id, &new_episode.episode, new_episode.whitelisted, now)
-                .await?;
+            self.insert_new_episode(feed.id, &new_episode.episode).await?;
         }
         self.store
             .update_feed_fetch_state(
@@ -160,6 +165,7 @@ impl Service {
                 now,
             )
             .await?;
+        self.enqueue_backfill(feed.id, backfill).await?;
         let feed = self
             .store
             .get_feed(feed.id)
@@ -235,13 +241,12 @@ impl Service {
             self.store.touch_feed(feed.id, now).await?;
         }
         for new_episode in plan.new_episodes {
-            self.insert_new_episode(
-                feed.id,
-                &new_episode.episode,
-                new_episode.whitelisted,
-                now,
-            )
-            .await?;
+            let record = self.insert_new_episode(feed.id, &new_episode.episode).await?;
+            if new_episode.clean {
+                self.store
+                    .enqueue_job(record.id, DEFAULT_MAX_ATTEMPTS, now)
+                    .await?;
+            }
         }
         for update in plan.updated_episodes {
             self.store
@@ -258,17 +263,32 @@ impl Service {
         &self,
         feed_id: i64,
         episode: &EpisodeInput,
-        whitelisted: bool,
-        now: DateTime<Utc>,
-    ) -> Result<(), ServiceError> {
+    ) -> Result<EpisodeRecord, ServiceError> {
         let uuid = uuid::Uuid::new_v4().to_string();
-        let record = self
+        Ok(self.store.insert_episode(feed_id, &uuid, episode).await?)
+    }
+
+    /// Enqueues jobs for the past episodes the backfill choice selects.
+    async fn enqueue_backfill(
+        &self,
+        feed_id: i64,
+        backfill: Backfill,
+    ) -> Result<(), ServiceError> {
+        if backfill == Backfill::None {
+            return Ok(());
+        }
+        let feed = self
             .store
-            .insert_episode(feed_id, &uuid, episode, whitelisted)
-            .await?;
-        if whitelisted {
+            .get_feed(feed_id)
+            .await?
+            .ok_or_else(|| ServiceError::NotFound("feed not found".to_string()))?;
+        let episodes = self.store.list_episodes(feed_id).await?;
+        let existing: Vec<ExistingEpisode> = episodes.iter().map(ExistingEpisode::from).collect();
+        let excludes = feed.title_exclude.clone().unwrap_or_default();
+        let now = self.clock.now();
+        for id in select_backfill(&existing, backfill, &excludes) {
             self.store
-                .enqueue_job(record.id, DEFAULT_MAX_ATTEMPTS, now)
+                .enqueue_job(id, DEFAULT_MAX_ATTEMPTS, now)
                 .await?;
         }
         Ok(())
@@ -282,39 +302,6 @@ impl Service {
         }
         let episodes = self.store.list_episodes(feed_id).await?;
         Ok(episodes.iter().map(episode_view).collect())
-    }
-
-    /// Whitelists an episode for processing (enqueues a job when the audio is
-    /// not ready) or removes it from the whitelist (cancels its active job).
-    pub async fn set_episode_whitelisted(
-        &self,
-        episode_id: i64,
-        whitelisted: bool,
-    ) -> Result<EpisodeView, ServiceError> {
-        let episode = self
-            .store
-            .get_episode(episode_id)
-            .await?
-            .ok_or_else(|| ServiceError::NotFound("episode not found".to_string()))?;
-        let now = self.clock.now();
-        self.store.set_whitelisted(episode.id, whitelisted).await?;
-        if whitelisted {
-            if episode.processed_audio_path.is_none() {
-                self.store
-                    .enqueue_job(episode.id, DEFAULT_MAX_ATTEMPTS, now)
-                    .await?;
-            }
-        } else {
-            self.store
-                .cancel_active_job_for_episode(episode.id, now)
-                .await?;
-        }
-        let updated = self
-            .store
-            .get_episode(episode.id)
-            .await?
-            .ok_or_else(|| ServiceError::NotFound("episode not found".to_string()))?;
-        Ok(episode_view(&updated))
     }
 
     /// Enqueues a processing job for an episode.
@@ -474,7 +461,6 @@ pub struct EpisodeView {
     pub release_date: Option<String>,
     pub duration_secs: Option<f64>,
     pub image_url: Option<String>,
-    pub whitelisted: bool,
     pub status: String,
     pub processing_failed: bool,
     pub ad_count: usize,
@@ -492,7 +478,6 @@ fn episode_view(episode: &EpisodeRecord) -> EpisodeView {
         release_date: episode.release_date.map(fmt_ts),
         duration_secs: episode.processed_duration_secs.or(episode.duration_secs),
         image_url: episode.image_url.clone(),
-        whitelisted: episode.whitelisted,
         status: episode.status.as_str().to_string(),
         processing_failed: episode.processing_failed,
         ad_count: ads.len(),
@@ -563,10 +548,9 @@ fn validate_url(raw: &str) -> Result<Url, ServiceError> {
 
 fn policy_for(feed: &FeedRecord, config: &ProcessingConfig) -> SyncPolicy {
     SyncPolicy {
-        auto_whitelist_new: feed
-            .auto_whitelist_new_episodes
-            .unwrap_or(config.auto_whitelist_new_episodes),
-        archive_episodes_to_whitelist: config.archive_episodes_to_whitelist,
+        auto_clean_new: feed
+            .auto_clean_new_episodes
+            .unwrap_or(config.auto_clean_new_episodes),
         title_excludes: feed.title_exclude.clone().unwrap_or_default(),
     }
 }
@@ -679,12 +663,23 @@ pub fn method_registry() -> &'static [MethodDef] {
             MethodDef {
                 name: "add_feed",
                 description: "Add a podcast by RSS URL and sync its episodes.",
-                input_schema: object_schema(&[("rss_url", "string", "RSS feed URL", true)]),
+                input_schema: json!({
+                    "type": "object",
+                    "properties": {
+                        "rss_url": {"type": "string", "description": "RSS feed URL"},
+                        "backfill": {
+                            "type": ["integer", "string"],
+                            "description": "Past episodes to clean now: a count, or \"all\". Default: none (new episodes only)."
+                        }
+                    },
+                    "required": ["rss_url"],
+                    "additionalProperties": false,
+                }),
                 handler: |svc, args| {
                     let svc = svc.clone();
                     async move {
                         let req: AddFeedRequest = req(args)?;
-                        let (feed, created) = svc.add_feed(&req.rss_url).await?;
+                        let (feed, created) = svc.add_feed(&req.rss_url, req.backfill).await?;
                         let summary = svc.feed_summary(&feed).await?;
                         Ok(json!({"feed": summary, "created": created}))
                     }
@@ -757,26 +752,6 @@ pub fn method_registry() -> &'static [MethodDef] {
                     async move {
                         let req: IdRequest = req(args)?;
                         Ok(json!({"revoked": svc.revoke_feed_token(req.id).await?}))
-                    }
-                    .boxed()
-                },
-            },
-            MethodDef {
-                name: "set_episode_whitelisted",
-                description:
-                    "Whitelist an episode for ad removal (enqueues a job) or remove it (cancels the job).",
-                input_schema: object_schema(&[
-                    ("episode_id", "integer", "Episode ID", true),
-                    ("whitelisted", "boolean", "True to whitelist", true),
-                ]),
-                handler: |svc, args| {
-                    let svc = svc.clone();
-                    async move {
-                        let req: WhitelistRequest = req(args)?;
-                        let episode =
-                            svc.set_episode_whitelisted(req.episode_id, req.whitelisted)
-                                .await?;
-                        Ok(json!({"episode": episode}))
                     }
                     .boxed()
                 },
@@ -890,6 +865,8 @@ fn req<T: DeserializeOwned>(args: Value) -> Result<T, ServiceError> {
 #[serde(deny_unknown_fields)]
 struct AddFeedRequest {
     rss_url: String,
+    #[serde(default)]
+    backfill: Backfill,
 }
 
 #[derive(Deserialize)]
@@ -910,13 +887,6 @@ struct CreateFeedTokenRequest {
     feed_id: i64,
     #[serde(default)]
     label: Option<String>,
-}
-
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct WhitelistRequest {
-    episode_id: i64,
-    whitelisted: bool,
 }
 
 #[derive(Deserialize)]

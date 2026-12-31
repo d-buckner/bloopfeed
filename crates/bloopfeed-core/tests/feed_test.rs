@@ -1,7 +1,8 @@
 use chrono::{TimeZone, Utc};
 use bloopfeed_core::feed::{
-    is_title_excluded, normalize_exclude_patterns, plan_feed_sync, EpisodeInput, EpisodeStatus,
-    EpisodeUpdate, ExistingEpisode, FeedMeta, FeedSyncPlan, SyncPolicy,
+    is_title_excluded, normalize_exclude_patterns, plan_feed_sync, select_backfill, Backfill,
+    EpisodeInput, EpisodeStatus, EpisodeUpdate, ExistingEpisode, FeedMeta, FeedSyncPlan,
+    SyncPolicy,
 };
 
 fn dt(day: u32) -> chrono::DateTime<Utc> {
@@ -30,7 +31,7 @@ fn input(guid: &str, title: &str, day: Option<u32>) -> EpisodeInput {
     }
 }
 
-fn existing(guid: &str, title: &str, day: Option<u32>, whitelisted: bool) -> ExistingEpisode {
+fn existing(guid: &str, title: &str, day: Option<u32>) -> ExistingEpisode {
     ExistingEpisode {
         id: 7,
         uuid: "uuid-7".to_string(),
@@ -41,7 +42,6 @@ fn existing(guid: &str, title: &str, day: Option<u32>, whitelisted: bool) -> Exi
         release_date: day.map(dt),
         duration_secs: Some(100.0),
         image_url: Some("https://img/ep.png".to_string()),
-        whitelisted,
         has_processed_audio: false,
         status: EpisodeStatus::Idle,
     }
@@ -49,8 +49,7 @@ fn existing(guid: &str, title: &str, day: Option<u32>, whitelisted: bool) -> Exi
 
 fn policy() -> SyncPolicy {
     SyncPolicy {
-        auto_whitelist_new: true,
-        archive_episodes_to_whitelist: 1,
+        auto_clean_new: true,
         title_excludes: String::new(),
     }
 }
@@ -80,39 +79,55 @@ fn normalize_exclude_patterns_trims_and_clears_blank() {
     assert_eq!(normalize_exclude_patterns("  , "), None);
 }
 
+fn existing_many() -> Vec<ExistingEpisode> {
+    vec![
+        ExistingEpisode { id: 3, guid: "g3".into(), title: "newest".into(), ..existing("g3", "newest", Some(3)) },
+        ExistingEpisode { id: 2, guid: "g2".into(), title: "Trailer: bonus".into(), ..existing("g2", "Trailer: bonus", Some(2)) },
+        ExistingEpisode { id: 1, guid: "g1".into(), title: "old".into(), ..existing("g1", "old", Some(1)) },
+    ]
+}
+
 #[test]
-fn add_feed_whitelists_newest_archive_episode() {
+fn backfill_parses_numbers_all_and_none() {
+    assert_eq!(Backfill::parse("0").unwrap(), Backfill::None);
+    assert_eq!(Backfill::parse("").unwrap(), Backfill::None);
+    assert_eq!(Backfill::parse("10").unwrap(), Backfill::Latest(10));
+    assert_eq!(Backfill::parse("ALL").unwrap(), Backfill::All);
+    assert!(Backfill::parse("many").is_err());
+}
+
+#[test]
+fn backfill_selects_newest_eligible_episodes() {
+    assert_eq!(select_backfill(&existing_many(), Backfill::None, ""), Vec::<i64>::new());
+    assert_eq!(select_backfill(&existing_many(), Backfill::All, "trailer*"), vec![3, 1]);
+    assert_eq!(select_backfill(&existing_many(), Backfill::Latest(1), "trailer*"), vec![3]);
+    assert_eq!(select_backfill(&existing_many(), Backfill::Latest(2), "trailer*"), vec![3, 1]);
+}
+
+#[test]
+fn backfill_skips_cleaned_and_active_episodes() {
+    let mut episodes = existing_many();
+    episodes[0].has_processed_audio = true;
+    episodes[1].status = EpisodeStatus::Queued;
+    assert_eq!(select_backfill(&episodes, Backfill::All, "trailer*"), vec![1]);
+}
+
+#[test]
+fn add_feed_plan_leaves_cleaning_to_backfill() {
     let incoming = vec![
         input("g1", "old", Some(1)),
         input("g3", "newest", Some(3)),
-        input("g2", "middle", Some(2)),
     ];
     let plan = plan_feed_sync(None, &meta("Show"), &[], &incoming, &policy());
     assert!(plan.feed_changed);
     assert!(plan.updated_episodes.is_empty());
-    let whitelisted: Vec<_> = plan
-        .new_episodes
-        .iter()
-        .filter(|e| e.whitelisted)
-        .map(|e| e.episode.guid.as_str())
-        .collect();
-    assert_eq!(whitelisted, vec!["g3"]);
+    assert!(plan.new_episodes.iter().all(|e| !e.clean));
 }
 
 #[test]
-fn add_feed_does_not_whitelist_title_excluded_episode() {
-    let mut p = policy();
-    p.title_excludes = "trailer*".to_string();
-    let incoming = vec![input("g1", "Trailer: coming soon", Some(1))];
-    let plan = plan_feed_sync(None, &meta("Show"), &[], &incoming, &p);
-    assert_eq!(plan.new_episodes.len(), 1);
-    assert!(!plan.new_episodes[0].whitelisted);
-}
-
-#[test]
-fn refresh_keeps_unchanged_feed_and_preserves_whitelist() {
+fn refresh_keeps_unchanged_feed() {
     let feed = meta("Show");
-    let existing = vec![existing("g1", "one", Some(1), true)];
+    let existing = vec![existing("g1", "one", Some(1))];
     let incoming = vec![input("g1", "one", Some(1))];
     let plan = plan_feed_sync(Some(&feed), &feed, &existing, &incoming, &policy());
     assert!(!plan.changed());
@@ -131,9 +146,9 @@ fn refresh_updates_changed_feed_fields() {
 }
 
 #[test]
-fn refresh_auto_whitelists_new_episode_at_or_after_newest_date() {
+fn refresh_auto_cleans_new_episode_at_or_after_newest_date() {
     let feed = meta("Show");
-    let existing = vec![existing("g1", "one", Some(5), true)];
+    let existing = vec![existing("g1", "one", Some(5))];
     let incoming = vec![
         input("g1", "one", Some(5)),
         input("g2", "new", Some(6)),
@@ -143,32 +158,43 @@ fn refresh_auto_whitelists_new_episode_at_or_after_newest_date() {
     let by_guid: std::collections::HashMap<_, _> = plan
         .new_episodes
         .iter()
-        .map(|n| (n.episode.guid.as_str(), n.whitelisted))
+        .map(|n| (n.episode.guid.as_str(), n.clean))
         .collect();
     assert_eq!(by_guid.get("g2"), Some(&true));
     assert_eq!(by_guid.get("g0"), Some(&false));
 }
 
 #[test]
-fn refresh_respects_auto_whitelist_off_and_title_excludes() {
+fn refresh_respects_auto_clean_off_and_title_excludes() {
     let feed = meta("Show");
-    let existing = vec![existing("g1", "one", Some(1), true)];
+    let existing = vec![existing("g1", "one", Some(1))];
     let incoming = vec![
         input("g1", "one", Some(1)),
         input("g2", "new", Some(2)),
         input("g3", "Trailer: x", Some(3)),
     ];
     let mut p = policy();
-    p.auto_whitelist_new = false;
+    p.auto_clean_new = false;
     p.title_excludes = "trailer*".to_string();
     let plan = plan_feed_sync(Some(&feed), &feed, &existing, &incoming, &p);
-    assert!(plan.new_episodes.iter().all(|n| !n.whitelisted));
+    assert!(plan.new_episodes.iter().all(|n| !n.clean));
+
+    let mut p = policy();
+    p.title_excludes = "trailer*".to_string();
+    let plan = plan_feed_sync(Some(&feed), &feed, &existing, &incoming, &p);
+    let by_guid: std::collections::HashMap<_, _> = plan
+        .new_episodes
+        .iter()
+        .map(|n| (n.episode.guid.as_str(), n.clean))
+        .collect();
+    assert_eq!(by_guid.get("g2"), Some(&true));
+    assert_eq!(by_guid.get("g3"), Some(&false));
 }
 
 #[test]
 fn refresh_updates_changed_episode_fields() {
     let feed = meta("Show");
-    let old = existing("g1", "old title", Some(1), true);
+    let old = existing("g1", "old title", Some(1));
     let mut new_ep = input("g1", "new title", Some(1));
     new_ep.description = Some("new desc".to_string());
     let plan = plan_feed_sync(Some(&feed), &feed, &[old], &[new_ep.clone()], &policy());
@@ -184,7 +210,7 @@ fn refresh_updates_changed_episode_fields() {
 #[test]
 fn refresh_heals_guid_changed_but_same_download_url() {
     let feed = meta("Show");
-    let old = existing("old-guid", "title", Some(1), true);
+    let old = existing("old-guid", "title", Some(1));
     let mut new_ep = input("new-guid", "title", Some(1));
     new_ep.download_url = old.download_url.clone();
     let plan = plan_feed_sync(Some(&feed), &feed, &[old], &[new_ep.clone()], &policy());
@@ -197,7 +223,7 @@ fn refresh_heals_guid_changed_but_same_download_url() {
 #[test]
 fn refresh_does_not_overwrite_duration_after_processing() {
     let feed = meta("Show");
-    let mut old = existing("g1", "one", Some(1), true);
+    let mut old = existing("g1", "one", Some(1));
     old.has_processed_audio = true;
     let mut new_ep = input("g1", "one", Some(1));
     new_ep.duration_secs = Some(55.0);
@@ -208,7 +234,7 @@ fn refresh_does_not_overwrite_duration_after_processing() {
 #[test]
 fn refresh_matches_episode_without_release_date() {
     let feed = meta("Show");
-    let old = existing("g1", "one", Some(1), true);
+    let old = existing("g1", "one", Some(1));
     let incoming = vec![input("g1", "one", Some(1)), input("g2", "undated", None)];
     let plan = plan_feed_sync(Some(&feed), &feed, &[old], &incoming, &policy());
     let new = plan
@@ -216,13 +242,13 @@ fn refresh_matches_episode_without_release_date() {
         .iter()
         .find(|n| n.episode.guid == "g2")
         .unwrap();
-    assert!(!new.whitelisted);
+    assert!(!new.clean);
 }
 
 #[test]
 fn plan_changed_is_true_for_new_or_updated_episodes() {
     let feed = meta("Show");
-    let existing = vec![existing("g1", "one", Some(1), true)];
+    let existing = vec![existing("g1", "one", Some(1))];
     let incoming = vec![input("g1", "one", Some(1)), input("g2", "two", Some(2))];
     let plan: FeedSyncPlan = plan_feed_sync(Some(&feed), &feed, &existing, &incoming, &policy());
     assert!(plan.changed());

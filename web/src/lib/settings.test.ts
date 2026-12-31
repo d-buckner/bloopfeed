@@ -41,8 +41,7 @@ const baseConfig = {
     merge_gap_secs: 2.5,
     fade_ms: 150,
     include_unprocessed: true,
-    auto_whitelist_new_episodes: false,
-    archive_episodes_to_whitelist: 0,
+    auto_clean_new_episodes: false,
     feed_refresh_minutes: 60,
     cleanup_retention_days: null
   }

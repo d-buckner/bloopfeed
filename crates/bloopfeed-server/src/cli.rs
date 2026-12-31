@@ -135,13 +135,13 @@ mod tests {
         let parsed = parse_args(&args(&[
             "--rss_url", "https://up/rss",
             "--id", "3",
-            "--whitelisted", "true",
+            "--backfill", "all",
             "--limit", "5",
         ]))
         .unwrap();
         assert_eq!(parsed["rss_url"], "https://up/rss");
         assert_eq!(parsed["id"], 3);
-        assert_eq!(parsed["whitelisted"], true);
+        assert_eq!(parsed["backfill"], "all");
         assert_eq!(parsed["limit"], 5);
     }
 

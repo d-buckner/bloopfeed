@@ -26,7 +26,6 @@ const episodes: EpisodeView[] = [
     release_date: '2026-12-29T00:00:00Z',
     duration_secs: 3600,
     image_url: null,
-    whitelisted: false,
     status: 'ready',
     processing_failed: false,
     ad_count: 2,
@@ -40,7 +39,6 @@ const episodes: EpisodeView[] = [
     release_date: '2026-12-22T00:00:00Z',
     duration_secs: 1800,
     image_url: null,
-    whitelisted: false,
     status: 'failed',
     processing_failed: true,
     ad_count: 0,
@@ -65,7 +63,7 @@ describe('FeedDetail SSR', () => {
     expect(body).toContain('Needs attention');
     expect(body).toContain('Cleaned Episode');
     expect(body).toContain('Ads removed');
-    expect(body).toContain('Keep ads');
+    expect(body).not.toContain('Keep ads');
     expect(body).toContain('Re-clean');
     expect(body).toContain('Retry');
     expect(body).toContain('Removed 2 ads');
