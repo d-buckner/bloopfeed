@@ -4,6 +4,7 @@ pub mod detection;
 pub mod feed;
 pub mod jobs;
 pub mod pipeline;
+pub mod progress;
 pub mod prompt;
 pub mod rss;
 pub mod time;

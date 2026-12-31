@@ -3,7 +3,7 @@
   import { invalidateAll } from '$app/navigation';
   import { cancelJob } from '$lib/apiClient';
   import { relativeDate } from '$lib/format';
-  import { jobProgress, jobTitle, splitJobs } from '$lib/jobs';
+  import { jobProgress, jobStageSummary, jobStages, jobTitle, splitJobs } from '$lib/jobs';
   import { toast } from '$lib/toast.svelte';
   import type { JobView } from '$lib/types';
   import Icon from './Icon.svelte';
@@ -19,7 +19,16 @@
   let pending = $state<Pending>({ kind: 'idle' });
   let error = $state<string | null>(null);
 
-  let { active: activeJobs, recent: recentJobs } = $derived(splitJobs(jobs));
+  let split = $derived(splitJobs(jobs));
+  let activeJobs = $derived(
+    split.active.map((job) => ({
+      job,
+      stages: jobStages(job),
+      summary: jobStageSummary(job),
+      progress: jobProgress(job)
+    }))
+  );
+  let recentJobs = $derived(split.recent);
 
   onMount(() => {
     const timer = setInterval(() => {
@@ -59,10 +68,7 @@
       <div>
         <div class="eyebrow">Queue</div>
         <h1>Activity</h1>
-        <p>
-          A durable worker processes one step at a time. Jobs survive restarts and retry after a
-          failed lease.
-        </p>
+        <p>Bloopfeed cleans new episodes in the background. You can close this page and come back.</p>
       </div>
       <button class="btn" type="button" onclick={refresh} disabled={pending.kind === 'refreshing'}>
         <Icon name="refresh" /> {pending.kind === 'refreshing' ? 'Refreshing…' : 'Refresh'}
@@ -78,47 +84,55 @@
         <h2>Active</h2>
         <span class="count-pill mono">{activeJobs.length} running</span>
       </div>
-      <p class="panel-sub">
-        Progress persists in SQLite. Cancel stops the job at the next safe step.
-      </p>
+      <p class="panel-sub">Each step shows its own progress. Cancel stops the job safely.</p>
 
       {#if activeJobs.length === 0}
         <p class="muted panel-empty">No active jobs.</p>
       {:else}
-        {#each activeJobs as job (job.id)}
+        {#each activeJobs as item (item.job.id)}
           <div class="job">
             <div class="job-top">
               <div class="job-title-wrap">
-                <div class="job-title">{jobTitle(job)}</div>
+                <div class="job-title">{jobTitle(item.job)}</div>
               </div>
-              <div class="job-pct mono">{Math.round(jobProgress(job))}%</div>
+              <div class="job-pct mono">{Math.round(item.progress)}%</div>
+            </div>
+            <div class="job-stage-line">
+              <span class="job-stage-name">
+                {#if item.summary.active}<span class="live-dot"></span>{/if}
+                {item.summary.name}
+              </span>
             </div>
             <div
-              class="progress"
+              class="job-rail"
               role="progressbar"
               aria-valuemin="0"
               aria-valuemax="100"
-              aria-valuenow={Math.round(jobProgress(job))}
-              aria-label={`${jobTitle(job)} progress`}
+              aria-valuenow={Math.round(item.progress)}
+              aria-label={`${jobTitle(item.job)} progress`}
             >
-              <span style={`width: ${jobProgress(job)}%`}></span>
+              {#each item.stages as stage (stage.key)}
+                <div class="rail-seg {stage.state}">
+                  <div class="rail-track"><span style={`width: ${stage.fill}%`}></span></div>
+                  <span class="rail-label">{stage.label}</span>
+                </div>
+              {/each}
             </div>
-            <div class="job-meta">
-              <span class="job-step">
-                <span class="live-dot"></span>
-                {job.step ?? 'Waiting'}
+            <div class="job-hint">{item.summary.hint}</div>
+            <div class="job-foot">
+              <span>
+                {item.job.status === 'queued' ? 'Queued' : 'Started'}
+                {relativeDate(item.job.created_at, new Date(now))}
               </span>
-              <span aria-hidden="true">·</span>
-              <span class="mono">attempt {job.attempts}/{job.max_attempts}</span>
-              <span aria-hidden="true">·</span>
-              <span>updated {relativeDate(job.updated_at, new Date(now))}</span>
               <button
-                class="btn btn-compact cancel-btn"
+                class="btn btn-compact"
                 type="button"
-                onclick={() => onCancel(job.id)}
-                disabled={pending.kind === 'cancelling' && pending.jobId === job.id}
+                onclick={() => onCancel(item.job.id)}
+                disabled={pending.kind === 'cancelling' && pending.jobId === item.job.id}
               >
-                {pending.kind === 'cancelling' && pending.jobId === job.id ? 'Cancelling…' : 'Cancel'}
+                {pending.kind === 'cancelling' && pending.jobId === item.job.id
+                  ? 'Cancelling…'
+                  : 'Cancel job'}
               </button>
             </div>
           </div>
@@ -272,37 +286,122 @@
     color: var(--sky-ink);
   }
 
-  .job .progress {
-    max-width: none;
-    margin-top: 12px;
-  }
-
-  .job-meta {
+  .job-stage-line {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 10px;
-    font-size: 11.5px;
-    color: var(--faint);
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 12px;
   }
 
-  .job-step {
+  .job-stage-name {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
+    font-weight: 600;
     color: var(--ink);
-    font-weight: 500;
   }
 
-  .job-step .live-dot {
-    width: 6px;
-    height: 6px;
+  .job-stage-name .live-dot {
+    width: 7px;
+    height: 7px;
     box-shadow: none;
   }
 
-  .cancel-btn {
-    margin-left: auto;
+  .job-rail {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .rail-seg {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .rail-track {
+    height: 5px;
+    border-radius: 999px;
+    background: var(--surface-muted);
+    border: 1px solid var(--hairline);
+    overflow: hidden;
+  }
+
+  .rail-track > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+  }
+
+  .rail-seg.done .rail-track > span {
+    opacity: 0.8;
+  }
+
+  .rail-seg.skipped .rail-track > span {
+    background: var(--hairline-strong);
+    opacity: 1;
+  }
+
+  .rail-seg.pending .rail-track {
+    opacity: 0.65;
+  }
+
+  .rail-seg.current .rail-track {
+    border-color: rgba(37, 99, 235, 0.35);
+    background: var(--accent-soft);
+  }
+
+  .rail-seg.current .rail-track > span {
+    animation: stage-glow 1.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes stage-glow {
+    from {
+      filter: brightness(0.92);
+    }
+    to {
+      filter: brightness(1.18);
+    }
+  }
+
+  .rail-label {
+    font-size: 11px;
+    color: var(--faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .rail-seg.done .rail-label,
+  .rail-seg.skipped .rail-label {
+    color: var(--muted);
+  }
+
+  .rail-seg.current .rail-label {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .job-hint {
+    margin-top: 9px;
+    font-size: 12px;
+    line-height: 17px;
+    color: var(--muted);
+  }
+
+  .job-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: var(--faint);
   }
 
   .job-table {
@@ -378,6 +477,18 @@
 
     .job-row .col-when {
       display: none;
+    }
+
+    .rail-label {
+      display: none;
+    }
+
+    .job-rail {
+      gap: 4px;
+    }
+
+    .job-hint {
+      margin-top: 8px;
     }
   }
 </style>

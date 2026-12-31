@@ -119,7 +119,9 @@ pub struct JobRecord {
     pub attempts: u32,
     pub max_attempts: u32,
     pub progress: f64,
+    pub stage_progress: f64,
     pub step: Option<String>,
+    pub skipped_stages: Vec<String>,
     pub error: Option<String>,
     pub available_at: DateTime<Utc>,
     pub lease_until: Option<DateTime<Utc>>,
@@ -777,6 +779,32 @@ impl Store {
         Ok(())
     }
 
+    pub async fn update_job_stage(
+        &self,
+        job_id: &str,
+        progress: f64,
+        step: &str,
+        stage_progress: f64,
+        skipped_stages: &[String],
+        now: DateTime<Utc>,
+    ) -> Result<(), StoreError> {
+        let skipped_json = serde_json::to_string(skipped_stages)
+            .map_err(|e| StoreError::Data(format!("invalid skipped stages: {e}")))?;
+        sqlx::query(
+            "UPDATE jobs SET progress = ?, step = ?, stage_progress = ?, skipped_stages = ?, \
+             updated_at = ? WHERE id = ?",
+        )
+        .bind(progress.clamp(0.0, 100.0))
+        .bind(step)
+        .bind(stage_progress.clamp(0.0, 100.0))
+        .bind(skipped_json)
+        .bind(fmt_ts(now))
+        .bind(job_id)
+        .execute(&self.pool)
+        .await?;
+        Ok(())
+    }
+
     pub async fn complete_job(&self, job_id: &str, now: DateTime<Utc>) -> Result<(), StoreError> {
         let now_s = fmt_ts(now);
         let mut tx = self.pool.begin().await?;
@@ -785,8 +813,8 @@ impl Store {
             .fetch_optional(&mut *tx)
             .await?;
         sqlx::query(
-            "UPDATE jobs SET status = 'succeeded', progress = 100, step = 'done', error = NULL, \
-             lease_until = NULL, updated_at = ? WHERE id = ?",
+            "UPDATE jobs SET status = 'succeeded', progress = 100, stage_progress = 100, \
+             step = 'done', error = NULL, lease_until = NULL, updated_at = ? WHERE id = ?",
         )
         .bind(&now_s)
         .bind(job_id)
@@ -1232,7 +1260,9 @@ struct JobRow {
     attempts: i64,
     max_attempts: i64,
     progress: f64,
+    stage_progress: f64,
     step: Option<String>,
+    skipped_stages: String,
     error: Option<String>,
     available_at: String,
     lease_until: Option<String>,
@@ -1253,7 +1283,10 @@ impl TryFrom<JobRow> for JobRecord {
             attempts: row.attempts.max(0) as u32,
             max_attempts: row.max_attempts.max(0) as u32,
             progress: row.progress,
+            stage_progress: row.stage_progress,
             step: row.step,
+            skipped_stages: serde_json::from_str::<Vec<String>>(&row.skipped_stages)
+                .map_err(|e| StoreError::Data(format!("invalid skipped stages JSON: {e}")))?,
             error: row.error,
             available_at: parse_ts(&row.available_at)?,
             lease_until: parse_opt_ts(row.lease_until)?,

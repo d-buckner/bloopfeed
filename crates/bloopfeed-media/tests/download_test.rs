@@ -57,3 +57,42 @@ async fn rejects_404_with_status_error() {
     }
     assert!(!dest.exists());
 }
+
+struct DownloadReporter {
+    events: std::sync::Mutex<Vec<f64>>,
+}
+
+#[async_trait::async_trait]
+impl bloopfeed_core::progress::ProgressReporter for DownloadReporter {
+    async fn report(&self, progress: bloopfeed_core::progress::StageProgress) {
+        if progress.stage == bloopfeed_core::progress::PipelineStage::Download {
+            self.events.lock().unwrap().push(progress.fraction);
+        }
+    }
+}
+
+#[tokio::test]
+async fn download_reports_progress_against_content_length() {
+    let base = spawn_server(Router::new().route(
+        "/episode.mp3",
+        get(|| async { vec![7u8; 4096] }),
+    ))
+    .await;
+    let dir = tempfile::tempdir().unwrap();
+    let dest = dir.path().join("source.mp3");
+    let reporter = DownloadReporter {
+        events: std::sync::Mutex::new(Vec::new()),
+    };
+    let bytes = bloopfeed_media::download::download_audio_with_progress(
+        &format!("{base}/episode.mp3"),
+        &dest,
+        Some(&reporter),
+    )
+    .await
+    .unwrap();
+    assert_eq!(bytes, 4096);
+    let events = reporter.events.lock().unwrap().clone();
+    assert!(!events.is_empty());
+    assert!(events.iter().all(|fraction| *fraction > 0.0 && *fraction <= 1.0));
+    assert_eq!(events.last().copied(), Some(1.0));
+}
