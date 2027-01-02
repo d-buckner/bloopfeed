@@ -140,6 +140,7 @@ pub struct CatalogPodcast {
     pub episode_count: Option<u32>,
     pub image_url: Option<String>,
     pub feed_url: String,
+    pub release_date: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -245,12 +246,13 @@ impl Store {
         for podcast in podcasts {
             sqlx::query(
                 "INSERT INTO podcast_cache \
-                 (id, title, author, category, episode_count, image_url, feed_url, updated_at) \
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?) \
+                 (id, title, author, category, episode_count, image_url, feed_url, \
+                  release_date, updated_at) \
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) \
                  ON CONFLICT(id) DO UPDATE SET title = excluded.title, author = excluded.author, \
                  category = excluded.category, episode_count = excluded.episode_count, \
                  image_url = excluded.image_url, feed_url = excluded.feed_url, \
-                 updated_at = excluded.updated_at",
+                 release_date = excluded.release_date, updated_at = excluded.updated_at",
             )
             .bind(&podcast.id)
             .bind(&podcast.title)
@@ -259,6 +261,7 @@ impl Store {
             .bind(podcast.episode_count.map(i64::from))
             .bind(&podcast.image_url)
             .bind(&podcast.feed_url)
+            .bind(&podcast.release_date)
             .bind(fmt_ts(now))
             .execute(&mut *tx)
             .await?;
@@ -324,7 +327,8 @@ impl Store {
             return Ok(Vec::new());
         };
         let rows = sqlx::query(
-            "SELECT p.id, p.title, p.author, p.category, p.episode_count, p.image_url, p.feed_url \
+            "SELECT p.id, p.title, p.author, p.category, p.episode_count, p.image_url, p.feed_url, \
+                    p.release_date \
              FROM podcast_cache_fts f JOIN podcast_cache p ON p.id = f.id \
              WHERE podcast_cache_fts MATCH ? ORDER BY rank LIMIT ?",
         )
@@ -341,7 +345,8 @@ impl Store {
         limit: u32,
     ) -> Result<Vec<CatalogPodcast>, StoreError> {
         let rows = sqlx::query(
-            "SELECT p.id, p.title, p.author, p.category, p.episode_count, p.image_url, p.feed_url \
+            "SELECT p.id, p.title, p.author, p.category, p.episode_count, p.image_url, p.feed_url, \
+                    p.release_date \
              FROM podcast_search_items i JOIN podcast_cache p ON p.id = i.podcast_id \
              WHERE i.query = ? ORDER BY i.position LIMIT ?",
         )
@@ -350,6 +355,21 @@ impl Store {
         .fetch_all(&self.pool)
         .await?;
         rows.iter().map(catalog_podcast_from_row).collect()
+    }
+
+    pub async fn get_cached_catalog_podcast(
+        &self,
+        id: &str,
+    ) -> Result<Option<CatalogPodcast>, StoreError> {
+        let row = sqlx::query(
+            "SELECT p.id, p.title, p.author, p.category, p.episode_count, p.image_url, p.feed_url, \
+                    p.release_date \
+             FROM podcast_cache p WHERE p.id = ?",
+        )
+        .bind(id)
+        .fetch_optional(&self.pool)
+        .await?;
+        row.as_ref().map(catalog_podcast_from_row).transpose()
     }
 
     // ---- settings ----
@@ -1104,6 +1124,7 @@ fn catalog_podcast_from_row(row: &sqlx::sqlite::SqliteRow) -> Result<CatalogPodc
         episode_count: row.get::<Option<i64>, _>("episode_count").map(|count| count.max(0) as u32),
         image_url: row.get("image_url"),
         feed_url: row.get("feed_url"),
+        release_date: row.get("release_date"),
     })
 }
 

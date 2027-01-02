@@ -121,6 +121,7 @@ impl PodcastCatalog for FakeCatalog {
             episode_count: Some(48),
             image_url: Some("https://img/art.jpg".to_string()),
             feed_url: "https://feeds.simplecast.com/6HKOhNgS".to_string(),
+            release_date: Some("2026-12-01T00:00:00Z".to_string()),
         }])
     }
 }
@@ -1229,6 +1230,70 @@ async fn podcast_search_without_query_returns_trending_results() {
     assert_eq!(body["query"], "");
     assert_eq!(body["results"][0]["title"], "Search: ");
     assert_eq!(h.catalog.calls(), vec![""]);
+}
+
+#[tokio::test]
+async fn podcast_discover_returns_enriched_catalog_results() {
+    let h = harness().await;
+    let resp = send(
+        &h.app,
+        Request::builder()
+            .uri("/api/podcasts/discover")
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(resp.status(), StatusCode::OK);
+    let body = json_body(resp).await;
+    assert_eq!(body["results"][0]["title"], "Search: ");
+    assert_eq!(body["results"][0]["release_date"], "2026-12-01T00:00:00Z");
+    assert_eq!(h.catalog.calls(), vec![""]);
+}
+
+#[tokio::test]
+async fn catalog_episodes_reads_the_cached_feed_and_returns_latest_first() {
+    let h = harness().await;
+    let show = CatalogPodcast {
+        id: "1528594034".to_string(),
+        title: "Hard Fork".to_string(),
+        author: "The New York Times".to_string(),
+        category: Some("Technology".to_string()),
+        episode_count: Some(2),
+        image_url: None,
+        feed_url: "https://feeds.simplecast.com/6HKOhNgS".to_string(),
+        release_date: None,
+    };
+    h.state
+        .store
+        .record_catalog_search("catalog", &[show], ts(0))
+        .await
+        .unwrap();
+    h.fetcher.push_ok(parsed_feed("Hard Fork", vec![ep("old", "Old Episode", 1), ep("new", "New Episode", 2)]), None, None);
+
+    let resp = send(
+        &h.app,
+        Request::builder()
+            .uri("/api/podcasts/1528594034/episodes")
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(resp.status(), StatusCode::OK);
+    let body = json_body(resp).await;
+    assert_eq!(body["episodes"][0]["title"], "New Episode");
+    assert_eq!(body["episodes"][1]["title"], "Old Episode");
+    assert_eq!(body["episodes"][0]["duration_secs"], 120.0);
+    assert_eq!(body["episodes"][0]["release_date"], "2024-01-02T12:00:00Z");
+
+    let resp = send(
+        &h.app,
+        Request::builder()
+            .uri("/api/podcasts/missing/episodes")
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(resp.status(), StatusCode::NOT_FOUND);
 }
 
 #[tokio::test]

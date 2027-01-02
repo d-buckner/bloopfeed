@@ -78,6 +78,8 @@ pub fn build_router(state: AppState) -> Router {
         .route("/api/jobs/{id}/cancel", post(cancel_job_route))
         .route("/api/config", get(get_config).put(put_config))
         .route("/api/podcasts/search", get(search_podcasts))
+        .route("/api/podcasts/discover", get(discover_podcasts))
+        .route("/api/podcasts/{id}/episodes", get(catalog_episodes))
         .route("/api/endpoints/models", post(endpoint_models))
         .route("/feeds/{uuid}/rss.xml", get(rss_route))
         .route("/audio/{file}", get(audio_route))
@@ -578,6 +580,60 @@ async fn search_podcasts(
         .await
         .map_err(|message| ApiError::new(StatusCode::BAD_GATEWAY, message))?;
     Ok(Json(json!({"query": query, "results": results})))
+}
+
+async fn discover_podcasts(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> Result<Json<Value>, ApiError> {
+    authorize_api(&state, &headers).await?;
+    let results = state
+        .catalog
+        .discover()
+        .await
+        .map_err(|message| ApiError::new(StatusCode::BAD_GATEWAY, message))?;
+    Ok(Json(json!({"results": results})))
+}
+
+async fn catalog_episodes(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+) -> Result<Json<Value>, ApiError> {
+    authorize_api(&state, &headers).await?;
+    let podcast = state
+        .store
+        .get_cached_catalog_podcast(&id)
+        .await
+        .map_err(|e| ApiError::internal(e.to_string()))?
+        .ok_or_else(|| ApiError::not_found("podcast not found"))?;
+    let fetched = state
+        .feed_fetcher
+        .fetch(&podcast.feed_url, None, None)
+        .await
+        .map_err(|message| ApiError::new(StatusCode::BAD_GATEWAY, message))?;
+    let feed = fetched
+        .feed
+        .ok_or_else(|| ApiError::new(StatusCode::BAD_GATEWAY, "feed is not available"))?;
+    let mut episodes = feed.episodes.iter().collect::<Vec<_>>();
+    episodes.sort_by(|a, b| {
+        b.release_date
+            .cmp(&a.release_date)
+            .then_with(|| b.guid.cmp(&a.guid))
+    });
+    let items = episodes
+        .into_iter()
+        .take(12)
+        .map(|episode| {
+            json!({
+                "title": episode.title,
+                "release_date": episode.release_date.map(|date| date.to_rfc3339_opts(chrono::SecondsFormat::Secs, true)),
+                "duration_secs": episode.duration_secs,
+                "image_url": episode.image_url,
+            })
+        })
+        .collect::<Vec<_>>();
+    Ok(Json(json!({"episodes": items})))
 }
 
 async fn list_feeds(

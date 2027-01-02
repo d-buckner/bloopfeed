@@ -57,6 +57,9 @@
         >
           Podcasts
         </a>
+        <a href="/discover" aria-current={pathname === '/discover' ? 'page' : undefined}>
+          Discover
+        </a>
         <a href="/jobs" aria-current={pathname === '/jobs' ? 'page' : undefined}>
           Activity
           {#if data.activeJobs > 0}

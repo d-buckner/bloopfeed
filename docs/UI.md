@@ -51,8 +51,10 @@ overrides. Role classes flip with the theme.
 
 - Feeds home: add feed form, feed cards, selected feed episodes, RSS URL copy
   button, refresh button, feed settings.
-- Add podcast: search the catalog or paste an RSS URL, then pick a backfill:
-  new episodes only, the latest 10 episodes, or all episodes.
+- Discover: search the catalog, browse all shows with genre, studio, language,
+  episode length, episode count, last updated, explicit, and library filters,
+  open genre, studio, and show pages, or paste an RSS URL. Adding a show opens
+  the backfill step: new episodes only, the latest 10 episodes, or all episodes.
 - Jobs: active jobs with step and progress, recent jobs with status and error.
   Numbers update with tabular digits.
 - Settings: sections for LLM, transcription, processing, and server. Fields

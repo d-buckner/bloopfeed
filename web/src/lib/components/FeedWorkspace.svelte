@@ -1,7 +1,8 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { goto } from '$app/navigation';
   import { filterFeeds, totalReadyCount } from '$lib/feeds';
   import type { EpisodeView, FeedSummary } from '$lib/types';
-  import DiscoverModal from './DiscoverModal.svelte';
   import FeedCard from './FeedCard.svelte';
   import FeedDetail from './FeedDetail.svelte';
   import Icon from './Icon.svelte';
@@ -19,10 +20,21 @@
   } = $props();
 
   let query = $state('');
-  let discoverOpen = $state(false);
 
   let filteredFeeds = $derived(filterFeeds(feeds, query));
   let totalReady = $derived(totalReadyCount(feeds));
+  let countLabel = $derived(
+    query.trim() && feeds.length > 0
+      ? `${filteredFeeds.length} of ${feeds.length} shows`
+      : `${feeds.length} show${feeds.length === 1 ? '' : 's'}`
+  );
+
+  onMount(() => {
+    if (feeds.length === 0 || selectedFeed !== null) return;
+    if (window.matchMedia('(min-width: 1024px)').matches) {
+      void goto(`/?feed=${feeds[0].id}`, { replaceState: true, noScroll: true, keepFocus: true });
+    }
+  });
 </script>
 
 <div class="workspace {selectedFeed !== null ? 'detail-open' : ''}">
@@ -33,15 +45,13 @@
           <div class="eyebrow">Library</div>
           <h1>Podcasts</h1>
         </div>
-        <span class="count-pill mono">{feeds.length} show{feeds.length === 1 ? '' : 's'}</span>
+        <span class="count-pill mono">{countLabel}</span>
       </div>
-      <button
-        class="btn btn-primary discover-btn"
-        type="button"
-        onclick={() => (discoverOpen = true)}
-      >
-        <Icon name="plus" /> Add podcast
-      </button>
+      {#if feeds.length > 0}
+        <a class="btn btn-primary discover-btn" href="/discover">
+          <Icon name="plus" /> Add podcast
+        </a>
+      {/if}
       <div class="search-wrap">
         <span class="search-icon"><Icon name="search" /></span>
         <input
@@ -60,13 +70,13 @@
         <div class="onboarding">
           <h3>Add your first podcast</h3>
           <ol>
-            <li>Paste the RSS feed URL of a show you like.</li>
+            <li>Find a show in Discover.</li>
             <li>We transcribe it and remove the ads for you.</li>
             <li>Copy your ad-free feed into your podcast app.</li>
           </ol>
-          <button class="btn btn-primary" type="button" onclick={() => (discoverOpen = true)}>
+          <a class="btn btn-primary" href="/discover">
             <Icon name="plus" /> Find a podcast
-          </button>
+          </a>
         </div>
       {:else if filteredFeeds.length === 0}
         <div class="empty">No podcasts match your search.</div>
@@ -89,6 +99,11 @@
       {#key selectedFeed.id}
         <FeedDetail feed={selectedFeed} {episodes} {now} />
       {/key}
+    {:else if feeds.length === 0}
+      <div class="empty-detail">
+        <h2>No podcasts yet</h2>
+        <p class="muted">Find a show in Discover to see its episodes and RSS URL here.</p>
+      </div>
     {:else}
       <div class="empty-detail">
         <h2>Select a podcast</h2>
@@ -98,7 +113,6 @@
   </section>
 </div>
 
-<DiscoverModal open={discoverOpen} onclose={() => (discoverOpen = false)} {feeds} />
 
 <style>
   .workspace {

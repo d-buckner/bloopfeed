@@ -18,8 +18,14 @@
   let {
     open,
     onclose,
-    feeds
-  }: { open: boolean; onclose: () => void; feeds: FeedSummary[] } = $props();
+    feeds,
+    initialCatalogItem = null
+  }: {
+    open: boolean;
+    onclose: () => void;
+    feeds: FeedSummary[];
+    initialCatalogItem?: PodcastSearchResult | null;
+  } = $props();
 
   type SearchState =
     | { kind: 'loading' }
@@ -154,8 +160,12 @@
       pending = null;
       backfillChoice = '0';
       adding = null;
-      void loadSearch('');
-      void tick().then(() => searchInput?.focus());
+      if (initialCatalogItem) {
+        openBackfill({ kind: 'catalog', item: initialCatalogItem });
+      } else {
+        void loadSearch('');
+        void tick().then(() => searchInput?.focus());
+      }
     } else {
       if (debounceTimer) clearTimeout(debounceTimer);
       requestSeq += 1;
@@ -219,7 +229,7 @@
             <div class="eyebrow">Almost there</div>
             <h2 id="backfillTitle">Clean past episodes too?</h2>
             <p class="muted">
-              New episodes are always cleaned automatically. Pick how many past episodes to clean now.
+              By default, new episodes are cleaned automatically. Pick how many past episodes to clean now.
             </p>
           </div>
           <button class="icon-btn" type="button" aria-label="Close" onclick={onclose}>

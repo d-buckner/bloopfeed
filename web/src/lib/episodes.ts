@@ -47,14 +47,14 @@ export function episodeSummary(episode: EpisodeView): EpisodeSummaryView {
     case 'processing':
       return { text: 'Processing audio…', tone: 'accent', icon: 'refresh' };
     default:
-      return { text: 'Not cleaned yet', tone: 'neutral', icon: 'clock' };
+      return { text: '', tone: 'neutral', icon: 'clock' };
   }
 }
 
 export function episodeProcessAction(episode: EpisodeView): EpisodeActionView {
   switch (episode.status) {
     case 'ready':
-      return { label: 'Re-clean', primary: false, disabled: false };
+      return { label: '', primary: false, disabled: true };
     case 'failed':
       return { label: 'Retry', primary: true, disabled: false };
     case 'queued':
@@ -62,7 +62,7 @@ export function episodeProcessAction(episode: EpisodeView): EpisodeActionView {
     case 'processing':
       return { label: 'Cleaning…', primary: false, disabled: true };
     default:
-      return { label: 'Clean now', primary: false, disabled: false };
+      return { label: 'Add', primary: false, disabled: false };
   }
 }
 

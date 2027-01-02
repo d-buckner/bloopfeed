@@ -105,7 +105,7 @@ export function episodeDisplayStatus(episode: EpisodeView): {
   if (episode.status === 'failed') return { label: 'Failed', tone: 'danger' };
   if (episode.status === 'queued') return { label: 'Queued', tone: 'warning' };
   if (episode.status === 'processing') return { label: 'Processing', tone: 'accent' };
-  return { label: 'Not cleaned', tone: 'neutral' };
+  return { label: '', tone: 'neutral' };
 }
 
 export function feedStatusLabel(feed: FeedSummary): { text: string; tone: StatusTone } {

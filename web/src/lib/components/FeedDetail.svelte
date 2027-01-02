@@ -38,6 +38,8 @@
   let error = $state<string | null>(null);
   let privateUrl = $state<string | null>(null);
   let filter = $state<EpisodeFilter>('all');
+  let descExpanded = $state(false);
+  let longDescription = $derived((feed.description?.length ?? 0) > 170);
 
   let palette = $derived(feedPalette(feed.uuid));
   let stats = $derived(feedStats(feed, episodes));
@@ -123,7 +125,7 @@
   function onProcess(episode: EpisodeView) {
     void runEpisodeAction(episode.id, async () => {
       await processEpisode(episode.id);
-      toast('Episode queued for cleaning');
+      toast(episode.status === 'ready' ? 'Episode queued to clean again' : 'Episode added to the queue');
     });
   }
 
@@ -176,7 +178,17 @@
         <h1>{feed.title}</h1>
         <div class="hero-author">{feed.author ?? feed.rss_url}</div>
         {#if feed.description}
-          <p class="hero-desc">{feed.description}</p>
+          <p class={descExpanded ? 'hero-desc expanded' : 'hero-desc'}>{feed.description}</p>
+          {#if longDescription}
+            <button
+              class="desc-toggle"
+              type="button"
+              aria-expanded={descExpanded}
+              onclick={() => (descExpanded = !descExpanded)}
+            >
+              {descExpanded ? 'Show less' : 'Show more'}
+            </button>
+          {/if}
         {/if}
         <div class="hero-actions">
           <button class="btn btn-primary" type="button" onclick={copyFeedUrl}>
@@ -261,7 +273,7 @@
           aria-selected={filter === 'cleaned'}
           onclick={() => (filter = 'cleaned')}
         >
-          Cleaned<span class="seg-count">{counts.cleaned}</span>
+          Ads removed<span class="seg-count">{counts.cleaned}</span>
         </button>
         <button
           class={filter === 'attention' ? 'active' : ''}
@@ -270,7 +282,7 @@
           aria-selected={filter === 'attention'}
           onclick={() => (filter = 'attention')}
         >
-          Needs attention<span class="seg-count">{counts.attention}</span>
+          To add<span class="seg-count">{counts.attention}</span>
         </button>
       </div>
     </div>
@@ -299,26 +311,33 @@
             <div class="ep-body">
               <div class="ep-title-row">
                 <h3 class="ep-title">{row.episode.title}</h3>
-                <span class="chip" data-tone={row.status.tone}>{row.status.label}</span>
+                <div class="ep-row-actions">
+                  {#if row.status.label}
+                    <span class="chip" data-tone={row.status.tone}>{row.status.label}</span>
+                  {/if}
+                  {#if row.action.label}
+                    <button
+                      class="btn {row.action.primary ? 'btn-primary' : ''} btn-compact"
+                      type="button"
+                      aria-label={`${row.action.label} ${row.episode.title}`}
+                      onclick={() => onProcess(row.episode)}
+                      disabled={row.action.disabled || episodeBusy(row.episode.id)}
+                    >
+                      {row.action.label}
+                    </button>
+                  {/if}
+                </div>
               </div>
               <div class="ep-meta">
                 <span class="mono">{formatShortDate(row.episode.release_date)}</span>
                 <span class="sep">·</span>
                 <span class="mono">{formatDuration(row.episode.duration_secs)}</span>
               </div>
-              <div class="ep-summary tone-{row.summary.tone}">
-                <Icon name={row.summary.icon} /> {row.summary.text}
-              </div>
-            </div>
-            <div class="ep-actions">
-              <button
-                class="btn {row.action.primary ? 'btn-primary' : ''} btn-compact"
-                type="button"
-                onclick={() => onProcess(row.episode)}
-                disabled={row.action.disabled || episodeBusy(row.episode.id)}
-              >
-                {row.action.label}
-              </button>
+              {#if row.summary.text}
+                <div class="ep-summary tone-{row.summary.tone}">
+                  <Icon name={row.summary.icon} /> {row.summary.text}
+                </div>
+              {/if}
             </div>
           </article>
         {/each}
@@ -480,7 +499,7 @@
   }
 
   .hero-desc {
-    margin-top: 8px;
+    margin: 8px 0 0;
     max-width: 64ch;
     color: var(--muted);
     font-size: 13px;
@@ -490,6 +509,29 @@
     line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+  }
+
+  .hero-desc.expanded {
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    overflow: visible;
+  }
+
+  .desc-toggle {
+    appearance: none;
+    border: none;
+    background: none;
+    padding: 0;
+    margin-top: 4px;
+    color: var(--accent-bright);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .desc-toggle:hover {
+    text-decoration: underline;
   }
 
   .hero-actions {
@@ -732,16 +774,25 @@
 
   .ep-title-row {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 12px;
   }
 
   .ep-title {
+    flex: 1;
+    min-width: 0;
     font-size: 14.5px;
     line-height: 21px;
     font-weight: 600;
     letter-spacing: -0.012em;
+  }
+
+  .ep-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
   }
 
   .episode:hover .ep-title {
@@ -791,14 +842,6 @@
     color: var(--warning-ink);
   }
 
-  .ep-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex: none;
-    padding-top: 1px;
-  }
-
   @media (max-width: 1023px) {
     .back-btn {
       display: inline-flex;
@@ -840,8 +883,14 @@
       gap: 10px;
     }
 
-    .ep-actions {
-      margin-left: 50px;
+    .ep-title-row {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ep-row-actions {
+      width: 100%;
+      justify-content: flex-start;
     }
   }
 

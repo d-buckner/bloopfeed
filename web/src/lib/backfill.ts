@@ -56,10 +56,12 @@ export function backfillOptionsFor(count: number | null): BackfillOption[] {
 export function confirmLabelFor(choice: string, count: number | null): string {
   if (choice === '0') return 'Add podcast';
   if (choice === 'all') {
-    if (count === null) return 'Add & clean all';
-    return count === 1 ? 'Add & clean episode' : `Add & clean all ${count}`;
+    if (count === null) return 'Add & clean all episodes';
+    return count === 1
+      ? 'Add & clean the latest episode'
+      : `Add & clean all ${count} episodes`;
   }
-  return `Add & clean ${choice}`;
+  return `Add & clean ${choice} episodes`;
 }
 
 export function backfillArg(choice: string): number | 'all' | undefined {

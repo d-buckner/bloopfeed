@@ -53,7 +53,7 @@ describe('episodeSummary', () => {
     expect(episodeSummary({ ...base, status: 'queued' }).tone).toBe('warning');
     expect(episodeSummary({ ...base, status: 'processing' }).tone).toBe('accent');
     expect(episodeSummary({ ...base, status: 'idle' })).toEqual({
-      text: 'Not cleaned yet',
+      text: '',
       tone: 'neutral',
       icon: 'clock'
     });
@@ -62,7 +62,7 @@ describe('episodeSummary', () => {
 
 describe('episodeProcessAction', () => {
   it('chooses the label, tone, and disabled state per status', () => {
-    expect(episodeProcessAction(base)).toEqual({ label: 'Re-clean', primary: false, disabled: false });
+    expect(episodeProcessAction(base)).toEqual({ label: '', primary: false, disabled: true });
     expect(episodeProcessAction({ ...base, status: 'failed' })).toEqual({
       label: 'Retry',
       primary: true,
@@ -79,7 +79,7 @@ describe('episodeProcessAction', () => {
       disabled: true
     });
     expect(episodeProcessAction({ ...base, status: 'idle' })).toEqual({
-      label: 'Clean now',
+      label: 'Add',
       primary: false,
       disabled: false
     });
@@ -138,6 +138,6 @@ describe('episodeRows', () => {
     expect(row!.status).toEqual({ label: 'Ads removed', tone: 'success' });
     expect(row!.summary.text).toBe('Removed 2 ads · 2:00 saved');
     expect(row!.playable).toBe(true);
-    expect(row!.action.label).toBe('Re-clean');
+    expect(row!.action.label).toBe('');
   });
 });

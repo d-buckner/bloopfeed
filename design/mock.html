@@ -71,12 +71,13 @@
     --neutral-ink: #374151;
     --glow-1: rgba(37, 99, 235, 0.09);
     --glow-2: rgba(14, 165, 233, 0.07);
-    --shadow-ring: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    --shadow-ring: 0 0 0 3px rgba(37, 99, 235, 0.45);
     --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.05), 0 14px 34px -24px rgba(17, 24, 39, 0.28);
   }
 
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
+  :where(button, a, select, input):focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 2px; }
   html, body { height: 100%; }
   body {
     margin: 0;
@@ -232,9 +233,11 @@
     color: var(--accent-bright);
     border: 1px solid rgba(37, 99, 235, 0.3);
     font-size: 10.5px;
+    line-height: 1;
     font-weight: 700;
-    display: inline-grid;
-    place-items: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     font-family: var(--font-mono);
   }
   .header-spacer { flex: 1; }
@@ -432,8 +435,8 @@
     animation: pop 260ms cubic-bezier(0.2, 0.9, 0.25, 1.12) both;
   }
   @keyframes pop {
-    from { opacity: 0; transform: translateY(10px) scale(0.98); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    from { transform: translateY(8px) scale(0.99); }
+    to { transform: translateY(0) scale(1); }
   }
   .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
   .modal-head h2 { font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.02em; margin-top: 2px; }
@@ -797,8 +800,8 @@
     animation: rise 300ms cubic-bezier(0.2, 0.9, 0.25, 1.12) both;
   }
   @keyframes rise {
-    from { opacity: 0; transform: translateY(6px) scale(0.995); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    from { transform: translateY(4px); }
+    to { transform: translateY(0); }
   }
 
   .hero {
@@ -971,6 +974,8 @@
     transform: scale(1.06);
   }
   .ep-play:focus-visible { outline: none; box-shadow: var(--shadow-ring); }
+  .ep-play:disabled { opacity: 0.4; cursor: not-allowed; }
+  .ep-play:disabled:hover, .ep-play:disabled:active { transform: none; box-shadow: none; }
   .ep-body { flex: 1; min-width: 0; }
   .ep-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
   .ep-title { font-size: 14.5px; line-height: 21px; font-weight: 600; letter-spacing: -0.012em; }
@@ -1057,8 +1062,52 @@
     width: 0;
     background: linear-gradient(90deg, var(--accent), var(--accent-bright));
     box-shadow: 0 0 12px rgba(96, 165, 250, 0.6);
-    transition: width 300ms linear;
+    transition: width 140ms linear, height 120ms ease, top 120ms ease;
   }
+  .player-progress::after {
+    content: "";
+    position: absolute;
+    right: -5px;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent-bright);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+    transform: translateY(-50%) scale(0.6);
+    opacity: 1;
+    transform: translateY(-50%) scale(0.75);
+    transition: opacity 140ms ease, transform 140ms ease;
+    pointer-events: none;
+  }
+  .player:hover .player-progress,
+  .player:has(.player-seek:focus-visible) .player-progress { height: 4px; top: -2px; }
+  .player:hover .player-progress::after,
+  .player.playing .player-progress::after,
+  .player:has(.player-seek:focus-visible) .player-progress::after {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+  .player-seek {
+    position: absolute;
+    top: -7px;
+    left: 0;
+    width: 100%;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    z-index: 6;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+  .player-seek::-webkit-slider-runnable-track { height: 18px; background: transparent; }
+  .player-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 18px; background: transparent; }
+  .player-seek::-moz-range-track { height: 18px; background: transparent; }
+  .player-seek::-moz-range-thumb { width: 12px; height: 18px; background: transparent; border: none; }
+  .player-seek:focus-visible { outline: none; }
+  .player:has(.player-seek:focus-visible) .player-progress { box-shadow: var(--shadow-ring); }
   .player-now { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 0 1 310px; }
   .player-text { min-width: 0; }
   .player-title {
@@ -1111,7 +1160,7 @@
   .play-toggle .icon { width: 17px; height: 17px; }
   .player:not(.playing) .icon-pause { display: none; }
   .player.playing .icon-play { display: none; }
-  .waveform { flex: 1; min-width: 70px; height: 32px; display: flex; align-items: center; gap: 2px; }
+  .waveform { flex: 1; min-width: 70px; height: 32px; display: flex; align-items: center; gap: 2px; cursor: pointer; }
   .wave-bar {
     flex: 1;
     min-width: 1px;
@@ -1287,6 +1336,7 @@
   .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
   .field-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .field-label { font-size: 12px; font-weight: 500; color: var(--muted); }
+  .env-tag::before { content: "Locked by "; opacity: 0.78; }
   .env-tag {
     font-family: var(--font-mono);
     font-size: 9.5px;
@@ -1345,11 +1395,583 @@
     box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.6);
     transition: opacity 180ms ease, transform 180ms ease;
     max-width: calc(100vw - 32px);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    width: max-content;
+    white-space: normal;
+    text-align: center;
+    line-height: 17px;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- Discover ---------- */
+  #view-discover { height: 100%; overflow: hidden; }
+  .discover-scroll { height: 100%; overflow-y: auto; overflow-x: hidden; }
+  .discover-page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 26px 32px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .discover-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .discover-head h1 {
+    font-size: 28px;
+    line-height: 34px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    margin-top: 2px;
+  }
+  .discover-head p { margin-top: 4px; font-size: 13px; color: var(--muted); }
+  .discover-search-wrap { width: min(100%, 380px); }
+  .discover-search-wrap .input { height: 42px; font-size: 14px; padding-left: 38px; }
+  .discover-search-wrap .search-icon { left: 13px; }
+  #discoverBody { display: flex; flex-direction: column; gap: 22px; }
+  .d-section { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .d-sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .d-sec-head h2 { font-size: 17px; line-height: 24px; font-weight: 600; letter-spacing: -0.015em; }
+  .d-sec-head p { font-size: 12px; margin-top: 2px; }
+  .d-link {
+    appearance: none;
+    border: none;
+    background: none;
+    padding: 0;
+    color: var(--accent-bright);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .d-link:hover { text-decoration: underline; }
+  .d-link .icon { width: 13px; height: 13px; }
+  .d-topline { display: flex; align-items: center; gap: 10px; min-height: 30px; flex-wrap: wrap; }
+  .d-crumb { font-size: 12.5px; color: var(--faint); }
+  .d-crumb strong { color: var(--muted); font-weight: 600; }
+  .d-crumb button {
+    appearance: none;
+    border: none;
+    background: none;
+    padding: 0;
+    color: var(--accent-bright);
+    font: inherit;
+    cursor: pointer;
+  }
+  .d-crumb button:hover { text-decoration: underline; }
+  .link-inline {
+    appearance: none;
+    border: none;
+    background: none;
+    padding: 0;
+    color: var(--accent-bright);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    align-self: flex-start;
+  }
+  .link-inline:hover { text-decoration: underline; }
+  .chip-btn { appearance: none; cursor: pointer; }
+  .chip-btn:hover { border-color: var(--accent); }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+  .show-hero-desc { -webkit-line-clamp: 3; }
+  .browse-controls { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
+  .browse-controls label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--faint);
+  }
+  .browse-controls select {
+    height: 34px;
+    padding: 0 8px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--hairline-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .browse-controls select:focus { outline: none; border-color: var(--accent); box-shadow: var(--shadow-ring); }
+  .browse-count { font-size: 11.5px; color: var(--faint); white-space: nowrap; }
+  .browse-sort { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; }
+  .filter-popover-wrap { position: relative; }
+  .filter-badge {
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    background: var(--accent-soft);
+    color: var(--accent-bright);
+    border: 1px solid rgba(37, 99, 235, 0.3);
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .filter-badge[hidden] { display: none; }
+  .advanced-popover {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: auto;
+    right: 0;
+    z-index: 12;
+    width: min(560px, calc(100vw - 32px));
+    max-height: min(86vh, 740px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--hairline-strong);
+    background: var(--surface-raised);
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7), var(--shadow-card);
+    animation: pop 180ms cubic-bezier(0.2, 0.9, 0.25, 1.12) both;
+  }
+  .advanced-popover[hidden] { display: none; }
+  .popover-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .popover-head h3 { font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  .popover-close {
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    display: inline-grid;
+    place-items: center;
+    border-radius: var(--radius-control);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .popover-close:hover { background: var(--surface-muted); color: var(--ink); }
+  .popover-close:focus-visible { outline: none; box-shadow: var(--shadow-ring); }
+  .popover-close .icon { width: 14px; height: 14px; }
+  .filter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+  .sheet-scrim {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 19;
+    background: rgba(2, 6, 16, 0.5);
+  }
+  .filter-number:has(input[aria-invalid="true"]) { border-color: var(--danger); box-shadow: 0 0 0 3px var(--danger-bg); }
+  .browse-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 8;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 0;
+    margin: -10px 0 0;
+    background: color-mix(in srgb, var(--canvas) 86%, transparent);
+    backdrop-filter: blur(12px);
+  }
+  .filter-field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .filter-field-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .filter-field-top label { font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .filter-number {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 30px;
+    padding: 0 6px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--hairline-strong);
+    background: var(--surface-muted);
+    color: var(--faint);
+    font-size: 12px;
+  }
+  .filter-number:focus-within { border-color: var(--accent); box-shadow: var(--shadow-ring); }
+  .filter-number input {
+    width: 64px;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 12.5px;
+    text-align: right;
+    padding: 0;
+  }
+  .filter-number input:focus { outline: none; }
+  .filter-range { width: 100%; height: 18px; accent-color: var(--accent); cursor: pointer; }
+  .filter-scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: var(--faint);
+    font-family: var(--font-mono);
+  }
+  .filter-group { display: flex; flex-direction: column; gap: 12px; }
+  .filter-group + .filter-group { border-top: 1px solid var(--hairline); padding-top: 14px; }
+  .filter-group-title {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .range-inputs { display: inline-flex; align-items: center; gap: 5px; }
+  .range-sep { color: var(--faint); font-size: 12px; }
+  .dual-range { position: relative; height: 20px; }
+  .dual-range::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--hairline-strong);
+    transform: translateY(-50%);
+  }
+  .dual-range input[type="range"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    appearance: none;
+    -webkit-appearance: none;
+    pointer-events: none;
+    accent-color: var(--accent);
+    z-index: 1;
+  }
+  .dual-range input[type="range"]::-webkit-slider-runnable-track { height: 20px; background: transparent; }
+  .dual-range input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    pointer-events: auto;
+    width: 14px;
+    height: 14px;
+    margin-top: 3px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--surface);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+  }
+  .dual-range input[type="range"]::-moz-range-track { height: 20px; background: transparent; }
+  .dual-range input[type="range"]::-moz-range-thumb {
+    pointer-events: auto;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--surface);
+    cursor: pointer;
+  }
+  .dual-range input[type="range"]:focus-visible { outline: none; }
+  .dual-range input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: var(--shadow-ring); }
+  .filter-inline { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
+  .filter-inline select {
+    height: 32px;
+    padding: 0 8px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--hairline-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .check-row { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); cursor: pointer; }
+  .check-row input { width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
+  .format-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .format-chip {
+    appearance: none;
+    height: 28px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid var(--hairline-strong);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+  }
+  .format-chip:hover { border-color: var(--accent); color: var(--ink); }
+  .format-chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-bright); }
+  .format-chip:focus-visible { outline: none; box-shadow: var(--shadow-ring); }
+  .histogram {
+    display: flex;
+    align-items: flex-end;
+    gap: 1px;
+    height: 32px;
+    padding-top: 2px;
+  }
+  .hist-bar {
+    flex: 1;
+    min-height: 2px;
+    border-radius: 3px 3px 2px 2px;
+    background: var(--hairline-strong);
+    transition: background-color 140ms ease;
+  }
+  .hist-bar.active { background: var(--accent); }
+  .popover-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--hairline);
+    font-size: 11.5px;
+  }
+  .filter-chips { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .filter-chips[hidden] { display: none; }
+  .filter-chip {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 8px 0 11px;
+    border-radius: 999px;
+    border: 1px solid var(--hairline-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 120ms ease, background-color 120ms ease;
+  }
+  .filter-chip:hover { border-color: var(--accent); background: var(--surface-muted); }
+  .filter-chip:focus-visible { outline: none; box-shadow: var(--shadow-ring); }
+  .chip-x { font-size: 14px; line-height: 1; color: var(--faint); font-weight: 400; }
+  .filter-chip:hover .chip-x { color: var(--ink); }
+  .clear-all { margin-left: 2px; }
+  .search-empty .btn { margin-top: 10px; }
+
+  .studio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+  }
+
+  .genre-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+  }
+  .genre-tile {
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 13px 14px;
+    min-height: 104px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    color: #fff;
+    cursor: pointer;
+    background:
+      radial-gradient(120% 120% at 18% 8%, var(--a), transparent 58%),
+      linear-gradient(140deg, var(--b), var(--c));
+    box-shadow: 0 10px 24px -18px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transition: transform 120ms ease, box-shadow 140ms ease;
+  }
+  .genre-tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(165deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.46));
+    pointer-events: none;
+  }
+  .genre-tile:hover { transform: translateY(-2px); box-shadow: 0 16px 28px -18px rgba(0, 0, 0, 0.85); }
+  .genre-tile:active { transform: scale(0.98); }
+  .genre-tile:focus-visible { outline: none; box-shadow: var(--shadow-ring); }
+  .genre-glyph {
+    position: absolute;
+    right: 10px;
+    bottom: 8px;
+    width: 58px;
+    height: 58px;
+    opacity: 0.22;
+    pointer-events: none;
+  }
+  .genre-name { position: relative; z-index: 1; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  .genre-count { position: relative; z-index: 1; font-size: 11px; opacity: 0.92; }
+
+  .studio-card {
+    flex: 0 0 auto;
+    width: 212px;
+    scroll-snap-align: start;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+    text-align: left;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease;
+  }
+  .studio-card:hover { border-color: var(--accent); background: var(--surface-muted); }
+  .studio-card:active { transform: scale(0.98); }
+  .studio-card:focus-visible { outline: none; box-shadow: var(--shadow-ring); }
+  .studio-info { display: flex; flex-direction: column; min-width: 0; }
+  .studio-name { font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .studio-sub { font-size: 11.5px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+  .studio-mark {
+    width: 42px;
+    height: 42px;
+    flex: none;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: #fff;
+    background:
+      radial-gradient(120% 120% at 18% 8%, var(--a), transparent 58%),
+      linear-gradient(140deg, var(--b), var(--a));
+    box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  }
+  .studio-mark-xl { width: 84px; height: 84px; border-radius: 20px; font-size: 21px; }
+  .show-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(162px, 1fr));
+    gap: 18px 14px;
+  }
+  .show-card {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    color: var(--ink);
+  }
+  .show-card-main {
+    appearance: none;
+    border: none;
+    background: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .show-card-main:focus-visible { outline: none; }
+  .show-card-main:focus-visible .art { box-shadow: var(--shadow-ring); }
+  .show-art-wrap { position: relative; margin-bottom: 6px; }
+  .show-card .art {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    transition: transform 140ms ease;
+  }
+  .show-card .art svg { width: 44%; height: 44%; }
+  .show-card:hover .art { transform: translateY(-2px); }
+  .show-card-title {
+    font-size: 13.5px;
+    line-height: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 36px;
+  }
+  .show-card-sub {
+    font-size: 11.5px;
+    line-height: 16px;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .show-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 6px;
+    min-height: 28px;
+  }
+  .show-card-rating { font-size: 11px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+  .show-card-ep { font-size: 11px; color: var(--faint); white-space: nowrap; }
+  .show-card .btn-compact { height: 28px; padding: 0 8px; font-size: 11.5px; gap: 4px; }
+  .show-card .chip { height: 24px; padding: 0 7px; font-size: 11px; }
+
+  .preview-eps { padding: 4px 16px; }
+  .preview-ep {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 2px;
+    border-top: 1px solid var(--hairline);
+  }
+  .preview-ep:first-child { border-top: none; }
+  .preview-ep-icon {
+    width: 32px;
+    height: 32px;
+    flex: none;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--surface-muted);
+    color: var(--muted);
+  }
+  .preview-ep-icon .icon { width: 14px; height: 14px; }
+  .preview-ep-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .preview-ep-title { font-size: 13.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .preview-ep-meta { font-size: 11.5px; color: var(--faint); }
+
+  .discover-empty.search-empty {
+    padding: 44px 16px;
+    border: 1px dashed var(--hairline-strong);
+    border-radius: 10px;
+  }
+  .search-empty strong { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
+  .search-empty p { font-size: 12.5px; }
+  .d-search-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .d-search-head h2 { font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.02em; }
+  .d-search-head span { font-size: 12px; color: var(--faint); }
+  .d-rss {
+    border-top: 1px solid var(--hairline);
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .d-rss-head { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
+  .d-rss .add-form { max-width: 520px; }
 
   /* ---------- Responsive ---------- */
   @media (max-width: 1023px) {
@@ -1374,20 +1996,23 @@
     .job-row .col-show, .job-row .col-when { display: none; }
     .worker-status { display: none; }
     .page-inner { padding: 20px 16px 40px; }
+    .discover-page { padding: 20px 16px 44px; }
   }
   @media (max-width: 720px) {
     .sync-note { display: none; }
     .feed-pill-url { display: none; }
     .feed-pill { max-width: none; }
     .brand-tag { display: none; }
-    .app-header { gap: 10px; padding: 0 12px; }
+    .brand > span:not(.brand-mark) { display: none; }
+    .avatar { display: none; }
+    .app-header { gap: 8px; padding: 0 12px; }
     .app-nav button { padding: 0 9px; font-size: 12px; }
     .player { gap: 10px; padding: 0 12px; height: 68px; flex-basis: 68px; }
     .player-now { flex: 0 1 auto; max-width: 42%; }
     .player-center { gap: 8px; }
     .waveform { display: none; }
-    .player-time { display: none; }
     .player-right { display: none; }
+    .player-now { flex: 0 1 38%; }
     .stats { grid-template-columns: 1fr; }
     .job-row { grid-template-columns: minmax(0, 1fr) 112px; }
     .job-row .col-duration { display: none; }
@@ -1396,6 +2021,32 @@
     .job-hint { margin-top: 8px; }
     .field-row, .field-row.three { grid-template-columns: 1fr; }
     .hero-actions .btn { flex: 1 1 auto; }
+    .discover-search-wrap { width: 100%; }
+    .advanced-popover {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      top: auto;
+      width: 100%;
+      max-height: 82vh;
+      border-radius: 14px 14px 0 0;
+      padding: 16px 16px 20px;
+      z-index: 20;
+    }
+    .filter-grid { grid-template-columns: 1fr; }
+    .browse-sticky { backdrop-filter: none; background: var(--canvas); }
+    .browse-sort { margin-left: 0; width: 100%; justify-content: space-between; }
+    .filter-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
+    .filter-chip { flex: none; }
+    .popover-foot { position: sticky; bottom: 0; background: var(--surface-raised); padding: 12px 0 2px; }
+    .sheet-scrim.show { display: block; }
+    .genre-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .show-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 480px) {
+    .app-nav button { padding: 0 6px; font-size: 11px; }
+    .app-header { gap: 6px; padding: 0 8px; }
   }
 
   @media (pointer: coarse) {
@@ -1405,6 +2056,18 @@
     .ep-play { width: 44px; height: 44px; flex-basis: 44px; }
     .icon-btn { width: 44px; height: 44px; }
     .ep-actions .icon-btn { width: 44px; height: 44px; }
+    .filter-chip, .format-chip { min-height: 44px; }
+    .filter-number { height: 44px; }
+    .filter-inline select { height: 44px; }
+    .dual-range { height: 32px; }
+    .dual-range input[type="range"] { height: 32px; }
+    .dual-range input[type="range"]::-webkit-slider-runnable-track { height: 32px; }
+    .dual-range input[type="range"]::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: 6px; }
+    .dual-range input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; }
+    .popover-close { width: 44px; height: 44px; }
+    .chip-btn, .segmented button, .speed-chip, .feed-pill { min-height: 44px; }
+    .check-row { min-height: 44px; }
+    .check-row input { width: 20px; height: 20px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1449,6 +2112,7 @@
   <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5 13.8 9l5.5 1.8-5.5 1.8L12 18.1l-1.8-5.5L4.7 10.8 10.2 9 12 3.5Z"/><path d="M19 16.5 19.7 18.3 21.5 19 19.7 19.7 19 21.5 18.3 19.7 16.5 19 18.3 18.3 19 16.5Z"/></symbol>
   <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5 20 18M8 16.5 20 6"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
 </svg>
 
 <div class="app-frame">
@@ -1463,8 +2127,9 @@
     </a>
 
     <nav class="app-nav" aria-label="Primary">
-      <button type="button" class="active" data-view="podcasts">Podcasts</button>
-      <button type="button" data-view="jobs">Activity <span class="nav-badge" title="3 active jobs">3</span></button>
+      <button type="button" class="active" data-view="podcasts" aria-current="page">Podcasts</button>
+      <button type="button" data-view="discover">Discover</button>
+      <button type="button" data-view="jobs">Activity <span class="nav-badge" id="navJobBadge" title="3 active jobs">3</span></button>
       <button type="button" data-view="settings">Settings</button>
     </nav>
 
@@ -1511,6 +2176,26 @@
       <section class="detail" id="detail" aria-live="polite"></section>
     </section>
 
+    <!-- Discover -->
+    <section class="view" id="view-discover" hidden>
+      <div class="discover-scroll" id="discoverScroll">
+        <div class="discover-page">
+          <header class="discover-head">
+            <div>
+              <div class="eyebrow">Browse</div>
+              <h1>Discover</h1>
+              <p class="muted">Shows, studios, and genres picked for clean listening.</p>
+            </div>
+            <div class="search-wrap discover-search-wrap">
+              <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+              <input class="input search-input" id="discoverSearch" type="search" placeholder="Search shows, studios, topics" autocomplete="off" aria-label="Search podcasts to add">
+            </div>
+          </header>
+          <div id="discoverBody"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Jobs -->
     <section class="view" id="view-jobs" hidden>
       <div class="page">
@@ -1529,7 +2214,7 @@
           <section class="card panel">
             <div class="panel-head">
               <h2>Active</h2>
-              <span class="count-pill mono">3 running</span>
+              <span class="count-pill mono" id="activeJobCount">3 running</span>
             </div>
             <p class="panel-sub">Each step shows its own progress. Cancel stops the job safely.</p>
 
@@ -1539,21 +2224,21 @@
                   <div class="job-show">Hard Fork</div>
                   <div class="job-title">Why Everyone Is Suddenly Talking About TPUs</div>
                 </div>
-                <div class="job-pct mono">68%</div>
+                <div class="job-pct mono">64%</div>
               </div>
               <div class="job-stage-line">
-                <span class="job-stage-name"><span class="live-dot"></span>Finding ads</span>
+                <span class="job-stage-name"><span class="live-dot"></span>Making a transcript</span>
               </div>
-              <div class="job-rail" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="Overall progress">
+              <div class="job-rail" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Overall progress">
                 <div class="rail-seg done"><div class="rail-track"><span style="width:100%"></span></div><span class="rail-label">Get episode</span></div>
-                <div class="rail-seg done"><div class="rail-track"><span style="width:100%"></span></div><span class="rail-label">Make transcript</span></div>
-                <div class="rail-seg current"><div class="rail-track"><span style="width:50%"></span></div><span class="rail-label">Find ads</span></div>
+                <div class="rail-seg current"><div class="rail-track"><span style="width:64%"></span></div><span class="rail-label">Make transcript</span></div>
+                <div class="rail-seg pending"><div class="rail-track"><span style="width:0%"></span></div><span class="rail-label">Find ads</span></div>
                 <div class="rail-seg pending"><div class="rail-track"><span style="width:0%"></span></div><span class="rail-label">Cut ads</span></div>
               </div>
-              <div class="job-hint">Halfway through — found 2 ads so far</div>
+              <div class="job-hint">About a minute left</div>
               <div class="job-foot">
                 <span>Started 2m ago</span>
-                <button class="btn btn-compact" type="button" data-toast="Job cancelled safely">Cancel job</button>
+                <button class="btn btn-compact" type="button" data-cancel-job>Cancel job</button>
               </div>
             </div>
 
@@ -1563,21 +2248,21 @@
                   <div class="job-show">Search Engine</div>
                   <div class="job-title">Who Owns the Moon?</div>
                 </div>
-                <div class="job-pct mono">26%</div>
+                <div class="job-pct mono">42%</div>
               </div>
               <div class="job-stage-line">
-                <span class="job-stage-name"><span class="live-dot"></span>Making a transcript</span>
+                <span class="job-stage-name"><span class="live-dot"></span>Finding ads</span>
               </div>
-              <div class="job-rail" role="progressbar" aria-valuenow="26" aria-valuemin="0" aria-valuemax="100" aria-label="Overall progress">
+              <div class="job-rail" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100" aria-label="Overall progress">
                 <div class="rail-seg done"><div class="rail-track"><span style="width:100%"></span></div><span class="rail-label">Get episode</span></div>
-                <div class="rail-seg current"><div class="rail-track"><span style="width:40%"></span></div><span class="rail-label">Make transcript</span></div>
-                <div class="rail-seg pending"><div class="rail-track"><span style="width:0%"></span></div><span class="rail-label">Find ads</span></div>
+                <div class="rail-seg done"><div class="rail-track"><span style="width:100%"></span></div><span class="rail-label">Make transcript</span></div>
+                <div class="rail-seg current"><div class="rail-track"><span style="width:42%"></span></div><span class="rail-label">Find ads</span></div>
                 <div class="rail-seg pending"><div class="rail-track"><span style="width:0%"></span></div><span class="rail-label">Cut ads</span></div>
               </div>
-              <div class="job-hint">About 1 minute left</div>
+              <div class="job-hint">Halfway through — found 1 ad so far</div>
               <div class="job-foot">
                 <span>Started 48s ago</span>
-                <button class="btn btn-compact" type="button" data-toast="Job cancelled safely">Cancel job</button>
+                <button class="btn btn-compact" type="button" data-cancel-job>Cancel job</button>
               </div>
             </div>
 
@@ -1596,12 +2281,12 @@
                 <div class="rail-seg done"><div class="rail-track"><span style="width:100%"></span></div><span class="rail-label">Get episode</span></div>
                 <div class="rail-seg done"><div class="rail-track"><span style="width:100%"></span></div><span class="rail-label">Make transcript</span></div>
                 <div class="rail-seg done"><div class="rail-track"><span style="width:100%"></span></div><span class="rail-label">Find ads</span></div>
-                <div class="rail-seg current"><div class="rail-track"><span style="width:75%"></span></div><span class="rail-label">Cut ads</span></div>
+                <div class="rail-seg current"><div class="rail-track"><span style="width:84%"></span></div><span class="rail-label">Cut ads</span></div>
               </div>
               <div class="job-hint">Almost done</div>
               <div class="job-foot">
                 <span>Started 3m ago</span>
-                <button class="btn btn-compact" type="button" data-toast="Job cancelled safely">Cancel job</button>
+                <button class="btn btn-compact" type="button" data-cancel-job>Cancel job</button>
               </div>
             </div>
           </section>
@@ -1643,7 +2328,7 @@
                   <span class="job-error">Transcription failed: upstream timed out after 120s</span>
                 </div>
                 <div class="job-cell col-show">99% Invisible</div>
-                <div><span class="chip tone-danger">Failed</span></div>
+                <div style="display:flex;align-items:center;gap:6px"><span class="chip tone-danger">Failed</span><button class="btn btn-compact" type="button" data-toast="Episode queued for retry">Retry</button></div>
                 <div class="job-cell col-duration mono">29m</div>
                 <div class="job-cell col-when">1d ago</div>
               </div>
@@ -1854,6 +2539,7 @@
   <!-- Player -->
   <footer class="player" id="player">
     <div class="player-progress" id="playerProgress"></div>
+    <input class="player-seek" id="playerSeek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek preview">
     <div class="player-now">
       <div id="playerArt"></div>
       <div class="player-text">
@@ -1886,40 +2572,15 @@
   </footer>
 </div>
 
-<!-- Discover podcast modal -->
+<!-- Backfill modal -->
 <div class="modal-backdrop" id="discoverModal" hidden>
-  <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="discoverTitle">
-    <div id="discoverStep">
-      <div class="modal-head">
-        <div>
-          <div class="eyebrow">Discover</div>
-          <h2 id="discoverTitle">Add a podcast</h2>
-          <p class="muted">Search by show name, author, or topic. No RSS URL needed.</p>
-        </div>
-        <button class="icon-btn" id="closeDiscover" type="button" aria-label="Close">
-          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
-        </button>
-      </div>
-      <div class="search-wrap modal-search">
-        <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
-        <input class="input search-input" id="discoverSearch" type="search" placeholder="Search podcasts…" autocomplete="off" aria-label="Search podcasts to add">
-      </div>
-      <div class="discover-meta"><span class="mono" id="discoverLabel">Trending now</span><span>Podcast Index catalog</span></div>
-      <div class="discover-list" id="discoverList"></div>
-      <div class="discover-next" id="discoverNext" hidden></div>
-      <form class="add-form" id="rssFallback" hidden>
-        <input class="input" type="url" placeholder="https://example.com/feed.xml" aria-label="Podcast RSS URL" required>
-        <button class="btn btn-primary" type="submit">Next</button>
-      </form>
-      <div class="modal-foot muted">Can't find a show? <button class="link-btn" id="pasteUrl" type="button">Add with an RSS URL</button></div>
-    </div>
-
-    <div id="backfillStep" hidden>
+  <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="backfillTitle">
+    <div id="backfillStep">
       <div class="modal-head">
         <div>
           <div class="eyebrow">Almost there</div>
           <h2 id="backfillTitle">Clean past episodes too?</h2>
-          <p class="muted">New episodes are always cleaned automatically. Pick how many past episodes to clean now.</p>
+          <p class="muted">By default, new episodes are cleaned automatically. Pick how many past episodes to clean now.</p>
         </div>
         <button class="icon-btn" id="closeBackfill" type="button" aria-label="Close">
           <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
@@ -1939,7 +2600,7 @@
         You can clean any past episode later from the feed's episode list.
       </p>
       <div class="backfill-foot">
-        <button class="btn" id="backfillBack" type="button">Back</button>
+        <button class="btn" id="backfillBack" type="button">Cancel</button>
         <button class="btn btn-primary" id="backfillConfirm" type="button">Add podcast</button>
       </div>
     </div>
@@ -2028,7 +2689,7 @@
       glyph: "blocks",
       stats: { total: 210, cleaned: 205, ads: 301, saved: "11h 36m", savedMins: 696, updated: "1d ago" },
       episodes: [
-        { title: "The Secret Life of the Parking Meter", date: "Dec 29", duration: "32m", status: "clean", summary: "Removed 2 ads · 2:10 saved" },
+        { title: "The Secret Life of the Parking Meter", date: "Dec 29", duration: "32m", status: "processing", summary: "Cutting ads · almost done", progress: 96 },
         { title: "A Bridge Too Far", date: "Dec 22", duration: "35m", status: "clean", summary: "Removed 2 ads · 2:32 saved" },
         { title: "The Color of Safety", date: "Dec 15", duration: "29m", status: "failed", summary: "Transcription failed: upstream timed out" },
         { title: "Monument to a Missing City", date: "Dec 8", duration: "41m", status: "idle", summary: "Not cleaned yet" },
@@ -2093,6 +2754,7 @@
     if (!feed.episodes.length) return { text: "Syncing episodes…", tone: "sky" };
     const failed = feed.episodes.filter((ep) => ep.status === "failed" || ep.status === "queued").length;
     const processing = feed.episodes.filter((ep) => ep.status === "processing").length;
+    if (failed && processing) return { text: `${failed} failed · ${processing} processing`, tone: "warning" };
     if (failed) return { text: `${failed} need${failed === 1 ? "s" : ""} attention`, tone: "warning" };
     if (processing) return { text: `Cleaning ${processing} episode${processing === 1 ? "" : "s"}`, tone: "sky" };
     return { text: "All caught up", tone: "muted" };
@@ -2139,7 +2801,7 @@
       $("#feedList").innerHTML = list.map(renderFeedCard).join("");
       $("#emptyFeeds").hidden = list.length > 0;
     }
-    $("#feedCount").textContent = `${feeds.length} show${feeds.length === 1 ? "" : "s"}`;
+    $("#feedCount").textContent = q && feeds.length ? `${list.length} of ${feeds.length} shows` : `${feeds.length} show${feeds.length === 1 ? "" : "s"}`;
   };
 
   const renderEpisode = (ep, index, feed) => {
@@ -2150,9 +2812,10 @@
       : ep.status === "clean" ? "Re-clean"
       : "Clean now";
     const primaryAction = ep.status === "failed";
+    const previewable = ep.status === "clean";
     return `
       <article class="episode">
-        <button class="ep-play" type="button" aria-label="Preview clean audio: ${esc(ep.title)}" title="Preview clean audio" data-play data-feed="${feed.id}" data-index="${index}">
+        <button class="ep-play" type="button" aria-label="${previewable ? `Preview clean audio: ${esc(ep.title)}` : "Not ready to preview until cleaning finishes"}" title="${previewable ? "Preview clean audio" : "Not ready to preview"}" data-play data-feed="${feed.id}" data-index="${index}"${previewable ? "" : " disabled"}>
           ${icon("play")}
         </button>
         <div class="ep-body">
@@ -2184,7 +2847,7 @@
     const filters = {
       all: feed.episodes,
       cleaned: feed.episodes.filter((ep) => ep.status === "clean"),
-      attention: feed.episodes.filter((ep) => ep.status === "failed" || ep.status === "queued")
+      attention: feed.episodes.filter((ep) => ep.status !== "clean")
     };
     const activeFilter = filters[state.epFilter] ? state.epFilter : "all";
     const visible = filters[activeFilter];
@@ -2254,7 +2917,7 @@
               <p class="muted">Preview clean audio here. New episodes are transcribed and cleaned automatically.</p>
             </div>
             <div class="segmented" role="tablist" aria-label="Filter episodes">
-              ${filterBtn("all", "All")}${filterBtn("cleaned", "Cleaned")}${filterBtn("attention", "Needs attention")}
+              ${filterBtn("all", "All")}${filterBtn("cleaned", "Cleaned")}${filterBtn("attention", "Not ready")}
             </div>
           </div>
           <div class="ep-list">
@@ -2280,9 +2943,15 @@
     for (let i = 0; i < 46; i++) {
       const wave = Math.abs(Math.sin(i * 0.72) + Math.cos(i * 1.57) + Math.sin(i * 0.31) * 0.5);
       const h = Math.round(7 + wave * 5.4);
-      bars.push(`<span class="wave-bar ${i < 17 ? "accent" : ""}" style="height:${Math.min(h, 28)}px;--i:${i}"></span>`);
+      bars.push(`<span class="wave-bar" style="height:${Math.min(h, 28)}px;--i:${i}"></span>`);
     }
     $("#waveform").innerHTML = bars.join("");
+  };
+
+  const updateWaveformProgress = (pct) => {
+    const bars = $("#waveform").children;
+    const upTo = Math.ceil(bars.length * pct / 100);
+    for (let i = 0; i < bars.length; i++) bars[i].classList.toggle("accent", i < upTo);
   };
 
   let playTimer = null;
@@ -2292,7 +2961,15 @@
     const p = state.player;
     const pct = p.duration ? Math.min(100, p.pct) : 0;
     $("#playerProgress").style.width = `${pct}%`;
-    $("#playerTime").textContent = `${fmtElapsed((pct / 100) * p.duration)} / ${fmtElapsed(p.duration)}`;
+    const elapsed = fmtElapsed((pct / 100) * p.duration);
+    const total = fmtElapsed(p.duration);
+    $("#playerTime").textContent = `${elapsed} / ${total}`;
+    const seek = $("#playerSeek");
+    if (seek) {
+      seek.value = String(pct);
+      seek.setAttribute("aria-valuetext", `${elapsed} of ${total}`);
+    }
+    updateWaveformProgress(pct);
   };
 
   const setPlaying = (value) => {
@@ -2382,56 +3059,741 @@
     setPlaying(wasPlaying);
   };
 
-  const discoverCatalog = [
-    { id: "hardfork", title: "Hard Fork", author: "The New York Times", category: "Technology", episodes: 48 },
-    { id: "restishistory", title: "The Rest Is History", author: "Goalhanger", category: "History", episodes: 620, colors: ["#f97316", "#b45309", "#451a03"], glyph: "blocks", desc: "Tom Holland and Dominic Sandbrook take on history's biggest questions with wit and rigor." },
-    { id: "smartless", title: "SmartLess", author: "Jason Bateman, Sean Hayes, Will Arnett", category: "Comedy", episodes: 540, colors: ["#f472b6", "#db2777", "#4a044e"], glyph: "wave", desc: "A surprise guest, three hosts, and one conversation that goes wherever it wants." },
-    { id: "searchengine", title: "Search Engine", author: "PJ Vogt", category: "Technology", episodes: 64 },
-    { id: "radiolab", title: "Radiolab", author: "WNYC Studios", category: "Science", episodes: 390, colors: ["#22d3ee", "#0284c7", "#082f49"], glyph: "orbit", desc: "Investigations into the strange, invisible forces that shape our world." },
-    { id: "planetmoney", title: "Planet Money", author: "NPR", category: "Economics", episodes: 1240, colors: ["#a3e635", "#4d7c0f", "#1a2e05"], glyph: "bars", desc: "The economy explained with stories, experiments, and a healthy sense of curiosity." },
-    { id: "ezraklein", title: "The Ezra Klein Show", author: "The New York Times", category: "News", episodes: 310, colors: ["#fb7185", "#be123c", "#4c0519"], glyph: "sun", desc: "Deep conversations about the ideas and forces reshaping politics and culture." },
-    { id: "daily", title: "The Daily", author: "The New York Times", category: "News", episodes: 132 },
-    { id: "conan", title: "Conan O'Brien Needs a Friend", author: "Team Coco", category: "Comedy", episodes: 330, colors: ["#fda4af", "#9f1239", "#3b0764"], glyph: "wave", desc: "Conan sits down with friends and heroes for long, loose, very funny conversations." },
-    { id: "decoder", title: "Decoder", author: "The Verge", category: "Technology", episodes: 180, colors: ["#818cf8", "#4f46e5", "#1e1b4b"], glyph: "blocks", desc: "Nilay Patel talks with the people making the decisions that shape technology." },
-    { id: "99pi", title: "99% Invisible", author: "Roman Mars", category: "Design", episodes: 210 },
-    { id: "stuffyou", title: "Stuff You Should Know", author: "iHeartPodcasts", category: "Society & Culture", episodes: 1600, colors: ["#facc15", "#ca8a04", "#422006"], glyph: "bars", desc: "Josh and Chuck dive into how everything from black holes to zippers actually works." },
-    { id: "acquired", title: "Acquired", author: "Ben Gilbert & David Rosenthal", category: "Business", episodes: 184 }
+  const discoverGenres = [
+    { id: "technology", name: "Technology", colors: ["#38bdf8", "#2563eb", "#1e3a8a"], glyph: "blocks", desc: "AI, devices, and the people building them." },
+    { id: "news", name: "News", colors: ["#f87171", "#dc2626", "#7f1d1d"], glyph: "sun", desc: "What happened today, explained." },
+    { id: "comedy", name: "Comedy", colors: ["#f472b6", "#db2777", "#4a044e"], glyph: "wave", desc: "Laughs, interviews, and nonsense." },
+    { id: "science", name: "Science", colors: ["#22d3ee", "#0284c7", "#082f49"], glyph: "orbit", desc: "How the world works." },
+    { id: "history", name: "History", colors: ["#f97316", "#b45309", "#451a03"], glyph: "blocks", desc: "The past, retold." },
+    { id: "business", name: "Business", colors: ["#a3e635", "#4d7c0f", "#1a2e05"], glyph: "bars", desc: "Companies, markets, and money." },
+    { id: "society", name: "Society & Culture", colors: ["#facc15", "#ca8a04", "#422006"], glyph: "bars", desc: "People, culture, and how we live." },
+    { id: "design", name: "Design", colors: ["#f59e0b", "#b45309", "#451a03"], glyph: "blocks", desc: "Architecture, objects, and cities." },
+    { id: "truecrime", name: "True Crime", colors: ["#fb7185", "#be123c", "#4c0519"], glyph: "orbit", desc: "Investigations and mysteries." },
+    { id: "health", name: "Health", colors: ["#34d399", "#0d9488", "#064e3b"], glyph: "sun", desc: "Body, mind, and better habits." }
   ];
 
-  const renderDiscover = () => {
-    const q = ($("#discoverSearch").value || "").trim().toLowerCase();
-    const list = q
-      ? discoverCatalog.filter((p) => (p.title + " " + p.author + " " + p.category).toLowerCase().includes(q))
-      : discoverCatalog;
-    $("#discoverLabel").textContent = q
-      ? `${list.length} result${list.length === 1 ? "" : "s"}`
-      : "Trending now";
+  const discoverStudios = [
+    { id: "nyt", name: "The New York Times", mark: "NYT", desc: "Daily news, technology, and ideas from the newsroom.", colors: ["#94a3b8", "#475569", "#1e293b"] },
+    { id: "npr", name: "NPR", mark: "NPR", desc: "Public radio flagship shows, from economics to science.", colors: ["#f87171", "#b91c1c", "#450a0a"] },
+    { id: "wnyc", name: "WNYC Studios", mark: "W", desc: "Curious, big-idea audio from New York Public Radio.", colors: ["#22d3ee", "#0284c7", "#082f49"] },
+    { id: "goalhanger", name: "Goalhanger", mark: "G", desc: "History and politics with two people talking over each other.", colors: ["#f97316", "#b45309", "#451a03"] },
+    { id: "teamcoco", name: "Team Coco", mark: "TC", desc: "Comedy and conversation from Conan O'Brien's team.", colors: ["#fda4af", "#9f1239", "#3b0764"] },
+    { id: "theverge", name: "The Verge", mark: "V", desc: "Technology, products, and how they change us.", colors: ["#818cf8", "#4f46e5", "#1e1b4b"] },
+    { id: "pushkin", name: "Pushkin Industries", mark: "P", desc: "Smart, surprising shows from Malcolm Gladwell and friends.", colors: ["#f472b6", "#be185d", "#500724"] },
+    { id: "crooked", name: "Crooked Media", mark: "CM", desc: "Politics and culture from the team behind Pod Save America.", colors: ["#60a5fa", "#1d4ed8", "#0b1b3f"] },
+    { id: "bbc", name: "BBC Studios", mark: "BBC", desc: "Global reporting, science, and health from the BBC.", colors: ["#f87171", "#dc2626", "#450a0a"] },
+    { id: "iheart", name: "iHeartPodcasts", mark: "iH", desc: "Big, friendly shows about how everything works.", colors: ["#facc15", "#ca8a04", "#422006"] },
+    { id: "serial", name: "Serial Productions", mark: "S", desc: "True-crime stories told one season at a time.", colors: ["#fb7185", "#be123c", "#4c0519"] },
+    { id: "audiochuck", name: "audiochuck", mark: "AC", desc: "True crime and suspense from Indianapolis.", colors: ["#a78bfa", "#6d28d9", "#2e1065"] },
+    { id: "monocle", name: "Monocle", mark: "M", desc: "Design, business, and culture from around the world.", colors: ["#38bdf8", "#0e7490", "#164e63"] },
+    { id: "acquired", name: "Acquired", mark: "A", desc: "Long-form company histories from Ben and David.", colors: ["#c084fc", "#7c3aed", "#312e81"] },
+    { id: "99pi", name: "99% Invisible", mark: "99", desc: "A tiny radio show about design and architecture.", colors: ["#f59e0b", "#b45309", "#451a03"] },
+    { id: "pjvogt", name: "PJ Vogt", mark: "PJ", desc: "Independent investigations from the host of Search Engine.", colors: ["#34d399", "#0d9488", "#064e3b"] },
+    { id: "smartless", name: "SmartLess Media", mark: "SM", desc: "Unscripted comedy and surprise guests.", colors: ["#f472b6", "#db2777", "#4a044e"] },
+    { id: "designmatters", name: "Design Matters", mark: "DM", desc: "Long-form conversations about design and creative work.", colors: ["#f59e0b", "#92400e", "#451a03"] },
+    { id: "ambulante", name: "Radio Ambulante Studios", mark: "RA", desc: "Spanish-language stories and news from across the Americas.", colors: ["#fb923c", "#c2410c", "#7c2d12"] }
+  ];
 
-    if (!list.length) {
-      $("#discoverList").innerHTML = `<div class="discover-empty">No podcasts found for “${esc(q)}”. Try another title, author, or topic.</div>`;
-      return;
+  const discoverFormats = [
+    { id: "interview", label: "Interview" },
+    { id: "narrative", label: "Narrative" },
+    { id: "news", label: "News" },
+    { id: "serial", label: "Serial" },
+    { id: "comedy", label: "Comedy" },
+    { id: "panel", label: "Panel" }
+  ];
+
+  const discoverCatalog = [
+    { id: "hardfork", title: "Hard Fork", studio: "nyt", genre: "technology", episodes: 48, rating: 4.8, ratings: 28500, language: "English", length: 64, updated: 2, explicit: false, formats: ["news", "interview"], colors: ["#fb923c", "#e11d48", "#4c1d95"], glyph: "wave", desc: "Kevin Roose and Casey Newton make sense of the fast-changing world of technology.", latest: [["The AI Bubble, the Sora Slop, and the Year Ahead", "Dec 29", "1h 04m"], ["Our Predictions for 2026, Revisited", "Dec 22", "58m"], ["Why Everyone Is Suddenly Talking About TPUs", "Dec 15", "1h 11m"]] },
+    { id: "daily", title: "The Daily", studio: "nyt", genre: "news", episodes: 132, rating: 4.7, ratings: 142000, language: "English", length: 27, updated: 0, explicit: false, formats: ["news", "narrative"], colors: ["#38bdf8", "#1d4ed8", "#0b1b3f"], glyph: "orbit", desc: "This is what the news should sound like. The biggest stories of our time, told by great journalists.", latest: [["The Sunday Read: The Case for Staying", "Dec 28", "29m"], ["A Year of Elections, and What Comes Next", "Dec 27", "26m"], ["Inside the Winter Storm Response", "Dec 26", "24m"]] },
+    { id: "ezraklein", title: "The Ezra Klein Show", studio: "nyt", genre: "news", episodes: 310, rating: 4.6, ratings: 31000, language: "English", length: 65, updated: 4, explicit: false, formats: ["interview", "news"], colors: ["#fb7185", "#be123c", "#4c0519"], glyph: "sun", desc: "Deep conversations about the ideas and forces reshaping politics and culture.", latest: [["How the Next Election Will Be Different", "Dec 27", "1h 12m"], ["The Case for Optimism in 2026", "Dec 23", "1h 04m"], ["What Voters Actually Want", "Dec 19", "58m"]] },
+    { id: "modernlove", title: "Modern Love", studio: "nyt", genre: "society", episodes: 184, rating: 4.5, ratings: 12400, language: "English", length: 24, updated: 12, explicit: false, formats: ["narrative"], colors: ["#fda4af", "#be123c", "#500724"], glyph: "wave", desc: "True stories of love, loss, and redemption, read by the people who lived them.", latest: [["The Letter I Never Sent", "Dec 24", "24m"], ["A Second Chance on the Platform", "Dec 17", "22m"], ["Love in the Group Chat", "Dec 10", "26m"]] },
+    { id: "planetmoney", title: "Planet Money", studio: "npr", genre: "business", episodes: 1240, rating: 4.7, ratings: 68000, language: "English", length: 26, updated: 3, explicit: false, formats: ["narrative", "news"], colors: ["#a3e635", "#4d7c0f", "#1a2e05"], glyph: "bars", desc: "The economy explained with stories, experiments, and a healthy sense of curiosity.", latest: [["The Costco Business Model", "Dec 27", "28m"], ["Why Everything Is on Sale", "Dec 20", "24m"], ["The Rise of the Subscription Box", "Dec 13", "22m"]] },
+    { id: "shortwave", title: "Short Wave", studio: "npr", genre: "science", episodes: 720, rating: 4.6, ratings: 9800, language: "English", length: 14, updated: 1, explicit: false, formats: ["narrative", "news"], colors: ["#22d3ee", "#0e7490", "#083344"], glyph: "orbit", desc: "A daily dose of science, from space weather to the bugs in your kitchen.", latest: [["Why Crows Remember Your Face", "Dec 29", "14m"], ["The Weird Physics of Ice", "Dec 26", "13m"], ["A Moon With a Secret Ocean", "Dec 23", "15m"]] },
+    { id: "lifekit", title: "Life Kit", studio: "npr", genre: "health", episodes: 940, rating: 4.6, ratings: 15200, language: "English", length: 20, updated: 5, explicit: false, formats: ["narrative"], colors: ["#34d399", "#0d9488", "#064e3b"], glyph: "sun", desc: "Practical advice for everyday life: sleep, money, boundaries, and more.", latest: [["How to Actually Sleep in Winter", "Dec 28", "20m"], ["A Better Way to Save for Retirement", "Dec 24", "18m"], ["Say No Without the Guilt", "Dec 21", "22m"]] },
+    { id: "waitwait", title: "Wait Wait... Don't Tell Me!", studio: "npr", genre: "comedy", episodes: 1150, rating: 4.7, ratings: 24000, language: "English", length: 50, updated: 6, explicit: false, formats: ["comedy", "panel"], colors: ["#fbbf24", "#d97706", "#451a03"], glyph: "wave", desc: "The news quiz that makes you laugh while catching up on the week.", latest: [["Week of Dec 26, 2026", "Dec 26", "49m"], ["Week of Dec 19, 2026", "Dec 19", "51m"], ["Week of Dec 12, 2026", "Dec 12", "48m"]] },
+    { id: "radiolab", title: "Radiolab", studio: "wnyc", genre: "science", episodes: 390, rating: 4.7, ratings: 52000, language: "English", length: 40, updated: 9, explicit: false, formats: ["narrative"], colors: ["#22d3ee", "#0284c7", "#082f49"], glyph: "orbit", desc: "Investigations into the strange, invisible forces that shape our world.", latest: [["The Color of a Memory", "Dec 25", "38m"], ["The Sound of Silence", "Dec 18", "42m"], ["A Map of Everything", "Dec 11", "36m"]] },
+    { id: "deathsexmoney", title: "Death, Sex & Money", studio: "wnyc", genre: "society", episodes: 560, rating: 4.4, ratings: 8600, language: "English", length: 33, updated: 16, explicit: true, formats: ["interview", "narrative"], colors: ["#fb7185", "#9f1239", "#3b0764"], glyph: "wave", desc: "Honest conversations about the things we do not talk about enough.", latest: [["What We Owe Our Parents", "Dec 23", "34m"], ["The Money Talk", "Dec 16", "31m"], ["Starting Over at Fifty", "Dec 9", "36m"]] },
+    { id: "restishistory", title: "The Rest Is History", studio: "goalhanger", genre: "history", episodes: 620, rating: 4.9, ratings: 41000, language: "English", length: 60, updated: 1, explicit: false, formats: ["narrative"], colors: ["#f97316", "#b45309", "#451a03"], glyph: "blocks", desc: "Tom Holland and Dominic Sandbrook take on history's biggest questions with wit and rigor.", latest: [["The Fall of Constantinople", "Dec 28", "1h 02m"], ["History's Greatest Blunders", "Dec 24", "58m"], ["Christmas Through the Ages", "Dec 21", "1h 06m"]] },
+    { id: "restispolitics", title: "The Rest Is Politics", studio: "goalhanger", genre: "news", episodes: 700, rating: 4.7, ratings: 22500, language: "English", length: 55, updated: 2, explicit: false, formats: ["news"], colors: ["#60a5fa", "#1d4ed8", "#0b1b3f"], glyph: "bars", desc: "Two former insiders disagree about the week in politics, politely.", latest: [["A Year of Surprises", "Dec 27", "54m"], ["The Winter Sessions", "Dec 23", "52m"], ["A Very Political Quiz", "Dec 20", "1h 08m"]] },
+    { id: "conan", title: "Conan O'Brien Needs a Friend", studio: "teamcoco", genre: "comedy", episodes: 330, rating: 4.8, ratings: 96000, language: "English", length: 75, updated: 3, explicit: true, formats: ["interview", "comedy"], colors: ["#fda4af", "#9f1239", "#3b0764"], glyph: "wave", desc: "Conan sits down with friends and heroes for long, loose, very funny conversations.", latest: [["Nicole Byer", "Dec 28", "1h 18m"], ["A Holiday Surprise", "Dec 21", "1h 24m"], ["John Mulaney", "Dec 14", "1h 32m"]] },
+    { id: "insideconan", title: "Inside Conan", studio: "teamcoco", genre: "comedy", episodes: 140, rating: 4.4, ratings: 4100, language: "English", length: 58, updated: 96, explicit: true, formats: ["interview", "comedy"], colors: ["#fb923c", "#c2410c", "#431407"], glyph: "blocks", desc: "A behind-the-scenes look at the making of the Conan show.", latest: [["The Writers' Room, Revisited", "Dec 22", "58m"], ["Our Favorite Sketch", "Dec 15", "1h 02m"], ["An Oral History of the Tour", "Dec 8", "56m"]] },
+    { id: "decoder", title: "Decoder", studio: "theverge", genre: "technology", episodes: 180, rating: 4.6, ratings: 7200, language: "English", length: 62, updated: 4, explicit: false, formats: ["interview", "news"], colors: ["#818cf8", "#4f46e5", "#1e1b4b"], glyph: "blocks", desc: "Nilay Patel talks with the people making the decisions that shape technology.", latest: [["The State of AI Agents", "Dec 29", "1h 02m"], ["What's Next for Smartphones", "Dec 22", "58m"], ["The Open Web vs. the Platforms", "Dec 15", "1h 06m"]] },
+    { id: "vergecast", title: "The Vergecast", studio: "theverge", genre: "technology", episodes: 430, rating: 4.4, ratings: 9100, language: "English", length: 80, updated: 5, explicit: false, formats: ["news", "comedy"], colors: ["#fb7185", "#e11d48", "#4c0519"], glyph: "wave", desc: "The week's technology news, debated with too much enthusiasm.", latest: [["The Year in Gadgets", "Dec 26", "1h 22m"], ["The Best Things We Bought", "Dec 19", "1h 18m"], ["Prediction Time", "Dec 12", "1h 26m"]] },
+    { id: "revisionisthistory", title: "Revisionist History", studio: "pushkin", genre: "history", episodes: 210, rating: 4.6, ratings: 38000, language: "English", length: 40, updated: 14, explicit: false, formats: ["narrative"], colors: ["#f472b6", "#be185d", "#500724"], glyph: "sun", desc: "Malcolm Gladwell reexamines overlooked and misunderstood stories from the past.", latest: [["The Other Side of the Mountain", "Dec 24", "42m"], ["A Forgotten Genius", "Dec 17", "38m"], ["The Christmas Truce, Again", "Dec 10", "44m"]] },
+    { id: "happinesslab", title: "The Happiness Lab", studio: "pushkin", genre: "health", episodes: 260, rating: 4.5, ratings: 11500, language: "English", length: 33, updated: 7, explicit: false, formats: ["narrative", "interview"], colors: ["#facc15", "#ca8a04", "#422006"], glyph: "sun", desc: "Yale professor Laurie Santos shares surprising science on how to feel better.", latest: [["The Myth of Perfect Rest", "Dec 25", "34m"], ["Small Habits, Big Changes", "Dec 18", "32m"], ["How to Be Less Busy", "Dec 11", "30m"]] },
+    { id: "podsaveamerica", title: "Pod Save America", studio: "crooked", genre: "news", episodes: 860, rating: 4.7, ratings: 44000, language: "English", length: 70, updated: 1, explicit: false, formats: ["news", "comedy"], colors: ["#60a5fa", "#1d4ed8", "#0b1b3f"], glyph: "bars", desc: "A no-bullshit conversation about politics with Jon Favreau and friends.", latest: [["The Year in Politics", "Dec 28", "1h 12m"], ["What the Polls Missed", "Dec 21", "1h 04m"], ["A Holiday Mailbag", "Dec 18", "1h 18m"]] },
+    { id: "lovett", title: "Lovett or Leave It", studio: "crooked", genre: "comedy", episodes: 340, rating: 4.5, ratings: 6500, language: "English", length: 65, updated: 8, explicit: true, formats: ["news", "comedy", "panel"], colors: ["#93c5fd", "#3b82f6", "#1e3a8a"], glyph: "wave", desc: "Jon Lovett and a rotating panel turn the week's news into a comedy show.", latest: [["The 2026 Quiz of the Year", "Dec 26", "1h 08m"], ["Holiday Spectacular", "Dec 19", "1h 12m"], ["The Panel Picks", "Dec 12", "1h 04m"]] },
+    { id: "globalnews", title: "Global News Podcast", studio: "bbc", genre: "news", episodes: 2410, rating: 4.5, ratings: 18500, language: "English", length: 30, updated: 0, explicit: false, formats: ["news"], colors: ["#f87171", "#dc2626", "#7f1d1d"], glyph: "orbit", desc: "The day's top stories from around the world, twice a day.", latest: [["The World Tonight", "Dec 30", "30m"], ["The Morning Briefing", "Dec 30", "28m"], ["The Week Ahead", "Dec 29", "32m"]] },
+    { id: "crowdscience", title: "CrowdScience", studio: "bbc", genre: "science", episodes: 380, rating: 4.6, ratings: 5300, language: "English", length: 28, updated: 10, explicit: false, formats: ["narrative", "interview"], colors: ["#2dd4bf", "#0f766e", "#134e4a"], glyph: "orbit", desc: "Listeners send in questions and scientists answer them.", latest: [["Why Do We Dream?", "Dec 25", "28m"], ["How Do Birds Navigate?", "Dec 18", "26m"], ["Can We Stop a Volcano?", "Dec 11", "30m"]] },
+    { id: "allinthemind", title: "All in the Mind", studio: "bbc", genre: "health", episodes: 410, rating: 4.6, ratings: 3900, language: "English", length: 27, updated: 13, explicit: false, formats: ["narrative", "interview"], colors: ["#34d399", "#0f766e", "#134e4a"], glyph: "orbit", desc: "Programs that explore the limits and potential of the human mind.", latest: [["The Science of Loneliness", "Dec 23", "28m"], ["What Music Does to the Brain", "Dec 16", "26m"], ["Talking to Yourself", "Dec 9", "28m"]] },
+    { id: "stuffyou", title: "Stuff You Should Know", studio: "iheart", genre: "society", episodes: 1600, rating: 4.7, ratings: 88000, language: "English", length: 50, updated: 1, explicit: false, formats: ["narrative"], colors: ["#facc15", "#ca8a04", "#422006"], glyph: "bars", desc: "Josh and Chuck dive into how everything from black holes to zippers actually works.", latest: [["How Snow Works", "Dec 29", "52m"], ["The History of the Shopping Cart", "Dec 26", "46m"], ["Short Stuff: New Year's Resolutions", "Dec 24", "18m"]] },
+    { id: "stuffmissedinhistory", title: "Stuff You Missed in History Class", studio: "iheart", genre: "history", episodes: 1800, rating: 4.6, ratings: 29000, language: "English", length: 40, updated: 4, explicit: false, formats: ["narrative"], colors: ["#fb923c", "#b45309", "#451a03"], glyph: "blocks", desc: "The history you were never taught, told with care and curiosity.", latest: [["The Real St. Nicholas", "Dec 23", "38m"], ["A Forgotten Female Inventor", "Dec 18", "42m"], ["The Library of Alexandria", "Dec 12", "36m"]] },
+    { id: "serial", title: "Serial", studio: "serial", genre: "truecrime", episodes: 90, rating: 4.8, ratings: 210000, language: "English", length: 40, updated: 24, explicit: false, formats: ["serial", "narrative"], colors: ["#fb7185", "#be123c", "#4c0519"], glyph: "orbit", desc: "One story, told week by week. The podcast that changed true crime.", latest: [["Season 4, Episode 8", "Dec 19", "42m"], ["Season 4, Episode 7", "Dec 12", "38m"], ["Season 4, Episode 6", "Dec 5", "40m"]] },
+    { id: "theretrievals", title: "The Retrievals", studio: "serial", genre: "truecrime", episodes: 7, rating: 4.7, ratings: 14200, language: "English", length: 36, updated: 215, explicit: false, formats: ["serial", "narrative"], colors: ["#c4b5fd", "#7c3aed", "#2e1065"], glyph: "wave", desc: "A story of pain, betrayal, and a clinic that failed the women who trusted it.", latest: [["The Last Appointment", "Dec 18", "38m"], ["The Pattern", "Dec 11", "36m"], ["The First Patient", "Dec 4", "34m"]] },
+    { id: "nicewhiteparents", title: "Nice White Parents", studio: "serial", genre: "society", episodes: 10, rating: 4.6, ratings: 19800, language: "English", length: 42, updated: 380, explicit: false, formats: ["serial", "narrative"], colors: ["#93c5fd", "#2563eb", "#1e3a8a"], glyph: "blocks", desc: "A story about school integration, power, and a Brooklyn middle school.", latest: [["The Audit", "Dec 17", "44m"], ["The Parents", "Dec 10", "40m"], ["The School", "Dec 3", "42m"]] },
+    { id: "crimejunkie", title: "Crime Junkie", studio: "audiochuck", genre: "truecrime", episodes: 720, rating: 4.5, ratings: 73000, language: "English", length: 55, updated: 2, explicit: false, formats: ["narrative"], colors: ["#a78bfa", "#6d28d9", "#2e1065"], glyph: "wave", desc: "Ashley Flowers digs into missing persons and unsolved cases.", latest: [["MISSING: The Parking Lot", "Dec 28", "58m"], ["SOLVED: A Cold Trail", "Dec 21", "52m"], ["The Winter Disappearance", "Dec 14", "56m"]] },
+    { id: "thedeck", title: "The Deck", studio: "audiochuck", genre: "truecrime", episodes: 460, rating: 4.3, ratings: 9800, language: "English", length: 46, updated: 142, explicit: false, formats: ["narrative"], colors: ["#f472b6", "#be185d", "#500724"], glyph: "orbit", desc: "Cold cases revisited one card at a time.", latest: [["The Lake House", "Dec 24", "46m"], ["The Missing Witness", "Dec 17", "44m"], ["The Silent Town", "Dec 10", "48m"]] },
+    { id: "monocledesign", title: "Monocle on Design", studio: "monocle", genre: "design", episodes: 310, rating: 4.3, ratings: 640, language: "English", length: 30, updated: 12, explicit: false, formats: ["interview", "narrative"], colors: ["#38bdf8", "#0e7490", "#164e63"], glyph: "blocks", desc: "Architecture, furniture, and the objects that shape everyday life.", latest: [["The Year in Architecture", "Dec 22", "32m"], ["A Chair for Everyone", "Dec 15", "28m"], ["The City That Built Itself", "Dec 8", "30m"]] },
+    { id: "theentrepreneurs", title: "The Entrepreneurs", studio: "monocle", genre: "business", episodes: 540, rating: 4.4, ratings: 1800, language: "English", length: 28, updated: 5, explicit: false, formats: ["interview"], colors: ["#fbbf24", "#b45309", "#451a03"], glyph: "sun", desc: "Founders and small business owners talk about what they built and how.", latest: [["The Family Bakery", "Dec 23", "28m"], ["A Better Way to Ship", "Dec 16", "26m"], ["Designing a Bank", "Dec 9", "30m"]] },
+    { id: "acquired", title: "Acquired", studio: "acquired", genre: "business", episodes: 184, rating: 4.9, ratings: 37000, language: "English", length: 190, updated: 3, explicit: false, formats: ["narrative", "interview"], colors: ["#c084fc", "#7c3aed", "#312e81"], glyph: "sun", desc: "Every company has a story. Ben and David go deep on the history and strategy of great businesses.", latest: [["Costco", "Dec 28", "3h 12m"], ["Visa", "Dec 14", "2h 58m"], ["Hermès", "Nov 30", "3h 24m"]] },
+    { id: "acq2", title: "ACQ2 by Acquired", studio: "acquired", genre: "business", episodes: 96, rating: 4.7, ratings: 5200, language: "English", length: 62, updated: 9, explicit: false, formats: ["interview"], colors: ["#c084fc", "#6d28d9", "#2e1065"], glyph: "sun", desc: "Shorter interviews with the founders, investors, and operators behind great companies.", latest: [["The Investor Roundtable", "Dec 21", "1h 04m"], ["A Founder's Second Act", "Dec 7", "56m"], ["Inside a Turnaround", "Nov 23", "1h 02m"]] },
+    { id: "99pi", title: "99% Invisible", studio: "99pi", genre: "design", episodes: 210, rating: 4.8, ratings: 47000, language: "English", length: 33, updated: 4, explicit: false, formats: ["narrative"], colors: ["#f59e0b", "#b45309", "#451a03"], glyph: "blocks", desc: "A tiny radio show about design, architecture, and the ninety-nine percent of everything unnoticed.", latest: [["The Secret Life of the Parking Meter", "Dec 29", "32m"], ["A Bridge Too Far", "Dec 22", "35m"], ["The Color of Safety", "Dec 15", "29m"]] },
+    { id: "searchengine", title: "Search Engine", studio: "pjvogt", genre: "technology", episodes: 64, rating: 4.8, ratings: 17400, language: "English", length: 45, updated: 2, explicit: false, formats: ["narrative", "news"], colors: ["#34d399", "#0d9488", "#064e3b"], glyph: "bars", desc: "No question is too big or too small. PJ Vogt investigates the strange, hidden systems that shape everyday life.", latest: [["Why Is It So Hard to Buy a Good Toaster?", "Dec 30", "44m"], ["The Mystery of the Missing Airplane", "Dec 23", "51m"], ["A Very Search Engine Christmas", "Dec 16", "38m"]] },
+    { id: "smartless", title: "SmartLess", studio: "smartless", genre: "comedy", episodes: 540, rating: 4.4, ratings: 61000, language: "English", length: 68, updated: 1, explicit: true, formats: ["comedy", "interview"], colors: ["#f472b6", "#db2777", "#4a044e"], glyph: "wave", desc: "A surprise guest, three hosts, and one conversation that goes wherever it wants.", latest: [["The Holiday Guest", "Dec 29", "1h 08m"], ["A Surprise From Oslo", "Dec 22", "1h 04m"], ["The Year Ahead", "Dec 15", "1h 12m"]] },
+    { id: "designmatters", title: "Design Matters", studio: "designmatters", genre: "design", episodes: 320, rating: 4.6, ratings: 840, language: "English", length: 58, updated: 11, explicit: false, formats: ["interview"], colors: ["#f59e0b", "#92400e", "#451a03"], glyph: "sun", desc: "Debbie Millman talks with designers, writers, and artists about their craft.", latest: [["A Life in Type", "Dec 22", "58m"], ["Designing a Magazine", "Dec 15", "54m"], ["The Creative Habit", "Dec 8", "1h 02m"]] },
+    { id: "radioambulante", title: "Radio Ambulante", studio: "ambulante", genre: "society", episodes: 320, rating: 4.8, ratings: 5200, language: "Spanish", length: 32, updated: 6, explicit: false, formats: ["narrative"], colors: ["#f59e0b", "#ea580c", "#7c2d12"], glyph: "wave", desc: "Stories from across Latin America, told in Spanish with care and reportage.", latest: [["La casa de al lado", "Dec 23", "34m"], ["El último tren", "Dec 16", "30m"], ["Cartas desde el sur", "Dec 9", "32m"]] },
+    { id: "elhilo", title: "El Hilo", studio: "ambulante", genre: "news", episodes: 240, rating: 4.7, ratings: 1800, language: "Spanish", length: 28, updated: 3, explicit: false, formats: ["news", "narrative"], colors: ["#f43f5e", "#be123c", "#4c0519"], glyph: "orbit", desc: "Una mirada semanal a las noticias que mueven a América Latina.", latest: [["La semana en la región", "Dec 28", "28m"], ["Elecciones y después", "Dec 21", "30m"], ["Fronteras que cambian", "Dec 14", "26m"]] }
+  ];
+
+  const showById = (id) => discoverCatalog.find((s) => s.id === id);
+  const genreById = (id) => discoverGenres.find((g) => g.id === id);
+  const studioById = (id) => discoverStudios.find((s) => s.id === id);
+  const showsByGenre = (id) => discoverCatalog.filter((s) => s.genre === id);
+  const showsByStudio = (id) => discoverCatalog.filter((s) => s.studio === id);
+  const genresForStudio = (id) => [...new Set(showsByStudio(id).map((s) => s.genre))].map(genreById).filter(Boolean);
+  const inLibrary = (id) => feeds.some((f) => f.id === id);
+  const defaultBrowse = () => ({
+    genre: "", studio: "", language: "", sort: "az",
+    rating: { min: 3, max: 5 },
+    ratings: { min: 0, max: 1000000 },
+    length: { min: 0, max: 240 },
+    episodes: { min: 0, max: 2500 },
+    updatedDays: "",
+    hideExplicit: false,
+    hideLibrary: false,
+    formats: []
+  });
+  const discoverState = { route: { kind: "home" }, query: "", stack: [], browse: defaultBrowse() };
+
+  const fmtRatings = (n) => {
+    if (n < 1000) return String(n);
+    const k = n / 1000;
+    return `${k >= 10 ? Math.round(k) : k.toFixed(1).replace(/\.0$/, "")}k`;
+  };
+
+  const genreTile = (g) => `
+    <button class="genre-tile" type="button" data-open-genre="${g.id}" style="--a:${g.colors[0]};--b:${g.colors[1]};--c:${g.colors[2]}">
+      <svg class="genre-glyph" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${glyphs[g.glyph] || glyphs.wave}</svg>
+      <span class="genre-name">${esc(g.name)}</span>
+      <span class="genre-count">${showsByGenre(g.id).length} show${showsByGenre(g.id).length === 1 ? "" : "s"}</span>
+    </button>`;
+
+  const studioCard = (st) => {
+    const list = showsByStudio(st.id);
+    const genreNames = genresForStudio(st.id).slice(0, 2).map((g) => g.name).join(", ");
+    return `
+      <button class="studio-card" type="button" data-open-studio="${st.id}">
+        <span class="studio-mark" style="--a:${st.colors[0]};--b:${st.colors[1]}" aria-hidden="true">${esc(st.mark)}</span>
+        <span class="studio-info">
+          <span class="studio-name">${esc(st.name)}</span>
+          <span class="studio-sub">${list.length} show${list.length === 1 ? "" : "s"}${genreNames ? ` · ${esc(genreNames)}` : ""}</span>
+        </span>
+      </button>`;
+  };
+
+  const addControl = (show) => inLibrary(show.id)
+    ? `<span class="chip tone-success">${icon("check")} In library</span>`
+    : `<button class="btn btn-primary btn-compact" type="button" data-add-show="${show.id}" aria-label="Add ${esc(show.title)} to library">${icon("plus")} Add</button>`;
+
+  const detailAction = (show) => inLibrary(show.id)
+    ? `<button class="btn btn-primary" type="button" data-open-feed="${show.id}">${icon("check")} In library · Open feed</button>`
+    : `<button class="btn btn-primary" type="button" data-add-show="${show.id}">${icon("plus")} Add to library</button>`;
+
+  const showCard = (show) => `
+    <article class="show-card">
+      <button class="show-card-main" type="button" data-open-show="${show.id}" aria-label="Open ${esc(show.title)}">
+        <div class="show-art-wrap">
+          ${artHtml(show)}
+        </div>
+        <div class="show-card-title">${esc(show.title)}</div>
+        <div class="show-card-sub">${esc((studioById(show.studio) || {}).name || "")}</div>
+        <div class="show-card-rating">★ ${show.rating.toFixed(1)} <span class="sep">·</span> ${fmtRatings(show.ratings)} ratings</div>
+      </button>
+      <div class="show-card-foot">
+        <span class="show-card-ep mono">${show.episodes} episodes</span>
+        ${addControl(show)}
+      </div>
+    </article>`;
+
+  const rssFallbackHtml = () => `
+    <div class="d-rss">
+      <div class="d-rss-head"><span>Can't find a show?</span><button class="link-btn" id="pasteUrl" type="button">Add with an RSS URL</button></div>
+      <form class="add-form" id="rssFallback" hidden>
+        <input class="input" type="url" placeholder="https://example.com/feed.xml" aria-label="Podcast RSS URL" required>
+        <button class="btn btn-primary" type="submit">Next</button>
+      </form>
+    </div>`;
+
+  const browseMatch = (s, skipKey = null) => {
+    const b = discoverState.browse;
+    if (skipKey !== "genre" && b.genre && s.genre !== b.genre) return false;
+    if (skipKey !== "studio" && b.studio && s.studio !== b.studio) return false;
+    if (skipKey !== "language" && b.language && s.language !== b.language) return false;
+    if (skipKey !== "rating" && (s.rating < b.rating.min || s.rating > b.rating.max)) return false;
+    if (skipKey !== "ratings" && (s.ratings < b.ratings.min || s.ratings > b.ratings.max)) return false;
+    if (skipKey !== "length" && (s.length < b.length.min || s.length > b.length.max)) return false;
+    if (skipKey !== "episodes" && (s.episodes < b.episodes.min || s.episodes > b.episodes.max)) return false;
+    if (b.updatedDays && s.updated > Number(b.updatedDays)) return false;
+    if (b.hideExplicit && s.explicit) return false;
+    if (b.hideLibrary && inLibrary(s.id)) return false;
+    if (skipKey !== "formats" && b.formats.length && !b.formats.some((f) => s.formats.includes(f))) return false;
+    return true;
+  };
+
+  const allShowsList = () => {
+    const b = discoverState.browse;
+    let list = discoverCatalog.filter((s) => browseMatch(s));
+    const alpha = (s) => s.title.replace(/^(The|A)\s+/i, "").toLowerCase();
+    if (b.sort === "rating") list = [...list].sort((a, b2) => b2.rating - a.rating || b2.ratings - a.ratings);
+    else if (b.sort === "ratings") list = [...list].sort((a, b2) => b2.ratings - a.ratings);
+    else if (b.sort === "newest") list = [...list].sort((a, b2) => a.updated - b2.updated || b2.ratings - a.ratings);
+    else if (b.sort === "episodes") list = [...list].sort((a, b2) => b2.episodes - a.episodes);
+    else if (b.sort === "studio") list = [...list].sort((a, b2) => ((studioById(a.studio) || {}).name || "").localeCompare((studioById(b2.studio) || {}).name || "") || alpha(a).localeCompare(alpha(b2)));
+    else list = [...list].sort((a, b2) => alpha(a).localeCompare(alpha(b2)));
+    return list;
+  };
+
+  const allShowsCountText = () => {
+    const n = allShowsList().length;
+    return `${n} of ${discoverCatalog.length} shows`;
+  };
+
+  const allShowsListHtml = () => {
+    const list = allShowsList();
+    if (!list.length) return `<div class="discover-empty search-empty"><strong>No shows match these filters</strong><p>Widen a range or clear a filter.</p><button class="btn btn-compact" type="button" data-clear-all>Clear all filters</button></div>`;
+    return list.map((s) => showCard(s)).join("");
+  };
+
+  const updateAllShows = () => {
+    const grid = $("#allShowsGrid");
+    if (!grid) return;
+    grid.innerHTML = allShowsListHtml();
+    const count = $("#allShowsCount");
+    if (count) count.textContent = allShowsCountText();
+    const popCount = $("#popoverCount");
+    if (popCount) popCount.textContent = allShowsCountText();
+  };
+
+  const rangeSpecs = {
+    rating: { label: "Star rating", min: 3, max: 5, step: 0.1, decimals: 1, scale: ["3", "3.5", "4", "4.5", "5"], unit: " stars" },
+    ratings: { label: "Rating count", min: 0, max: 1000000, step: 1, log: true, sliderMin: 0, sliderMax: 6, sliderStep: 0.05, scale: ["0", "10", "100", "1k", "10k", "100k", "1M"], unit: " ratings" },
+    length: { label: "Episode length", min: 0, max: 240, step: 5, scale: ["0", "60", "120", "180", "240"], unit: " min" },
+    episodes: { label: "Episode count", min: 0, max: 2500, step: 25, scale: ["0", "500", "1k", "1.5k", "2k", "2.5k"], unit: " episodes" }
+  };
+  const rangeBins = (() => {
+    const rating = [];
+    for (let i = 0; i < 20; i++) {
+      const lo = Number((3 + i * 0.1).toFixed(1));
+      const hi = i === 19 ? 5.01 : Number((3 + (i + 1) * 0.1).toFixed(1));
+      rating.push([lo, hi]);
     }
+    const ratings = [];
+    for (let i = 0; i < 12; i++) {
+      const lo = i === 0 ? 0 : Math.pow(10, i / 2);
+      const hi = i === 11 ? 1000000.01 : Math.pow(10, (i + 1) / 2);
+      ratings.push([lo, hi]);
+    }
+    const length = [];
+    for (let i = 0; i < 16; i++) length.push([i * 15, i === 15 ? 240.01 : (i + 1) * 15]);
+    const episodes = [];
+    for (let i = 0; i < 25; i++) episodes.push([i * 100, i === 24 ? 2500.01 : (i + 1) * 100]);
+    return { rating, ratings, length, episodes };
+  })();
+  const rangeAccessor = { rating: (s) => s.rating, ratings: (s) => s.ratings, length: (s) => s.length, episodes: (s) => s.episodes };
 
-    $("#discoverList").innerHTML = list.map((item) => {
-      const feed = feeds.find((f) => f.id === item.id);
-      const colors = feed ? feed.colors : item.colors;
-      const glyph = feed ? feed.glyph : item.glyph;
-      const inLibrary = Boolean(feed);
-      return `
-        <div class="discover-row">
-          <div class="art" style="--a:${colors[0]};--b:${colors[1]};--c:${colors[2]}" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="currentColor">${glyphs[glyph] || glyphs.wave}</svg>
-          </div>
-          <div class="discover-info">
-            <div class="discover-title">${esc(item.title)}</div>
-            <div class="discover-author">${esc(item.author)}</div>
-            <div class="discover-tags"><span>${esc(item.category)}</span><span class="sep">·</span><span class="mono">${item.episodes} episodes</span></div>
-          </div>
-          ${inLibrary
-            ? `<span class="chip tone-success">${icon("check")} In library</span>`
-            : `<button class="btn btn-primary btn-compact discover-add" type="button" data-add-podcast="${item.id}">${icon("plus")} Add</button>`}
-        </div>`;
+  const histogramHtml = (bins, countFn, activeFn) => {
+    const counts = bins.map(countFn);
+    const max = Math.max(1, ...counts);
+    return bins.map((bin, i) => {
+      const pct = counts[i] ? Math.max(8, Math.round((counts[i] / max) * 100)) : 0;
+      const label = `${counts[i]} show${counts[i] === 1 ? "" : "s"}`;
+      return `<span class="hist-bar ${activeFn(bin) ? "active" : ""}" style="height:${pct}%" title="${label}"></span>`;
     }).join("");
+  };
+
+  const rangeHistogramHtml = (key) => {
+    const r = discoverState.browse[key];
+    const getter = rangeAccessor[key];
+    return histogramHtml(
+      rangeBins[key],
+      (bin) => discoverCatalog.filter((s) => browseMatch(s, key) && (() => { const v = getter(s); return v >= bin[0] && v < bin[1]; })()).length,
+      (bin) => bin[1] > r.min && bin[0] < r.max
+    );
+  };
+
+  const histogramSummary = (key) => {
+    const spec = rangeSpecs[key];
+    const total = discoverCatalog.filter((s) => browseMatch(s, key)).length;
+    return `${spec.label} histogram, ${rangeBins[key].length} bins, ${total} shows in range`;
+  };
+
+  const renderHistograms = () => {
+    for (const key of Object.keys(rangeBins)) {
+      const el = $(`#${key}Hist`);
+      if (el) {
+        el.innerHTML = rangeHistogramHtml(key);
+        el.setAttribute("aria-label", histogramSummary(key));
+      }
+    }
+  };
+
+  const rangeInputText = (key, value) => key === "rating" ? value.toFixed(1) : key === "ratings" ? (value >= 1000 ? fmtRatings(value) : String(Math.round(value))) : String(Math.round(value));
+  const rangeToSlider = (spec, value) => spec.log ? (value > 0 ? Math.log10(value) : 0) : value;
+
+  const rangeFieldHtml = (key) => {
+    const spec = rangeSpecs[key];
+    const r = discoverState.browse[key];
+    const sLo = spec.sliderMin ?? spec.min;
+    const sHi = spec.sliderMax ?? spec.max;
+    const sStep = spec.sliderStep ?? spec.step;
+    return `
+      <div class="filter-field" data-range-field="${key}" role="group" aria-label="${esc(spec.label)}">
+        <div class="filter-field-top">
+          <label>${esc(spec.label)}</label>
+          <div class="range-inputs">
+            <div class="filter-number"><input type="text" inputmode="decimal" autocomplete="off" value="${rangeInputText(key, r.min)}" data-range-input="${key}:min" aria-label="Minimum ${esc(spec.label)}"></div>
+            <span class="range-sep">–</span>
+            <div class="filter-number"><input type="text" inputmode="decimal" autocomplete="off" value="${rangeInputText(key, r.max)}" data-range-input="${key}:max" aria-label="Maximum ${esc(spec.label)}"></div>
+          </div>
+        </div>
+        <div class="histogram" id="${key}Hist" role="img" aria-label="${esc(histogramSummary(key))}">${rangeHistogramHtml(key)}</div>
+        <div class="dual-range" data-range="${key}">
+          <input class="filter-range" type="range" min="${sLo}" max="${sHi}" step="${sStep}" value="${rangeToSlider(spec, r.min)}" data-range-slider="${key}:min" aria-label="Minimum ${esc(spec.label)} slider" aria-valuetext="${rangeAriaValue(key, r.min)}">
+          <input class="filter-range" type="range" min="${sLo}" max="${sHi}" step="${sStep}" value="${rangeToSlider(spec, r.max)}" data-range-slider="${key}:max" aria-label="Maximum ${esc(spec.label)} slider" aria-valuetext="${rangeAriaValue(key, r.max)}">
+        </div>
+        <div class="filter-scale">${spec.scale.map((v) => `<span>${v}</span>`).join("")}</div>
+      </div>`;
+  };
+
+  const rangeAriaValue = (key, value) => key === "rating" ? `${value.toFixed(1)} stars` : key === "ratings" ? `${fmtRatings(value)} ratings` : key === "length" ? `${value} minutes` : `${value} episodes`;
+
+  const syncRangeField = (key, source) => {
+    const spec = rangeSpecs[key];
+    const r = discoverState.browse[key];
+    const sLo = spec.sliderMin ?? spec.min;
+    const sHi = spec.sliderMax ?? spec.max;
+    for (const side of ["min", "max"]) {
+      const slider = document.querySelector(`[data-range-slider="${key}:${side}"]`);
+      if (slider) {
+        if (slider !== source) slider.value = String(rangeToSlider(spec, r[side]));
+        slider.setAttribute("aria-valuetext", rangeAriaValue(key, r[side]));
+      }
+      const input = document.querySelector(`[data-range-input="${key}:${side}"]`);
+      if (input) {
+        if (input !== source) input.value = rangeInputText(key, r[side]);
+        input.removeAttribute("aria-invalid");
+      }
+    }
+    const minSlider = document.querySelector(`[data-range-slider="${key}:min"]`);
+    if (minSlider) {
+      const minPos = rangeToSlider(spec, r.min);
+      minSlider.style.zIndex = minPos > (sLo + sHi) / 2 ? "2" : "1";
+    }
+  };
+
+  const formatLabel = (id) => (discoverFormats.find((f) => f.id === id) || {}).label || id;
+
+  const rangeChipLabel = (key) => {
+    const spec = rangeSpecs[key];
+    const r = discoverState.browse[key];
+    const fmt = (v) => key === "rating" ? v.toFixed(1) : key === "ratings" ? fmtRatings(v) : key === "length" ? `${v}m` : String(v);
+    if (r.min <= spec.min) return `${spec.label} ≤ ${fmt(r.max)}`;
+    if (r.max >= spec.max) return `${spec.label} ≥ ${fmt(r.min)}`;
+    return `${spec.label} ${fmt(r.min)}–${fmt(r.max)}`;
+  };
+
+  const activeAdvancedCount = () => {
+    const b = discoverState.browse;
+    let n = 0;
+    for (const key of Object.keys(rangeSpecs)) {
+      const spec = rangeSpecs[key];
+      if (b[key].min > spec.min || b[key].max < spec.max) n++;
+    }
+    if (b.updatedDays) n++;
+    if (b.hideExplicit) n++;
+    if (b.hideLibrary) n++;
+    n += b.formats.length;
+    return n;
+  };
+
+  const resetAdvanced = (b) => ({
+    ...b,
+    rating: { min: rangeSpecs.rating.min, max: rangeSpecs.rating.max },
+    ratings: { min: rangeSpecs.ratings.min, max: rangeSpecs.ratings.max },
+    length: { min: rangeSpecs.length.min, max: rangeSpecs.length.max },
+    episodes: { min: rangeSpecs.episodes.min, max: rangeSpecs.episodes.max },
+    updatedDays: "",
+    hideExplicit: false,
+    hideLibrary: false,
+    formats: []
+  });
+
+  const facetCount = (key, value) => discoverCatalog.filter((s) => {
+    if (!browseMatch(s, key)) return false;
+    if (value === "") return true;
+    if (key === "genre") return s.genre === value;
+    if (key === "studio") return s.studio === value;
+    if (key === "language") return s.language === value;
+    if (key === "formats") return s.formats.includes(value);
+    return false;
+  }).length;
+
+  const filterChipsHtml = () => {
+    const b = discoverState.browse;
+    const chips = [];
+    const g = b.genre ? genreById(b.genre) : null;
+    const st = b.studio ? studioById(b.studio) : null;
+    if (g) chips.push({ key: "genre", label: `Genre: ${g.name}` });
+    if (st) chips.push({ key: "studio", label: `Studio: ${st.name}` });
+    if (b.language) chips.push({ key: "language", label: `Language: ${b.language}` });
+    for (const key of Object.keys(rangeSpecs)) {
+      const spec = rangeSpecs[key];
+      if (b[key].min > spec.min || b[key].max < spec.max) chips.push({ key, label: rangeChipLabel(key) });
+    }
+    if (b.updatedDays) chips.push({ key: "updatedDays", label: `Updated in last ${b.updatedDays} days` });
+    if (b.hideExplicit) chips.push({ key: "hideExplicit", label: "Hide explicit" });
+    if (b.hideLibrary) chips.push({ key: "hideLibrary", label: "Hide in library" });
+    for (const f of b.formats) chips.push({ key: `format:${f}`, label: `Format: ${formatLabel(f)}` });
+    return chips.map((c) => `<button class="filter-chip" type="button" data-clear-filter="${c.key}" aria-label="Remove ${esc(c.label)}">${esc(c.label)}<span class="chip-x" aria-hidden="true">×</span></button>`).join("")
+      + (chips.length ? `<button class="d-link clear-all" type="button" data-clear-all>Clear all</button>` : "");
+  };
+
+  const updateFilterChips = () => {
+    const wrap = $("#filterChips");
+    if (!wrap) return;
+    const html = filterChipsHtml();
+    wrap.innerHTML = html;
+    wrap.hidden = !html;
+  };
+
+  const updateFacetCounts = () => {
+    document.querySelectorAll("select[data-browse] option[data-label]").forEach((opt) => {
+      const key = opt.closest("select").dataset.browse;
+      const label = opt.dataset.label;
+      opt.textContent = `${label} (${facetCount(key, opt.value)})`;
+    });
+    document.querySelectorAll("[data-format][data-label]").forEach((btn) => {
+      const label = btn.dataset.label;
+      btn.textContent = `${label} (${facetCount("formats", btn.dataset.format)})`;
+    });
+  };
+
+  const setAdvancedOpen = (open, returnFocus = false) => {
+    const panel = $("#advancedPanel");
+    const btn = $("#toggleAdvanced");
+    const scrim = $("#sheetScrim");
+    if (!panel) return;
+    panel.hidden = !open;
+    if (btn) btn.setAttribute("aria-expanded", String(open));
+    if (scrim) scrim.classList.toggle("show", open);
+    if (open) {
+      const first = panel.querySelector("#closeAdvanced") || panel.querySelector("input, select, button");
+      if (first) setTimeout(() => first.focus(), 20);
+    } else if (returnFocus && btn) {
+      btn.focus();
+    }
+  };
+
+  const refreshBrowseIndicators = () => {
+    renderHistograms();
+    updateFilterChips();
+    updateFacetCounts();
+    const b = discoverState.browse;
+    document.querySelectorAll("[data-format]").forEach((btn) => {
+      const on = b.formats.includes(btn.dataset.format);
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", String(on));
+    });
+    const badge = $("#advancedCount");
+    if (badge) {
+      const count = activeAdvancedCount();
+      badge.hidden = count === 0;
+      badge.textContent = String(count);
+    }
+    updateAllShows();
+  };
+
+  const refreshBrowseUI = () => {
+    const b = discoverState.browse;
+    for (const key of ["genre", "studio", "language", "sort"]) {
+      const el = document.querySelector(`[data-browse="${key}"]`);
+      if (el) el.value = b[key];
+    }
+    for (const key of Object.keys(rangeSpecs)) syncRangeField(key, null);
+    const activity = document.querySelector("[data-activity]");
+    if (activity) activity.value = b.updatedDays;
+    const explicit = document.querySelector("[data-hide-explicit]");
+    if (explicit) explicit.checked = b.hideExplicit;
+    const hideLib = document.querySelector("[data-hide-library]");
+    if (hideLib) hideLib.checked = b.hideLibrary;
+    refreshBrowseIndicators();
+  };
+
+  const afterFilterChange = () => {
+    if (discoverState.query.trim()) renderDiscoverBody();
+    else refreshBrowseUI();
+  };
+
+  const discoverHomeHtml = () => {
+    const b = discoverState.browse;
+    const opt = (value, label, current) => `<option value="${value}"${current === value ? " selected" : ""}>${esc(label)}</option>`;
+    const facetOpt = (key, value, label, current) => `<option value="${value}" data-label="${esc(label)}"${current === value ? " selected" : ""}>${esc(label)} (${facetCount(key, value)})</option>`;
+    const languages = [...new Set(discoverCatalog.map((s) => s.language))].sort();
+    const genreOpts = [facetOpt("genre", "", "All genres", b.genre), ...discoverGenres.map((g) => facetOpt("genre", g.id, g.name, b.genre))].join("");
+    const studioOpts = [facetOpt("studio", "", "All studios", b.studio), ...discoverStudios.map((st) => facetOpt("studio", st.id, st.name, b.studio))].join("");
+    const languageOpts = [facetOpt("language", "", "Any language", b.language), ...languages.map((l) => facetOpt("language", l, l, b.language))].join("");
+    const sortOpts = [opt("az", "A to Z", b.sort), opt("rating", "Highest rated", b.sort), opt("ratings", "Most ratings", b.sort), opt("newest", "Last updated", b.sort), opt("episodes", "Most episodes", b.sort), opt("studio", "Studio", b.sort)].join("");
+    const activityOpts = [opt("", "Any time", b.updatedDays), opt("7", "Last 7 days", b.updatedDays), opt("30", "Last 30 days", b.updatedDays), opt("90", "Last 90 days", b.updatedDays)].join("");
+    const chipsHtml = filterChipsHtml();
+    const advancedCount = activeAdvancedCount();
+    return `
+      <section class="d-section">
+        <div class="d-sec-head"><div><h2>All shows</h2><p class="muted">Every show in the catalog. Filter or sort to narrow it down.</p></div></div>
+        <div class="browse-sticky">
+          <div class="browse-controls" role="group" aria-label="Filter shows">
+            <label>Genre <select data-browse="genre">${genreOpts}</select></label>
+            <label>Studio <select data-browse="studio">${studioOpts}</select></label>
+            <label>Language <select data-browse="language">${languageOpts}</select></label>
+            <div class="filter-popover-wrap">
+              <button class="btn btn-compact" id="toggleAdvanced" type="button" aria-expanded="false" aria-controls="advancedPanel">${icon("sliders")} Advanced filters <span class="filter-badge mono" id="advancedCount"${advancedCount ? "" : " hidden"}>${advancedCount}</span></button>
+              <div class="advanced-popover" id="advancedPanel" hidden>
+                <div class="popover-head">
+                  <h3>Advanced filters</h3>
+                  <button class="popover-close" id="closeAdvanced" type="button" aria-label="Close advanced filters">${icon("x")}</button>
+                </div>
+                <div class="filter-group">
+                  <div class="filter-group-title">Rating</div>
+                  <div class="filter-grid">
+                    ${rangeFieldHtml("rating")}
+                    ${rangeFieldHtml("ratings")}
+                  </div>
+                </div>
+                <div class="filter-group">
+                  <div class="filter-group-title">Episode</div>
+                  <div class="filter-grid">
+                    ${rangeFieldHtml("length")}
+                    ${rangeFieldHtml("episodes")}
+                  </div>
+                  <div class="filter-inline">
+                    <label>Last updated <select data-activity>${activityOpts}</select></label>
+                    <label class="check-row"><input type="checkbox" data-hide-explicit${b.hideExplicit ? " checked" : ""}> Hide explicit</label>
+                    <label class="check-row"><input type="checkbox" data-hide-library${b.hideLibrary ? " checked" : ""}> Hide in library</label>
+                  </div>
+                </div>
+                <div class="filter-group">
+                  <div class="filter-group-title">Format</div>
+                  <div class="format-chips">${discoverFormats.map((f) => `<button class="format-chip${b.formats.includes(f.id) ? " active" : ""}" type="button" data-format="${f.id}" data-label="${esc(f.label)}" aria-pressed="${b.formats.includes(f.id)}">${esc(f.label)} (${facetCount("formats", f.id)})</button>`).join("")}</div>
+                </div>
+                <div class="popover-foot">
+                  <span class="muted" id="popoverCount">${allShowsCountText()}</span>
+                  <button class="btn btn-ghost btn-compact" id="resetFilters" type="button">Reset filters</button>
+                </div>
+              </div>
+            </div>
+            <div class="browse-sort">
+              <label>Sort <select data-browse="sort">${sortOpts}</select></label>
+              <span class="browse-count" id="allShowsCount" role="status" aria-live="polite">${allShowsCountText()}</span>
+            </div>
+          </div>
+          <div class="filter-chips" id="filterChips"${chipsHtml ? "" : " hidden"}>${chipsHtml}</div>
+        </div>
+        <div class="show-grid" id="allShowsGrid">${allShowsListHtml()}</div>
+      </section>
+      <div class="sheet-scrim" id="sheetScrim"></div>
+      <section class="d-section">
+        <div class="d-sec-head"><div><h2>Browse by genre</h2><p class="muted">Pick a lane and see every show in it.</p></div></div>
+        <div class="genre-grid">${discoverGenres.map(genreTile).join("")}</div>
+      </section>
+      <section class="d-section">
+        <div class="d-sec-head"><div><h2>Browse by studio</h2><p class="muted">Every studio in the catalog, with all of its shows.</p></div></div>
+        <div class="studio-grid">${discoverStudios.map(studioCard).join("")}</div>
+      </section>
+      ${rssFallbackHtml()}`;
+  };
+
+  const discoverGenreHtml = (genreId) => {
+    const g = genreById(genreId);
+    if (!g) return discoverHomeHtml();
+    const list = showsByGenre(genreId);
+    const studioIds = [...new Set(list.map((s) => s.studio))];
+    return `
+      <div class="d-topline">
+        <button class="btn btn-ghost btn-compact" type="button" data-discover-back>${icon("back")} Back</button>
+        <span class="d-crumb"><button type="button" data-discover-home>Discover</button> / <strong>${esc(g.name)}</strong></span>
+      </div>
+      <section class="hero card" style="--a:${g.colors[0]};--b:${g.colors[1]};--c:${g.colors[2]}">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-main">
+          ${artHtml(g, "art-xl")}
+          <div class="hero-copy">
+            <div class="eyebrow">Genre · ${list.length} shows</div>
+            <h1>${esc(g.name)}</h1>
+            <p class="hero-desc">${esc(g.desc)}</p>
+          </div>
+        </div>
+      </section>
+      <section class="d-section">
+        <div class="d-sec-head"><div><h2>Top in ${esc(g.name)}</h2><p class="muted">The biggest shows in this lane.</p></div></div>
+        <div class="show-grid">${[...list].sort((a, b) => b.episodes - a.episodes).map((s) => showCard(s)).join("")}</div>
+      </section>
+      <section class="d-section">
+        <div class="d-sec-head"><div><h2>Studios in ${esc(g.name)}</h2></div></div>
+        <div class="studio-grid">${studioIds.map((id) => studioCard(studioById(id))).join("")}</div>
+      </section>`;
+  };
+
+  const discoverStudioHtml = (studioId) => {
+    const st = studioById(studioId);
+    if (!st) return discoverHomeHtml();
+    const list = showsByStudio(studioId);
+    const genreList = genresForStudio(studioId);
+    return `
+      <div class="d-topline">
+        <button class="btn btn-ghost btn-compact" type="button" data-discover-back>${icon("back")} Back</button>
+        <span class="d-crumb"><button type="button" data-discover-home>Discover</button> / <strong>${esc(st.name)}</strong></span>
+      </div>
+      <section class="hero card" style="--a:${st.colors[0]};--b:${st.colors[1]};--c:${st.colors[2]}">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-main">
+          <span class="studio-mark studio-mark-xl" style="--a:${st.colors[0]};--b:${st.colors[1]}" aria-hidden="true">${esc(st.mark)}</span>
+          <div class="hero-copy">
+            <div class="eyebrow">Studio · ${list.length} show${list.length === 1 ? "" : "s"}</div>
+            <h1>${esc(st.name)}</h1>
+            <p class="hero-desc">${esc(st.desc)}</p>
+            <div class="hero-tags">${genreList.map((g) => `<button class="chip tone-neutral chip-btn" type="button" data-open-genre="${g.id}">${esc(g.name)}</button>`).join("")}</div>
+          </div>
+        </div>
+      </section>
+      <section class="d-section">
+        <div class="d-sec-head"><div><h2>Shows from ${esc(st.name)}</h2></div></div>
+        <div class="show-grid">${list.map((s) => showCard(s)).join("")}</div>
+      </section>`;
+  };
+
+  const discoverShowHtml = (showId) => {
+    const show = showById(showId);
+    if (!show) return discoverHomeHtml();
+    const g = genreById(show.genre);
+    const st = studioById(show.studio);
+    const more = showsByStudio(show.studio).filter((s) => s.id !== show.id);
+    const latest = (show.latest || []).map(([title, date, duration]) => `
+      <div class="preview-ep">
+        <span class="preview-ep-icon">${icon("wave")}</span>
+        <span class="preview-ep-body">
+          <span class="preview-ep-title">${esc(title)}</span>
+          <span class="preview-ep-meta mono">${esc(date)} · ${esc(duration)}</span>
+        </span>
+      </div>`).join("");
+    return `
+      <div class="d-topline">
+        <button class="btn btn-ghost btn-compact" type="button" data-discover-back>${icon("back")} Back</button>
+        <span class="d-crumb"><button type="button" data-discover-home>Discover</button> / <strong>${esc(show.title)}</strong></span>
+      </div>
+      <section class="hero card" style="--a:${show.colors[0]};--b:${show.colors[1]};--c:${show.colors[2]}">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-main">
+          ${artHtml(show, "art-xl")}
+          <div class="hero-copy">
+            <div class="eyebrow">${esc(g.name)} · ${show.episodes} episodes</div>
+            <h1>${esc(show.title)}</h1>
+            <button class="link-inline" type="button" data-open-studio="${st.id}">${esc(st.name)}</button>
+            <p class="hero-desc show-hero-desc">${esc(show.desc)}</p>
+            <div class="hero-tags">
+              <button class="chip tone-neutral chip-btn" type="button" data-open-genre="${g.id}">${esc(g.name)}</button>
+              <button class="chip tone-neutral chip-btn" type="button" data-open-studio="${st.id}">${esc(st.name)}</button>
+              <span class="chip tone-neutral">★ ${show.rating.toFixed(1)} · ${fmtRatings(show.ratings)} ratings</span>
+              <span class="chip tone-neutral">${show.length} min avg</span>
+              <span class="chip tone-neutral">${esc(show.language)}</span>
+              ${show.explicit ? `<span class="chip tone-warning">Explicit</span>` : ""}
+              ${show.formats.map((f) => `<span class="chip tone-neutral">${esc(formatLabel(f))}</span>`).join("")}
+            </div>
+            <div class="hero-actions">${detailAction(show)}</div>
+            <p class="hero-hint">${icon("shield")} Ads are removed automatically after you add the show.</p>
+          </div>
+        </div>
+      </section>
+      <section class="d-section">
+        <div class="d-sec-head"><div><h2>Latest episodes</h2><p class="muted">Recent releases from the feed.</p></div></div>
+        <div class="preview-eps card">${latest}</div>
+      </section>
+      ${more.length ? `<section class="d-section"><div class="d-sec-head"><div><h2>More from ${esc(st.name)}</h2></div><button class="d-link" type="button" data-open-studio="${st.id}">View studio ${icon("chevron")}</button></div><div class="show-grid">${more.map((s) => showCard(s)).join("")}</div></section>` : ""}`;
+  };
+
+  const searchCatalog = (q) => {
+    const needle = q.toLowerCase();
+    const showText = (s) => {
+      const st = studioById(s.studio);
+      const g = genreById(s.genre);
+      return [s.title, s.desc, st ? st.name : "", g ? g.name : "", ...s.formats].join(" ").toLowerCase();
+    };
+    return {
+      shows: discoverCatalog.filter((s) => showText(s).includes(needle) && browseMatch(s)),
+      studios: discoverStudios.filter((st) => (st.name + " " + st.desc).toLowerCase().includes(needle)),
+      genres: discoverGenres.filter((g) => (g.name + " " + g.desc).toLowerCase().includes(needle))
+    };
+  };
+
+  const discoverSearchHtml = (q) => {
+    const { shows, studios: stList, genres: gList } = searchCatalog(q);
+    const chips = filterChipsHtml();
+    if (!shows.length && !stList.length && !gList.length) {
+      return `
+        <div class="discover-empty search-empty">
+          <strong>No results for “${esc(q)}”</strong>
+          <p>${chips ? "No shows match the current filters." : "Try a show title, studio, or genre — or paste the RSS URL directly."}</p>
+          ${chips ? `<button class="btn btn-compact" type="button" data-clear-all>Clear all filters</button>` : ""}
+        </div>
+        <div class="filter-chips" id="filterChips"${chips ? "" : " hidden"}>${chips}</div>
+        ${rssFallbackHtml()}`;
+    }
+    const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+    return `
+      <div class="d-search-head">
+        <h2>Results for “${esc(q)}”</h2>
+        <span>${plural(shows.length, "show")} · ${plural(stList.length, "studio")} · ${plural(gList.length, "genre")}</span>
+      </div>
+      <div class="filter-chips" id="filterChips"${chips ? "" : " hidden"}>${chips}</div>
+      ${shows.length ? `<section class="d-section"><div class="d-sec-head"><h2>Shows</h2></div><div class="show-grid">${shows.map((s) => showCard(s)).join("")}</div></section>` : ""}
+      ${stList.length ? `<section class="d-section"><div class="d-sec-head"><h2>Studios</h2></div><div class="studio-grid">${stList.map(studioCard).join("")}</div></section>` : ""}
+      ${gList.length ? `<section class="d-section"><div class="d-sec-head"><h2>Genres</h2></div><div class="genre-grid">${gList.map(genreTile).join("")}</div></section>` : ""}
+      ${rssFallbackHtml()}`;
+  };
+
+  const renderDiscoverBody = () => {
+    const body = $("#discoverBody");
+    if (!body) return;
+    const q = discoverState.query.trim();
+    const route = discoverState.route;
+    body.innerHTML = q ? discoverSearchHtml(q)
+      : route.kind === "genre" ? discoverGenreHtml(route.id)
+      : route.kind === "studio" ? discoverStudioHtml(route.id)
+      : route.kind === "show" ? discoverShowHtml(route.id)
+      : discoverHomeHtml();
+  };
+
+  const scrollDiscoverTop = () => {
+    const scroll = $("#discoverScroll");
+    if (scroll) scroll.scrollTop = 0;
+  };
+
+  const goDiscover = (route, push = true) => {
+    if (push) discoverState.stack.push(discoverState.route);
+    discoverState.route = route;
+    discoverState.query = "";
+    const input = $("#discoverSearch");
+    if (input) input.value = "";
+    renderDiscoverBody();
+    scrollDiscoverTop();
+  };
+
+  const backDiscover = () => {
+    discoverState.route = discoverState.stack.pop() || { kind: "home" };
+    discoverState.query = "";
+    const input = $("#discoverSearch");
+    if (input) input.value = "";
+    renderDiscoverBody();
+    scrollDiscoverTop();
   };
 
   let pendingAdd = null;
@@ -2460,8 +3822,8 @@
 
   const confirmLabelFor = (choice, count) => {
     if (choice === "0") return "Add podcast";
-    if (choice === "all") return count === null ? "Add & clean all" : (count === 1 ? "Add & clean episode" : `Add & clean all ${count}`);
-    return `Add & clean ${choice}`;
+    if (choice === "all") return count === null ? "Add & clean all episodes" : (count === 1 ? "Add & clean the latest episode" : `Add & clean all ${count} episodes`);
+    return `Add & clean ${choice} episodes`;
   };
 
   const renderBackfill = () => {
@@ -2490,11 +3852,21 @@
     $("#backfillConfirm").textContent = confirmLabelFor(backfillChoice, count);
   };
 
+  let backfillTrigger = null;
+
+  const setBackfillChoice = (value) => {
+    backfillChoice = value;
+    document.querySelectorAll("[data-backfill]").forEach((btn) => {
+      btn.setAttribute("aria-checked", String(btn.dataset.backfill === value));
+    });
+    if (pendingAdd) $("#backfillConfirm").textContent = confirmLabelFor(value, pendingAdd.count);
+  };
+
   const openBackfill = (payload) => {
     pendingAdd = payload;
+    backfillTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     backfillChoice = "0";
-    $("#discoverStep").hidden = true;
-    $("#backfillStep").hidden = false;
+    $("#discoverModal").hidden = false;
     renderBackfill();
     setTimeout(() => {
       const first = $("#backfillOptions .pick-card");
@@ -2504,14 +3876,9 @@
 
   const closeBackfill = () => {
     pendingAdd = null;
-    $("#backfillStep").hidden = true;
-    $("#discoverStep").hidden = false;
-  };
-
-  const backfillSummary = (title, choice, count) => {
-    if (choice === "0") return `<strong>${esc(title)}</strong> added. New episodes will be cleaned automatically.`;
-    if (choice === "all") return `<strong>${esc(title)}</strong> added — cleaning ${count === null ? "all past episodes" : (count === 1 ? "the latest episode" : `all ${count} episodes`)}.`;
-    return `<strong>${esc(title)}</strong> added — cleaning the ${choice} latest episodes.`;
+    $("#discoverModal").hidden = true;
+    if (backfillTrigger && backfillTrigger.isConnected) backfillTrigger.focus();
+    backfillTrigger = null;
   };
 
   const confirmBackfill = () => {
@@ -2527,7 +3894,7 @@
         id,
         title,
         author: payload.author,
-        desc: item ? (item.desc || `A podcast from ${item.author}.`) : "Added from an RSS URL.",
+        desc: item ? (item.desc || `A podcast from ${payload.author}.`) : "Added from an RSS URL.",
         rss: payload.kind === "rss" ? payload.url : `https://podcasts.example.com/feeds/${hex}-3d7b-4c2a-b8e1-0f6d5a2c9b11/rss.xml`,
         colors: item?.colors || ["#60a5fa", "#2563eb", "#1e3a8a"],
         glyph: item?.glyph || "wave",
@@ -2536,29 +3903,30 @@
       });
       renderFeedList();
     }
-    const next = $("#discoverNext");
-    next.hidden = false;
-    next.innerHTML = `<span>${icon("check")} ${backfillSummary(title, choice, payload.count)}</span><button class="btn btn-compact" type="button" data-open-feed="${id}">Open feed ${icon("chevron")}</button>`;
     const cleanText = choice === "0"
       ? "new episodes will be cleaned automatically"
       : choice === "all"
         ? payload.count === null ? "cleaning all past episodes" : `cleaning all ${payload.count} episodes`
         : `cleaning the ${choice} latest episodes`;
     closeBackfill();
-    renderDiscover();
+    renderDiscoverBody();
+    const focusTarget = document.querySelector("#discoverSearch, #toggleAdvanced, .feed-card");
+    if (focusTarget) focusTarget.focus();
     toast(`${title} added — ${cleanText}`);
   };
 
   const openDiscover = () => {
-    $("#discoverModal").hidden = false;
-    $("#discoverStep").hidden = false;
-    $("#backfillStep").hidden = true;
-    pendingAdd = null;
-    $("#discoverSearch").value = "";
-    $("#rssFallback").hidden = true;
-    $("#discoverNext").hidden = true;
-    renderDiscover();
-    setTimeout(() => $("#discoverSearch").focus(), 30);
+    switchView("discover");
+    setTimeout(() => {
+      const input = $("#discoverSearch");
+      if (input) input.focus();
+    }, 30);
+  };
+
+  const startDiscoverSearch = () => {
+    discoverState.stack = [];
+    goDiscover({ kind: "home" }, false);
+    openDiscover();
   };
 
   const closeDiscover = () => { $("#discoverModal").hidden = true; };
@@ -2568,18 +3936,67 @@
 
   // Events
   document.addEventListener("click", (e) => {
-    if (e.target.closest("#openDiscover, [data-open-discover]")) { openDiscover(); return; }
-    if (e.target.closest("#closeDiscover")) { closeDiscover(); return; }
-    if (e.target.closest("#closeBackfill")) { closeDiscover(); return; }
-    if (e.target === $("#discoverModal")) { closeDiscover(); return; }
+    if (e.target.closest("#openDiscover, [data-open-discover]")) { startDiscoverSearch(); return; }
+    if (e.target.closest("[data-discover-home]")) { discoverState.stack = []; goDiscover({ kind: "home" }, false); return; }
+    if (e.target.closest("[data-discover-back]")) { backDiscover(); return; }
+    if (e.target.closest("#resetFilters")) {
+      discoverState.browse = resetAdvanced(discoverState.browse);
+      afterFilterChange();
+      return;
+    }
+    if (e.target.closest("[data-clear-all]")) {
+      const sort = discoverState.browse.sort;
+      discoverState.browse = { ...defaultBrowse(), sort };
+      afterFilterChange();
+      document.querySelector('[data-browse="genre"]')?.focus();
+      return;
+    }
+    const clearFilterBtn = e.target.closest("[data-clear-filter]");
+    if (clearFilterBtn) {
+      const key = clearFilterBtn.dataset.clearFilter;
+      const b = discoverState.browse;
+      const idx = [...document.querySelectorAll(".filter-chip")].indexOf(clearFilterBtn);
+      if (key === "genre" || key === "studio" || key === "language") b[key] = "";
+      else if (rangeSpecs[key]) b[key] = { min: rangeSpecs[key].min, max: rangeSpecs[key].max };
+      else if (key === "updatedDays") b.updatedDays = "";
+      else if (key === "hideExplicit") b.hideExplicit = false;
+      else if (key === "hideLibrary") b.hideLibrary = false;
+      else if (key.startsWith("format:")) b.formats = b.formats.filter((f) => f !== key.slice(7));
+      afterFilterChange();
+      const chipsAfter = [...document.querySelectorAll(".filter-chip")];
+      (chipsAfter[Math.min(idx, chipsAfter.length - 1)] || document.querySelector("#toggleAdvanced"))?.focus();
+      return;
+    }
+    const formatBtn = e.target.closest("[data-format]");
+    if (formatBtn) {
+      const id = formatBtn.dataset.format;
+      const formats = discoverState.browse.formats;
+      discoverState.browse.formats = formats.includes(id) ? formats.filter((f) => f !== id) : [...formats, id];
+      afterFilterChange();
+      return;
+    }
+    if (e.target.closest("#toggleAdvanced")) {
+      const panel = $("#advancedPanel");
+      if (panel) setAdvancedOpen(panel.hidden);
+      return;
+    }
+    if (e.target.closest("#closeAdvanced")) {
+      setAdvancedOpen(false, true);
+      return;
+    }
+    if (e.target.closest("#sheetScrim")) {
+      setAdvancedOpen(false, true);
+      return;
+    }
+    if (e.target.closest("#closeBackfill")) { closeBackfill(); return; }
+    if (e.target === $("#discoverModal")) { closeBackfill(); return; }
 
     if (e.target.closest("#backfillBack")) { closeBackfill(); return; }
     if (e.target.closest("#backfillConfirm")) { confirmBackfill(); return; }
 
     const backfillBtn = e.target.closest("[data-backfill]");
     if (backfillBtn) {
-      backfillChoice = backfillBtn.dataset.backfill;
-      renderBackfill();
+      setBackfillChoice(backfillBtn.dataset.backfill);
       return;
     }
 
@@ -2592,15 +4009,16 @@
       return;
     }
 
-    const addBtn = e.target.closest("[data-add-podcast]");
+    const addBtn = e.target.closest("[data-add-show]");
     if (addBtn) {
-      const item = discoverCatalog.find((p) => p.id === addBtn.dataset.addPodcast);
+      const item = showById(addBtn.dataset.addShow);
       if (!item) return;
+      const studio = studioById(item.studio);
       openBackfill({
         kind: "catalog",
         item,
         title: item.title,
-        author: item.author,
+        author: studio ? studio.name : "",
         count: item.episodes,
         colors: item.colors || ["#60a5fa", "#2563eb", "#1e3a8a"],
         glyph: item.glyph || "wave"
@@ -2608,8 +4026,18 @@
       return;
     }
 
+    const genreBtn = e.target.closest("[data-open-genre]");
+    if (genreBtn) { goDiscover({ kind: "genre", id: genreBtn.dataset.openGenre }); return; }
+
+    const studioBtn = e.target.closest("[data-open-studio]");
+    if (studioBtn) { goDiscover({ kind: "studio", id: studioBtn.dataset.openStudio }); return; }
+
+    const showBtn = e.target.closest("[data-open-show]");
+    if (showBtn) { goDiscover({ kind: "show", id: showBtn.dataset.openShow }); return; }
+
     if (e.target.closest("#pasteUrl")) {
       const form = $("#rssFallback");
+      if (!form) return;
       form.hidden = !form.hidden;
       if (!form.hidden) form.querySelector("input").focus();
       return;
@@ -2638,8 +4066,31 @@
       return;
     }
 
+    const cancelJobBtn = e.target.closest("[data-cancel-job]");
+    if (cancelJobBtn) {
+      const job = cancelJobBtn.closest(".job");
+      if (job) {
+        job.remove();
+        const remaining = document.querySelectorAll("#view-jobs .job").length;
+        const countPill = $("#activeJobCount");
+        if (countPill) countPill.textContent = `${remaining} running`;
+        const badge = $("#navJobBadge");
+        if (badge) {
+          badge.textContent = String(remaining);
+          badge.title = `${remaining} active job${remaining === 1 ? "" : "s"}`;
+          badge.hidden = remaining === 0;
+        }
+      }
+      toast("Job cancelled");
+      return;
+    }
+
     if (e.target.closest("[data-process]")) {
-      toast("Episode queued for cleaning");
+      const label = e.target.closest("[data-process]").textContent.trim();
+      if (label === "Cancel") toast("Episode cleaning cancelled");
+      else if (label === "Retry") toast("Episode queued for retry");
+      else if (label === "Clean now") toast("Episode queued for cleaning");
+      else toast("Episode queued for re-cleaning");
       return;
     }
 
@@ -2678,32 +4129,201 @@
 
     const segBtn = e.target.closest(".segmented button");
     if (segBtn) {
-      state.epFilter = segBtn.dataset.filter || "all";
+      const key = segBtn.dataset.filter || "all";
+      state.epFilter = key;
       const feed = feeds.find((f) => f.id === state.selectedId);
       const scroll = $("#detail").scrollTop;
       if (feed) renderDetail(feed);
       $("#detail").scrollTop = scroll;
+      document.querySelector(`.segmented button[data-filter="${key}"]`)?.focus();
       return;
     }
   });
 
   $("#search").addEventListener("input", renderFeedList);
-  $("#discoverSearch").addEventListener("input", renderDiscover);
+  $("#playerSeek").addEventListener("input", (e) => {
+    const p = state.player;
+    if (!p.duration) return;
+    p.pct = Math.min(100, Math.max(0, Number(e.currentTarget.value)));
+    updatePlayerProgress();
+  });
+  $("#waveform").addEventListener("click", (e) => {
+    const p = state.player;
+    if (!p.duration) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const pct = Math.min(100, Math.max(0, ((e.clientX - rect.left) / rect.width) * 100));
+    p.pct = pct;
+    updatePlayerProgress();
+  });
+  $("#discoverSearch").addEventListener("input", (e) => {
+    discoverState.query = e.currentTarget.value;
+    renderDiscoverBody();
+  });
 
-  $("#rssFallback").addEventListener("submit", (e) => {
+  const parseRangeInput = (raw) => {
+    const s = String(raw).trim().replace(/[,\s]/g, "");
+    if (s === "") return null;
+    const m = /^([\d.]+)([kKmM]?)$/.exec(s);
+    if (!m) return null;
+    let value = Number(m[1]);
+    if (!Number.isFinite(value)) return null;
+    if (m[2].toLowerCase() === "k") value *= 1000;
+    else if (m[2].toLowerCase() === "m") value *= 1000000;
+    return value;
+  };
+
+  const setRangeValue = (key, side, value, enforce = true) => {
+    const spec = rangeSpecs[key];
+    const r = discoverState.browse[key];
+    value = Math.min(spec.max, Math.max(spec.min, value));
+    value = spec.decimals ? Math.round(value * Math.pow(10, spec.decimals)) / Math.pow(10, spec.decimals) : Math.round(value / spec.step) * spec.step;
+    r[side] = value;
+    if (enforce && r.min > r.max) {
+      if (side === "min") r.max = r.min;
+      else r.min = r.max;
+    }
+  };
+
+  document.addEventListener("input", (e) => {
+    const slider = e.target.closest("[data-range-slider]");
+    const numInput = e.target.closest("[data-range-input]");
+    if (!slider && !numInput) return;
+    const el = slider || numInput;
+    const [key, side] = (slider ? slider.dataset.rangeSlider : numInput.dataset.rangeInput).split(":");
+    const spec = rangeSpecs[key];
+    let value;
+    if (slider) {
+      const raw = Number(el.value);
+      value = spec.log ? (raw <= 0 ? 0 : Math.round(Math.pow(10, raw))) : raw;
+      setRangeValue(key, side, value, true);
+    } else {
+      const parsed = parseRangeInput(el.value);
+      if (parsed === null) {
+        el.setAttribute("aria-invalid", "true");
+        return;
+      }
+      el.removeAttribute("aria-invalid");
+      setRangeValue(key, side, parsed, false);
+    }
+    syncRangeField(key, el);
+    refreshBrowseIndicators();
+  });
+
+  document.addEventListener("change", (e) => {
+    const sel = e.target.closest("[data-browse]");
+    if (sel) {
+      discoverState.browse[sel.dataset.browse] = sel.value;
+      refreshBrowseIndicators();
+      return;
+    }
+    const act = e.target.closest("[data-activity]");
+    if (act) {
+      discoverState.browse.updatedDays = act.value;
+      refreshBrowseIndicators();
+      return;
+    }
+    const ex = e.target.closest("[data-hide-explicit]");
+    if (ex) {
+      discoverState.browse.hideExplicit = ex.checked;
+      refreshBrowseIndicators();
+      return;
+    }
+    const hl = e.target.closest("[data-hide-library]");
+    if (hl) {
+      discoverState.browse.hideLibrary = hl.checked;
+      refreshBrowseIndicators();
+      return;
+    }
+    const num = e.target.closest("[data-range-input]");
+    if (!num) return;
+    const [key, side] = num.dataset.rangeInput.split(":");
+    const parsed = parseRangeInput(num.value);
+    if (parsed === null) {
+      num.setAttribute("aria-invalid", "true");
+      return;
+    }
+    num.removeAttribute("aria-invalid");
+    setRangeValue(key, side, parsed, true);
+    syncRangeField(key, null);
+    refreshBrowseIndicators();
+  });
+
+  document.addEventListener("pointerdown", (e) => {
+    const openPanel = $("#advancedPanel");
+    if (openPanel && !openPanel.hidden && !e.target.closest(".filter-popover-wrap") && !e.target.closest("#sheetScrim")) {
+      setAdvancedOpen(false);
+    }
+    const track = e.target.closest(".dual-range");
+    if (!track || e.target.matches("input")) return;
+    const key = track.dataset.range;
+    const spec = rangeSpecs[key];
+    const r = discoverState.browse[key];
+    const sLo = spec.sliderMin ?? spec.min;
+    const sHi = spec.sliderMax ?? spec.max;
+    const rect = track.getBoundingClientRect();
+    const pct = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    const rawPos = sLo + pct * (sHi - sLo);
+    const minPos = rangeToSlider(spec, r.min);
+    const maxPos = rangeToSlider(spec, r.max);
+    const toPx = (pos) => rect.left + ((pos - sLo) / (sHi - sLo)) * rect.width;
+    const minX = toPx(minPos);
+    const maxX = toPx(maxPos);
+    const dMin = Math.abs(e.clientX - minX);
+    const dMax = Math.abs(e.clientX - maxX);
+    const side = dMin <= dMax ? "min" : "max";
+    if (Math.abs(maxX - minX) > 4 && (side === "min" ? dMin : dMax) > 24) return;
+    let value = spec.log ? (rawPos <= 0 ? 0 : Math.round(Math.pow(10, rawPos))) : rawPos;
+    setRangeValue(key, side, value, true);
+    syncRangeField(key, null);
+    refreshBrowseIndicators();
+    const slider = document.querySelector(`[data-range-slider="${key}:${side}"]`);
+    if (slider) slider.focus({ preventScroll: true });
+  });
+
+  document.addEventListener("submit", (e) => {
+    const form = e.target.closest("#rssFallback");
+    if (!form) return;
     e.preventDefault();
-    const input = e.currentTarget.querySelector("input");
+    const input = form.querySelector("input");
     const url = input.value.trim();
     if (!url) return;
     let host = "RSS feed";
     try { host = new URL(url).hostname.replace(/^www\./, ""); } catch {}
-    e.currentTarget.reset();
-    e.currentTarget.hidden = true;
+    form.reset();
+    form.hidden = true;
     openBackfill({ kind: "rss", url, title: host, author: "RSS feed", count: null, colors: ["#60a5fa", "#2563eb", "#1e3a8a"], glyph: "wave" });
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !$("#discoverModal").hidden) closeDiscover();
+    if (e.key === "Escape") {
+      const panel = $("#advancedPanel");
+      if (panel && !panel.hidden) {
+        setAdvancedOpen(false, true);
+        return;
+      }
+      if (!$("#discoverModal").hidden) { closeBackfill(); return; }
+    }
+    if (!$("#discoverModal").hidden) {
+      const modal = $("#discoverModal");
+      if (e.key === "Tab") {
+        const focusables = [...modal.querySelectorAll("button, input, select, [tabindex]:not([tabindex='-1'])")].filter((el) => !el.disabled && el.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        return;
+      }
+      const radio = e.target.closest("[data-backfill]");
+      if (radio && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+        e.preventDefault();
+        const options = [...modal.querySelectorAll("[data-backfill]")];
+        const idx = options.indexOf(radio);
+        const next = options[(idx + (e.key === "ArrowDown" ? 1 : -1) + options.length) % options.length];
+        next.focus();
+        setBackfillChoice(next.dataset.backfill);
+      }
+    }
   });
 
   // Init
@@ -2713,6 +4333,7 @@
   applyTheme(savedTheme || (prefersLight ? "light" : "dark"));
 
   renderWaveform();
+  renderDiscoverBody();
   selectFeed("hardfork", false);
   loadPlayer("hardfork", 0, false);
   setPlaying(false);

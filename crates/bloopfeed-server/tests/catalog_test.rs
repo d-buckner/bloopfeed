@@ -1,7 +1,7 @@
 use std::sync::{Arc, Mutex};
 
 use async_trait::async_trait;
-use bloopfeed_server::catalog::{CachedCatalog, CatalogPodcast, PodcastCatalog};
+use bloopfeed_server::catalog::{parse_search_json, CachedCatalog, CatalogPodcast, PodcastCatalog};
 use bloopfeed_server::Clock;
 use bloopfeed_store::Store;
 use chrono::{DateTime, Duration, TimeZone, Utc};
@@ -62,6 +62,7 @@ impl PodcastCatalog for FakeCatalog {
             episode_count: Some(12),
             image_url: Some("https://img/art.jpg".to_string()),
             feed_url: "https://example.com/feed.xml".to_string(),
+            release_date: Some("2026-12-01T00:00:00Z".to_string()),
         }])
     }
 }
@@ -100,4 +101,24 @@ async fn cached_catalog_caches_trending_separately_and_does_not_cache_errors() {
     *inner.fail.lock().unwrap() = false;
     catalog.search("news").await.unwrap();
     assert_eq!(inner.calls(), vec!["", "news", "news"]);
+}
+
+#[test]
+fn parse_search_json_reads_release_date_and_episode_count() {
+    let body = r#"{"results":[{
+        "collectionId": 42,
+        "collectionName": "Test Show",
+        "artistName": "Test Studio",
+        "primaryGenreName": "Technology",
+        "trackCount": 120,
+        "artworkUrl600": "https://img/art.jpg",
+        "feedUrl": "https://example.com/feed.xml",
+        "contentAdvisoryRating": "Explicit",
+        "releaseDate": "2026-12-20T12:00:00Z"
+    }]}"#;
+    let parsed = parse_search_json(body).unwrap();
+    assert_eq!(parsed.len(), 1);
+    let show = &parsed[0];
+    assert_eq!(show.release_date.as_deref(), Some("2026-12-20T12:00:00Z"));
+    assert_eq!(show.episode_count, Some(120));
 }
