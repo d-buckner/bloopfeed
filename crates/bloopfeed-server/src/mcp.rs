@@ -18,7 +18,7 @@ use subtle::ConstantTimeEq;
 use rmcp::handler::server::ServerHandler;
 use rmcp::model::{
     CallToolRequestParams, CallToolResponse, CallToolResult, ContentBlock, ErrorCode,
-    Implementation, ListToolsResult, ServerCapabilities, ServerConfig, Tool,
+    Implementation, ListToolsResult, ServerCapabilities, ServerConfig, Tool, ToolAnnotations,
 };
 use rmcp::service::RequestContext;
 use rmcp::RoleServer;
@@ -42,7 +42,7 @@ pub fn tool_definitions() -> Vec<Tool> {
     service::method_registry()
         .iter()
         .map(|method| {
-            Tool::new(
+            let tool = Tool::new(
                 method.name,
                 method.description,
                 method
@@ -50,7 +50,12 @@ pub fn tool_definitions() -> Vec<Tool> {
                     .as_object()
                     .cloned()
                     .unwrap_or_default(),
-            )
+            );
+            if service::is_read_only(method.name) {
+                tool.annotate(ToolAnnotations::new().read_only(true))
+            } else {
+                tool
+            }
         })
         .collect()
 }
@@ -244,6 +249,15 @@ use std::sync::{Arc, RwLock};
             assert_eq!(tool.name, method.name);
             assert_eq!(tool.description.as_deref(), Some(method.description));
             assert_eq!(tool.input_schema["type"], "object");
+            let read_only = tool
+                .annotations
+                .as_ref()
+                .and_then(|annotations| annotations.read_only_hint);
+            if service::is_read_only(tool.name.as_ref()) {
+                assert_eq!(read_only, Some(true), "{} must be read only", tool.name);
+            } else {
+                assert_ne!(read_only, Some(true), "{} must not be read only", tool.name);
+            }
         }
     }
 
