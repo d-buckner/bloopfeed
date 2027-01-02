@@ -90,6 +90,9 @@ The CLI and the stdio MCP server work on the local database and do not need a
 running server process. `process_episode` queues a job; the server worker runs
 it when the server is up.
 
+The `search_podcasts` tool searches the catalog by name and returns each show's
+id and RSS feed URL, which `add_feed` accepts.
+
 When `bloopfeed serve` runs, it also serves the same tools as a streamable HTTP
 MCP endpoint at `/mcp`. Set `BLOOPFEED_MCP_TOKEN` to require the bearer
 `Authorization: Bearer <token>` on every request. When the variable is absent

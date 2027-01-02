@@ -24,6 +24,7 @@ use bloopfeed_store::{
 };
 use url::Url;
 
+use crate::catalog::{ItunesCatalog, PodcastCatalog};
 use crate::runtime::RuntimeFeedFetcher;
 use crate::sync::{FeedFetcher, DEFAULT_MAX_ATTEMPTS};
 use crate::{Clock, SystemClock};
@@ -49,6 +50,9 @@ pub struct Service {
     pub env: BTreeMap<String, String>,
     pub feed_fetcher: Arc<dyn FeedFetcher>,
     pub clock: Arc<dyn Clock>,
+    /// Podcast search catalog. The HTTP state shares its cached catalog;
+    /// `connect` builds a direct one for the CLI and stdio MCP server.
+    pub catalog: Option<Arc<dyn PodcastCatalog>>,
 }
 
 impl Service {
@@ -65,7 +69,14 @@ impl Service {
             env,
             feed_fetcher,
             clock,
+            catalog: None,
         }
+    }
+
+    /// Attaches a podcast catalog so `search_podcasts` can query it.
+    pub fn with_catalog(mut self, catalog: Arc<dyn PodcastCatalog>) -> Self {
+        self.catalog = Some(catalog);
+        self
     }
 
     // -- views ---------------------------------------------------------------
@@ -99,6 +110,22 @@ impl Service {
     }
 
     // -- feeds ---------------------------------------------------------------
+
+    /// Searches the podcast catalog by name or topic. Each result carries the
+    /// show id and the RSS feed URL that `add_feed` accepts.
+    pub async fn search_podcasts(
+        &self,
+        query: &str,
+    ) -> Result<Vec<bloopfeed_store::CatalogPodcast>, ServiceError> {
+        let catalog = self
+            .catalog
+            .as_ref()
+            .ok_or_else(|| ServiceError::Upstream("podcast search is not available".to_string()))?;
+        catalog
+            .search(query.trim())
+            .await
+            .map_err(ServiceError::Upstream)
+    }
 
     pub async fn list_feeds(&self) -> Result<Vec<FeedSummary>, ServiceError> {
         let feeds = self.store.list_feeds().await?;
@@ -629,13 +656,15 @@ pub async fn connect(
     let fetch_timeout = config.read().unwrap().llm.timeout_secs.clamp(10, 120);
     let feed_fetcher = Arc::new(RuntimeFeedFetcher::new(fetch_timeout)?);
     let clock: Arc<dyn Clock> = Arc::new(SystemClock);
+    let catalog = Arc::new(ItunesCatalog::new(10)?);
     let service = Service::new(
         store.clone(),
         config.clone(),
         env.clone(),
         feed_fetcher,
         clock,
-    );
+    )
+    .with_catalog(catalog);
     Ok((store, config, service))
 }
 
@@ -662,6 +691,22 @@ pub fn method_registry() -> &'static [MethodDef] {
                 handler: |svc, _args| {
                     let svc = svc.clone();
                     async move { Ok(json!({"feeds": svc.list_feeds().await?})) }.boxed()
+                },
+            },
+            MethodDef {
+                name: "search_podcasts",
+                description: "Search the podcast catalog by name. Returns each show id, title, author, and RSS feed URL; pass the feed URL to add_feed.",
+                input_schema: object_schema(&[("query", "string", "Podcast name or topic", true)]),
+                handler: |svc, args| {
+                    let svc = svc.clone();
+                    async move {
+                        let req: SearchPodcastsRequest = req(args)?;
+                        Ok(json!({
+                            "query": req.query,
+                            "results": svc.search_podcasts(&req.query).await?,
+                        }))
+                    }
+                    .boxed()
                 },
             },
             MethodDef {
@@ -863,6 +908,12 @@ pub async fn call_method(
 
 fn req<T: DeserializeOwned>(args: Value) -> Result<T, ServiceError> {
     serde_json::from_value(args).map_err(|e| ServiceError::BadRequest(e.to_string()))
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct SearchPodcastsRequest {
+    query: String,
 }
 
 #[derive(Deserialize)]

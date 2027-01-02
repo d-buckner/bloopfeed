@@ -6,9 +6,10 @@ use chrono::{DateTime, TimeZone, Utc};
 use bloopfeed_core::config::Config;
 use bloopfeed_core::feed::{Backfill, EpisodeInput};
 use bloopfeed_core::rss::ParsedFeed;
+use bloopfeed_server::catalog::PodcastCatalog;
 use bloopfeed_server::service::{self, Service, ServiceError};
 use bloopfeed_server::{Clock, FeedFetcher, FetchedFeed};
-use bloopfeed_store::Store;
+use bloopfeed_store::{CatalogPodcast, Store};
 
 #[derive(Clone, Default)]
 struct TestClock {
@@ -364,4 +365,44 @@ async fn connect_builds_a_service_from_a_data_dir() {
     drop(config);
     let (_store, config2, _svc) = service::connect(dir.path(), &BTreeMap::new()).await.unwrap();
     assert_eq!(config2.read().unwrap().llm.model, "persisted");
+}
+struct FixedCatalog;
+
+#[async_trait]
+impl PodcastCatalog for FixedCatalog {
+    async fn search(&self, query: &str) -> Result<Vec<CatalogPodcast>, String> {
+        if query != "tech" {
+            return Ok(Vec::new());
+        }
+        Ok(vec![CatalogPodcast {
+            id: "42".to_string(),
+            title: "Tech Show".to_string(),
+            author: "Someone".to_string(),
+            category: None,
+            episode_count: Some(10),
+            image_url: None,
+            feed_url: "https://feeds/tech.xml".to_string(),
+            release_date: None,
+        }])
+    }
+}
+
+#[tokio::test]
+async fn search_podcasts_tool_returns_catalog_results() {
+    let (svc, _) = harness().await;
+    let svc = svc.with_catalog(Arc::new(FixedCatalog));
+
+    let result = service::call_method(
+        &svc,
+        "search_podcasts",
+        serde_json::json!({"query": "tech"}),
+    )
+    .await
+    .unwrap();
+    assert_eq!(result["query"], "tech");
+    assert_eq!(result["results"][0]["id"], "42");
+    assert_eq!(result["results"][0]["feed_url"], "https://feeds/tech.xml");
+
+    let missing = service::call_method(&svc, "search_podcasts", serde_json::json!({})).await;
+    assert!(matches!(missing, Err(ServiceError::BadRequest(_))));
 }

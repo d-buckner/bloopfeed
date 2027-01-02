@@ -56,6 +56,7 @@ impl AppState {
             self.feed_fetcher.clone(),
             self.clock.clone(),
         )
+        .with_catalog(self.catalog.clone())
     }
 }
 
