@@ -6,8 +6,7 @@ bloopfeed is an ad-free RSS proxy for podcasts. A user adds a podcast RSS URL.
 bloopfeed fetches the feed, transcribes episodes, finds advertisement segments with
 an LLM, cuts the audio, and serves a new RSS feed with the clean audio.
 
-This project is a fresh rewrite of `podly_pure_podcasts`. It keeps the core
-product and replaces the Python stack with Rust, SQLite, and a SvelteKit SSR UI.
+It is built with Rust, SQLite, and a SvelteKit SSR UI.
 
 ## Goals
 
@@ -323,8 +322,7 @@ and caches the results, then reads RSS feeds to add language, average episode
 length, and the last episode date. Ratings and format tags are not available
 from these sources yet.
 
-The visual system follows the original Podly design direction, renamed for
-bloopfeed: quiet neutral surfaces, one signal accent, status chips with tints,
+The visual system uses quiet neutral surfaces, one signal accent, status chips with tints,
 system fonts, tabular numerals, and motion that respects
 `prefers-reduced-motion`. See `docs/UI.md`.
 

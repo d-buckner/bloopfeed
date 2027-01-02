@@ -4,9 +4,9 @@ bloopfeed is an ad-free RSS proxy for podcasts. Add a podcast RSS URL. bloopfeed
 fetches the feed, transcribes new episodes, finds advertisement segments with an
 LLM, removes them with FFmpeg, and serves a new RSS feed with the clean audio.
 
-This began as a fresh Rust rewrite of Podly Pure Podcasts. It uses SQLite, a SvelteKit
-SSR UI, and OpenAI-compatible LLM and transcription endpoints. Any local
-`llama.cpp`, Ollama, or `whisper.cpp` server that speaks the OpenAI API works.
+It uses SQLite, a SvelteKit SSR UI, and OpenAI-compatible LLM and transcription
+endpoints. Any local `llama.cpp`, Ollama, or `whisper.cpp` server that speaks the
+OpenAI API works.
 
 ## Current state
 
@@ -138,6 +138,7 @@ Common settings:
 | `BLOOPFEED_INCLUDE_UNPROCESSED` | Show unprocessed episodes in the RSS feed |
 | `BLOOPFEED_AUTO_CLEAN_NEW_EPISODES` | Queue new episodes automatically |
 | `BLOOPFEED_FEED_REFRESH_MINUTES` | Background refresh period |
+| `BLOOPFEED_CLEANUP_RETENTION_DAYS` | Delete cleaned audio after this many days, default keep |
 | `BLOOPFEED_REQUIRE_AUTH` | Require login for API, RSS, and audio |
 | `BLOOPFEED_ADMIN_USERNAME` | Local admin username |
 | `BLOOPFEED_ADMIN_PASSWORD` | Bootstrap password for the first admin account |
@@ -179,8 +180,8 @@ npm --prefix web run build
 Live model tests are ignored by default. They call an OpenAI-compatible endpoint
 and use `https://inference.thebloud.org/v1` with `qwen4-35b-a3b` for the LLM
 and `whisper-large-v3-turbo` for speech to text unless you set
-`BLOOPFEED_LIVE_BASE_URL`, `BLOOPFEED_LIVE_LLM_MODEL`, or
-`BLOOPFEED_LIVE_STT_MODEL`.
+`BLOOPFEED_LIVE_BASE_URL`, `BLOOPFEED_LIVE_API_KEY`, `BLOOPFEED_LIVE_LLM_MODEL`,
+or `BLOOPFEED_LIVE_STT_MODEL`.
 
 ```bash
 cargo test -p bloopfeed-media --test live_models -- --ignored --nocapture
