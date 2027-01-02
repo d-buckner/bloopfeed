@@ -895,6 +895,16 @@ pub fn find_method(name: &str) -> Option<&'static MethodDef> {
     method_registry().iter().find(|method| method.name == name)
 }
 
+/// Whether a registry method only reads state. The MCP server publishes this
+/// as `readOnlyHint`, so an untrusted harness runs read tools without
+/// approval and asks before a write.
+pub fn is_read_only(name: &str) -> bool {
+    matches!(
+        name,
+        "list_feeds" | "search_podcasts" | "list_episodes" | "list_jobs" | "get_config"
+    )
+}
+
 /// Dispatches one registry method. Used by the CLI and the MCP server.
 pub async fn call_method(
     service: &Service,
