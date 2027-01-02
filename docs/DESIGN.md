@@ -172,7 +172,9 @@ Adapters with real I/O:
 - `cli`: registry-driven commands. `bloopfeed <method> --key value` dispatches
   through the same registry, so a new service method becomes a CLI command
   with no extra code.
-- `mcp`: an MCP stdio server. Tools are generated from the same registry.
+- `mcp`: an MCP server on stdio (`bloopfeed mcp`) and on streamable HTTP at
+  `/mcp` when `serve` runs. The HTTP endpoint requires the bearer in
+  `BLOOPFEED_MCP_TOKEN`. Tools are generated from the same registry.
 - `sync`: the `FeedFetcher` port and conditional GET types.
 - `worker`: claims jobs, runs the pipeline, writes results, handles retries.
 - `oidc`: OpenID Connect discovery, authorization URL, code exchange, ID token

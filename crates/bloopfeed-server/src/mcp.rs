@@ -1,12 +1,24 @@
-//! MCP server on stdio. Tools are generated from the service method
-//! registry, so every service method is an MCP tool with no extra code.
-//! The server runs locally against the local database; there is no auth.
+//! MCP server. Tools are generated from the service method registry, so every
+//! service method is an MCP tool with no extra code. `serve` mounts the
+//! streamable-HTTP transport at `/mcp`, guarded by the `BLOOPFEED_MCP_TOKEN`
+//! bearer; the `mcp` command runs the stdio transport, which has no auth.
 
+use std::sync::Arc;
+
+use axum::extract::{Request, State};
+use axum::http::{header, StatusCode};
+use axum::middleware::Next;
+use axum::response::{IntoResponse, Response};
+use axum::{Json, Router};
+use rmcp::transport::streamable_http_server::{
+    session::local::LocalSessionManager, StreamableHttpServerConfig, StreamableHttpService,
+};
+use subtle::ConstantTimeEq;
 
 use rmcp::handler::server::ServerHandler;
 use rmcp::model::{
     CallToolRequestParams, CallToolResponse, CallToolResult, ContentBlock, ErrorCode,
-    ListToolsResult, ServerConfig, Tool,
+    Implementation, ListToolsResult, ServerCapabilities, ServerConfig, Tool,
 };
 use rmcp::service::RequestContext;
 use rmcp::RoleServer;
@@ -60,7 +72,8 @@ pub async fn invoke_tool(service: &Service, name: &str, arguments: Value) -> Cal
 
 impl ServerHandler for BloopfeedMcp {
     fn get_info(&self) -> ServerConfig {
-        ServerConfig::default()
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
+            .with_server_info(Implementation::new("bloopfeed", env!("CARGO_PKG_VERSION")))
     }
 
     async fn list_tools(
@@ -96,6 +109,45 @@ impl ServerHandler for BloopfeedMcp {
     fn get_tool(&self, name: &str) -> Option<Tool> {
         tool_definitions().into_iter().find(|tool| tool.name == name)
     }
+}
+
+/// Builds the streamable-HTTP MCP router mounted at `/mcp`. Every request must
+/// present the configured bearer as `Authorization: Bearer <token>`. An absent
+/// or empty token locks the endpoint rather than opening it.
+pub fn http_router(service: Service, bearer: Option<String>) -> Router {
+    let mcp_service = StreamableHttpService::new(
+        move || Ok(BloopfeedMcp::new(service.clone())),
+        Arc::new(LocalSessionManager::default()),
+        StreamableHttpServerConfig::default(),
+    );
+    Router::new()
+        .nest_service("/mcp", mcp_service)
+        .layer(axum::middleware::from_fn_with_state(
+            bearer.unwrap_or_default(),
+            require_bearer,
+        ))
+}
+
+async fn require_bearer(State(expected): State<String>, request: Request, next: Next) -> Response {
+    let presented = request
+        .headers()
+        .get(header::AUTHORIZATION)
+        .and_then(|value| value.to_str().ok())
+        .and_then(|value| value.strip_prefix("Bearer "))
+        .map(str::trim);
+    if let Some(token) = presented {
+        if !expected.is_empty()
+            && token.as_bytes().ct_eq(expected.as_bytes()).into()
+        {
+            return next.run(request).await;
+        }
+    }
+    (
+        StatusCode::UNAUTHORIZED,
+        [(header::WWW_AUTHENTICATE, "Bearer")],
+        Json(serde_json::json!({"error": "unauthorized"})),
+    )
+        .into_response()
 }
 
 /// Runs the MCP server on stdio until the client disconnects.
@@ -219,5 +271,84 @@ use std::sync::{Arc, RwLock};
         assert!(failed.is_error.unwrap_or(false));
         let bad_args = invoke_tool(&service, "add_feed", serde_json::json!({})).await;
         assert!(bad_args.is_error.unwrap_or(false));
+    }
+
+    async fn post(router: &Router, bearer: Option<&str>, session: Option<&str>, body: serde_json::Value) -> axum::response::Response {
+        use axum::body::Body;
+        use tower::ServiceExt;
+
+        let mut builder = axum::http::Request::builder()
+            .method("POST")
+            .uri("http://localhost/mcp")
+            .header(header::HOST, "localhost")
+            .header(header::CONTENT_TYPE, "application/json")
+            .header(header::ACCEPT, "application/json, text/event-stream");
+        if let Some(token) = bearer {
+            builder = builder.header(header::AUTHORIZATION, format!("Bearer {token}"));
+        }
+        if let Some(session) = session {
+            builder = builder.header("mcp-session-id", session);
+        }
+        let request = builder.body(Body::from(serde_json::to_vec(&body).unwrap())).unwrap();
+        router.clone().oneshot(request).await.unwrap()
+    }
+
+    #[tokio::test]
+    async fn http_transport_requires_bearer_and_list_tools() {
+        let service = test_service().await;
+        let router = http_router(service, Some("secret".to_string()));
+        let initialize = serde_json::json!({
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+                "protocolVersion": "2025-03-26",
+                "capabilities": {},
+                "clientInfo": {"name": "test", "version": "1"}
+            }
+        });
+
+        for bearer in [None, Some("wrong")] {
+            let resp = post(&router, bearer, None, initialize.clone()).await;
+            assert_eq!(resp.status(), StatusCode::UNAUTHORIZED, "bearer {bearer:?}");
+        }
+
+        let resp = post(&router, Some("secret"), None, initialize).await;
+        assert_eq!(resp.status(), StatusCode::OK);
+        let session = resp
+            .headers()
+            .get("mcp-session-id")
+            .unwrap()
+            .to_str()
+            .unwrap()
+            .to_string();
+        let body = axum::body::to_bytes(resp.into_body(), usize::MAX).await.unwrap();
+        let text = String::from_utf8_lossy(&body);
+        assert!(text.contains("\"name\":\"bloopfeed\""), "{text}");
+        assert!(text.contains("\"tools\":{}"), "{text}");
+
+        post(&router, Some("secret"), Some(&session), serde_json::json!({
+            "jsonrpc": "2.0",
+            "method": "notifications/initialized"
+        }))
+        .await;
+        let resp = post(&router, Some("secret"), Some(&session), serde_json::json!({
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "tools/list"
+        }))
+        .await;
+        assert_eq!(resp.status(), StatusCode::OK);
+        let body = axum::body::to_bytes(resp.into_body(), usize::MAX).await.unwrap();
+        let text = String::from_utf8_lossy(&body);
+        assert!(text.contains("\"name\":\"add_feed\""), "{text}");
+    }
+
+    #[tokio::test]
+    async fn http_transport_locks_without_configured_bearer() {
+        let service = test_service().await;
+        let router = http_router(service, None);
+        let resp = post(&router, Some(""), None, serde_json::json!({})).await;
+        assert_eq!(resp.status(), StatusCode::UNAUTHORIZED);
     }
 }
