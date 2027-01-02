@@ -60,7 +60,9 @@ impl AppState {
 }
 
 pub fn build_router(state: AppState) -> Router {
-    Router::new()
+    let mcp_bearer = state.env.get("BLOOPFEED_MCP_TOKEN").cloned();
+    let mcp = crate::mcp::http_router(state.service(), mcp_bearer);
+    let base = Router::new()
         .route("/api/health", get(health))
         .route("/api/me", get(me))
         .route("/api/login", post(login))
@@ -84,7 +86,8 @@ pub fn build_router(state: AppState) -> Router {
         .route("/feeds/{uuid}/rss.xml", get(rss_route))
         .route("/audio/{file}", get(audio_route))
         .fallback(serve_ui)
-        .with_state(state)
+        .with_state(state);
+    base.merge(mcp)
 }
 
 #[derive(Debug)]
