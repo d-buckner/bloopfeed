@@ -468,6 +468,7 @@ fn catalog_podcast(id: &str, title: &str, author: &str, category: &str) -> Catal
         episode_count: Some(10),
         image_url: Some(format!("https://img/{id}.jpg")),
         feed_url: format!("https://feeds/{id}"),
+        release_date: Some("2026-12-01T00:00:00Z".to_string()),
     }
 }
 
@@ -494,6 +495,7 @@ async fn catalog_cache_records_searches_and_text_searches_cached_podcasts() {
         .await
         .unwrap();
     assert_eq!(ordered.iter().map(|p| p.id.as_str()).collect::<Vec<_>>(), vec!["1", "2", "3"]);
+    assert_eq!(ordered[0].release_date.as_deref(), Some("2026-12-01T00:00:00Z"));
 
     let title_match = db.store.search_cached_catalog("hard", 10).await.unwrap();
     assert_eq!(title_match.iter().map(|p| p.id.as_str()).collect::<Vec<_>>(), vec!["1"]);
@@ -501,6 +503,15 @@ async fn catalog_cache_records_searches_and_text_searches_cached_podcasts() {
     let author_match = db.store.search_cached_catalog("new york", 10).await.unwrap();
     assert_eq!(author_match.len(), 2);
     assert!(author_match.iter().all(|p| p.author == "The New York Times"));
+
+    let by_id = db
+        .store
+        .get_cached_catalog_podcast("1")
+        .await
+        .unwrap()
+        .expect("cached show exists");
+    assert_eq!(by_id.title, "Hard Fork");
+    assert!(db.store.get_cached_catalog_podcast("missing").await.unwrap().is_none());
 
     let category_match = db.store.search_cached_catalog("econ", 10).await.unwrap();
     assert_eq!(category_match.iter().map(|p| p.id.as_str()).collect::<Vec<_>>(), vec!["3"]);

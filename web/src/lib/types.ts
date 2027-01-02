@@ -88,9 +88,25 @@ export interface PodcastSearchResult {
   episode_count: number | null;
   image_url: string | null;
   feed_url: string;
+  release_date?: string | null;
 }
 
 export interface PodcastSearchResponse {
   query: string;
   results: PodcastSearchResult[];
+}
+
+export interface PodcastDiscoverResponse {
+  results: PodcastSearchResult[];
+}
+
+export interface CatalogEpisode {
+  title: string;
+  release_date: string | null;
+  duration_secs: number | null;
+  image_url: string | null;
+}
+
+export interface CatalogEpisodesResponse {
+  episodes: CatalogEpisode[];
 }

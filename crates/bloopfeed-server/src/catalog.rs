@@ -1,9 +1,10 @@
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
 use async_trait::async_trait;
 use chrono::Duration;
 use bloopfeed_store::Store;
+use futures_util::stream::{self, StreamExt};
 use serde::Deserialize;
 
 use crate::Clock;
@@ -13,6 +14,21 @@ const ITUNES_LOOKUP_URL: &str = "https://itunes.apple.com/lookup";
 const TOP_CHART_URL: &str =
     "https://rss.marketingtools.apple.com/api/v2/us/podcasts/top/25/podcasts.json";
 const SEARCH_LIMIT: u32 = 24;
+const DISCOVER_LIMIT: usize = 60;
+pub const DISCOVER_CACHE_KEY: &str = "@discover";
+pub const CATALOG_DISCOVER_REFRESH_SECS: i64 = 6 * 3600;
+const DISCOVER_QUERIES: &[&str] = &[
+    "technology",
+    "news",
+    "comedy",
+    "science",
+    "history",
+    "business",
+    "society & culture",
+    "design",
+    "true crime",
+    "health",
+];
 pub const CATALOG_CACHE_TTL_SECS: i64 = 3600;
 
 pub use bloopfeed_store::CatalogPodcast;
@@ -21,6 +37,16 @@ pub use bloopfeed_store::CatalogPodcast;
 pub trait PodcastCatalog: Send + Sync {
     /// Search by term. An empty query returns the trending list.
     async fn search(&self, query: &str) -> Result<Vec<CatalogPodcast>, String>;
+
+    /// Browse catalog list for Discover. The default reuses trending search.
+    async fn discover(&self) -> Result<Vec<CatalogPodcast>, String> {
+        self.search("").await
+    }
+
+    /// Rebuild the cached Discover catalog. The default reuses discover.
+    async fn refresh_discover(&self) -> Result<Vec<CatalogPodcast>, String> {
+        self.discover().await
+    }
 }
 
 pub struct ItunesCatalog {
@@ -93,6 +119,51 @@ impl ItunesCatalog {
     }
 }
 
+impl ItunesCatalog {
+    async fn validate_and_enrich_feeds(&self, items: Vec<CatalogPodcast>) -> Vec<CatalogPodcast> {
+        let client = self.client.clone();
+        let len = items.len();
+        let jobs = items.into_iter().enumerate().collect::<Vec<_>>();
+        let updates = stream::iter(jobs)
+            .map(|(index, item)| {
+                let client = client.clone();
+                async move {
+                    let url = item.feed_url.clone();
+                    let response = client.get(&url).send().await.ok()?;
+                    if !response.status().is_success() {
+                        return None;
+                    }
+                    let bytes = response.bytes().await.ok()?;
+                    let feed = bloopfeed_core::rss::parse_feed(&bytes).ok()?;
+                    if feed.episodes.is_empty() {
+                        return None;
+                    }
+                    Some((index, item, feed))
+                }
+            })
+            .buffer_unordered(8)
+            .collect::<Vec<_>>()
+            .await;
+        let mut slots: Vec<Option<CatalogPodcast>> = vec![None; len];
+        for (index, mut item, feed) in updates.into_iter().flatten() {
+            apply_feed_metadata(&mut item, &feed);
+            if let Some(slot) = slots.get_mut(index) {
+                *slot = Some(item);
+            }
+        }
+        slots.into_iter().flatten().collect()
+    }
+}
+
+fn apply_feed_metadata(item: &mut CatalogPodcast, feed: &bloopfeed_core::rss::ParsedFeed) {
+    if let Some(latest) = feed.episodes.iter().filter_map(|episode| episode.release_date).max() {
+        item.release_date = Some(latest.to_rfc3339_opts(chrono::SecondsFormat::Secs, true));
+    }
+    if item.episode_count.is_none() && !feed.episodes.is_empty() {
+        item.episode_count = Some(feed.episodes.len() as u32);
+    }
+}
+
 #[async_trait]
 impl PodcastCatalog for ItunesCatalog {
     async fn search(&self, query: &str) -> Result<Vec<CatalogPodcast>, String> {
@@ -102,6 +173,46 @@ impl PodcastCatalog for ItunesCatalog {
         } else {
             self.search_term(term).await
         }
+    }
+
+    async fn discover(&self) -> Result<Vec<CatalogPodcast>, String> {
+        let mut merged: Vec<CatalogPodcast> = Vec::new();
+        let mut seen: HashSet<String> = HashSet::new();
+        if let Ok(trending) = self.trending().await {
+            for item in trending {
+                if seen.insert(item.id.clone()) && merged.len() < DISCOVER_LIMIT {
+                    merged.push(item);
+                }
+            }
+        }
+        let results = futures_util::future::join_all(
+            DISCOVER_QUERIES.iter().map(|term| self.search_term(term)),
+        )
+        .await;
+        let mut last_error = None;
+        for result in results {
+            match result {
+                Ok(list) => {
+                    for item in list {
+                        if merged.len() >= DISCOVER_LIMIT {
+                            break;
+                        }
+                        if seen.insert(item.id.clone()) {
+                            merged.push(item);
+                        }
+                    }
+                }
+                Err(err) => last_error = Some(err),
+            }
+        }
+        if merged.is_empty() {
+            return Err(last_error.unwrap_or_else(|| "catalog unavailable".to_string()));
+        }
+        let valid = self.validate_and_enrich_feeds(merged).await;
+        if valid.is_empty() {
+            return Err(last_error.unwrap_or_else(|| "no valid catalog feeds".to_string()));
+        }
+        Ok(valid)
     }
 }
 
@@ -131,6 +242,8 @@ struct ItunesSearchItem {
     artwork_url_100: Option<String>,
     #[serde(rename = "feedUrl")]
     feed_url: Option<String>,
+    #[serde(rename = "releaseDate")]
+    release_date: Option<String>,
 }
 
 fn search_item_to_podcast(item: &ItunesSearchItem) -> Option<CatalogPodcast> {
@@ -154,6 +267,7 @@ fn search_item_to_podcast(item: &ItunesSearchItem) -> Option<CatalogPodcast> {
             .clone()
             .or_else(|| item.artwork_url_100.clone()),
         feed_url,
+        release_date: item.release_date.clone(),
     })
 }
 
@@ -232,6 +346,7 @@ fn merge_trending(items: Vec<TopItem>, lookup_body: &str) -> Result<Vec<CatalogP
                 episode_count: lookup.track_count,
                 image_url: item.artwork_url_100.or_else(|| lookup.artwork_url_100.clone()),
                 feed_url,
+                release_date: lookup.release_date.clone(),
             })
         })
         .collect())
@@ -317,6 +432,27 @@ impl PodcastCatalog for CachedCatalog {
             }
         }
     }
+
+    async fn discover(&self) -> Result<Vec<CatalogPodcast>, String> {
+        let cached = self
+            .store
+            .list_cached_catalog_search(DISCOVER_CACHE_KEY, 500)
+            .await
+            .map_err(|e| e.to_string())?;
+        if !cached.is_empty() {
+            return Ok(cached);
+        }
+        self.refresh_discover().await
+    }
+
+    async fn refresh_discover(&self) -> Result<Vec<CatalogPodcast>, String> {
+        let items = self.inner.discover().await?;
+        self.store
+            .record_catalog_search(DISCOVER_CACHE_KEY, &items, self.clock.now())
+            .await
+            .map_err(|e| e.to_string())?;
+        Ok(items)
+    }
 }
 
 #[cfg(test)]
@@ -351,6 +487,7 @@ mod tests {
                 episode_count: Some(48),
                 image_url: Some("https://img/600.jpg".to_string()),
                 feed_url: "https://feeds.simplecast.com/6HKOhNgS".to_string(),
+                release_date: None,
             }]
         );
     }
@@ -407,4 +544,79 @@ mod tests {
         assert_eq!(merged[1].title, "The Daily");
         assert_eq!(merged[1].image_url.as_deref(), Some("https://img/daily.jpg"));
     }
+
+    use bloopfeed_core::feed::EpisodeInput;
+    use bloopfeed_core::rss::ParsedFeed;
+    use chrono::{TimeZone, Utc};
+
+    fn podcast() -> CatalogPodcast {
+        CatalogPodcast {
+            id: "1".to_string(),
+            title: "Show".to_string(),
+            author: "Studio".to_string(),
+            category: Some("Technology".to_string()),
+            episode_count: None,
+            image_url: None,
+            feed_url: "https://example.com/feed.xml".to_string(),
+            release_date: None,
+        }
+    }
+
+    #[test]
+    fn feed_metadata_sets_last_date_and_count() {
+        let mut item = podcast();
+        let feed = ParsedFeed {
+            title: "Show".to_string(),
+            description: None,
+            author: None,
+            image_url: None,
+            language: Some("en-US".to_string()),
+            episodes: vec![
+                EpisodeInput {
+                    guid: "a".to_string(),
+                    download_url: "https://cdn/a.mp3".to_string(),
+                    title: "A".to_string(),
+                    description: None,
+                    release_date: Some(Utc.with_ymd_and_hms(2026, 12, 1, 0, 0, 0).unwrap()),
+                    duration_secs: Some(1200.0),
+                    image_url: None,
+                    season: None,
+                    episode_number: None,
+                },
+                EpisodeInput {
+                    guid: "b".to_string(),
+                    download_url: "https://cdn/b.mp3".to_string(),
+                    title: "B".to_string(),
+                    description: None,
+                    release_date: Some(Utc.with_ymd_and_hms(2026, 12, 20, 0, 0, 0).unwrap()),
+                    duration_secs: Some(1800.0),
+                    image_url: None,
+                    season: None,
+                    episode_number: None,
+                },
+            ],
+        };
+        apply_feed_metadata(&mut item, &feed);
+        assert_eq!(item.release_date.as_deref(), Some("2026-12-20T00:00:00Z"));
+        assert_eq!(item.episode_count, Some(2));
+    }
+
+    #[test]
+    fn feed_metadata_keeps_existing_release_date_and_count_when_missing() {
+        let mut item = podcast();
+        item.release_date = Some("2026-11-01T00:00:00Z".to_string());
+        item.episode_count = Some(10);
+        let feed = ParsedFeed {
+            title: "Show".to_string(),
+            description: None,
+            author: None,
+            image_url: None,
+            language: None,
+            episodes: Vec::new(),
+        };
+        apply_feed_metadata(&mut item, &feed);
+        assert_eq!(item.release_date.as_deref(), Some("2026-11-01T00:00:00Z"));
+        assert_eq!(item.episode_count, Some(10));
+    }
+
 }

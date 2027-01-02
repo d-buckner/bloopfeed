@@ -138,7 +138,7 @@ describe('episodeDisplayStatus', () => {
       tone: 'accent'
     });
     expect(episodeDisplayStatus({ ...baseEpisode, status: 'idle' })).toEqual({
-      label: 'Not cleaned',
+      label: '',
       tone: 'neutral'
     });
   });

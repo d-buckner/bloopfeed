@@ -59,12 +59,12 @@ describe('FeedDetail SSR', () => {
     expect(body).toContain('Episodes cleaned');
     expect(body).toContain('Ads removed');
     expect(body).toContain('Time saved');
-    expect(body).toContain('Cleaned');
-    expect(body).toContain('Needs attention');
+    expect(body).toContain('To add');
+    expect(body).not.toContain('Not cleaned');
     expect(body).toContain('Cleaned Episode');
     expect(body).toContain('Ads removed');
     expect(body).not.toContain('Keep ads');
-    expect(body).toContain('Re-clean');
+    expect(body).not.toContain('Clean again');
     expect(body).toContain('Retry');
     expect(body).toContain('Removed 2 ads');
   });

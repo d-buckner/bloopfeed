@@ -43,10 +43,52 @@
       player.duration = audio.duration;
     }
   }
+
+  function totalDuration() {
+    return player.duration || player.current?.durationSecs || 0;
+  }
+
+  function seekTo(seconds: number) {
+    if (!player.current) return;
+    const total = totalDuration();
+    if (!total) return;
+    const clamped = Math.min(total, Math.max(0, seconds));
+    player.currentTime = clamped;
+    if (audio) {
+      try {
+        audio.currentTime = clamped;
+      } catch {
+        // metadata may not be loaded yet
+      }
+    }
+  }
+
+  function onSeekInput(event: Event & { currentTarget: HTMLInputElement }) {
+    seekTo((Number(event.currentTarget.value) / 100) * totalDuration());
+  }
+
+  function onWaveformClick(event: MouseEvent & { currentTarget: HTMLButtonElement }) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const fraction = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+    seekTo(fraction * totalDuration());
+  }
 </script>
 
 <footer class="player {player.playing ? 'playing' : ''}">
   <div class="player-progress" style={`width: ${pct}%`}></div>
+  <input
+    class="player-seek"
+    type="range"
+    min="0"
+    max="100"
+    step="0.1"
+    value={Math.round(pct * 10) / 10}
+    disabled={!player.current}
+    aria-label="Seek preview"
+    aria-valuetext={`${formatDuration(player.currentTime)} of ${formatDuration(totalDuration())}`}
+    oninput={onSeekInput}
+  />
   <div class="player-now">
     {#if player.current}
       <FeedArt
@@ -100,14 +142,20 @@
         <Icon name="skip-forward" />
       </button>
     </div>
-    <div class="waveform" aria-hidden="true">
+    <button
+      class="waveform"
+      type="button"
+      tabindex="-1"
+      aria-label="Seek preview in waveform"
+      onclick={onWaveformClick}
+    >
       {#each bars as height, i (i)}
         <span
           class="wave-bar {i / bars.length < pct / 100 ? 'accent' : ''}"
           style={`height:${height}px;--i:${i}`}
         ></span>
       {/each}
-    </div>
+    </button>
     <div class="player-time mono">
       {formatDuration(player.currentTime)} / {formatDuration(player.duration || player.current?.durationSecs)}
     </div>
@@ -164,7 +212,79 @@
     width: 0;
     background: linear-gradient(90deg, var(--accent), var(--accent-bright));
     box-shadow: 0 0 12px rgba(96, 165, 250, 0.6);
-    transition: width 300ms linear;
+    transition: width 140ms linear;
+    pointer-events: none;
+  }
+
+  .player-progress::after {
+    content: '';
+    position: absolute;
+    right: -5px;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent-bright);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+    transform: translateY(-50%) scale(0.75);
+    transition: transform 140ms ease;
+  }
+
+  .player:hover .player-progress::after,
+  .player.playing .player-progress::after,
+  .player:has(.player-seek:focus-visible) .player-progress::after {
+    transform: translateY(-50%) scale(1);
+  }
+
+  .player-seek {
+    position: absolute;
+    top: -7px;
+    left: 0;
+    width: 100%;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    z-index: 6;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .player-seek:disabled {
+    cursor: default;
+  }
+
+  .player-seek::-webkit-slider-runnable-track {
+    height: 18px;
+    background: transparent;
+  }
+
+  .player-seek::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 18px;
+    background: transparent;
+  }
+
+  .player-seek::-moz-range-track {
+    height: 18px;
+    background: transparent;
+  }
+
+  .player-seek::-moz-range-thumb {
+    width: 12px;
+    height: 18px;
+    background: transparent;
+    border: none;
+  }
+
+  .player-seek:focus-visible {
+    outline: none;
+  }
+
+  .player:has(.player-seek:focus-visible) .player-progress {
+    box-shadow: var(--shadow-ring);
   }
 
   .player-now {
@@ -275,6 +395,17 @@
     display: flex;
     align-items: center;
     gap: 2px;
+    appearance: none;
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .waveform:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-ring);
+    border-radius: 6px;
   }
 
   .wave-bar {
@@ -355,9 +486,12 @@
     }
 
     .waveform,
-    .player-time,
     .player-right {
       display: none;
+    }
+
+    .player-time {
+      font-size: 11px;
     }
   }
 </style>

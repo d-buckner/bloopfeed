@@ -304,13 +304,22 @@ Routes:
 - `/login`: login form.
 - `/`: feed list and selected feed episode list. Two-pane layout above 1024px.
   The load fetches feeds and the selected feed's episodes from the API.
+- `/discover`: catalog directory. It loads `/api/podcasts/discover` and lets
+  the user filter by genre, studio, language, episode length, episode count,
+  last updated, explicit, and library state. It also has genre, studio, and
+  show pages and adds a show through the normal backfill dialog.
 - `/feeds/[id]`: same detail view for deep links.
 - `/jobs`: active and recent jobs, auto-refreshed with a small client interval.
 - `/settings`: configuration form grouped by named endpoints, ad detection,
   transcription, and processing. LLM and transcription model pickers load
   models from the selected endpoint. Environment-locked fields are disabled
-  and labeled. The discover modal searches the catalog through the API.
-  Server-level settings stay in the config patch and environment variables.
+  and labeled. Server-level settings stay in the config patch and environment
+  variables.
+
+The catalog uses Apple top charts and genre search queries. The backend merges
+and caches the results, then reads RSS feeds to add language, average episode
+length, and the last episode date. Ratings and format tags are not available
+from these sources yet.
 
 The visual system follows the original Podly design direction, renamed for
 bloopfeed: quiet neutral surfaces, one signal accent, status chips with tints,

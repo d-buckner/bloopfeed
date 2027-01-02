@@ -5,7 +5,10 @@ use std::time::Duration;
 use bloopfeed_core::auth::hash_password;
 use bloopfeed_core::config::Config;
 use bloopfeed_server::runtime::{RuntimeFeedFetcher, RuntimeIoFactory};
-use bloopfeed_server::catalog::{CachedCatalog, ItunesCatalog, CATALOG_CACHE_TTL_SECS};
+use bloopfeed_server::catalog::{
+    CachedCatalog, ItunesCatalog, PodcastCatalog, CATALOG_CACHE_TTL_SECS,
+    CATALOG_DISCOVER_REFRESH_SECS, DISCOVER_CACHE_KEY,
+};
 use bloopfeed_server::models::OpenAiModelLister;
 use bloopfeed_server::{build_router, cli, mcp, service, AppState, Clock, SystemClock, Worker};
 use bloopfeed_store::Store;
@@ -95,6 +98,36 @@ async fn run_serve() -> Result<(), Box<dyn std::error::Error>> {
         clock.clone(),
         chrono::Duration::seconds(CATALOG_CACHE_TTL_SECS),
     ));
+    let needs_catalog_refresh = match store
+        .catalog_search_fetched_at(DISCOVER_CACHE_KEY)
+        .await?
+    {
+        Some(fetched_at) => {
+            clock.now() - fetched_at > chrono::Duration::seconds(CATALOG_DISCOVER_REFRESH_SECS)
+        }
+        None => true,
+    };
+    if needs_catalog_refresh {
+        match catalog.refresh_discover().await {
+            Ok(items) => info!("refreshed discover catalog with {} shows", items.len()),
+            Err(err) => warn!("discover catalog refresh failed: {err}"),
+        }
+    }
+    {
+        let catalog = catalog.clone();
+        tokio::spawn(async move {
+            loop {
+                tokio::time::sleep(Duration::from_secs(
+                    CATALOG_DISCOVER_REFRESH_SECS as u64,
+                ))
+                .await;
+                match catalog.refresh_discover().await {
+                    Ok(items) => info!("refreshed discover catalog with {} shows", items.len()),
+                    Err(err) => warn!("discover catalog refresh failed: {err}"),
+                }
+            }
+        });
+    }
     let state = AppState {
         store: store.clone(),
         config: config.clone(),

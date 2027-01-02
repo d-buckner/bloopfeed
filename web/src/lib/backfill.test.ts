@@ -40,10 +40,10 @@ describe('backfillOptionsFor', () => {
 describe('backfill copy and values', () => {
   it('labels the primary action for each choice', () => {
     expect(confirmLabelFor('0', 620)).toBe('Add podcast');
-    expect(confirmLabelFor('10', 620)).toBe('Add & clean 10');
-    expect(confirmLabelFor('all', 620)).toBe('Add & clean all 620');
-    expect(confirmLabelFor('all', 1)).toBe('Add & clean episode');
-    expect(confirmLabelFor('all', null)).toBe('Add & clean all');
+    expect(confirmLabelFor('10', 620)).toBe('Add & clean 10 episodes');
+    expect(confirmLabelFor('all', 620)).toBe('Add & clean all 620 episodes');
+    expect(confirmLabelFor('all', 1)).toBe('Add & clean the latest episode');
+    expect(confirmLabelFor('all', null)).toBe('Add & clean all episodes');
   });
 
   it('maps choices to the add_feed backfill argument', () => {

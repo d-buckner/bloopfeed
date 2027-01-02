@@ -1,4 +1,6 @@
 import type {
+  CatalogEpisode,
+  CatalogEpisodesResponse,
   ConfigResponse,
   FeedSummary,
   PodcastSearchResponse,
@@ -101,6 +103,15 @@ export async function searchPodcasts(query: string): Promise<PodcastSearchResult
     'Could not search podcasts.'
   );
   return data.results ?? [];
+}
+
+export async function catalogEpisodes(id: string): Promise<CatalogEpisode[]> {
+  const data = await request<CatalogEpisodesResponse>(
+    `/api/podcasts/${encodeURIComponent(id)}/episodes`,
+    { method: 'GET' },
+    'Could not load episodes.'
+  );
+  return data.episodes ?? [];
 }
 
 export interface EndpointModelsRequest {
